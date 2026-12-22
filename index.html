@@ -124,25 +124,62 @@ nav button.on{border-color:var(--border);color:var(--text);background:var(--surf
 .mmIc{background:var(--surface3)}
 input,select,textarea{border-color:var(--border)}
 .sheet{background:var(--surface)}
+
+/* Major dashboard layout redesign */
+.wrap{padding:10px 16px 6px;max-width:480px}
+header.top{padding:4px 0 2px;align-items:center}
+.avatarRow{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#2f6f66,#d9a441);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px;border:2px solid #242424}
+.avatarName{font-weight:800;font-size:15px;line-height:1.1}.avatarSub{font-size:11px;color:var(--muted)}
+.bell{width:36px;height:36px;border-radius:50%;font-size:15px}
+.greetRow{margin-top:12px!important;align-items:center}.greet{font-size:15px!important;font-weight:750}.greetRow .muted{font-size:11px}
+.greetRow .btn2{padding:6px 11px;border-radius:999px;font-size:12px}
+.hero{border-radius:20px;padding:16px;margin-top:12px;background:var(--surface);border:1px solid var(--border2)}
+.hero .big{font-size:34px;letter-spacing:-.5px;margin:2px 0}
+.spentBar{height:8px;background:var(--track);border-radius:99px;overflow:hidden;margin:12px 0 6px}
+.spentFill{height:100%;width:calc(var(--p)*1%);background:linear-gradient(90deg,#3f7f76,#d9a441);border-radius:99px;transition:width .4s}
+.heroMeta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.hero hr{display:none}.hero .row{margin-top:12px}.hero .row b{font-size:15px}
+.miniRow{background:transparent;border:0;padding:0;margin:10px 0 2px}
+.miniRow .row{display:flex;gap:8px}.miniRow .row>div{flex:1;background:var(--surface);border:1px solid var(--border2);border-radius:999px;padding:8px 4px;font-size:11px;color:var(--muted)}
+.miniRow .row>div+div{border-left:1px solid #242424}.miniRow b{color:var(--text);font-size:13px}
+.secHead{margin:18px 0 8px;align-items:center}.secHead h2{font-size:15px}.secHead .small{display:none}
+.secHead .btn2{border-radius:999px;padding:5px 10px;font-size:11px}
+.dashSwipe{display:block;overflow:visible;margin:0;padding:0;background:var(--surface);border:1px solid var(--border2);border-radius:18px}
+.acctRow{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer}
+.acctRow+.acctRow{border-top:1px solid var(--border3)}
+.acctIc{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:19px;flex:0 0 42px}
+.acctIc.bank{background:rgba(110,160,210,.18)}.acctIc.credit{background:rgba(165,140,210,.18)}.acctIc.cash{background:rgba(110,190,145,.16)}
+.acctMain{flex:1;min-width:0}.acctMain b{font-size:14px}.acctMain .sub{font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acctAmt{text-align:right}.acctAmt b{font-size:16px}.acctAmt .sub{font-size:10px;color:var(--muted)}
+.catBox{background:transparent;border:0;padding:0;margin:0}
+.catCircles{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.catCircles::-webkit-scrollbar{display:none}
+.cc{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border2);border-radius:999px;padding:7px 12px 7px 7px;text-align:left;cursor:pointer}
+.cc .circ{width:34px;height:34px;font-size:16px;border:0}
+.cc b{display:inline;margin:0;font-size:12px}.cc .catAmt{font-size:11px;color:var(--muted)}
+#dashTx{background:var(--surface);border:1px solid var(--border2);border-radius:18px;padding:4px 14px}
+#dashTx .tx{padding:11px 0}
+nav{bottom:14px;width:min(440px,92vw);border-radius:999px;padding:6px 10px;background:var(--navBg);border:1px solid var(--border2)}
+nav button{font-size:9px;padding:4px 8px}nav .nic{font-size:16px}
+.plus{width:40px;height:40px;font-size:22px!important;margin-top:-14px;border-radius:50%}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
 <div class="wrap">
-<header class="top"><div class="logo"><div class="et">ET</div><div><h1>EXPENSES TRACKER</h1><div class="small">Income • Expenses • Balance</div></div></div>
+<header class="top"><div class="avatarRow"><div class="avatar">A</div><div><div class="avatarName">Abdul</div><div class="avatarSub">Expenses Tracker</div></div></div>
 <button class="bell" onclick="openNotifications()" aria-label="Notifications">🔔<span class="badge" id="bellBadge" style="display:none">0</span></button></header>
 
 <section id="scr-home" class="screen on">
  <div class="between greetRow"><div><div id="greeting" class="greet">Good morning, Abdul</div><div class="muted" id="todayLabel"></div></div>
  <button class="btn2" style="width:auto" onclick="openMyMoney()">👛 My Money ⌄</button></div>
- <div class="card hero"><div class="between"><div><div class="muted" id="spentLabel">Spent this month</div><div class="big" id="spentMonth">₹0</div><div class="muted" id="incomeMonth">of ₹0 income</div><button class="btn2" id="heroAddBank" style="width:auto;margin-top:10px;display:none" onclick="openMoneySection('bank')">+ Add bank account</button></div>
- <div class="ring" id="spentRing" style="--p:0"><i id="spentPct">0%<br><span style="font-size:11px">used</span></i></div></div>
+ <div class="card hero"><div class="muted" id="spentLabel">Spent this month</div><div class="big" id="spentMonth">₹0</div><div class="muted" id="incomeMonth">of ₹0 income</div><button class="btn2" id="heroAddBank" style="width:auto;margin-top:10px;display:none" onclick="openMoneySection('bank')">+ Add bank account</button>
+ <div class="spentBar" id="spentRing" style="--p:0"><div class="spentFill"></div></div><div class="heroMeta"><span id="spentPct">0% used</span><span>This month</span></div>
  <hr style="border:0;border-top:1px solid #ffffff44;margin:14px 0"><div class="row"><div><div class="muted">Left</div><b id="leftMonth">₹0</b></div><div><div class="muted">Per day</div><b id="perDay">₹0</b></div></div></div>
  <div class="card miniRow"><div class="row" style="text-align:center"><div>📅<div><b id="dashBudget">₹0</b></div><div class="small">budget</div></div><div>⚡<div><b id="dashToday">₹0</b></div><div class="small">today</div></div><div>📈<div><b id="dashAvg">₹0</b></div><div class="small">avg/day</div></div></div></div>
- <div class="between secHead"><div><div class="small">MY ACCOUNTS</div><h2>Accounts</h2></div><div class="small">Swipe ›</div></div>
- <div class="dashSwipe" id="dashAccounts"></div><div class="dots3">● ● ●</div>
- <div class="between secHead"><div><div class="small">WHERE IT WENT</div><h2>Categories</h2></div><button class="btn2" style="width:auto" onclick="show('history')">See all →</button></div>
+ <div class="between secHead"><h2>Accounts</h2></div>
+ <div class="dashSwipe" id="dashAccounts"></div>
+ <div class="between secHead"><h2>Categories</h2><button class="btn2" style="width:auto" onclick="show('history')">See all →</button></div>
  <div class="card catBox"><div class="catCircles" id="dashCats"></div></div>
- <div class="between secHead"><div><div class="small">RECENT</div><h2>Transactions</h2></div><button class="btn2" style="width:auto" onclick="show('history')">See all →</button></div>
+ <div class="between secHead"><h2>Recent</h2><button class="btn2" style="width:auto" onclick="show('history')">See all →</button></div>
  <div class="card" id="dashTx"></div>
 </section>
 
@@ -280,9 +317,9 @@ function renderDashAccounts(){
  var cardUsed=credits.reduce(function(s2,c){return s2+cardMonth(c).spent},0);
  var cashBal=cash?accountBalance(cash):0,cashUsed=cash?acctMonth(cash).out:0;
  $("dashAccounts").innerHTML=
-  '<div class="dashAcct blue" onclick="openMoneySection(\'bank\')"><div class="between"><span class="lab">🏦 BANK ACCOUNTS</span><span>›</span></div><div class="amt">'+fmt(bankTotal)+'</div><div class="sub">Total balance • '+banks.length+(banks.length===1?" account":" accounts")+'<br>Used this month '+fmt(bankUsed)+(defaultBank()?'<br>⭐ Default: '+esc(defaultBank().name):"")+'</div></div>'
- +'<div class="dashAcct deep" onclick="openMoneySection(\'credit\')"><div class="between"><span class="lab">💳 CREDIT CARDS</span><span>›</span></div><div class="amt">'+fmt(outTotal)+'</div><div class="sub">Total outstanding • '+credits.length+(credits.length===1?" card":" cards")+'<br>Spent this month '+fmt(cardUsed)+'</div></div>'
- +'<div class="dashAcct green" onclick="openMoneySection(\'cash\')"><div class="between"><span class="lab">💵 CASH</span><span>›</span></div><div class="amt">'+fmt(cashBal)+'</div><div class="sub">Cash in hand<br>Used this month '+fmt(cashUsed)+'</div></div>';
+  '<div class="acctRow" onclick="openMoneySection(\'bank\')"><div class="acctIc bank">🏦</div><div class="acctMain"><b>Bank Accounts</b><div class="sub">'+banks.length+(banks.length===1?" account":" accounts")+' • Used '+fmt(bankUsed)+(defaultBank()?' • ⭐ '+esc(defaultBank().name):"")+'</div></div><div class="acctAmt"><b>'+fmt(bankTotal)+'</b><div class="sub">balance ›</div></div></div>'
+ +'<div class="acctRow" onclick="openMoneySection(\'credit\')"><div class="acctIc credit">💳</div><div class="acctMain"><b>Credit Cards</b><div class="sub">'+credits.length+(credits.length===1?" card":" cards")+' • Spent '+fmt(cardUsed)+'</div></div><div class="acctAmt"><b>'+fmt(outTotal)+'</b><div class="sub">outstanding ›</div></div></div>'
+ +'<div class="acctRow" onclick="openMoneySection(\'cash\')"><div class="acctIc cash">💵</div><div class="acctMain"><b>Cash</b><div class="sub">Cash in hand • Used '+fmt(cashUsed)+'</div></div><div class="acctAmt"><b>'+fmt(cashBal)+'</b><div class="sub">balance ›</div></div></div>';
 }
 /* Dashboard + render */
 function budgetTotal(b){return (+b.amount||0)+(b.topups||[]).reduce(function(s,t){return s+(+t.amount||0)},0)}
@@ -297,7 +334,7 @@ function render(){
  $("spentMonth").textContent=fmt(ht.expense);
  $("incomeMonth").textContent=db?("of "+fmt(ht.income)+" income • "+db.name+" only"):"Add a bank account to see bank spending here";
  $("heroAddBank").style.display=db?"none":"block";
- $("spentRing").style.setProperty("--p",Math.min(100,pct));$("spentPct").innerHTML=pct+'%<br><span style="font-size:11px">used</span>';
+ $("spentRing").style.setProperty("--p",Math.min(100,pct));$("spentPct").textContent=pct+"% used";
  var daysLeft=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate()+1,left=ht.income-ht.expense;
  $("leftMonth").textContent=fmt(left);$("perDay").textContent=fmt(daysLeft?left/daysLeft:0);
  var ob=budgetTotal(state.budgets.overall);
@@ -307,7 +344,7 @@ function render(){
  var byCat={};m.filter(function(e){return e.type==="expense"}).forEach(function(e){byCat[e.cat]=(byCat[e.cat]||0)+ +e.amount});
  var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
  $("dashCats").innerHTML=cats.length?cats.map(function(c){var p=t.expense?Math.round(byCat[c]/t.expense*100):0;
-  return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="circ">'+(ICONS[c]||"🏷️")+'</div><b>'+esc(c)+'</b><div>'+fmt(byCat[c])+'</div><div class="small">'+p+'%</div></div>'}).join("")
+  return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="circ">'+(ICONS[c]||"🏷️")+'</div><div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+' • '+p+'%</div></div></div>'}).join("")
   :'<p class="muted">No expenses this month yet. Tap + to add your first entry.</p>';
  var recent=state.entries.slice().sort(function(a,b){return b.date.localeCompare(a.date)}).slice(0,6);
  $("dashTx").innerHTML=recent.length?recent.map(function(e){return txHtml(e,true)}).join(""):'<p class="muted">No transactions yet.</p>';
