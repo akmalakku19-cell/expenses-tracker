@@ -65,6 +65,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
  <div class="moneySec" id="msec-credit"><h3>💳 Credit Card</h3><div class="swipe" id="cardSwipe"></div><button class="btn2" onclick="editCard()">+ Add card</button></div>
  <div class="moneySec" id="msec-lent"><h3>🤝 Lent &amp; Borrow</h3><div class="card" id="lentBox"></div><button class="btn2" onclick="editLent()">+ Add lent / borrow</button></div>
  <div class="moneySec" id="msec-emi"><h3>📆 EMI</h3><div id="emiBox"></div><button class="btn2" onclick="editEmi()">+ Add EMI</button></div>
+ <div class="moneySec" id="msec-subscriptions"><h3>📺 Subscriptions</h3><div id="subBox"></div><button class="btn2" onclick="editSub()">+ Add subscription</button></div>
 </section>
 
 <section id="scr-category" class="screen"><button class="btn2" style="width:auto;margin-top:14px" onclick="show('home')">‹ Back</button>
@@ -100,16 +101,18 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 <script>
 "use strict";
 var KEY="expensesTracker.v1",DRIVE_FILE="expenses-tracker.json",CLIENT_ID="79823977509-rs1ch1o0stghjrlhf73nnto3s4muk7s4.apps.googleusercontent.com";
-var ICONS={Food:"🍽️",Groceries:"🛒",Shopping:"🛍️",Transport:"🚌",Bills:"⚡",Entertainment:"🎬",Healthcare:"🏥",Fuel:"⛽",Clothing:"👕",Others:"•••",Other:"•••",Salary:"💼",Business:"🏪",Rent:"🏠",EMI:"📆","Credit card bill":"💳",Transfer:"↔️",Lent:"🤝",Borrow:"🤝"};
+var ICONS={Food:"🍽️",Groceries:"🛒",Shopping:"🛍️",Transport:"🚌",Bills:"⚡",Entertainment:"🎬",Healthcare:"🏥",Fuel:"⛽",Clothing:"👕",Others:"•••",Other:"•••",Salary:"💼",Business:"🏪",Rent:"🏠",EMI:"📆","Credit card bill":"💳",Transfer:"↔️",Lent:"🤝",Borrow:"🤝",Subscriptions:"📺"};
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 var DEFAULTS={entries:[],accounts:[{id:"cash",type:"cash",name:"Cash",opening:0}],cards:[],upis:[],
- cats:{expense:["Food","Groceries","Shopping","Transport","Bills","Entertainment","Healthcare","Fuel","Clothing","EMI","Credit card bill","Others"],
+ cats:{expense:["Food","Groceries","Shopping","Transport","Bills","Entertainment","Healthcare","Fuel","Clothing","EMI","Credit card bill","Subscriptions","Others"],
  income:["Salary","Business","Rent","Others"]},
- budgets:{overall:{amount:0,topups:[]},cats:{}},lent:[],emis:[],settings:{pinHash:"",faceIdCred:""}};
+ budgets:{overall:{amount:0,topups:[]},cats:{}},lent:[],emis:[],subscriptions:[],settings:{pinHash:"",faceIdCred:""}};
 var state;try{state=JSON.parse(localStorage.getItem(KEY))||structuredClone(DEFAULTS)}catch(e){state=structuredClone(DEFAULTS)}
 state=Object.assign(structuredClone(DEFAULTS),state);state.settings=Object.assign({},DEFAULTS.settings,state.settings);
 if(!state.accounts.some(function(a){return a.type==="cash"}))state.accounts.unshift({id:"cash",type:"cash",name:"Cash",opening:0});
+state.subscriptions=state.subscriptions||[];
+if(state.cats&&state.cats.expense&&!state.cats.expense.includes("Subscriptions"))state.cats.expense.splice(Math.max(0,state.cats.expense.length-1),0,"Subscriptions");
 function $(id){return document.getElementById(id)}function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmt(n){n=Math.round(+n||0);return (n<0?"-₹":"₹")+Math.abs(n).toLocaleString("en-IN")}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(KEY+".updatedAt",String(Date.now()));if(window.__driveScheduleSync)window.__driveScheduleSync()}
@@ -245,7 +248,7 @@ function checkBudgetWarn(e){if(e.type!=="expense")return;var t=totals(periodEntr
  if(ob&&t.expense>ob)setTimeout(function(){if(confirm("Monthly budget exceeded by "+fmt(t.expense-ob)+". Add extra budget?"))editBudget("overall")},350)}
 
 /* My Money sheet + section pages */
-var MONEY_SECTIONS={cash:"💵 Cash",bank:"🏦 Bank Account",credit:"💳 Credit Card",lent:"🤝 Lent & Borrow",emi:"📆 EMI"};
+var MONEY_SECTIONS={cash:"💵 Cash",bank:"🏦 Bank Account",credit:"💳 Credit Card",lent:"🤝 Lent & Borrow",emi:"📆 EMI",subscriptions:"📺 Subscriptions"};
 function openMoneySection(key){
  closeModal();show("money");
  document.querySelectorAll(".moneySec").forEach(function(e){e.classList.remove("on")});
@@ -290,6 +293,7 @@ function openMyMoney(){
  +opt("credit","💳","Credit Card",fmt(outstanding)+" outstanding • "+state.cards.length+(state.cards.length===1?" card":" cards"))
  +opt("lent","🤝","Lent &amp; Borrow","Get "+fmt(get)+" • Pay "+fmt(pay))
  +opt("emi","📆","EMI",state.emis.length?("Next due "+(nextDue||"—")+" • Remaining "+fmt(emiRem)):"No EMI yet")
+ +opt("subscriptions","📺","Subscriptions",state.subscriptions.length?(fmt(subMonthlyTotal())+"/month • "+state.subscriptions.length+(state.subscriptions.length===1?" subscription":" subscriptions")+" • Next "+(subNextDate()||"—")):"No subscriptions yet")
  +'</div>');
 }
 /* My Money */
@@ -316,7 +320,71 @@ function renderMoney(){
   +Array.from({length:+m.months},function(_,i){var p=(m.paid||[]).find(function(x){return x.index===i});
    return '<button class="tick '+(p?"paid":"")+'" title="'+(p?esc(p.date):"")+'" onclick="toggleEmiTick(\''+m.id+'\','+i+')">'+(p?"✓":i+1)+'</button>'}).join("")+'</div></div>'}).join("")
   :'<div class="card"><p class="muted">No EMI yet. Add below to track monthly ticks.</p></div>';
+ renderSubs();
 }
+function subMonthly(x){var a=+x.amount||0;return x.cycle==="yearly"?a/12:x.cycle==="weekly"?a*52/12:a}
+function subMonthlyTotal(){return state.subscriptions.reduce(function(s2,x){return s2+subMonthly(x)},0)}
+function subSorted(){return state.subscriptions.slice().sort(function(a,b){return (a.nextDate||"9999").localeCompare(b.nextDate||"9999")})}
+function subNextDate(){var l=subSorted();return l.length?l[0].nextDate:""}
+function subPayLabel(x){return payLabel({payMethod:x.payMethod,payId:x.payId,accountId:x.accountId,cardId:x.cardId})}
+function renderSubs(){var el=$("subBox");if(!el)return;var list=subSorted(),td=today();
+ el.innerHTML='<div class="card"><div class="small">Monthly equivalent total</div><div class="big">'+fmt(subMonthlyTotal())+'<span style="font-size:14px">/month</span></div><p class="muted">'+list.length+(list.length===1?" subscription":" subscriptions")+(list.length?" • Next renewal "+esc(list[0].nextDate):"")+'</p></div>'
+ +(list.length?list.map(function(x){var diff=Math.round((new Date(x.nextDate)-new Date(td))/86400000);
+  var due=diff<0,dueSoon=diff>=0&&diff<=3;
+  return '<div class="card" style="'+(due?"border:2px solid #ff4d5e;background:#fff5f6":dueSoon?"border:2px solid #ffb020;background:#fffaf0":"")+'">'
+  +'<div class="between"><b>📺 '+esc(x.name)+'</b><b>'+fmt(x.amount)+'<span class="small">/'+esc(x.cycle==="yearly"?"year":x.cycle==="weekly"?"week":"month")+'</span></b></div>'
+  +'<p class="muted">Next renewal '+esc(x.nextDate)+(due?" • 🔴 Overdue":dueSoon?" • ⏰ Due in "+diff+" day(s)":"")
+  +'<br>Paid by '+esc(subPayLabel(x))+' • '+(x.autoRenew?"Auto-renew ON":"Auto-renew OFF")+' • Reminder '+(x.reminderDays||3)+' day(s) before'
+  +(x.cycle!=="monthly"?'<br>Monthly equivalent '+fmt(subMonthly(x)):"")+'</p>'
+  +'<div class="row"><button class="btn" onclick="markSubPaid(\''+x.id+'\')">✓ Mark paid</button><button class="btn2" onclick="editSub(\''+x.id+'\')">Edit</button></div></div>'}).join("")
+  :'<div class="card"><p class="muted">No subscriptions yet. Add Netflix, Prime, recharge, apps etc below.</p></div>');
+}
+var subDraft=null;
+function editSub(id){var x=id?state.subscriptions.find(function(v){return v.id===id}):null;
+ subDraft=x?Object.assign({},x):{id:uid(),name:"",amount:"",cycle:"monthly",nextDate:today(),payMethod:"cash",payId:"",accountId:"cash",cardId:"",autoRenew:true,reminderDays:3};
+ drawSub(!!x)}
+function syncSub(){if(!$("sName"))return;subDraft.name=$("sName").value;subDraft.amount=$("sAmt").value;subDraft.cycle=$("sCycle").value;
+ subDraft.nextDate=$("sNext").value;subDraft.autoRenew=$("sAuto").checked;subDraft.reminderDays=+$("sRemind").value||3}
+function pickSubPay(m){syncSub();subDraft.payMethod=m;subDraft.cardId="";subDraft.payId="";if(m==="cash")subDraft.accountId="cash";drawSub(state.subscriptions.some(function(v){return v.id===subDraft.id}))}
+function pickSubSub(kind,id){syncSub();if(kind==="card")subDraft.cardId=id;if(kind==="upi")subDraft.payId=id;if(kind==="bank")subDraft.accountId=id;drawSub(state.subscriptions.some(function(v){return v.id===subDraft.id}))}
+function drawSub(isEdit){var x=subDraft,sub="";
+ if(x.payMethod==="card")sub=state.cards.length?state.cards.map(function(c){return '<span class="chip '+(x.cardId===c.id?"on":"")+'" onclick="pickSubSub(\'card\',\''+c.id+'\')">💳 '+esc(c.bank)+(c.last4?" ••••"+esc(c.last4):"")+" ("+c.kind+")</span>"}).join(""):'<p class="muted">No cards yet. Add card in My Money → Credit Card.</p>';
+ if(x.payMethod==="upi")sub=state.upis.length?state.upis.map(function(u){return '<span class="chip '+(x.payId===u.id?"on":"")+'" onclick="pickSubSub(\'upi\',\''+u.id+'\')">📱 '+esc(u.name)+'</span>'}).join(""):'<p class="muted">No UPI yet. Add in Settings.</p>';
+ if(x.payMethod==="bank")sub=state.accounts.filter(function(a){return a.type==="bank"}).length?state.accounts.filter(function(a){return a.type==="bank"}).map(function(a){return '<span class="chip '+(x.accountId===a.id?"on":"")+'" onclick="pickSubSub(\'bank\',\''+a.id+'\')">🏦 '+esc(a.name)+'</span>'}).join(""):'<p class="muted">No bank account yet. Add in My Money.</p>';
+ openModal('<h2>'+(isEdit?"Edit":"Add")+' subscription</h2><label>Name</label><input id="sName" placeholder="e.g. Netflix, Prime, Jio" value="'+esc(x.name)+'">'
+ +'<label>Amount ₹</label><input id="sAmt" type="number" inputmode="decimal" value="'+esc(x.amount)+'">'
+ +'<label>Cycle</label><select id="sCycle"><option value="monthly" '+(x.cycle==="monthly"?"selected":"")+'>Monthly</option><option value="yearly" '+(x.cycle==="yearly"?"selected":"")+'>Yearly</option><option value="weekly" '+(x.cycle==="weekly"?"selected":"")+'>Weekly</option></select>'
+ +'<label>Renewal / next date</label><input id="sNext" type="date" value="'+x.nextDate+'">'
+ +'<label>Paid by</label><div>'+[["cash","💵 Cash"],["card","💳 Card"],["upi","📱 UPI"],["bank","🏦 Bank"]].map(function(m){return '<span class="chip '+(x.payMethod===m[0]?"on":"")+'" onclick="pickSubPay(\''+m[0]+'\')">'+m[1]+'</span>'}).join("")+'</div><div>'+sub+'</div>'
+ +'<label><input type="checkbox" id="sAuto" style="width:auto" '+(x.autoRenew?"checked":"")+'> Auto-renew</label>'
+ +'<label>Reminder days before</label><input id="sRemind" type="number" min="0" max="30" value="'+(x.reminderDays==null?3:x.reminderDays)+'">'
+ +'<button class="btn" onclick="saveSub()">Save</button>'
+ +(isEdit?'<button class="btnDanger" style="margin-top:9px" onclick="deleteSub(\''+x.id+'\')">Delete subscription</button>':"")
+ +'<button class="btn2" style="margin-top:9px" onclick="closeModal()">Cancel</button>')}
+function validateSubPay(x){
+ if(x.payMethod==="bank"&&(!x.accountId||x.accountId==="cash"))return"Select bank account";
+ if(x.payMethod==="upi"&&!state.upis.some(function(u){return u.id===x.payId}))return"Select UPI";
+ if(x.payMethod==="card"&&!state.cards.some(function(c){return c.id===x.cardId}))return"Select card";
+ return null}
+function saveSub(){syncSub();var x=subDraft;x.name=x.name.trim();if(!x.name)return toast("Enter subscription name");
+ x.amount=+x.amount;if(!(x.amount>0))return toast("Enter amount");if(!x.nextDate)return toast("Select renewal date");
+ var err=validateSubPay(x);if(err)return toast(err);
+ var i=state.subscriptions.findIndex(function(v){return v.id===x.id});
+ if(i>=0)state.subscriptions[i]=Object.assign({},x);else state.subscriptions.push(Object.assign({},x));
+ save();closeModal();render();toast("Subscription saved ✓")}
+function deleteSub(id){if(!confirm("Delete subscription? Entries stay."))return;state.subscriptions=state.subscriptions.filter(function(x){return x.id!==id});save();closeModal();render()}
+function advanceSubDate(date,cycle){var d=new Date(date+"T00:00:00");
+ if(cycle==="weekly")d.setDate(d.getDate()+7);
+ else if(cycle==="yearly")d.setFullYear(d.getFullYear()+1);
+ else{var day=d.getDate();d.setMonth(d.getMonth()+1);if(d.getDate()<day)d.setDate(0)}
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function markSubPaid(id){var x=state.subscriptions.find(function(v){return v.id===id});if(!x)return;
+ var err=validateSubPay(x);if(err){toast(err+" — edit subscription");editSub(id);return}
+ var e={id:uid(),type:"expense",amount:+x.amount,date:today(),cat:"Subscriptions",desc:x.name+" subscription",
+  payMethod:x.payMethod,payId:x.payId||"",accountId:x.accountId||"",cardId:x.cardId||"",subId:id};
+ var rerr=resolveEntry(e);if(rerr)return toast(rerr);
+ state.entries.push(e);x.nextDate=advanceSubDate(x.nextDate,x.cycle);
+ save();render();toast(x.name+" paid ✓ Next "+x.nextDate)}
 function accountOptions(sel,includeCash){return state.accounts.filter(function(a){return includeCash||a.type==="bank"})
  .map(function(a){return '<option value="'+a.id+'" '+(sel===a.id?"selected":"")+'>'+esc(a.name)+'</option>'}).join("")}
 function editAccount(id){var a=id?state.accounts.find(function(x){return x.id===id}):{id:uid(),type:"bank",name:"",opening:0};
@@ -460,6 +528,10 @@ function notifications(){var out=[],now=new Date(),td=today();
   if(total>0)out.push({icon:"💳",text:c.bank+" bill generated "+fmt(total)+" • Due "+r.cy.dueDate,action:"openBill('"+c.id+"')"});
   if(total>0&&dueIn<=3&&dueIn>=0)out.push({icon:"⏰",text:c.bank+" bill due in "+dueIn+" day(s) • "+fmt(total),action:"openBill('"+c.id+"')"});
   if(total>0&&dueIn<0)out.push({icon:"🔴",text:c.bank+" bill overdue since "+r.cy.dueDate+" • "+fmt(total),action:"openBill('"+c.id+"')"})});
+ state.subscriptions.forEach(function(x){if(!x.nextDate)return;
+  var diff=Math.round((new Date(x.nextDate)-new Date(td))/86400000),rem=x.reminderDays==null?3:+x.reminderDays;
+  if(diff<0)out.push({icon:"🔴",text:x.name+" subscription overdue since "+x.nextDate+" • "+fmt(x.amount),action:"openMoneySection('subscriptions')"});
+  else if(diff<=Math.max(3,rem))out.push({icon:"📺",text:x.name+" subscription "+fmt(x.amount)+" renews "+x.nextDate+(diff===0?" (today)":" in "+diff+" day(s)"),action:"openMoneySection('subscriptions')"})});
  state.emis.forEach(function(m){var due=nextEmiDue(m);if(!due)return;
   var inDays=Math.round((new Date(due)-new Date(td))/86400000);
   if(inDays<=3)out.push({icon:"📆",text:m.name+" EMI "+fmt(m.monthly)+" due "+due,action:"openMoneySection('emi')"})});
@@ -468,7 +540,7 @@ function renderBell(){var n=notifications().length,b=$("bellBadge");b.style.disp
 function openNotifications(){var list=notifications();
  openModal('<div class="between"><h2>🔔 Notifications</h2><button class="btn2" style="width:auto" onclick="closeModal()">✕</button></div>'
  +(list.length?list.map(function(n){return '<div class="tx" style="cursor:pointer" onclick="'+n.action+'"><div>'+n.icon+" "+esc(n.text)+'</div><div>›</div></div>'}).join("")
- :'<p class="muted">No bill or EMI alerts right now.</p>'))}
+ :'<p class="muted">No bill, EMI or subscription alerts right now.</p>'))}
 function shareText(text){if(navigator.share)navigator.share({title:"Expenses Tracker",text:text}).catch(function(){});
  else if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){toast("Copied ✓")});else toast("Share not available")}
 /* Report */
