@@ -173,7 +173,7 @@ nav button{font-size:9px;padding:4px 8px}nav .nic{font-size:16px}
  <button class="btn2" style="width:auto" onclick="openMyMoney()">👛 My Money ⌄</button></div>
  <div class="card hero"><div class="muted" id="spentLabel">Spent this month</div><div class="big" id="spentMonth">₹0</div><div class="muted" id="incomeMonth">of ₹0 income</div><button class="btn2" id="heroAddBank" style="width:auto;margin-top:10px;display:none" onclick="openMoneySection('bank')">+ Add bank account</button>
  <div class="spentBar" id="spentRing" style="--p:0"><div class="spentFill"></div></div><div class="heroMeta"><span id="spentPct">0% used</span><span>This month</span></div>
- <hr style="border:0;border-top:1px solid #ffffff44;margin:14px 0"><div class="row"><div><div class="muted">Left</div><b id="leftMonth">₹0</b></div><div><div class="muted">Per day</div><b id="perDay">₹0</b></div></div></div>
+ <hr style="border:0;border-top:1px solid #ffffff44;margin:14px 0"><div class="row"><div><div class="muted">Balance left</div><b id="leftMonth">₹0</b></div><div><div class="muted">Per day</div><b id="perDay">₹0</b></div></div></div>
  <div class="card miniRow"><div class="row" style="text-align:center"><div>📅<div><b id="dashBudget">₹0</b></div><div class="small">budget</div></div><div>⚡<div><b id="dashToday">₹0</b></div><div class="small">today</div></div><div>📈<div><b id="dashAvg">₹0</b></div><div class="small">avg/day</div></div></div></div>
  <div class="between secHead"><h2>Accounts</h2></div>
  <div class="dashSwipe" id="dashAccounts"></div>
@@ -329,15 +329,16 @@ function render(){
  $("todayLabel").textContent=now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  var m=periodEntries("month"),t=totals(m);
  var db=defaultBank(),ht=db?totals(m.filter(function(e){return e.accountId===db.id})):{income:0,expense:0,net:0};
- var pct=ht.income?Math.min(999,Math.round(ht.expense/ht.income*100)):(ht.expense?100:0);
+ var left=db?accountBalance(db):0,ob=budgetTotal(state.budgets.overall);
+ var pctDen=ob>0?ob:(left+ht.expense);
+ var pct=pctDen>0?Math.min(999,Math.round(ht.expense/pctDen*100)):(ht.expense?100:0);
  $("spentLabel").textContent=db?("Spent this month • "+db.name):"Spent this month • Add bank account";
  $("spentMonth").textContent=fmt(ht.expense);
- $("incomeMonth").textContent=db?("of "+fmt(ht.income)+" income • "+db.name+" only"):"Add a bank account to see bank spending here";
+ $("incomeMonth").textContent=db?("Balance "+fmt(left)+" • "+db.name+(ht.income?" • Income "+fmt(ht.income):"")):"Add a bank account to see bank spending here";
  $("heroAddBank").style.display=db?"none":"block";
  $("spentRing").style.setProperty("--p",Math.min(100,pct));$("spentPct").textContent=pct+"% used";
- var daysLeft=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate()+1,left=ht.income-ht.expense;
+ var daysLeft=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate()+1;
  $("leftMonth").textContent=fmt(left);$("perDay").textContent=fmt(daysLeft?left/daysLeft:0);
- var ob=budgetTotal(state.budgets.overall);
  $("dashBudget").textContent=fmt(Math.max(0,ob-t.expense));
  $("dashToday").textContent=fmt(totals(state.entries.filter(function(e){return e.date===today()})).expense);
  $("dashAvg").textContent=fmt(t.expense/now.getDate());
