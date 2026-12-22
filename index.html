@@ -14,13 +14,13 @@ html[data-theme="light"]{color-scheme:light}
 .bell{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);font-size:20px}.badge{position:absolute;top:-3px;right:-3px;background:#ff4d5e;color:#fff;font-size:11px;min-width:19px;height:19px;border-radius:99px;display:grid;place-items:center;padding:0 5px;font-weight:800}
 .card{background:var(--surface);border:1px solid var(--border2);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 10px 28px var(--shadow)}.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border:0}.hero .muted{color:var(--heroMuted)}
 .big{font-size:38px;font-weight:900;letter-spacing:-.5px}.row{display:flex;gap:10px}.row>*{flex:1}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.btn{background:linear-gradient(135deg,var(--accent1),var(--accent2));color:var(--onAccent);border:0;border-radius:15px;padding:13px 16px;font-weight:800;font-size:15px;width:100%}.btn2{background:var(--surface3);color:var(--accentText);border:1px solid var(--accentSoft);border-radius:15px;padding:12px 14px;font-weight:800;width:100%}.btnDanger{background:var(--dangerBg);color:var(--dangerText);border:1px solid var(--dangerBorder);border-radius:15px;padding:12px;font-weight:800;width:100%}
+.btn{background:linear-gradient(135deg,var(--accent1),var(--accent2));color:var(--onAccent);border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:14px;width:100%}.btn2{background:var(--surface3);color:var(--accentText);border:1px solid var(--accentSoft);border-radius:12px;padding:9px 12px;font-weight:800;font-size:14px;width:100%}.btnDanger{background:var(--dangerBg);color:var(--dangerText);border:1px solid var(--dangerBorder);border-radius:12px;padding:9px 12px;font-weight:800;font-size:14px;width:100%}
 input,select,textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:14px;font-size:16px;background:var(--inputBg);color:var(--text);margin:5px 0 10px}label{font-size:13px;font-weight:700;color:var(--label)}
-.chip{display:inline-block;padding:9px 13px;border-radius:99px;background:var(--surface3);border:1px solid var(--border);margin:3px;font-weight:700;cursor:pointer}.chip.on{background:var(--accent);color:var(--onAccent)}
+.chip{display:inline-block;padding:7px 11px;font-size:14px;border-radius:99px;background:var(--surface3);border:1px solid var(--border);margin:3px;font-weight:700;cursor:pointer}.chip.on{background:var(--accent);color:var(--onAccent)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cat{border:1px solid var(--border2);background:var(--surface2);border-radius:18px;padding:14px 6px;text-align:center;cursor:pointer;font-weight:700;font-size:13px}.cat .ic{font-size:24px;display:block;margin-bottom:6px}.cat.on{background:var(--catOn);border-color:var(--accent1);box-shadow:0 0 0 2px var(--catGlow)}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(500px,94vw);background:var(--navBg);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:26px;display:flex;justify-content:space-around;padding:9px 6px;box-shadow:0 14px 36px var(--shadow2);z-index:40}
 nav button{background:none;border:0;color:var(--muted);font-size:11px;font-weight:800;padding:4px 8px}nav button.on{color:var(--accentText)}nav .nic{display:block;font-size:21px}
-.plus{width:58px;height:58px;border-radius:50%!important;background:linear-gradient(135deg,var(--accent1),var(--accent2))!important;color:var(--onAccent)!important;font-size:32px!important;margin-top:-28px;box-shadow:0 12px 26px var(--accentShadow2);border:5px solid var(--plusBorder)!important}
+.plus{width:52px;height:52px;border-radius:50%!important;background:linear-gradient(135deg,var(--accent1),var(--accent2))!important;color:var(--onAccent)!important;font-size:28px!important;margin-top:-24px;box-shadow:0 12px 26px var(--accentShadow2);border:5px solid var(--plusBorder)!important}
 .screen{display:none}.screen.on{display:block}.tx{display:flex;justify-content:space-between;gap:10px;padding:12px 2px;border-bottom:1px solid var(--border3)}.amtPos{color:var(--pos);font-weight:900}.amtNeg{color:var(--neg);font-weight:900}
 .ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff calc(var(--p)*1%),var(--heroTrack,#ffffff44) 0)}.ring i{width:76px;height:76px;border-radius:50%;background:var(--ringInner);display:grid;place-items:center;font-style:normal;font-weight:900;text-align:center;font-size:15px}
 .catCircles{display:flex;gap:14px;overflow-x:auto;padding:4px 2px}.cc{min-width:82px;text-align:center;cursor:pointer}.cc .circ{width:72px;height:72px;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:25px;background:var(--surface3);border:5px solid var(--ccBorder)}
@@ -43,7 +43,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 .thumb{width:44px;height:44px;object-fit:cover;border-radius:10px;border:1px solid var(--border);cursor:pointer;flex:0 0 44px}
 .goalRing{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--track) 0);flex:0 0 76px}.goalRing i{width:58px;height:58px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px}
 @media print{nav,.noPrint{display:none!important}body{padding:0;background:#fff;color:#12304f}.modal{position:static;background:#fff}.sheet{max-height:none}}
-a{color:var(--accentText)}button{font-family:inherit;color:inherit}.themeRow{display:flex;gap:10px}.themeBtn{flex:1;padding:14px;border-radius:16px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:800;font-size:15px;cursor:pointer}.themeBtn.on{background:linear-gradient(135deg,var(--accent1),var(--accent2));color:var(--onAccent);border-color:transparent}
+a{color:var(--accentText)}button{font-family:inherit;color:inherit}.themeRow{display:flex;gap:10px}.themeBtn{flex:1;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:800;font-size:14px;cursor:pointer}.themeBtn.on{background:linear-gradient(135deg,var(--accent1),var(--accent2));color:var(--onAccent);border-color:transparent}
 .acctHead{letter-spacing:1.6px;font-size:12px;font-weight:900;color:var(--muted);margin:20px 2px 10px}
 .acctCard{border-radius:24px;padding:20px;color:#fff;margin:10px 0;box-shadow:0 16px 34px var(--shadow2);cursor:pointer;position:relative;overflow:hidden}
 .acctCard.green{background:linear-gradient(135deg,#065f46,#16a34a)}
@@ -53,6 +53,12 @@ a{color:var(--accentText)}button{font-family:inherit;color:inherit}.themeRow{dis
 .acctCard .amt{font-size:28px;font-weight:900}
 .chipGold{width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#fde68a,#d97706);position:relative}
 .chipGold:after{content:"";position:absolute;inset:8px 0;border-top:2px solid #92400e88;border-bottom:2px solid #92400e88}
+.dashSwipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}.dashSwipe::-webkit-scrollbar{display:none}
+.dashAcct{min-width:78%;scroll-snap-align:start;border-radius:20px;padding:16px;color:#fff;cursor:pointer;box-shadow:0 14px 30px var(--shadow2);position:relative;overflow:hidden}
+.dashAcct:active{transform:scale(.99)}.dashAcct .lab{font-size:11px;letter-spacing:1.4px;opacity:.85;font-weight:800}.dashAcct .amt{font-size:30px;font-weight:900;margin:10px 0 2px}.dashAcct .sub{font-size:13px;opacity:.92}
+.dashAcct.blue{background:linear-gradient(135deg,#0284c7,#2563eb)}.dashAcct.deep{background:linear-gradient(135deg,#1d4ed8,#0ea5e9)}.dashAcct.green{background:linear-gradient(135deg,#065f46,#16a34a)}
+.dots3{text-align:center;letter-spacing:6px;color:var(--muted);font-size:11px;margin:-4px 0 4px}
+.detRow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border3);font-size:14px}.detRow:last-child{border-bottom:0}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -67,6 +73,8 @@ a{color:var(--accentText)}button{font-family:inherit;color:inherit}.themeRow{dis
  <div class="ring" id="spentRing" style="--p:0"><i id="spentPct">0%<br><span style="font-size:11px">used</span></i></div></div>
  <hr style="border:0;border-top:1px solid #ffffff44;margin:14px 0"><div class="row"><div><div class="muted">Left</div><b id="leftMonth">₹0</b></div><div><div class="muted">Per day</div><b id="perDay">₹0</b></div></div></div>
  <div class="card"><div class="row" style="text-align:center"><div>📅<div><b id="dashBudget">₹0</b></div><div class="small">budget</div></div><div>⚡<div><b id="dashToday">₹0</b></div><div class="small">today</div></div><div>📈<div><b id="dashAvg">₹0</b></div><div class="small">avg/day</div></div></div></div>
+ <div class="between"><div><div class="small">MY ACCOUNTS</div><h2>Accounts</h2></div><div class="small">Swipe ›</div></div>
+ <div class="dashSwipe" id="dashAccounts"></div><div class="dots3">● ● ●</div>
  <div class="between"><div><div class="small">WHERE IT WENT</div><h2>Categories</h2></div><button class="btn2" style="width:auto;padding:8px 12px" onclick="show('history')">See all →</button></div>
  <div class="card"><div class="catCircles" id="dashCats"></div></div>
  <div class="between"><div><div class="small">LATEST ACTIVITY</div><h2>Transactions</h2></div><button class="btn2" style="width:auto;padding:8px 12px" onclick="show('history')">See all →</button></div>
@@ -76,11 +84,11 @@ a{color:var(--accentText)}button{font-family:inherit;color:inherit}.themeRow{dis
 <section id="scr-money" class="screen"><div class="between" style="margin-top:16px"><h2 id="moneyTitle">👛 My Money</h2><button class="btn2" style="width:auto" onclick="openMyMoney()">‹ My Money</button></div>
  <div class="moneySec" id="msec-accounts"><div id="accountsBox"></div>
  <button class="btn2" style="margin-top:14px" onclick="openTransfer()">↔️ Transfer between accounts</button></div>
- <div class="moneySec" id="msec-cash"><h3>💵 Cash</h3><div id="cashBox"></div>
+ <div class="moneySec" id="msec-cash"><h3>💵 Cash</h3><div id="cashBox"></div><div id="cashDetail"></div>
  <h3>↔️ Transfer</h3><button class="btn2" onclick="openTransfer()">Transfer between accounts</button></div>
- <div class="moneySec" id="msec-bank"><h3>🏦 Bank Account</h3><div class="swipe" id="bankSwipe"></div><button class="btn2" onclick="editAccount()">+ Add bank account</button>
+ <div class="moneySec" id="msec-bank"><h3>🏦 Bank Account</h3><div class="swipe" id="bankSwipe"></div><div id="bankDetail"></div><button class="btn2" onclick="editAccount()">+ Add bank account</button>
  <h3>↔️ Transfer</h3><button class="btn2" onclick="openTransfer()">Transfer between accounts</button></div>
- <div class="moneySec" id="msec-credit"><h3>💳 Credit Card</h3><div class="swipe" id="cardSwipe"></div><button class="btn2" onclick="editCard()">+ Add card</button></div>
+ <div class="moneySec" id="msec-credit"><h3>💳 Credit Card</h3><div class="swipe" id="cardSwipe"></div><div id="creditDetail"></div><button class="btn2" onclick="editCard()">+ Add card</button></div>
  <div class="moneySec" id="msec-lent"><h3>🤝 Lent &amp; Borrow</h3><div class="card" id="lentBox"></div><button class="btn2" onclick="editLent()">+ Add lent / borrow</button></div>
  <div class="moneySec" id="msec-emi"><h3>📆 EMI</h3><div id="emiBox"></div><button class="btn2" onclick="editEmi()">+ Add EMI</button></div>
  <div class="moneySec" id="msec-goals"><h3>🎯 Savings Goals</h3><div id="goalBox"></div><button class="btn2" onclick="editGoal()">+ Add savings goal</button></div>
@@ -170,6 +178,29 @@ function txHtml(e,clickable){var sign=e.type==="income"?"+":e.type==="expense"?"
 function viewReceipt(id){var e=state.entries.find(function(x){return x.id===id});if(!e||!e.receipt)return;
  openModal('<div class="between"><h2>🧾 Receipt</h2><button class="btn2" style="width:auto" onclick="closeModal()">✕</button></div><p class="muted">'+esc(e.date)+' • '+esc(e.desc||e.cat)+' • '+fmt(e.amount)+'</p><img src="'+e.receipt+'" style="width:100%;border-radius:16px" alt="Receipt photo">')}
 
+
+/* Account month details */
+function acctMonth(a){var list=periodEntries("month").filter(function(e){return e.accountId===a.id});
+ var inn=0,out=0;list.forEach(function(e){if(e.type==="income"||e.type==="transfer-in")inn+=+e.amount;else if(e.type==="expense"||e.type==="transfer-out")out+=+e.amount});
+ return{inn:inn,out:out,count:list.length,list:list.slice().sort(function(x,y){return y.date.localeCompare(x.date)})}}
+function cardMonth(c){var list=periodEntries("month").filter(function(e){return e.cardId===c.id});
+ var spent=0,paid=0;list.forEach(function(e){if(e.isBillPay)paid+=+e.amount;else if(e.type==="expense")spent+=+e.amount});
+ return{spent:spent,paid:paid,count:list.length,list:list.slice().sort(function(x,y){return y.date.localeCompare(x.date)})}}
+function detTx(list){return list.length?list.slice(0,5).map(function(e){return txHtml(e,true)}).join(""):'<p class="muted">No transactions this month.</p>'}
+function renderDashAccounts(){
+ var banks=state.accounts.filter(function(a){return a.type==="bank"});
+ var credits=state.cards.filter(function(c){return c.kind==="credit"});
+ var cash=state.accounts.find(function(a){return a.type==="cash"});
+ var bankTotal=banks.reduce(function(s2,a){return s2+accountBalance(a)},0);
+ var bankUsed=banks.reduce(function(s2,a){return s2+acctMonth(a).out},0);
+ var outTotal=credits.reduce(function(s2,c){return s2+Math.max(0,cardOutstanding(c))},0);
+ var cardUsed=credits.reduce(function(s2,c){return s2+cardMonth(c).spent},0);
+ var cashBal=cash?accountBalance(cash):0,cashUsed=cash?acctMonth(cash).out:0;
+ $("dashAccounts").innerHTML=
+  '<div class="dashAcct blue" onclick="openMoneySection(\'bank\')"><div class="between"><span class="lab">🏦 BANK ACCOUNTS</span><span>›</span></div><div class="amt">'+fmt(bankTotal)+'</div><div class="sub">Total balance • '+banks.length+(banks.length===1?" account":" accounts")+'<br>Used this month '+fmt(bankUsed)+'</div></div>'
+ +'<div class="dashAcct deep" onclick="openMoneySection(\'credit\')"><div class="between"><span class="lab">💳 CREDIT CARDS</span><span>›</span></div><div class="amt">'+fmt(outTotal)+'</div><div class="sub">Total outstanding • '+credits.length+(credits.length===1?" card":" cards")+'<br>Spent this month '+fmt(cardUsed)+'</div></div>'
+ +'<div class="dashAcct green" onclick="openMoneySection(\'cash\')"><div class="between"><span class="lab">💵 CASH</span><span>›</span></div><div class="amt">'+fmt(cashBal)+'</div><div class="sub">Cash in hand<br>Used this month '+fmt(cashUsed)+'</div></div>';
+}
 /* Dashboard + render */
 function budgetTotal(b){return (+b.amount||0)+(b.topups||[]).reduce(function(s,t){return s+(+t.amount||0)},0)}
 function render(){
@@ -192,7 +223,7 @@ function render(){
   :'<p class="muted">No expenses this month yet. Tap + to add your first entry.</p>';
  var recent=state.entries.slice().sort(function(a,b){return b.date.localeCompare(a.date)}).slice(0,6);
  $("dashTx").innerHTML=recent.length?recent.map(function(e){return txHtml(e,true)}).join(""):'<p class="muted">No transactions yet.</p>';
- renderMoney();renderBudget();renderHistory();renderSettings();renderBell();
+ renderDashAccounts();renderMoney();renderBudget();renderHistory();renderSettings();renderBell();
 }
 function openCategory(cat,type){
  var list=periodEntries("month").filter(function(e){return e.cat===cat&&e.type===type}).sort(function(a,b){return b.date.localeCompare(a.date)});
@@ -429,6 +460,37 @@ function renderMoney(){
   +Array.from({length:+m.months},function(_,i){var p=(m.paid||[]).find(function(x){return x.index===i});
    return '<button class="tick '+(p?"paid":"")+'" title="'+(p?esc(p.date):"")+'" onclick="toggleEmiTick(\''+m.id+'\','+i+')">'+(p?"✓":i+1)+'</button>'}).join("")+'</div></div>'}).join("")
   :'<div class="card"><p class="muted">No EMI yet. Add below to track monthly ticks.</p></div>';
+
+ /* Detailed account sections */
+ (function(){
+  var cm=cash?acctMonth(cash):{inn:0,out:0,count:0,list:[]};
+  $("cashDetail").innerHTML='<div class="card"><h3>💵 Cash details — this month</h3>'
+   +'<div class="detRow"><span>Balance</span><b>'+fmt(cash?accountBalance(cash):0)+'</b></div>'
+   +'<div class="detRow"><span>Money in</span><b class="amtPos">+'+fmt(cm.inn)+'</b></div>'
+   +'<div class="detRow"><span>Used / spent</span><b class="amtNeg">-'+fmt(cm.out)+'</b></div>'
+   +'<div class="detRow"><span>Transactions</span><b>'+cm.count+'</b></div>'
+   +'<h3>Recent transactions</h3>'+detTx(cm.list)+'</div>';
+  $("bankDetail").innerHTML=banks.length?banks.map(function(a){var mm=acctMonth(a);
+   return '<div class="card"><div class="between"><b>🏦 '+esc(a.name)+(a.last4?' ••••'+esc(a.last4):"")+'</b><b>'+fmt(accountBalance(a))+'</b></div>'
+   +'<div class="detRow"><span>Balance</span><b>'+fmt(accountBalance(a))+'</b></div>'
+   +'<div class="detRow"><span>Money in this month</span><b class="amtPos">+'+fmt(mm.inn)+'</b></div>'
+   +'<div class="detRow"><span>Used / spent this month</span><b class="amtNeg">-'+fmt(mm.out)+'</b></div>'
+   +'<div class="detRow"><span>Transactions</span><b>'+mm.count+'</b></div>'
+   +'<h3>Recent transactions</h3>'+detTx(mm.list)+'</div>'}).join("")
+   :'<div class="card"><p class="muted">No bank account yet. Add below.</p></div>';
+  var credits2=state.cards.filter(function(c){return c.kind==="credit"});
+  $("creditDetail").innerHTML=credits2.length?credits2.map(function(c){var mm=cardMonth(c),out2=cardOutstanding(c);
+   return '<div class="card"><div class="between"><b>💳 '+esc(c.bank)+(c.last4?' ••••'+esc(c.last4):"")+'</b><b>'+fmt(out2)+'</b></div>'
+   +'<div class="detRow"><span>Outstanding</span><b>'+fmt(out2)+'</b></div>'
+   +(c.limit?'<div class="detRow"><span>Limit</span><b>'+fmt(c.limit)+'</b></div><div class="detRow"><span>Available</span><b>'+fmt(Math.max(0,+c.limit-out2))+'</b></div>':"")
+   +'<div class="detRow"><span>Spent this month</span><b class="amtNeg">-'+fmt(mm.spent)+'</b></div>'
+   +'<div class="detRow"><span>Bill paid this month</span><b class="amtPos">+'+fmt(mm.paid)+'</b></div>'
+   +'<div class="detRow"><span>Next bill</span><b>'+nextBillLabel(c)+' (day '+c.billDay+')</b></div>'
+   +'<div class="detRow"><span>Due day</span><b>'+c.dueDay+'</b></div>'
+   +'<div class="detRow"><span>Transactions</span><b>'+mm.count+'</b></div>'
+   +'<h3>Recent transactions</h3>'+detTx(mm.list)+'</div>'}).join("")
+   :'<div class="card"><p class="muted">No credit card yet. Add below.</p></div>';
+ })();
  renderAccounts();renderSubs();renderGoals();renderRecBills();
 }
 
