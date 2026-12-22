@@ -95,7 +95,7 @@ a{color:var(--accentText)}button{font-family:inherit;color:inherit}.themeRow{dis
  <div class="card"><h2>🔐 PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>📱 UPI accounts</h2><div id="upiList"></div><button class="btn2" onclick="editUpi()">+ Add UPI</button></div>
  <div class="card"><h2>🏷️ Categories</h2><div id="catManage"></div></div>
- <div class="card"><h2>☁️ Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
+ <div class="card"><h2>☁️ Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
  <div class="card"><h2>Backup &amp; report</h2><button class="btn" onclick="openReport()">👁 View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">⬇ Export backup</button><label class="btn2" style="text-align:center;margin:0">⬆ Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected.</p></div>
 </section>
 </div>
@@ -817,10 +817,45 @@ function importBackup(input){grace();var f=input.files[0];if(!f)return;
   state=Object.assign(structuredClone(DEFAULTS),s);normalizeState();save();render();toast("Backup imported ✓")})
  .catch(function(){toast("Could not read backup")})}
 /* Drive sync */
-var driveToken=sessionStorage.getItem("expDriveToken")||"",driveFileId=localStorage.getItem(KEY+".driveFileId")||"",driveTimer=null,driveBusy=false;
+var driveToken=sessionStorage.getItem("expDriveToken")||"",driveFileId=localStorage.getItem(KEY+".driveFileId")||"",driveTimer=null,driveBusy=false,driveTokenExp=parseInt(sessionStorage.getItem("expDriveTokenExp")||"0",10)||0,driveSilentBusy=false;
 function driveStatus(t){$("driveStatus").textContent=t}
 function driveHeaders(){return{Authorization:"Bearer "+driveToken}}
 function driveLocalUpdated(){return parseInt(localStorage.getItem(KEY+".updatedAt")||"0",10)||0}
+
+/* Persisted Drive connection: silent reconnect on reopen */
+function driveEmail(){return localStorage.getItem(KEY+".driveEmail")||(state.settings&&state.settings.driveEmail)||""}
+function driveWasConnected(){var f=localStorage.getItem(KEY+".driveConnected");return f==="1"||(f===null&&!!driveFileId)||!!(state.settings&&state.settings.driveConnected)}
+function drivePersist(email){try{state.settings=state.settings||{};state.settings.driveConnected=true;if(email)state.settings.driveEmail=email;
+ localStorage.setItem(KEY+".driveConnected","1");if(email)localStorage.setItem(KEY+".driveEmail",email);
+ localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} driveBtnLabel();}
+function driveBtnLabel(){var b=document.getElementById("driveConnectBtn");if(!b)return;
+ b.textContent=driveToken?"Connected to Google Drive ✓":(driveWasConnected()?"Reconnect Google Drive":"Connect Google Drive");}
+function driveSetToken(resp){driveToken=resp.access_token;driveTokenExp=Date.now()+((resp.expires_in||3600)*1000);
+ sessionStorage.setItem("expDriveToken",driveToken);sessionStorage.setItem("expDriveTokenExp",String(driveTokenExp));drivePersist(driveEmail());
+ fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:driveHeaders()}).then(function(r){return r.ok?r.json():null})
+ .then(function(j){if(j&&j.email)drivePersist(j.email)}).catch(function(){});}
+function driveTokenFresh(){return !!driveToken&&driveTokenExp>Date.now()+60000}
+function driveRequestToken(silent){return new Promise(function(resolve){
+ if(!window.google||!google.accounts)return resolve(false);
+ var done=false,finish=function(v){if(!done){done=true;resolve(v)}};
+ setTimeout(function(){finish(false)},silent?9000:120000);
+ try{var client=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,
+  scope:"openid email https://www.googleapis.com/auth/drive.appdata",
+  callback:function(resp){if(resp&&resp.access_token){driveSetToken(resp);finish(true)}else finish(false)},
+  error_callback:function(){finish(false)}});
+  var opts=silent?{prompt:"none"}:{prompt:driveWasConnected()?"":"consent select_account"};
+  var em=driveEmail();if(em)opts.hint=em;
+  client.requestAccessToken(opts);}catch(e){finish(false)}});}
+async function driveEnsureToken(){if(driveTokenFresh())return true;
+ if(!driveWasConnected())return false;
+ if(driveSilentBusy)return false;driveSilentBusy=true;
+ var ok=false;try{ok=await driveRequestToken(true)}catch(e){}
+ driveSilentBusy=false;driveBtnLabel();return ok&&!!driveToken;}
+async function driveSilentReconnect(){if(!driveWasConnected()){driveBtnLabel();return}
+ driveStatus("Reconnecting to Google Drive"+(driveEmail()?" ("+driveEmail()+")":"")+"…");
+ for(var i=0;i<40&&(!window.google||!google.accounts);i++)await new Promise(function(r){setTimeout(r,250)});
+ if(await driveEnsureToken()){drivePull().catch(function(e){driveStatus("Drive failed — "+e.message)})}
+ else{driveStatus("Tap Reconnect Google Drive to resume automatic backup — your data is safe on this device.");driveBtnLabel();}}
 async function driveFind(){var q=encodeURIComponent("name='"+DRIVE_FILE+"' and trashed=false");
  var r=await fetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q="+q+"&fields=files(id,modifiedTime)",{headers:driveHeaders()});
  if(!r.ok)throw new Error("Drive list failed ("+r.status+")");var j=await r.json();return(j.files&&j.files[0])||null}
@@ -832,7 +867,7 @@ async function driveUploadOnce(payload,useId){var meta=useId?{name:DRIVE_FILE}:{
  var url=useId?("https://www.googleapis.com/upload/drive/v3/files/"+useId+"?uploadType=multipart")
   :"https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart";
  return fetch(url,{method:useId?"PATCH":"POST",headers:driveHeaders(),body:form})}
-async function driveUpload(){if(!driveToken||driveBusy)return;driveBusy=true;driveStatus("Syncing to Google Drive…");
+async function driveUpload(){if(driveBusy)return;if(!driveTokenFresh()&&!(await driveEnsureToken())){driveStatus("Tap Reconnect Google Drive to resume automatic backup — data safe on this device.");driveBtnLabel();return}driveBusy=true;driveStatus("Syncing to Google Drive…");
  try{var payload=JSON.stringify({updatedAt:driveLocalUpdated()||Date.now(),state:state});
   var r=await driveUploadOnce(payload,driveFileId);
   if(!r.ok&&(r.status===403||r.status===404)&&driveFileId){driveFileId="";localStorage.removeItem(KEY+".driveFileId");
@@ -845,7 +880,7 @@ async function driveUpload(){if(!driveToken||driveBusy)return;driveBusy=true;dri
   driveStatus("Synced to Google Drive ✓ "+new Date().toLocaleTimeString("en-IN"))}
  catch(e){driveStatus("Drive sync failed — data still saved on this device. "+e.message)}
  driveBusy=false}
-window.__driveScheduleSync=function(){if(!driveToken)return;clearTimeout(driveTimer);driveTimer=setTimeout(driveUpload,2500)};
+window.__driveScheduleSync=function(){if(!driveToken&&!driveWasConnected())return;clearTimeout(driveTimer);driveTimer=setTimeout(driveUpload,2500)};
 async function drivePull(){var f=await driveFind();if(!f)return driveUpload();
  driveFileId=f.id;localStorage.setItem(KEY+".driveFileId",f.id);
  var j=await driveDownload(f.id);
@@ -856,15 +891,10 @@ async function drivePull(){var f=await driveFind();if(!f)return driveUpload();
    localStorage.setItem(KEY+".updatedAt",String(j.updatedAt));render();
    driveStatus("Loaded newer data from Google Drive ✓");return}}
  driveStatus("Connected to Google Drive ✓");driveUpload()}
-function driveConnect(){grace();if(!window.google||!google.accounts)return toast("Google sign-in loading, try again in a moment");
- var client=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,
-  scope:"https://www.googleapis.com/auth/drive.appdata",prompt:"consent select_account",
-  callback:function(resp){if(resp.access_token){driveToken=resp.access_token;
-   sessionStorage.setItem("expDriveToken",driveToken);drivePull().catch(function(e){driveStatus("Drive failed — "+e.message)})}
-   else driveStatus("Google sign-in cancelled")}});
- client.requestAccessToken()}
-function driveSyncNow(){if(!driveToken)return driveConnect();drivePull().catch(function(e){driveStatus("Drive failed — "+e.message)})}
-function driveDisconnect(){driveToken="";sessionStorage.removeItem("expDriveToken");driveStatus("Disconnected. Data stays on this device.")}
-render();
+function driveConnect(){grace();
+ if(!window.google||!google.accounts)return toast("Google sign-in still loading — try again in a moment");
+ driveRequestToken(false).then(function(ok){if(ok){drivePull().catch(function(e){driveStatus("Drive failed — "+e.message)})}else driveStatus("Google sign-in was cancelled. Tap Reconnect to try again.")});}function driveSyncNow(){if(driveTokenFresh())return drivePull().catch(function(e){driveStatus("Drive failed — "+e.message)});if(driveWasConnected())return driveSilentReconnect();driveConnect()}
+function driveDisconnect(){driveToken="";driveTokenExp=0;sessionStorage.removeItem("expDriveToken");sessionStorage.removeItem("expDriveTokenExp");localStorage.setItem(KEY+".driveConnected","0");localStorage.removeItem(KEY+".driveEmail");try{state.settings.driveConnected=false;state.settings.driveEmail="";localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}driveStatus("Disconnected. Drive copy stays in your Google account.");driveBtnLabel();toast("Drive disconnected")}
+render();driveBtnLabel();if(driveWasConnected())driveSilentReconnect();
 applyTheme();if(state.settings.pinHash)lockApp();else showSplash();
 </script></body></html>
