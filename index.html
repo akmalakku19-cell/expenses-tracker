@@ -30,6 +30,12 @@ nav button{background:none;border:0;color:#6b87a3;font-size:11px;font-weight:800
 #lock,#splash{position:fixed;inset:0;background:linear-gradient(180deg,#eaf4ff,#fff);z-index:100;display:none;place-items:center;text-align:center;padding:24px}#lock.on,#splash.on{display:grid}
 .dots{font-size:28px;letter-spacing:12px;margin:14px}.pad{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:center}.pad button{height:62px;border-radius:50%;border:1px solid #d7e9fb;background:#fff;font-size:22px;font-weight:800}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;border-bottom:1px solid #edf4fc;text-align:left}.r{text-align:right}
+.mmOpt{display:flex;align-items:center;gap:14px;padding:16px 6px;border-bottom:1px solid #edf4fc;cursor:pointer;background:#fff}
+.mmOpt:last-child{border-bottom:0}.mmIc{width:52px;height:52px;border-radius:16px;background:#eef6ff;display:grid;place-items:center;font-size:25px;flex:0 0 52px}
+.mmOpt b{font-size:16px}.mmChev{margin-left:auto;color:#9db8d2;font-size:24px;font-weight:300}
+.mmSum{background:#f7fbff;border:1px solid #e0eefb;border-radius:20px;padding:16px;margin:12px 0}
+.grab{width:44px;height:5px;border-radius:99px;background:#d7e9fb;margin:0 auto 14px}
+.moneySec{display:none}.moneySec.on{display:block}
 @media print{nav,.noPrint{display:none!important}body{padding:0}.modal{position:static;background:#fff}.sheet{max-height:none}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:#1769c9;font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
@@ -40,7 +46,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 
 <section id="scr-home" class="screen on">
  <div class="between" style="margin-top:16px"><div><div id="greeting" style="font-size:19px;font-weight:800">Good morning, Abdul</div><div class="muted" id="todayLabel"></div></div>
- <button class="btn2" style="width:auto" onclick="show('money')">👛 My Money ›</button></div>
+ <button class="btn2" style="width:auto" onclick="openMyMoney()">👛 My Money ⌄</button></div>
  <div class="card hero"><div class="between"><div><div class="muted">Spent this month</div><div class="big" id="spentMonth">₹0</div><div class="muted" id="incomeMonth">of ₹0 income</div></div>
  <div class="ring" id="spentRing" style="--p:0"><i id="spentPct">0%<br><span style="font-size:11px">used</span></i></div></div>
  <hr style="border:0;border-top:1px solid #ffffff44;margin:14px 0"><div class="row"><div><div class="muted">Left</div><b id="leftMonth">₹0</b></div><div><div class="muted">Per day</div><b id="perDay">₹0</b></div></div></div>
@@ -51,13 +57,14 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
  <div class="card" id="dashTx"></div>
 </section>
 
-<section id="scr-money" class="screen"><div class="between" style="margin-top:16px"><h2>👛 My Money</h2><button class="btn2" style="width:auto" onclick="show('home')">‹ Home</button></div>
- <h3>💵 Cash</h3><div id="cashBox"></div>
- <h3>🏦 Bank Account</h3><div class="swipe" id="bankSwipe"></div><button class="btn2" onclick="editAccount()">+ Add bank account</button>
- <h3>💳 Credit Card</h3><div class="swipe" id="cardSwipe"></div><button class="btn2" onclick="editCard()">+ Add card</button>
- <h3>🤝 Lent &amp; Borrow</h3><div class="card" id="lentBox"></div><button class="btn2" onclick="editLent()">+ Add lent / borrow</button>
- <h3>📆 EMI</h3><div id="emiBox"></div><button class="btn2" onclick="editEmi()">+ Add EMI</button>
- <h3>↔️ Transfer</h3><button class="btn2" onclick="openTransfer()">Transfer between accounts</button>
+<section id="scr-money" class="screen"><div class="between" style="margin-top:16px"><h2 id="moneyTitle">👛 My Money</h2><button class="btn2" style="width:auto" onclick="openMyMoney()">‹ My Money</button></div>
+ <div class="moneySec" id="msec-cash"><h3>💵 Cash</h3><div id="cashBox"></div>
+ <h3>↔️ Transfer</h3><button class="btn2" onclick="openTransfer()">Transfer between accounts</button></div>
+ <div class="moneySec" id="msec-bank"><h3>🏦 Bank Account</h3><div class="swipe" id="bankSwipe"></div><button class="btn2" onclick="editAccount()">+ Add bank account</button>
+ <h3>↔️ Transfer</h3><button class="btn2" onclick="openTransfer()">Transfer between accounts</button></div>
+ <div class="moneySec" id="msec-credit"><h3>💳 Credit Card</h3><div class="swipe" id="cardSwipe"></div><button class="btn2" onclick="editCard()">+ Add card</button></div>
+ <div class="moneySec" id="msec-lent"><h3>🤝 Lent &amp; Borrow</h3><div class="card" id="lentBox"></div><button class="btn2" onclick="editLent()">+ Add lent / borrow</button></div>
+ <div class="moneySec" id="msec-emi"><h3>📆 EMI</h3><div id="emiBox"></div><button class="btn2" onclick="editEmi()">+ Add EMI</button></div>
 </section>
 
 <section id="scr-category" class="screen"><button class="btn2" style="width:auto;margin-top:14px" onclick="show('home')">‹ Back</button>
@@ -182,7 +189,7 @@ function renderSettings(){
 }
 /* Entry */
 var draft=null;
-function openPlus(){openModal('<h2>Add</h2><button class="btn" onclick="openEntry(null,\'income\')">⬇ Income</button><button class="btn" style="margin-top:10px;background:linear-gradient(135deg,#ff8a9b,#e0445a)" onclick="openEntry(null,\'expense\')">⬆ Expense</button><button class="btn2" style="margin-top:10px" onclick="closeModal();show(\'money\')">🏦 Bank Accounts / My Money</button><button class="btn2" style="margin-top:10px" onclick="closeModal()">Cancel</button>')}
+function openPlus(){openModal('<h2>Add</h2><button class="btn" onclick="openEntry(null,\'income\')">⬇ Income</button><button class="btn" style="margin-top:10px;background:linear-gradient(135deg,#ff8a9b,#e0445a)" onclick="openEntry(null,\'expense\')">⬆ Expense</button><button class="btn2" style="margin-top:10px" onclick="openMyMoney()">🏦 Bank Accounts / My Money</button><button class="btn2" style="margin-top:10px" onclick="closeModal()">Cancel</button>')}
 function openEntry(id,type){
  var e=id?state.entries.find(function(x){return x.id===id}):null;
  draft=e?Object.assign({},e):{id:uid(),type:type||"expense",amount:"",date:today(),cat:(state.cats[type||"expense"][0]||"Others"),desc:"",payMethod:"cash",payId:"",accountId:"cash",cardId:""};
@@ -191,7 +198,7 @@ function openEntry(id,type){
 function drawEntry(isEdit){
  var cats=state.cats[draft.type];
  var sub="";
- if(draft.payMethod==="card")sub=state.cards.length?state.cards.map(function(c){return '<span class="chip '+(draft.cardId===c.id?"on":"")+'" onclick="pickSub(\'card\',\''+c.id+'\')">💳 '+esc(c.bank)+(c.last4?" ••••"+esc(c.last4):"")+" ("+c.kind+")</span>"}).join(""):'<p class="muted">No cards yet. <a href="#" onclick="closeModal();show(\'money\');return false">Add card in My Money</a></p>';
+ if(draft.payMethod==="card")sub=state.cards.length?state.cards.map(function(c){return '<span class="chip '+(draft.cardId===c.id?"on":"")+'" onclick="pickSub(\'card\',\''+c.id+'\')">💳 '+esc(c.bank)+(c.last4?" ••••"+esc(c.last4):"")+" ("+c.kind+")</span>"}).join(""):'<p class="muted">No cards yet. <a href="#" onclick="openMoneySection(\'credit\');return false">Add card in My Money</a></p>';
  if(draft.payMethod==="upi")sub=state.upis.length?state.upis.map(function(u){return '<span class="chip '+(draft.payId===u.id?"on":"")+'" onclick="pickSub(\'upi\',\''+u.id+'\')">📱 '+esc(u.name)+'</span>'}).join(""):'<p class="muted">No UPI yet. Add in Settings.</p>';
  if(draft.payMethod==="bank")sub=state.accounts.filter(function(a){return a.type==="bank"}).length?state.accounts.filter(function(a){return a.type==="bank"}).map(function(a){return '<span class="chip '+(draft.accountId===a.id?"on":"")+'" onclick="pickSub(\'bank\',\''+a.id+'\')">🏦 '+esc(a.name)+'</span>'}).join(""):'<p class="muted">No bank account yet. Add in My Money.</p>';
  openModal('<div class="between"><h2>'+(isEdit?"Edit":"Add")+" "+draft.type+'</h2><button class="btn2" style="width:auto" onclick="closeModal()">✕</button></div>'
@@ -236,6 +243,55 @@ function deleteEntry(){if(!confirm("Delete this entry?"))return;state.entries=st
 function checkBudgetWarn(e){if(e.type!=="expense")return;var t=totals(periodEntries("month"));
  var ob=budgetTotal(state.budgets.overall);
  if(ob&&t.expense>ob)setTimeout(function(){if(confirm("Monthly budget exceeded by "+fmt(t.expense-ob)+". Add extra budget?"))editBudget("overall")},350)}
+
+/* My Money sheet + section pages */
+var MONEY_SECTIONS={cash:"💵 Cash",bank:"🏦 Bank Account",credit:"💳 Credit Card",lent:"🤝 Lent & Borrow",emi:"📆 EMI"};
+function openMoneySection(key){
+ closeModal();show("money");
+ document.querySelectorAll(".moneySec").forEach(function(e){e.classList.remove("on")});
+ var el=$("msec-"+key);if(el)el.classList.add("on");
+ $("moneyTitle").textContent=MONEY_SECTIONS[key]||"👛 My Money";
+ window.scrollTo(0,0);
+}
+function openMyMoney(){
+ var now=new Date(),y=now.getFullYear(),mo=now.getMonth();
+ var lastDay=new Date(y,mo+1,0).getDate(),daysLeft=lastDay-now.getDate();
+ var mon=now.toLocaleDateString("en-IN",{month:"short"});
+ var m=periodEntries("month"),t=totals(m);
+ var saved=m.filter(function(e){return e.type==="expense"&&/saving/i.test(e.cat)}).reduce(function(s2,e){return s2+ +e.amount},0);
+ var spent=t.expense-saved,left=t.income-spent-saved;
+ var pct=t.income?Math.min(100,Math.round((spent+saved)/t.income*100)):0;
+ var cash=state.accounts.find(function(a){return a.type==="cash"});
+ var banks=state.accounts.filter(function(a){return a.type==="bank"});
+ var bankTotal=banks.reduce(function(s2,a){return s2+accountBalance(a)},0);
+ var creditCards=state.cards.filter(function(c){return c.kind==="credit"});
+ var outstanding=creditCards.reduce(function(s2,c){return s2+Math.max(0,cardOutstanding(c))},0);
+ var get=0,pay=0;
+ state.lent.filter(function(l){return !l.settled}).forEach(function(l){if(l.kind==="lent")get+=+l.amount;else pay+=+l.amount});
+ var emiRem=0,nextDue="";
+ state.emis.forEach(function(mm){var paid=(mm.paid||[]).length;emiRem+=Math.max(0,(+mm.months-paid))* +mm.monthly;
+  var d=nextEmiDue(mm);if(d&&(!nextDue||d<nextDue))nextDue=d});
+ function opt(key,icon,title,sub){
+  return '<div class="mmOpt" onclick="openMoneySection(\''+key+'\')"><div class="mmIc">'+icon+'</div><div><b>'+title+'</b><div class="muted">'+sub+'</div></div><div class="mmChev">›</div></div>';
+ }
+ openModal('<div class="grab"></div><div class="between"><div><h2 style="font-size:22px;margin:0">My Money</h2>'
+ +'<div class="muted">1 '+mon+' – '+lastDay+' '+mon+' • '+daysLeft+' days left</div></div>'
+ +'<button class="btn2" style="width:auto;border-radius:50%;padding:9px 14px" onclick="closeModal()">✕</button></div>'
+ +'<div class="mmSum"><div class="row" style="text-align:left">'
+ +'<div><div class="small">Income</div><b>'+fmt(t.income)+'</b></div>'
+ +'<div><div class="small">Spent</div><b class="amtNeg">'+fmt(spent)+'</b></div>'
+ +'<div><div class="small">Saved</div><b style="color:#15945c">'+fmt(saved)+'</b></div>'
+ +'<div><div class="small">Left</div><b>'+fmt(left)+'</b></div></div>'
+ +'<div class="bar" style="margin:14px 0 8px"><i style="width:'+pct+'%"></i></div>'
+ +'<div class="muted">'+pct+'% of your income spent or saved</div></div>'
+ +'<div class="card" style="padding:4px 14px">'
+ +opt("cash","💵","Cash",fmt(cash?accountBalance(cash):0)+" in hand")
+ +opt("bank","🏦","Bank Account",fmt(bankTotal)+" • "+banks.length+(banks.length===1?" account":" accounts"))
+ +opt("credit","💳","Credit Card",fmt(outstanding)+" outstanding • "+state.cards.length+(state.cards.length===1?" card":" cards"))
+ +opt("lent","🤝","Lent &amp; Borrow","Get "+fmt(get)+" • Pay "+fmt(pay))
+ +opt("emi","📆","EMI",state.emis.length?("Next due "+(nextDue||"—")+" • Remaining "+fmt(emiRem)):"No EMI yet")
+ +'</div>');
+}
 /* My Money */
 function renderMoney(){
  var cash=state.accounts.find(function(a){return a.type==="cash"});
@@ -406,7 +462,7 @@ function notifications(){var out=[],now=new Date(),td=today();
   if(total>0&&dueIn<0)out.push({icon:"🔴",text:c.bank+" bill overdue since "+r.cy.dueDate+" • "+fmt(total),action:"openBill('"+c.id+"')"})});
  state.emis.forEach(function(m){var due=nextEmiDue(m);if(!due)return;
   var inDays=Math.round((new Date(due)-new Date(td))/86400000);
-  if(inDays<=3)out.push({icon:"📆",text:m.name+" EMI "+fmt(m.monthly)+" due "+due,action:"closeModal();show('money')"})});
+  if(inDays<=3)out.push({icon:"📆",text:m.name+" EMI "+fmt(m.monthly)+" due "+due,action:"openMoneySection('emi')"})});
  return out}
 function renderBell(){var n=notifications().length,b=$("bellBadge");b.style.display=n?"grid":"none";b.textContent=n}
 function openNotifications(){var list=notifications();
