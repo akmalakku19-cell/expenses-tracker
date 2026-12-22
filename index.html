@@ -59,6 +59,36 @@ a{color:var(--accentText)}button{font-family:inherit;color:inherit}.themeRow{dis
 .dashAcct.blue{background:linear-gradient(135deg,#0284c7,#2563eb)}.dashAcct.deep{background:linear-gradient(135deg,#1d4ed8,#0ea5e9)}.dashAcct.green{background:linear-gradient(135deg,#065f46,#16a34a)}
 .dots3{text-align:center;letter-spacing:6px;color:var(--muted);font-size:11px;margin:-4px 0 4px}
 .detRow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border3);font-size:14px}.detRow:last-child{border-bottom:0}
+
+/* Dashboard redesign: compact minimal outline (dark + light) */
+body{font-size:14px;padding-bottom:88px}.wrap{max-width:500px;padding:12px 14px 6px}
+h1{font-size:16px;letter-spacing:.4px}h2{font-size:16px;margin:0 0 6px}h3{font-size:14px;margin:14px 0 6px}
+.muted{font-size:12px}.small{font-size:11px}.et{width:36px;height:36px;border-radius:11px;font-size:14px;box-shadow:none;background:var(--glass);color:var(--accentText);border:1px solid var(--accent)}
+.bell{width:34px;height:34px;font-size:15px}.logo{gap:8px}
+.greetRow{margin-top:14px!important}.greet{font-size:17px!important;font-weight:800}
+.card{border-radius:18px;padding:13px 14px;margin:9px 0;box-shadow:0 6px 18px var(--shadow)}
+.hero{background:var(--surface);color:var(--text);border:1px solid var(--accentSoft)}
+.hero .muted,.hero .small{color:var(--muted)!important}.hero hr{margin:10px 0!important;border-top-color:var(--border2)!important}
+.big{font-size:30px}.ring{width:74px;height:74px;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--track) 0)}
+.ring i{width:60px;height:60px;background:var(--surface);font-size:13px;color:var(--text)}
+.miniRow{padding:10px 6px}.miniRow .row>div+div{border-left:1px solid var(--border3)}
+.secHead{margin-top:14px}.secHead .small{letter-spacing:1.2px;font-size:10px;font-weight:700}.secHead h2{margin:1px 0 0}
+.btn,.btn2{padding:7px 12px;font-size:12px}.btnDanger{padding:7px 12px;font-size:12px}
+.dashSwipe{gap:10px;margin:0 -14px;padding:2px 14px 8px}
+.dashAcct{min-width:63%;border-radius:16px;padding:13px 14px;color:var(--text);background:var(--surface);border:1px solid var(--accentSoft);box-shadow:0 6px 18px var(--shadow)}
+.dashAcct.blue,.dashAcct.deep,.dashAcct.green{background:linear-gradient(150deg,var(--surface),var(--surface3))}
+.dashAcct .lab{font-size:10px;color:var(--accentText)}.dashAcct .amt{font-size:23px;margin:7px 0 2px}.dashAcct .sub{font-size:11px;color:var(--muted);opacity:1;line-height:1.45}
+.dots3{display:none}
+.catBox{padding:14px 10px}.catCircles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px;overflow:visible;padding:2px}
+.cc{min-width:0;font-size:12px}.cc b{display:block;margin-top:5px;font-size:12px}.cc .circ{width:52px;height:52px;font-size:21px;border:1px solid var(--accentSoft);background:var(--glass)}
+.tx{padding:10px 2px;font-size:13px}.tx:last-child{border-bottom:0}
+nav{bottom:10px;border-radius:20px;padding:6px 4px}nav button{font-size:10px;padding:4px 9px}nav .nic{font-size:17px}
+.plus{width:46px;height:46px;font-size:24px!important;margin-top:-18px}
+input,select,textarea{padding:11px;font-size:15px;border-radius:12px}
+.chip{padding:5px 10px;font-size:12px}.cat{padding:11px 5px;border-radius:15px;font-size:12px}.cat .ic{font-size:21px}
+.acctCard{border-radius:18px;padding:16px}.acct{border-radius:18px;padding:15px;min-height:130px}
+.mmOpt{padding:12px 4px}.mmIc{width:44px;height:44px;flex-basis:44px;font-size:21px;border-radius:13px}.mmOpt b{font-size:14px}
+.sheet{border-radius:22px 22px 0 0;padding:16px 15px 24px}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -67,17 +97,17 @@ a{color:var(--accentText)}button{font-family:inherit;color:inherit}.themeRow{dis
 <button class="bell" onclick="openNotifications()" aria-label="Notifications">🔔<span class="badge" id="bellBadge" style="display:none">0</span></button></header>
 
 <section id="scr-home" class="screen on">
- <div class="between" style="margin-top:16px"><div><div id="greeting" style="font-size:19px;font-weight:800">Good morning, Abdul</div><div class="muted" id="todayLabel"></div></div>
+ <div class="between greetRow"><div><div id="greeting" class="greet">Good morning, Abdul</div><div class="muted" id="todayLabel"></div></div>
  <button class="btn2" style="width:auto" onclick="openMyMoney()">👛 My Money ⌄</button></div>
  <div class="card hero"><div class="between"><div><div class="muted" id="spentLabel">Spent this month</div><div class="big" id="spentMonth">₹0</div><div class="muted" id="incomeMonth">of ₹0 income</div><button class="btn2" id="heroAddBank" style="width:auto;margin-top:10px;display:none" onclick="openMoneySection('bank')">+ Add bank account</button></div>
  <div class="ring" id="spentRing" style="--p:0"><i id="spentPct">0%<br><span style="font-size:11px">used</span></i></div></div>
  <hr style="border:0;border-top:1px solid #ffffff44;margin:14px 0"><div class="row"><div><div class="muted">Left</div><b id="leftMonth">₹0</b></div><div><div class="muted">Per day</div><b id="perDay">₹0</b></div></div></div>
- <div class="card"><div class="row" style="text-align:center"><div>📅<div><b id="dashBudget">₹0</b></div><div class="small">budget</div></div><div>⚡<div><b id="dashToday">₹0</b></div><div class="small">today</div></div><div>📈<div><b id="dashAvg">₹0</b></div><div class="small">avg/day</div></div></div></div>
- <div class="between"><div><div class="small">MY ACCOUNTS</div><h2>Accounts</h2></div><div class="small">Swipe ›</div></div>
+ <div class="card miniRow"><div class="row" style="text-align:center"><div>📅<div><b id="dashBudget">₹0</b></div><div class="small">budget</div></div><div>⚡<div><b id="dashToday">₹0</b></div><div class="small">today</div></div><div>📈<div><b id="dashAvg">₹0</b></div><div class="small">avg/day</div></div></div></div>
+ <div class="between secHead"><div><div class="small">MY ACCOUNTS</div><h2>Accounts</h2></div><div class="small">Swipe ›</div></div>
  <div class="dashSwipe" id="dashAccounts"></div><div class="dots3">● ● ●</div>
- <div class="between"><div><div class="small">WHERE IT WENT</div><h2>Categories</h2></div><button class="btn2" style="width:auto;padding:8px 12px" onclick="show('history')">See all →</button></div>
- <div class="card"><div class="catCircles" id="dashCats"></div></div>
- <div class="between"><div><div class="small">LATEST ACTIVITY</div><h2>Transactions</h2></div><button class="btn2" style="width:auto;padding:8px 12px" onclick="show('history')">See all →</button></div>
+ <div class="between secHead"><div><div class="small">WHERE IT WENT</div><h2>Categories</h2></div><button class="btn2" style="width:auto" onclick="show('history')">See all →</button></div>
+ <div class="card catBox"><div class="catCircles" id="dashCats"></div></div>
+ <div class="between secHead"><div><div class="small">RECENT</div><h2>Transactions</h2></div><button class="btn2" style="width:auto" onclick="show('history')">See all →</button></div>
  <div class="card" id="dashTx"></div>
 </section>
 
@@ -97,7 +127,7 @@ a{color:var(--accentText)}button{font-family:inherit;color:inherit}.themeRow{dis
 </section>
 
 <section id="scr-category" class="screen"><button class="btn2" style="width:auto;margin-top:14px" onclick="show('home')">‹ Back</button>
- <div class="card hero"><div class="muted" id="catPageSub">Category</div><h2 id="catPageTitle" style="color:#fff;font-size:24px">Category</h2><div class="big" id="catPageTotal">₹0</div><div class="muted" id="catPageCount"></div></div>
+ <div class="card hero"><div class="muted" id="catPageSub">Category</div><h2 id="catPageTitle" style="font-size:20px">Category</h2><div class="big" id="catPageTotal">₹0</div><div class="muted" id="catPageCount"></div></div>
  <div class="card" id="catPageTx"></div></section>
 
 <section id="scr-budget" class="screen"><h2 style="margin-top:16px">🎯 Budget</h2><div id="budgetBox"></div></section>
