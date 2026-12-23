@@ -199,6 +199,22 @@ html[data-theme="dark"] body{background:radial-gradient(120% 55% at 50% 0%,#0c15
 .bankCard .cardNum{letter-spacing:3px;font-weight:700;margin:12px 0 4px}
 .chipGold{width:44px;height:32px;border-radius:7px;background:linear-gradient(135deg,#f3d98b,#c9a45c 55%,#8a6a2f);box-shadow:inset 0 0 0 1px rgba(90,64,20,.55)}
 .acctCard.green.bankCard{--c1:#123d2b;--c2:#1d6b4a;--ac:#d8b978}
+
+/* Alignment audit */
+html,body{overflow-x:clip;max-width:100%}
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.wrap{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+#lock,#splash{padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px))}
+nav{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+nav button{min-width:0;flex:1 1 0}
+.sheet{max-height:92dvh;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.dots{text-indent:12px}
+.pad{grid-template-columns:repeat(3,minmax(0,72px))}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid>*{min-width:0}
+input,select,textarea{max-width:100%;min-width:0;box-sizing:border-box}
+.btn,.btn2{display:flex;align-items:center;justify-content:center}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
