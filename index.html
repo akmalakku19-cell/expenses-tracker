@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:24 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:25 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#05070d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -1014,6 +1014,17 @@ html:not([data-theme="dark"]) nav button.on{background:rgba(255,255,255,.9);bord
 .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 @media(max-width:380px){nav{width:calc(100% - 20px);height:52px;min-height:52px;padding:5px 6px}nav button{height:40px;min-height:40px;font-size:9.5px}nav button .nic .ic{width:15px;height:15px}nav .plus{flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px;max-width:36px;min-height:36px;margin-top:-14px;font-size:21px!important}}
 @media print{nav{display:none!important}}
+
+/* ===== BOTTOM NAV ICONS v25 — bigger premium icons, glass mirror kept ===== */
+body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+nav{width:min(420px,calc(100% - 24px));height:66px;min-height:66px;padding:6px 9px}
+nav button{height:52px;min-height:52px;padding:4px 2px;font-size:11px;gap:3px}
+nav button .nic{opacity:.92}
+nav button .nic .ic{width:22px;height:22px;stroke-width:2.15}
+nav button.on .nic{transform:translateY(-1px) scale(1.04)}
+nav .plus{flex-basis:44px!important;width:44px!important;height:44px!important;min-width:44px;max-width:44px;min-height:44px;margin:-18px 4px 0;font-size:25px!important}
+.toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+@media(max-width:380px){nav{width:calc(100% - 16px);height:64px;min-height:64px;padding:6px 7px}nav button{height:50px;min-height:50px;font-size:11px}nav button .nic .ic{width:22px;height:22px}nav .plus{flex-basis:42px!important;width:42px!important;height:42px!important;min-width:42px;max-width:42px;min-height:42px;margin-top:-16px;font-size:24px!important}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
