@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:8 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:9 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#090b0f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -471,6 +471,68 @@ html[data-theme="dark"] nav{background:#171c24;border:1px solid #29313d;border-r
 html[data-theme="dark"] nav button.on{background:transparent;color:#14b8a6;border-color:transparent}
 html[data-theme="dark"] nav .plus{width:58px!important;height:58px;margin-top:-28px;background:linear-gradient(145deg,#fb923c,#f59e0b)!important;color:#fff!important;border:6px solid #0b0e13!important;font-size:30px!important;box-shadow:none}
 @media(max-width:380px){.shotAmt{font-size:34px}.shotRing{width:88px;height:88px;flex-basis:88px}.shotRing>div{width:67px;height:67px}.myMoneyPill{padding:9px 11px}}
+
+/* 75% premium + swipe chart (approved preview) */
+html[data-theme="dark"] .wrap{padding:14px 14px 6px}
+#scr-home .greetLine{font-size:14px}
+#scr-home #todayLabel{font-size:11px;margin-top:2px}
+.myMoneyPill{padding:7px 10px;font-size:11px}
+.heroSwipe{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:12px;border-radius:19px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.heroSwipe::-webkit-scrollbar{display:none}
+.heroPage{flex:0 0 100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always}
+#scr-home .shotHero{margin-top:0!important}
+#scr-home .shotHero{border-radius:19px;padding:14px!important}
+.shotHeroTop{font-size:11px}
+.nearPill{padding:5px 8px;font-size:10px}
+.shotMid{margin-top:12px;gap:10px}
+.shotAmt{font-size:32px;letter-spacing:-1.2px}
+.shotMid .muted{font-size:11px;margin-top:4px}
+.shotRing{width:76px;height:76px;flex-basis:76px}
+.shotRing>div{width:60px;height:60px}
+.shotRing b{font-size:18px}
+.shotRing small{font-size:10px}
+.shotBottom{margin-top:12px;padding-top:10px}
+.shotBottom span+span{padding-left:14px}
+.shotBottom small{font-size:11px}
+.shotBottom b{font-size:16px;margin-top:3px}
+.shotDots{margin:8px 0 1px}
+.shotDots button{width:7px;height:7px;border:0;border-radius:99px;background:#29313d;padding:0;cursor:pointer}
+.shotDots button.on{width:24px;background:#14b8a6}
+.heroChart{height:100%;min-height:176px;background:linear-gradient(150deg,#1a1d24,#101319 62%,#2a1d08);border:1px solid #333a47;border-radius:19px;padding:14px;color:#fff}
+.heroChartTop{display:flex;justify-content:space-between;align-items:center}
+.heroChartTop b{font-size:13px}
+.heroChartTop span{color:#fb923c;font-size:11px;font-weight:850}
+#dailyChart{margin-top:8px}
+#dailyChart svg{display:block;width:100%;height:92px;overflow:visible}
+.heroChartFoot{display:flex;justify-content:space-between;color:#94a3b8;font-size:10px;margin-top:4px}
+#scr-home .shotStats{border-radius:16px;padding:11px;margin-top:10px}
+.shotStats .statIc{font-size:14px}
+.shotStats b{font-size:15px;margin:3px 0 1px}
+.shotStats small{font-size:10px}
+.shotSec{margin:14px 0 8px}
+.shotSec small{font-size:9px}
+.shotSec h2{font-size:18px}
+.seePill{padding:6px 9px;font-size:10px}
+html[data-theme="dark"] #scr-home .catBox{border-radius:18px;padding:12px 6px!important}
+html[data-theme="dark"] #scr-home .catCircles{gap:6px}
+html[data-theme="dark"] #scr-home .cc .cring{width:47px;height:47px;margin-bottom:6px}
+html[data-theme="dark"] #scr-home .cc .cring>div{width:36px;height:36px;font-size:14px}
+html[data-theme="dark"] #scr-home .cc b{font-size:10px}
+html[data-theme="dark"] #scr-home .cc .catAmt{font-size:11px;margin-top:3px}
+html[data-theme="dark"] #scr-home .cc .catPct{font-size:10px}
+html[data-theme="dark"] #dashTx{border-radius:18px;padding:4px 12px}
+html[data-theme="dark"] #scr-home .tx{padding:10px 0;gap:9px}
+#scr-home .txIcon{width:32px;height:32px;flex-basis:32px}
+#scr-home .txCat{font-size:13px}
+#scr-home .txSub{font-size:10px}
+#scr-home .txAmtWrap{font-size:13px}
+html[data-theme="dark"] nav{border-radius:19px;padding:8px 7px}
+html[data-theme="dark"] nav button{font-size:9px}
+html[data-theme="dark"] nav .nic .ic{width:15px;height:15px}
+html[data-theme="dark"] nav .plus{width:43px!important;height:43px;margin-top:-20px;border-width:5px!important;font-size:23px!important}
+.catMeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.catMeta span{background:#ffffff14;border:1px solid #ffffff22;border-radius:99px;padding:6px 10px;font-size:11px;font-weight:800}
+@media(max-width:380px){.shotAmt{font-size:29px}.shotRing{width:70px;height:70px;flex-basis:70px}.shotRing>div{width:55px;height:55px}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -481,15 +543,22 @@ html[data-theme="dark"] nav .plus{width:58px!important;height:58px;margin-top:-2
 <section id="scr-home" class="screen on">
  <div class="between greetRow"><div><div class="greetLine"><span id="greeting">Good morning</span>, Abdul</div><div class="muted" id="todayLabel"></div></div>
  <button class="myMoneyPill" onclick="openMyMoney()">▣ My Money ⌄</button></div>
- <div class="card hero shotHero">
+ <div class="heroSwipe" id="heroSwipe" aria-label="Spent summary and daily expense chart">
+  <div class="heroPage"><div class="card hero shotHero">
   <div class="shotHeroTop"><span id="spentLabel">Spent this month</span><span class="nearPill" id="nearPill">● Near limit</span></div>
   <div class="shotMid"><div><div class="shotAmt" id="spentMonth">₹0</div><div class="muted" id="incomeMonth">of ₹0 income</div>
-  <button class="btn2" id="heroAddBank" style="width:auto;margin-top:10px;display:none" onclick="openMoneySection('bank')">+ Add bank account</button></div>
+  <button class="btn2" id="heroAddBank" style="width:auto;margin-top:8px;display:none" onclick="openMoneySection('bank')">+ Add bank account</button></div>
   <div class="shotRing" id="spentRing"><div><span><b id="spentPct">0%</b><small>used</small></span></div></div></div>
   <div class="shotBottom"><span><small>Left</small><b id="leftMonth">₹0</b></span><span><small>Per day</small><b id="perDay">₹0</b></span></div>
   <span id="balLab" style="display:none"></span><span id="heroSub" style="display:none"></span>
+  </div></div>
+  <div class="heroPage"><div class="heroChart">
+   <div class="heroChartTop"><b>Daily expenses</b><span id="dailyChartMax">Max ₹0</span></div>
+   <div id="dailyChart"></div>
+   <div class="heroChartFoot"><span id="dailyChartStart">1</span><span>Swipe back ‹</span><span id="dailyChartEnd">Today</span></div>
+  </div></div>
  </div>
- <div class="shotDots"><i class="on"></i><i></i></div>
+ <div class="shotDots" id="heroDots"><button class="on" aria-label="Spent summary" onclick="goHeroPage(0)"></button><button aria-label="Daily expense chart" onclick="goHeroPage(1)"></button></div>
  <div class="card shotStats"><div><span class="statIc" style="color:#818cf8">▦</span><b id="dashBudget">₹0</b><small>budget</small></div><div><span class="statIc" style="color:#fb7185">⚡</span><b id="dashToday">₹0</b><small>today</small></div><div><span class="statIc" style="color:#2dd4bf">↗</span><b id="dashAvg" style="color:#2dd4bf">₹0</b><small>avg/day</small></div></div>
  <div class="between shotSec"><div><small>WHERE IT WENT</small><h2>Categories</h2></div><button class="seePill" onclick="show('history')">See all →</button></div>
  <div class="card catBox"><div class="catCircles" id="dashCats"></div></div>
@@ -517,7 +586,7 @@ html[data-theme="dark"] nav .plus{width:58px!important;height:58px;margin-top:-2
 </section>
 
 <section id="scr-category" class="screen"><button class="btn2" style="width:auto;margin-top:14px" onclick="show('home')">‹ Back</button>
- <div class="card hero"><div class="muted" id="catPageSub">Category</div><h2 id="catPageTitle" style="font-size:20px">Category</h2><div class="big" id="catPageTotal">₹0</div><div class="muted" id="catPageCount"></div></div>
+ <div class="card hero"><div class="muted" id="catPageSub">Category</div><h2 id="catPageTitle" style="font-size:20px">Category</h2><div class="big" id="catPageTotal">₹0</div><div class="muted" id="catPageCount"></div><div class="catMeta" id="catPageMeta"></div></div>
  <div class="card" id="catPageTx"></div></section>
 
 <section id="scr-budget" class="screen"><h2 style="margin-top:16px">🎯 Budget</h2><div id="budgetBox"></div></section>
@@ -663,7 +732,26 @@ function renderDashAccounts(){
 }
 /* Dashboard + render */
 function budgetTotal(b){return (+b.amount||0)+(b.topups||[]).reduce(function(s,t){return s+(+t.amount||0)},0)}
+
+function heroPageFromScroll(left,width){return width>0&&left>width/2?1:0}
+function goHeroPage(i){var el=$("heroSwipe");if(!el)return;el.scrollTo({left:i*el.clientWidth,behavior:"smooth"});updateHeroDots(i)}
+function updateHeroDots(i){var d=$("heroDots");if(!d)return;Array.prototype.forEach.call(d.children,function(b,j){b.className=j===i?"on":""})}
+function setupHeroSwipe(){var el=$("heroSwipe");if(!el||el.dataset.ready)return;el.dataset.ready="1";el.addEventListener("scroll",function(){updateHeroDots(heroPageFromScroll(el.scrollLeft,el.clientWidth))},{passive:true})}
+function renderDailyChart(entries,now){
+ var days=now.getDate(),vals=[],max=0;
+ for(var d=1;d<=days;d++){var ds=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");var v=entries.filter(function(e){return e.type==="expense"&&e.date===ds}).reduce(function(a,e){return a+ +e.amount},0);vals.push(v);if(v>max)max=v}
+ var W=320,H=92,P=8,pts=vals.map(function(v,i){var x=days===1?W/2:P+i*(W-2*P)/Math.max(1,days-1);var y=max?H-8-(v/max)*(H-22):H-8;return [x,y]});
+ var line=pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ");
+ var area=pts.length?("M"+pts[0][0].toFixed(1)+","+H+" L"+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" L")+" L"+pts[pts.length-1][0].toFixed(1)+","+H+" Z"):"";
+ var last=pts[pts.length-1]||[P,H-8];
+ $("dailyChart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Daily expenses line chart"><path d="'+area+'" fill="rgba(245,158,11,.18)"/><polyline points="'+line+'" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="4" fill="#f59e0b" stroke="#08090c" stroke-width="2"/></svg>';
+ $("dailyChartMax").textContent="Max "+fmt(max);
+ $("dailyChartStart").textContent="1 "+now.toLocaleDateString("en-IN",{month:"short"});
+ $("dailyChartEnd").textContent=days+" "+now.toLocaleDateString("en-IN",{month:"short"});
+ return vals;
+}
 function render(){
+ setupHeroSwipe();
  var now=new Date(),h=now.getHours();
  $("greeting").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening");
  $("todayLabel").textContent=now.toLocaleDateString("en-IN",{weekday:"long",month:"long",day:"numeric"});
@@ -683,6 +771,7 @@ function render(){
  $("dashBudget").textContent=fmt(Math.max(0,ob-t.expense));
  $("dashToday").textContent=fmt(totals(state.entries.filter(function(e){return e.date===today()})).expense);
  $("dashAvg").textContent=fmt(t.expense/now.getDate());
+ renderDailyChart(db?m.filter(function(e){return e.accountId===db.id}):m,now);
  var byCat={};m.filter(function(e){return e.type==="expense"}).forEach(function(e){byCat[e.cat]=(byCat[e.cat]||0)+ +e.amount});
  var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
  var catGrads={Others:"linear-gradient(145deg,#14532d,#0b1712)",Other:"linear-gradient(145deg,#14532d,#0b1712)",Fuel:"linear-gradient(145deg,#1e3a8a,#0b1224)",Bills:"linear-gradient(145deg,#713f12,#171006)",Food:"linear-gradient(145deg,#7f1d1d,#1c0a0a)",Groceries:"linear-gradient(145deg,#134e4a,#071816)",Shopping:"linear-gradient(145deg,#581c87,#170a24)",Transport:"linear-gradient(145deg,#312e81,#0d0b24)",Entertainment:"linear-gradient(145deg,#6d28d9,#1b0b33)",Healthcare:"linear-gradient(145deg,#155e75,#071a21)",Clothing:"linear-gradient(145deg,#831843,#210713)",EMI:"linear-gradient(145deg,#7c2d12,#1d0d05)","Credit card bill":"linear-gradient(145deg,#334155,#0b1120)",Subscriptions:"linear-gradient(145deg,#4c1d95,#140826)",Savings:"linear-gradient(145deg,#166534,#07170d)"};
@@ -698,11 +787,15 @@ function render(){
  renderDashAccounts();renderMoney();renderBudget();renderHistory();renderSettings();renderBell();
 }
 function openCategory(cat,type){
- var list=periodEntries("month").filter(function(e){return e.cat===cat&&e.type===type}).sort(function(a,b){return b.date.localeCompare(a.date)});
+ var month=periodEntries("month");
+ var list=month.filter(function(e){return e.cat===cat&&e.type===type}).sort(function(a,b){return b.date.localeCompare(a.date)});
  var total=list.reduce(function(s,e){return s+ +e.amount},0);
+ var monthTotal=month.filter(function(e){return e.type===type}).reduce(function(s,e){return s+ +e.amount},0);
+ var pct=monthTotal?Math.round(total/monthTotal*100):0;
  $("catPageTitle").textContent=(ICONS[cat]||"🏷️")+" "+cat;
  $("catPageSub").textContent=(type==="income"?"Income":"Expense")+" • This month";
  $("catPageTotal").textContent=fmt(total);$("catPageCount").textContent=list.length+" entries";
+ $("catPageMeta").innerHTML='<span>'+pct+'% of '+(type==="income"?"income":"expenses")+'</span><span>Average '+fmt(list.length?total/list.length:0)+'</span><span>'+list.length+' transactions</span>';
  $("catPageTx").innerHTML=list.length?list.map(function(e){return txHtml(e,true)}).join(""):'<p class="muted">No entries this month.</p>';
  show("category");
 }
