@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!DOCTYPE html><html lang="en" data-theme="dark"><head>
+<!-- APP_VERSION:2 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#05080f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -215,6 +216,35 @@ nav button{min-width:0;flex:1 1 0}
 .grid>*{min-width:0}
 input,select,textarea{max-width:100%;min-width:0;box-sizing:border-box}
 .btn,.btn2{display:flex;align-items:center;justify-content:center}
+/* Compact redesign like Turf Ledger: small buttons, neat clean smooth, premium icons */
+:root{--ic-violet:#a78bfa;--ic-sky:#38bdf8;--ic-blue:#60a5fa;--ic-orange:#fb923c;--ic-green:#34d399;--ic-gold:#fbbf24;--ic-rose:#fb7185}
+.wrap{max-width:520px;padding-left:12px;padding-right:12px}
+.card{border-radius:16px;padding:12px;margin:9px 0;box-shadow:0 6px 18px var(--shadow)}
+h1{font-size:20px!important}h2{font-size:16px!important}h3{font-size:14px!important;margin:6px 0 8px}
+.btn,.btn2,.btnDanger{padding:7px 11px;font-size:12px;border-radius:11px;min-height:34px;gap:6px}
+input,select,textarea{padding:9px 10px!important;border-radius:11px!important;font-size:14px}
+label{font-size:11px;margin:9px 0 4px}
+.grid{gap:8px}.between{gap:8px}
+nav{width:min(500px,calc(100% - 20px));padding:5px 7px;border-radius:20px;background:rgba(7,13,10,.96);border:1px solid rgba(255,255,255,.14)}
+nav button{font-size:10px;padding:4px 2px;border-radius:14px;color:#cbd5e1}
+nav button.on{background:#070d0a;color:#fff;border-color:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+nav .nic{display:flex;align-items:center;justify-content:center;margin-bottom:2px}
+nav .nic .ic{width:20px;height:20px;stroke-width:2;display:block}
+nav button[data-nav="home"] .nic{color:var(--ic-green)}
+nav button[data-nav="budget"] .nic{color:var(--ic-violet)}
+nav button[data-nav="history"] .nic{color:var(--ic-sky)}
+nav button[data-nav="settings"] .nic{color:var(--ic-gold)}
+nav .plus{width:44px;height:44px;margin-top:-16px;font-size:24px}
+html:not([data-theme="dark"]) nav{background:rgba(255,255,255,.97);border-color:var(--border)}
+html:not([data-theme="dark"]) nav button{color:var(--muted)}
+html:not([data-theme="dark"]) nav button.on{background:#fff;color:var(--text)}
+.emiCalc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.emiCalc label{margin:0}.emiCalc .full{grid-column:1/-1}
+.emiOut{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center}
+.emiOut div{background:var(--surface2);border:1px solid var(--border2);border-radius:12px;padding:9px 4px}
+.emiOut small{display:block;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase}
+.emiOut b{font-size:14px}
+@media(max-width:380px){.emiOut b{font-size:12px}.card{padding:10px}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -246,7 +276,7 @@ input,select,textarea{max-width:100%;min-width:0;box-sizing:border-box}
  <h3>↔️ Transfer</h3><button class="btn2" onclick="openTransfer()">Transfer between accounts</button></div>
  <div class="moneySec" id="msec-credit"><h3>💳 Credit Card</h3><div class="swipe" id="cardSwipe"></div><div id="creditDetail"></div><button class="btn2" onclick="editCard()">+ Add card</button></div>
  <div class="moneySec" id="msec-lent"><h3>🤝 Lent &amp; Borrow</h3><div class="card" id="lentBox"></div><button class="btn2" onclick="editLent()">+ Add lent / borrow</button></div>
- <div class="moneySec" id="msec-emi"><h3>📆 EMI</h3><div id="emiBox"></div><button class="btn2" onclick="editEmi()">+ Add EMI</button></div>
+ <div class="moneySec" id="msec-emi"><h3>📆 EMI</h3><div id="emiBox"></div><div class="card"><b>EMI Calculator</b><div class="emiCalc" style="margin-top:8px"><label>Loan amount ₹<input id="emiCalcAmt" type="number" inputmode="decimal" min="0" placeholder="100000" oninput="calcEmi()"></label><label>Interest rate % / year<input id="emiCalcRate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="10" oninput="calcEmi()"></label><label class="full">Tenure (months)<input id="emiCalcMonths" type="number" inputmode="numeric" min="1" placeholder="12" oninput="calcEmi()"></label></div><div class="emiOut"><div><small>Monthly EMI</small><b id="emiCalcMonthly">—</b></div><div><small>Total interest</small><b id="emiCalcInterest">—</b></div><div><small>Total payable</small><b id="emiCalcTotal">—</b></div></div></div><button class="btn2" onclick="editEmi()">+ Add EMI</button></div>
  <div class="moneySec" id="msec-goals"><h3>🎯 Savings Goals</h3><div id="goalBox"></div><button class="btn2" onclick="editGoal()">+ Add savings goal</button></div>
  <div class="moneySec" id="msec-bills"><h3>🧾 Recurring Bills</h3><div id="billBox"></div><button class="btn2" onclick="editRecBill()">+ Add recurring bill</button></div>
  <div class="moneySec" id="msec-subscriptions"><h3>📺 Subscriptions</h3><div id="subBox"></div><button class="btn2" onclick="editSub()">+ Add subscription</button></div>
@@ -274,11 +304,11 @@ input,select,textarea{max-width:100%;min-width:0;box-sizing:border-box}
 </section>
 </div>
 
-<nav><button data-nav="home" class="on" onclick="show('home')"><span class="nic">⌂</span>Home</button>
-<button data-nav="budget" onclick="show('budget')"><span class="nic">◔</span>Budget</button>
+<nav><button data-nav="home" class="on" onclick="show('home')"><span class="nic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path style="fill:currentColor;fill-opacity:.18" d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>Home</button>
+<button data-nav="budget" onclick="show('budget')"><span class="nic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle style="fill:currentColor;fill-opacity:.18" cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg></span>Budget</button>
 <button class="plus" onclick="openPlus()" aria-label="Add">+</button>
-<button data-nav="history" onclick="show('history')"><span class="nic">◷</span>History</button>
-<button data-nav="settings" onclick="show('settings')"><span class="nic">⚙</span>Settings</button></nav>
+<button data-nav="history" onclick="show('history')"><span class="nic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path style="fill:currentColor;fill-opacity:.18" d="M4 5h16v15H4z"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span>History</button>
+<button data-nav="settings" onclick="show('settings')"><span class="nic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path style="fill:currentColor;fill-opacity:.18" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Settings</button></nav>
 
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
@@ -906,6 +936,7 @@ function toggleLent(id){var l=state.lent.find(function(x){return x.id===id});l.s
   cat:l.kind==="lent"?"Lent":"Borrow",desc:(l.kind==="lent"?"Lent returned by ":"Borrow repaid to ")+l.person,payMethod:l.accountId==="cash"?"cash":"bank",accountId:l.accountId,lentId:id})}
  if(!l.settled)state.entries=state.entries.filter(function(e){return e.lentId!==id});
  save();render();toast(l.settled?"Settled ✓":"Pending again")}
+function calcEmi(){var P=parseFloat(document.getElementById("emiCalcAmt").value)||0;var annual=parseFloat(document.getElementById("emiCalcRate").value)||0;var n=parseInt(document.getElementById("emiCalcMonths").value)||0;var m=document.getElementById("emiCalcMonthly"),i=document.getElementById("emiCalcInterest"),t=document.getElementById("emiCalcTotal");if(P<=0||n<=0){m.textContent=i.textContent=t.textContent="—";return}var r=annual/1200;var emi=r>0?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n;var total=emi*n;m.textContent=fmt(Math.round(emi));i.textContent=fmt(Math.round(total-P));t.textContent=fmt(Math.round(total));}
 function editEmi(id){var m=id?state.emis.find(function(x){return x.id===id}):{id:uid(),name:"",monthly:"",start:today(),months:12,dueDay:5,accountId:"cash",paid:[]};
  openModal('<h2>'+(id?"Edit":"Add")+' EMI</h2><label>Name</label><input id="mName" placeholder="e.g. Bike EMI" value="'+esc(m.name)+'">'
  +'<label>Monthly amount ₹</label><input id="mMonthly" type="number" value="'+esc(m.monthly)+'">'
