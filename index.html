@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:31 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:32 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#05070d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -1107,6 +1107,20 @@ html[data-theme="light"] .catPill .ic{background:linear-gradient(145deg,#292524,
 .catCheck{background:#f8fafc;color:#111827;border:2px solid #05070d;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 html[data-theme="light"] .catPill .ic{background:#22252a}
 @media(max-width:380px){.catPill .ic{width:56px;height:56px;flex-basis:56px}}
+
+/* CATEGORY ICONS VISIBLE v32 — force colourful line SVG inside charcoal circles (stroke was missing, icons rendered empty) */
+html body .catPills .catPill .ic{display:grid!important;place-items:center!important;opacity:1!important;visibility:visible!important;overflow:visible!important}
+html body .catPills .catPill .ic svg{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;display:block!important;opacity:1!important;visibility:visible!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;color:inherit!important;filter:none!important;transform:none!important}
+html body .catPills .catPill .ic svg *{fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;opacity:1!important;visibility:visible!important}
+html body .catPills .catPill:nth-child(8n+1) .ic{color:#7dd3a8!important}
+html body .catPills .catPill:nth-child(8n+2) .ic{color:#fbbf24!important}
+html body .catPills .catPill:nth-child(8n+3) .ic{color:#60a5fa!important}
+html body .catPills .catPill:nth-child(8n+4) .ic{color:#f87171!important}
+html body .catPills .catPill:nth-child(8n+5) .ic{color:#2dd4bf!important}
+html body .catPills .catPill:nth-child(8n+6) .ic{color:#a78bfa!important}
+html body .catPills .catPill:nth-child(8n+7) .ic{color:#fb923c!important}
+html body .catPills .catPill:nth-child(8n) .ic{color:#38bdf8!important}
+@media(max-width:380px){html body .catPills .catPill .ic svg{width:28px!important;height:28px!important}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -1203,7 +1217,7 @@ html[data-theme="light"] .catPill .ic{background:#22252a}
 var KEY="expensesTracker.v1",DRIVE_FILE="expenses-tracker.json",CLIENT_ID="79823977509-rs1ch1o0stghjrlhf73nnto3s4muk7s4.apps.googleusercontent.com";
 var ICONS={Food:"🍽️",Groceries:"🛒",Shopping:"🛍️",Transport:"🚌",Bills:"⚡",Entertainment:"🎬",Healthcare:"🏥",Fuel:"⛽",Clothing:"👕",Others:"•••",Other:"•••",Salary:"💼",Business:"🏪",Rent:"🏠",EMI:"📆","Credit card bill":"💳",Transfer:"↔️",Lent:"🤝",Borrow:"🤝",Subscriptions:"📺",Savings:"🎯"};
 
-function stdSvg(path){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>'}
+function stdSvg(path){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>'}
 var STD_PATHS={
 Food:'<path d="M7 3v7M4 3v4a3 3 0 0 0 6 0V3M7 10v11M17 3c-2 1-3 4-3 7h3v11"/>',
 Groceries:'<path d="M4 5h2l2 11h10l2-8H7"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>',
