@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:3 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:4 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#07090c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -279,6 +279,33 @@ nav button{color:#94a3b8;font-size:11px}
 nav button.on{background:#000;color:#fff;border-color:#26332c;box-shadow:none}
 nav .plus{background:#000!important;color:#fff!important;border:1px solid #26332c!important;width:44px;height:44px;margin-top:-16px}
 @media(max-width:380px){.dashSwipe{grid-template-columns:1fr 1fr}.hero .big{font-size:32px}}
+
+/* Balanced colour wow (approved preview) */
+html[data-theme="dark"]{--bg1:#080b0a;--bg2:#080b0a;--bg3:#080b0a;--text:#f5f7f6;--muted:#9aa39e;--surface:#111512;--surface2:#151a17;--border:#29312d;--border2:#29312d;--border3:#232a26;--navBg:#111512}
+.wrap{padding:20px 20px 6px}
+.hero{background:linear-gradient(150deg,#132019,#0d100f 65%)!important;border:1px solid #2b3a31!important;border-radius:24px;padding:20px!important;margin-top:16px!important;box-shadow:0 20px 45px rgba(0,0,0,.45)!important}
+.hero .balLab{color:#9aa39e;font-size:12px}
+.hero .big{font-size:42px;font-weight:900;letter-spacing:-1.4px;margin:6px 0;line-height:1.05}
+.perDayPill{background:#173321;color:#86efac;border:1px solid #2e5a3c;padding:6px 11px;font-weight:800}
+.weekChart{display:flex;align-items:end;gap:10px;height:105px;margin-top:20px}
+.weekBar{flex:1;text-align:center;color:#8b948f;font-size:11px;min-width:0}
+.weekBar i{display:block;border-radius:99px;background:#3f4a44;margin-bottom:7px;transition:height .5s ease}
+.weekBar.mid i{background:#2f6b45}
+.weekBar.max i{background:#4ade80;box-shadow:0 0 18px rgba(34,197,94,.27)}
+.wowGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:11px;margin-top:12px}
+.wowCard{background:#111512;border:1px solid #29312d;border-radius:20px;padding:16px;margin:0;box-shadow:none}
+.wowCard .small{color:#9aa39e;font-size:12px}
+.wowCard .spentBig{display:block;font-size:21px;margin-top:6px}
+.topDonut{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;margin:auto;background:#2b332f}
+.topDonut div{width:60px;height:60px;background:#111512;border-radius:50%;display:grid;place-items:center;font-weight:900}
+.donutLab{text-align:center;color:#9aa39e;font-size:12px;margin-top:7px}
+html:not([data-theme="dark"]) .wowCard{background:#fff}
+html:not([data-theme="dark"]) .topDonut div{background:#fff}
+nav{background:#111512;border:1px solid #29312d;border-radius:99px;padding:11px 7px}
+nav button{color:#9aa39e;font-size:11px}
+nav button.on{background:#000;color:#fff;border-color:#29312d}
+nav .plus{background:#000!important;color:#fff!important;border:1px solid #29312d!important}
+@media(max-width:380px){.hero .big{font-size:36px}.wrap{padding-left:16px;padding-right:16px}.topDonut{width:76px;height:76px}.topDonut div{width:52px;height:52px}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -289,9 +316,11 @@ nav .plus{background:#000!important;color:#fff!important;border:1px solid #26332
 <section id="scr-home" class="screen on">
  <div class="between greetRow"><div><div id="greeting" class="greet">Good morning, Abdul</div><div class="muted" id="todayLabel"></div></div>
  <button class="btn2" style="width:auto" onclick="openMyMoney()">👛 My Money ⌄</button></div>
- <div class="card hero"><div class="balLab">Balance left</div><div class="big" id="leftMonth">₹0</div><span class="perDayPill"><span id="perDay">₹0</span> / day</span><button class="btn2" id="heroAddBank" style="width:auto;margin-top:10px;display:none" onclick="openMoneySection('bank')">+ Add bank account</button>
- <div class="heroSpent"><span id="spentLabel">Spent this month</span><b id="spentMonth">₹0</b></div><div class="muted" id="incomeMonth" style="font-size:12px;margin-top:3px">of ₹0 income</div>
- <div class="spentBar" id="spentRing" style="--p:0"><div class="spentFill"></div></div><div class="heroMeta"><span id="spentPct">0% used</span><span>This month</span></div></div>
+ <div class="card hero"><div class="balLab" id="balLab">Balance left</div><div class="big" id="leftMonth">₹0</div><span class="perDayPill"><span id="perDay">₹0</span> / day left</span><button class="btn2" id="heroAddBank" style="width:auto;margin-top:10px;display:none" onclick="openMoneySection('bank')">+ Add bank account</button>
+ <div class="weekChart" id="weekChart" aria-label="Daily spending last 7 days"></div></div>
+ <div class="wowGrid"><div class="card wowCard"><span class="small" id="spentLabel">Spent this month</span><b class="spentBig" id="spentMonth">₹0</b><div class="muted" id="incomeMonth" style="font-size:12px;margin-top:3px">of ₹0 income</div>
+ <div class="spentBar" id="spentRing" style="--p:0;margin-top:10px"><div class="spentFill"></div></div><div class="heroMeta"><span id="spentPct">0% used</span><span>This month</span></div></div>
+ <div class="card wowCard"><div class="topDonut" id="topDonut"><div id="topDonutPct">0%</div></div><div class="donutLab" id="topDonutLab">No expenses yet</div></div></div>
  <div class="card miniRow"><div class="row" style="text-align:center"><div>📅<div><b id="dashBudget">₹0</b></div><div class="small">budget</div></div><div>⚡<div><b id="dashToday">₹0</b></div><div class="small">today</div></div><div>📈<div><b id="dashAvg">₹0</b></div><div class="small">avg/day</div></div></div></div>
  <div class="between secHead"><h2>Accounts</h2></div>
  <div class="dashSwipe" id="dashAccounts"></div>
@@ -472,7 +501,8 @@ function render(){
  var left=db?accountBalance(db):0,ob=budgetTotal(state.budgets.overall);
  var pctDen=ob>0?ob:(left+ht.expense);
  var pct=pctDen>0?Math.min(999,Math.round(ht.expense/pctDen*100)):(ht.expense?100:0);
- $("spentLabel").textContent=db?("Spent this month • "+db.name):"Spent this month • Add bank account";
+ $("balLab").textContent=db?("Balance left • "+db.name):"Balance left";
+ $("spentLabel").textContent="Spent this month";
  $("spentMonth").textContent=fmt(ht.expense);
  $("incomeMonth").textContent=db?("Balance "+fmt(left)+" • "+db.name+(ht.income?" • Income "+fmt(ht.income):"")):"Add a bank account to see bank spending here";
  $("heroAddBank").style.display=db?"none":"block";
@@ -487,6 +517,15 @@ function render(){
  $("dashCats").innerHTML=cats.length?cats.map(function(c){var p=t.expense?Math.round(byCat[c]/t.expense*100):0;
   return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="circ">'+(ICONS[c]||"🏷️")+'</div><div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+' • '+p+'%</div></div></div>'}).join("")
   :'<p class="muted">No expenses this month yet. Tap + to add your first entry.</p>';
+ var wk=[],wkMax=0;for(var wi=6;wi>=0;wi--){var wd=new Date(now.getFullYear(),now.getMonth(),now.getDate()-wi);var wkKey=wd.getFullYear()+"-"+String(wd.getMonth()+1).padStart(2,"0")+"-"+String(wd.getDate()).padStart(2,"0");var wkAmt=state.entries.filter(function(e){return e.type==="expense"&&e.date===wkKey}).reduce(function(sum,e){return sum+ +e.amount},0);wk.push({d:wd,amt:wkAmt});if(wkAmt>wkMax)wkMax=wkAmt}
+ $("weekChart").innerHTML=wk.map(function(x){var hh=wkMax?Math.max(8,Math.round(x.amt/wkMax*88)):8;var cls=x.amt&&x.amt===wkMax?" max":(wkMax&&x.amt>=wkMax*.5?" mid":"");return '<div class="weekBar'+cls+'" title="'+fmt(x.amt)+'"><i style="height:'+hh+'px"></i>'+x.d.toLocaleDateString("en-IN",{weekday:"short"})+'</div>'}).join("");
+ var topCat=cats[0],topPct=topCat&&t.expense?Math.round(byCat[topCat]/t.expense*100):0;
+ var segCols=["#4ade80","#38bdf8","#facc15","#2b332f"],segAt=0,segParts=[];
+ cats.slice(0,3).forEach(function(c,i){var pp=t.expense?byCat[c]/t.expense*100:0;segParts.push(segCols[i]+" "+segAt+"% "+(segAt+pp)+"%");segAt+=pp});
+ if(segAt<100)segParts.push("#2b332f "+segAt+"% 100%");
+ $("topDonut").style.background=t.expense?("conic-gradient("+segParts.join(",")+")"):"#2b332f";
+ $("topDonutPct").textContent=topPct+"%";
+ $("topDonutLab").textContent=topCat?(topCat+" top category"):"No expenses yet";
  var recent=state.entries.slice().sort(function(a,b){return b.date.localeCompare(a.date)}).slice(0,6);
  $("dashTx").innerHTML=recent.length?recent.map(function(e){return txHtml(e,true)}).join(""):'<p class="muted">No transactions yet.</p>';
  renderDashAccounts();renderMoney();renderBudget();renderHistory();renderSettings();renderBell();
