@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:21 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:22 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#05070d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -914,6 +914,71 @@ nav button{color:var(--muted);font-size:10px;font-weight:750;border-radius:13px;
 nav button.on{color:#2dd4bf;background:rgba(20,184,166,.10)}
 nav .plus{width:50px;height:50px;border-radius:50%;background:linear-gradient(145deg,#fb923c,#f97316);color:#fff;font-size:26px;border:4px solid var(--plusBorder);box-shadow:0 10px 24px rgba(249,115,22,.35)}
 @media(max-width:380px){.wrap{padding:12px 12px 10px}.txIcon,.mmIc,.addIc,.statIc,.acctIc{width:36px;height:36px;flex-basis:36px;border-radius:12px}.btn,.btn2,.btnDanger{min-height:40px;padding:10px 12px}}
+
+/* ===== ALIGNMENT AUDIT v22 — balanced 70-75% standard ===== */
+body{padding-bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:520px;margin:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 30px}
+.screen>h2{margin:14px 0 10px}
+.card{margin:10px 0}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row{display:flex;gap:9px;align-items:stretch}
+.row>*{flex:1;min-width:0}
+.btn,.btn2,.btnDanger{min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center}
+.chip{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;vertical-align:middle}
+.themeRow{display:flex;gap:9px}.themeRow>*{flex:1;min-height:42px}
+.moneySec>h3,.moneySec .kudkaTop{margin:16px 0 10px}
+.moneySec>.btn2{margin-top:10px}
+.mmOpt{min-height:62px;display:flex;align-items:center;gap:11px}
+.mmOpt>div:nth-child(2){flex:1;min-width:0}
+.sheet{max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+/* bottom nav balanced, no content overlap */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100% - 24px));height:64px;min-height:64px;padding:6px 8px;border-radius:20px;display:flex;align-items:center;z-index:40}
+nav button{flex:1;min-width:0;height:50px;min-height:50px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav .plus{flex:0 0 46px!important;width:46px!important;height:46px!important;min-width:46px;max-width:46px;margin:-24px 4px 0;padding:0!important;border-radius:50%!important;display:grid;place-items:center}
+.toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+/* category back always clear at top */
+.catTopBar{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:30;display:flex;align-items:center;gap:12px;margin:10px 0 12px;padding:8px;background:var(--navBg);border:1px solid var(--border2);border-radius:16px;backdrop-filter:blur(14px)}
+.catTopBar span{font-size:13px;font-weight:850;color:var(--label)}
+.backBtn{min-width:92px;min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid rgba(20,184,166,.45);background:rgba(20,184,166,.14);color:#5eead4;font-size:13px;font-weight:900;cursor:pointer}
+/* Kudka stable layout — no up/down jumping */
+.kudkaSwipe{height:88px;align-items:center;padding:10px 34%}
+.kudkaChip{height:64px;min-height:64px;min-width:150px;max-width:190px;padding:8px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:none}
+.kudkaChip small{display:block;height:14px;line-height:14px;visibility:hidden;white-space:nowrap}
+.kudkaChip.on{min-width:150px;padding:8px 16px;transform:scale(1.04)}
+.kudkaChip.on small{visibility:visible}
+.kudkaDots{height:14px;margin:2px 0 10px}
+.kudkaCard{animation:none}
+.kudkaCount span{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.kudkaGrid{align-items:stretch}
+.kudkaBox{height:80px;min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden}
+.kudkaBox b{white-space:nowrap;margin:0}
+.kudkaForm label{display:block;min-height:80px}
+.kudkaForm input{height:44px;width:100%}
+.kSchemePills{height:42px;align-items:stretch}
+.kSchemePill{display:flex;align-items:center;justify-content:center;min-height:42px}
+#kPreview{min-height:174px}
+#kPreview .between{min-height:24px}
+/* EMI extra calculator */
+.emiCard{padding:14px}
+.emiTag{font-size:10px;font-weight:850;color:#5eead4;background:rgba(20,184,166,.13);border:1px solid rgba(20,184,166,.3);border-radius:99px;padding:5px 9px;white-space:nowrap}
+.emiField{margin-top:12px}
+.emiField .between label{flex:1}
+.emiNum{width:118px;flex:0 0 118px;height:40px;margin:0!important;text-align:right;font-weight:850}
+.emiRange{width:100%;height:28px;margin:2px 0 0!important;padding:0!important;accent-color:#14b8a6;background:transparent!important;border:0!important;box-shadow:none!important}
+.emiExtraHead,.emiAmortHead{margin:16px 0 2px;font-size:12px;font-weight:900;letter-spacing:.4px;color:var(--label);text-transform:uppercase}
+.emiGrid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.emiGrid2 label{display:block}.emiGrid2 input{width:100%;height:44px}
+.emiOut{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;background:transparent;border:0;padding:0}
+.emiOut>div{background:var(--surface3);border:1px solid var(--border2);border-radius:14px;padding:10px 12px;min-height:58px}
+.emiOut .full{grid-column:1/-1}
+.emiOut small{display:block;color:var(--muted);font-size:10.5px}
+.emiOut b{display:block;margin-top:3px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.emiAmort{margin-top:8px;border:1px solid var(--border2);border-radius:14px;overflow:hidden;max-height:264px;overflow-y:auto}
+.emiAmortRow{display:grid;grid-template-columns:.55fr 1fr 1fr 1fr;gap:6px;padding:8px 10px;font-size:11px;border-bottom:1px solid var(--border3);text-align:right}
+.emiAmortRow span:first-child{text-align:left}
+.emiAmortRow.head{position:sticky;top:0;background:var(--surface3);color:var(--muted);font-weight:850}
+.emiAmortRow:last-child{border-bottom:0}
+@media(max-width:380px){.wrap{padding-left:12px;padding-right:12px}.kudkaBox{height:76px;min-height:76px}.emiNum{width:104px;flex-basis:104px}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -960,14 +1025,22 @@ nav .plus{width:50px;height:50px;border-radius:50%;background:linear-gradient(14
  <h3>Transfer</h3><button class="btn2" onclick="openTransfer()">Transfer between accounts</button></div>
  <div class="moneySec" id="msec-credit"><h3>Credit Card</h3><div class="swipe" id="cardSwipe"></div><div id="creditDetail"></div><button class="btn2" onclick="editCard()">+ Add card</button></div>
  <div class="moneySec" id="msec-lent"><div id="lentBox"></div></div>
- <div class="moneySec" id="msec-emi"><h3>EMI</h3><div id="emiBox"></div><div class="card"><b>EMI Calculator</b><div class="emiCalc" style="margin-top:8px"><label>Loan amount ₹<input id="emiCalcAmt" type="number" inputmode="decimal" min="0" placeholder="100000" oninput="calcEmi()"></label><label>Interest rate % / year<input id="emiCalcRate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="10" oninput="calcEmi()"></label><label class="full">Tenure (months)<input id="emiCalcMonths" type="number" inputmode="numeric" min="1" placeholder="12" oninput="calcEmi()"></label></div><div class="emiOut"><div><small>Monthly EMI</small><b id="emiCalcMonthly">—</b></div><div><small>Total interest</small><b id="emiCalcInterest">—</b></div><div><small>Total payable</small><b id="emiCalcTotal">—</b></div></div></div><button class="btn2" onclick="editEmi()">+ Add EMI</button></div>
+ <div class="moneySec" id="msec-emi"><h3>EMI</h3><div id="emiBox"></div><div class="card emiCard"><div class="between"><b>EMI Calculator</b><span class="emiTag">Random calculation</span></div>
+<div class="emiField"><div class="between"><label for="emiCalcAmt">Loan amount ₹</label><input id="emiCalcAmt" class="emiNum" type="number" inputmode="decimal" min="0" value="500000" oninput="calcEmi('amt')"></div><input id="emiRangeAmt" class="emiRange" type="range" min="10000" max="5000000" step="5000" value="500000" oninput="calcEmi('rAmt')"></div>
+<div class="emiField"><div class="between"><label for="emiCalcRate">Interest rate % / year</label><input id="emiCalcRate" class="emiNum" type="number" inputmode="decimal" min="0" step="0.1" value="10" oninput="calcEmi('rate')"></div><input id="emiRangeRate" class="emiRange" type="range" min="0" max="24" step="0.1" value="10" oninput="calcEmi('rRate')"></div>
+<div class="emiField"><div class="between"><label for="emiCalcMonths">Tenure (months)</label><input id="emiCalcMonths" class="emiNum" type="number" inputmode="numeric" min="1" value="60" oninput="calcEmi('months')"></div><input id="emiRangeMonths" class="emiRange" type="range" min="6" max="360" step="1" value="60" oninput="calcEmi('rMonths')"></div>
+<div class="emiExtraHead">Extra payment plan</div>
+<div class="emiField"><div class="between"><label for="emiExtraMonthly">Extra every month ₹</label><input id="emiExtraMonthly" class="emiNum" type="number" inputmode="decimal" min="0" value="0" oninput="calcEmi('extra')"></div><input id="emiRangeExtra" class="emiRange" type="range" min="0" max="50000" step="500" value="0" oninput="calcEmi('rExtra')"></div>
+<div class="emiGrid2"><label>One-time prepayment ₹<input id="emiPrepay" type="number" inputmode="decimal" min="0" value="0" oninput="calcEmi()"></label><label>Prepay after (months)<input id="emiPrepayAfter" type="number" inputmode="numeric" min="0" value="12" oninput="calcEmi()"></label></div>
+<div class="emiOut"><div><small>Monthly EMI</small><b id="emiCalcMonthly">—</b></div><div><small>Payoff time</small><b id="emiPayoff">—</b></div><div><small>Total interest</small><b id="emiCalcInterest">—</b></div><div><small>Interest saved</small><b id="emiSaved" class="amtPos">—</b></div><div class="full"><small>Total payable</small><b id="emiCalcTotal">—</b></div></div>
+<div class="emiAmortHead">Amortization summary</div><div id="emiAmort" class="emiAmort"></div></div><button class="btn2" onclick="editEmi()">+ Add EMI</button></div>
  <div class="moneySec" id="msec-goals"><h3>Savings Goals</h3><div id="goalBox"></div><button class="btn2" onclick="editGoal()">+ Add savings goal</button></div>
  <div class="moneySec" id="msec-kudka"><div class="kudkaTop"><h3>🏺 Kudka</h3><button class="kudkaAdd" onclick="openKudkaAdd()">+ Add Goal</button></div><div id="kudkaBox"></div></div>
  <div class="moneySec" id="msec-bills"><h3>Recurring Bills</h3><div id="billBox"></div><button class="btn2" onclick="editRecBill()">+ Add recurring bill</button></div>
  <div class="moneySec" id="msec-subscriptions"><h3>Subscriptions</h3><div id="subBox"></div><button class="btn2" onclick="editSub()">+ Add subscription</button></div>
 </section>
 
-<section id="scr-category" class="screen"><button class="btn2" style="width:auto;margin-top:14px" onclick="show('home')">‹ Back</button>
+<section id="scr-category" class="screen"><div class="catTopBar"><button class="backBtn" onclick="goCatBack()" aria-label="Back">‹ Back</button><span>Category details</span></div>
  <div class="card hero"><div class="muted" id="catPageSub">Category</div><h2 id="catPageTitle" style="font-size:20px">Category</h2><div class="big" id="catPageTotal">₹0</div><div class="muted" id="catPageCount"></div><div class="catMeta" id="catPageMeta"></div></div>
  <div class="card" id="catPageTx"></div></section>
 
@@ -1228,7 +1301,9 @@ function render(){
  $("dashTx").innerHTML=recent.length?recent.map(function(e){return txHtml(e,true)}).join(""):'<p class="muted">No transactions yet.</p>';
  renderDashAccounts();renderMoney();renderBudget();renderHistory();renderSettings();renderBell();
 }
-function openCategory(cat,type){
+var catReturn='home';
+function goCatBack(){show(catReturn||'home')}
+function openCategory(cat,type,ret){catReturn=ret||'home';
  var month=periodEntries("month");
  var list=month.filter(function(e){return e.cat===cat&&e.type===type}).sort(function(a,b){return b.date.localeCompare(a.date)});
  var total=list.reduce(function(s,e){return s+ +e.amount},0);
@@ -1255,7 +1330,7 @@ function renderSettings(){applyTheme();
  $("faceBtn").textContent=state.settings.faceIdCred?"Disable Face ID":"Enable Face ID";
  $("catManage").innerHTML=["expense","income"].map(function(type){
   return '<div class="small" style="margin-top:8px">'+type.toUpperCase()+'</div>'+state.cats[type].map(function(c){
-   return '<span class="chip" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\''+type+'\')">'+catIcon(c)+esc(c)+'</span>'}).join("")}).join("");
+   return '<span class="chip" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\''+type+'\',\'settings\')">'+catIcon(c)+esc(c)+'</span>'}).join("")}).join("");
 }
 /* Entry */
 var draft=null;
@@ -1422,7 +1497,6 @@ function openMyMoney(){
  +sec("goals",stdSvg(STD_PATHS.Shield),"#2dd4bf","rgba(20,184,166,.14)","My Savings",fmtK(saved+goalsSaved+kudkaSavedTotal())+" saved")
  +sec("lent",stdSvg(STD_PATHS.Swap),"#a78bfa","rgba(139,92,246,.16)","Lent &amp; Borrowed",get>=pay?("Get "+fmtK(get-pay)):("Pay "+fmtK(pay-get)))
  +row("closeModal();openReport()",stdSvg(STD_PATHS.Chart),"#a78bfa","rgba(139,92,246,.16)","Analytics","Reports and trends")
- +row("closeModal();show('settings')",stdSvg(STD_PATHS.Tag),"#f59e0b","rgba(245,158,11,.14)","Categories","Create your own")
  +sec("kudka",stdSvg(STD_PATHS.Pot),"#fbbf24","rgba(245,158,11,.14)","Kudka",state.kudka.length?(fmt(kudkaSavedTotal())+" saved • "+state.kudka.length+(state.kudka.length===1?" goal":" goals")):"Per day / weekly / monthly scheme — tap to start")
  +sec("accounts",stdSvg(STD_PATHS.Bank),"#38bdf8","rgba(56,189,248,.14)","Accounts","Balance "+fmt((cash?accountBalance(cash):0)+bankTotal)+" • Card outstanding "+fmt(outstanding))
  +sec("emi",stdSvg(STD_PATHS.EMI),"#fb7185","rgba(244,63,94,.13)","EMI",state.emis.length?("Next due "+(nextDue||"—")+" • Remaining "+fmt(emiRem)):"No EMI yet")
@@ -1932,7 +2006,18 @@ function toggleLent(id){var l=state.lent.find(function(x){return x.id===id});l.s
   cat:l.kind==="lent"?"Lent":"Borrow",desc:(l.kind==="lent"?"Lent returned by ":"Borrow repaid to ")+l.person,payMethod:l.accountId==="cash"?"cash":"bank",accountId:l.accountId,lentId:id})}
  if(!l.settled)state.entries=state.entries.filter(function(e){return e.lentId!==id});
  save();render();toast(l.settled?"Settled ✓":"Pending again")}
-function calcEmi(){var P=parseFloat(document.getElementById("emiCalcAmt").value)||0;var annual=parseFloat(document.getElementById("emiCalcRate").value)||0;var n=parseInt(document.getElementById("emiCalcMonths").value)||0;var m=document.getElementById("emiCalcMonthly"),i=document.getElementById("emiCalcInterest"),t=document.getElementById("emiCalcTotal");if(P<=0||n<=0){m.textContent=i.textContent=t.textContent="—";return}var r=annual/1200;var emi=r>0?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n;var total=emi*n;m.textContent=fmt(Math.round(emi));i.textContent=fmt(Math.round(total-P));t.textContent=fmt(Math.round(total));}
+function emiSim(P,r,emi,n,extra,prepay,prepayAfter){var bal=P,interest=0,paid=0,rows=[],yInt=0,yPrin=0;for(var m=1;m<=n&&bal>0.5;m++){var intr=bal*r;var prin=Math.min(bal,Math.max(0,emi-intr)+extra);if(prepay>0&&m===Math.max(1,prepayAfter))prin=Math.min(bal,prin+prepay);bal-=prin;interest+=intr;paid+=intr+prin;yInt+=intr;yPrin+=prin;if(m%12===0||bal<=0.5){rows.push({y:Math.ceil(m/12),prin:yPrin,intr:yInt,bal:Math.max(0,bal)});yInt=0;yPrin=0}if(prin<=0)break}return{months:Math.min(m,n),interest:interest,total:paid,rows:rows}}
+function calcEmi(src){var pairs={amt:['emiCalcAmt','emiRangeAmt'],rAmt:['emiRangeAmt','emiCalcAmt'],rate:['emiCalcRate','emiRangeRate'],rRate:['emiRangeRate','emiCalcRate'],months:['emiCalcMonths','emiRangeMonths'],rMonths:['emiRangeMonths','emiCalcMonths'],extra:['emiExtraMonthly','emiRangeExtra'],rExtra:['emiRangeExtra','emiExtraMonthly']};if(src&&pairs[src]){var a=document.getElementById(pairs[src][0]),b=document.getElementById(pairs[src][1]);if(a&&b)b.value=a.value}
+var P=parseFloat(document.getElementById("emiCalcAmt").value)||0,annual=parseFloat(document.getElementById("emiCalcRate").value)||0,n=parseInt(document.getElementById("emiCalcMonths").value)||0,extra=Math.max(0,parseFloat(document.getElementById("emiExtraMonthly").value)||0),prepay=Math.max(0,parseFloat(document.getElementById("emiPrepay").value)||0),prepayAfter=Math.max(0,parseInt(document.getElementById("emiPrepayAfter").value)||0);
+var m=document.getElementById("emiCalcMonthly"),i=document.getElementById("emiCalcInterest"),t=document.getElementById("emiCalcTotal"),pay=document.getElementById("emiPayoff"),sav=document.getElementById("emiSaved"),am=document.getElementById("emiAmort");
+if(P<=0||n<=0){m.textContent=i.textContent=t.textContent=pay.textContent=sav.textContent="—";am.innerHTML="";return}
+var r=annual/1200,emi=r>0?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n;
+var base=emiSim(P,r,emi,n,0,0,0),plan=emiSim(P,r,emi,n,extra,prepay,prepayAfter);
+m.textContent=fmt(Math.round(emi))+(extra>0?" + "+fmt(extra):"");
+pay.textContent=plan.months+" mo"+(plan.months<n?" ("+(n-plan.months)+" early)":"");
+i.textContent=fmt(Math.round(plan.interest));sav.textContent=fmt(Math.round(Math.max(0,base.interest-plan.interest)));t.textContent=fmt(Math.round(plan.total));
+am.innerHTML='<div class="emiAmortRow head"><span>Year</span><span>Principal</span><span>Interest</span><span>Balance</span></div>'+plan.rows.map(function(x){return '<div class="emiAmortRow"><span>'+x.y+'</span><span>'+fmt(Math.round(x.prin))+'</span><span>'+fmt(Math.round(x.intr))+'</span><b>'+fmt(Math.round(x.bal))+'</b></div>'}).join("")}
+calcEmi();
 function editEmi(id){var m=id?state.emis.find(function(x){return x.id===id}):{id:uid(),name:"",monthly:"",start:today(),months:12,dueDay:5,accountId:"cash",paid:[]};
  openModal('<h2>'+(id?"Edit":"Add")+' EMI</h2><label>Name</label><input id="mName" placeholder="e.g. Bike EMI" value="'+esc(m.name)+'">'
  +'<label>Monthly amount ₹</label><input id="mMonthly" type="number" value="'+esc(m.monthly)+'">'
