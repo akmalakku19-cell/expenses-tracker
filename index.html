@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:28 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:29 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#05070d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -1059,6 +1059,24 @@ html body nav .plus{flex-basis:52px!important;width:52px!important;height:52px!i
 html body nav .plus:active{transform:translateY(-27px) scale(.94)}
 body{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}
 .toast{bottom:calc(108px + env(safe-area-inset-bottom,0px))!important}
+
+/* ADD MODAL PILLS v29 — one close, compact category pills */
+.entryHead{margin:2px 0 12px}.entryHead h2{margin:0}
+.catHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 9px}
+.catHead label{margin:0}
+.catNewBtn{min-height:34px;padding:7px 14px;border-radius:99px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-size:12.5px;font-weight:850;cursor:pointer;flex:0 0 auto}
+.catNewBtn:active{transform:scale(.97)}
+.catPills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.catPill{min-height:44px;display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:7px 12px 7px 8px;border-radius:99px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-size:12.5px;font-weight:800;cursor:pointer;text-align:left;min-width:0}
+.catPill .ic{width:29px;height:29px;flex:0 0 29px;border-radius:50%;display:grid;place-items:center;background:#080a0e;border:1px solid var(--border2);color:var(--accentText);margin:0}
+html:not([data-theme="dark"]) .catPill .ic{background:#fff}
+.catPill .ic svg{width:16px;height:16px}
+.catPillName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.catPill.on{border-color:var(--accent1);background:var(--catOn);box-shadow:inset 0 0 0 1px var(--accent1)}
+.catPill.on .ic{background:rgba(20,184,166,.18);border-color:var(--accent1)}
+.catCheck{margin-left:auto;flex:0 0 auto;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:var(--accent1);color:#04241f;font-size:11px;font-weight:950}
+.catPill:active{transform:scale(.98)}
+@media(max-width:360px){.catPills{gap:7px}.catPill{padding-right:9px;font-size:12px;gap:6px}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -1431,11 +1449,11 @@ function drawEntry(isEdit){
  var sub="";
  if(draft.payMethod==="card")sub=state.cards.filter(function(c){return c.kind==="credit"}).length?state.cards.filter(function(c){return c.kind==="credit"}).map(function(c){return '<span class="chip '+(draft.cardId===c.id?"on":"")+'" onclick="pickSub(\'card\',\''+c.id+'\')">'+esc(c.bank)+(c.last4?" ••••"+esc(c.last4):"")+'</span>'}).join(""):'<p class="muted">No credit cards yet. <a href="#" onclick="openMoneySection(\'credit\');return false">Add credit card in My Money</a></p>';
  if(draft.payMethod==="bank")sub=state.accounts.filter(function(a){return a.type==="bank"}).length?state.accounts.filter(function(a){return a.type==="bank"}).map(function(a){return '<span class="chip '+(draft.accountId===a.id?"on":"")+'" onclick="pickSub(\'bank\',\''+a.id+'\')">'+esc(a.name)+'</span>'}).join(""):'<p class="muted">No bank account yet. Add in My Money.</p>';
- openModal('<div class="between"><h2>'+(isEdit?"Edit":"Add")+" "+draft.type+'</h2><button class="btn2" style="width:auto" onclick="closeModal()">✕</button></div>'
+ openModal('<div class="between entryHead"><h2>'+(isEdit?"Edit":"Add")+" "+draft.type+'</h2></div>'
  +'<div class="row"><button class="btn2'+(draft.type==="income"?" on":"")+'" onclick="setType(\'income\')">Income</button><button class="btn2'+(draft.type==="expense"?" on":"")+'" onclick="setType(\'expense\')">Expense</button></div>'
  +'<label>Amount ₹</label><input id="eAmt" type="number" inputmode="decimal" style="font-size:28px;font-weight:900" value="'+esc(draft.amount)+'">'
- +'<div class="between"><label>Category</label><button class="btn2" style="width:auto;padding:7px 12px" onclick="newCat()">+ New</button></div><div id="newCatBox"></div>'
- +'<div class="grid">'+cats.map(function(c){return '<div class="cat '+(draft.cat===c?"on":"")+'" onclick="pickCat(\''+esc(c).replace(/'/g,"\\'")+'\')"><span class="ic">'+catIcon(c)+'</span>'+esc(c)+'</div>'}).join("")+'</div>'
+ +'<div class="catHead"><label>Category</label><button class="catNewBtn" onclick="newCat()">+ New</button></div><div id="newCatBox"></div>'
+ +'<div class="catPills">'+cats.map(function(c){return '<button type="button" class="catPill '+(draft.cat===c?"on":"")+'" onclick="pickCat(\''+esc(c).replace(/'/g,"\\'")+'\')"><span class="ic">'+catIcon(c)+'</span><span class="catPillName">'+esc(c)+'</span>'+(draft.cat===c?'<span class="catCheck">✓</span>':"")+'</button>'}).join("")+'</div>'
  +'<label>Date</label><input id="eDate" type="date" value="'+draft.date+'">'
  +'<label>Description / note</label><input id="eDesc" placeholder="e.g. Dinner, Salary…" value="'+esc(draft.desc||"")+'">'
  +'<label>'+(draft.type==="income"?"Received in":"Paid by")+'</label><div>'
