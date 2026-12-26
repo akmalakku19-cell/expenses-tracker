@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:4 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:5 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#07090c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -306,6 +306,56 @@ nav button{color:#9aa39e;font-size:11px}
 nav button.on{background:#000;color:#fff;border-color:#29312d}
 nav .plus{background:#000!important;color:#fff!important;border:1px solid #29312d!important}
 @media(max-width:380px){.hero .big{font-size:36px}.wrap{padding-left:16px;padding-right:16px}.topDonut{width:76px;height:76px}.topDonut div{width:52px;height:52px}}
+
+/* Full home redesign (approved preview) */
+.wrap{padding:16px 18px 6px}
+#scr-home .hero{border-radius:22px;padding:17px!important;margin-top:12px!important}
+#scr-home .hero .big{font-size:36px;letter-spacing:-1px}
+#scr-home .perDayPill{padding:4px 9px;font-size:11px}
+#scr-home .weekChart{height:72px;gap:8px;margin-top:14px}
+#scr-home .weekBar{font-size:10px}
+#scr-home .weekBar i{margin-bottom:5px}
+#scr-home .wowGrid{gap:9px;margin-top:10px}
+#scr-home .wowCard{border-radius:18px;padding:13px}
+#scr-home .wowCard .spentBig{font-size:19px}
+#scr-home .topDonut{width:68px;height:68px}
+#scr-home .topDonut div{width:47px;height:47px;font-size:13px}
+#scr-home .donutLab{font-size:11px;margin-top:5px}
+#scr-home .miniRow{margin:9px 0 0}
+#scr-home .miniRow .row{gap:7px}
+#scr-home .miniRow .row>div{border-radius:14px;padding:7px 3px;font-size:10px}
+#scr-home .secHead{margin:16px 0 9px}
+#scr-home .secHead h2{font-size:16px}
+#scr-home .secHead .btn2{padding:4px 9px;font-size:11px}
+#scr-home .dashSwipe{display:flex;gap:9px;overflow-x:auto;overflow-y:hidden;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
+#scr-home .dashSwipe::-webkit-scrollbar{display:none}
+#scr-home .dashSwipe .bankCard{flex:0 0 128px;width:128px;min-width:128px;min-height:92px;border-radius:16px;padding:13px;scroll-snap-align:start;box-shadow:none}
+#scr-home .dashSwipe .bankCard:before{height:3px}
+#scr-home .dashSwipe .bankCard:after{width:90px;height:90px;right:-38px;top:-45px}
+#scr-home .dashSwipe .bankCard .bankName{font-size:11px;letter-spacing:.4px;line-height:1.3;overflow-wrap:anywhere}
+#scr-home .dashSwipe .bankCard .lab,#scr-home .dashSwipe .bankCard .sub,#scr-home .dashSwipe .chipGold{display:none}
+#scr-home .dashSwipe .bankCard .cardNum{margin:3px 0 0;font-size:10px;letter-spacing:1.5px;opacity:.85}
+#scr-home .dashSwipe .bankCard .bal{font-size:18px;margin-top:14px;white-space:nowrap}
+#scr-home .catBox{margin:0;padding:0}
+#scr-home .catCircles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;overflow:visible;padding:0}
+#scr-home .cc{display:block;min-width:0;background:#111512;border:1px solid #29312d;border-radius:16px;padding:12px 4px;text-align:center}
+html:not([data-theme="dark"]) #scr-home .cc{background:#fff;border-color:var(--border)}
+#scr-home .cc .circ{width:38px;height:38px;font-size:17px;border:0;background:#000;margin:0 auto 7px}
+html:not([data-theme="dark"]) #scr-home .cc .circ{background:var(--surface3)}
+#scr-home .cc b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scr-home .cc .catAmt{font-size:11px;font-weight:750;color:var(--text);margin-top:3px;white-space:nowrap}
+#scr-home #dashTx{margin:0}
+#scr-home .tx{gap:11px;padding:11px 0;border-bottom:1px solid #1f2923}
+#scr-home .txIcon{width:36px;height:36px;flex-basis:36px;border-radius:12px;font-size:16px}
+#scr-home .txCat{font-size:14px}
+#scr-home .txSub{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scr-home .txAmtWrap{font-size:14px}
+nav{width:min(430px,calc(100% - 24px));padding:7px 8px;border-radius:99px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+nav button{font-size:10px;padding:3px 4px}
+nav .nic .ic{width:17px;height:17px}
+nav .plus{width:38px!important;height:38px;margin-top:-12px;font-size:21px!important}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+@media(max-width:380px){.wrap{padding-left:15px;padding-right:15px}#scr-home .dashSwipe{margin:0 -15px;padding-left:15px;padding-right:15px}#scr-home .hero .big{font-size:33px}#scr-home .cc{padding:10px 2px}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -515,10 +565,10 @@ function render(){
  var byCat={};m.filter(function(e){return e.type==="expense"}).forEach(function(e){byCat[e.cat]=(byCat[e.cat]||0)+ +e.amount});
  var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
  $("dashCats").innerHTML=cats.length?cats.map(function(c){var p=t.expense?Math.round(byCat[c]/t.expense*100):0;
-  return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="circ">'+(ICONS[c]||"🏷️")+'</div><div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+' • '+p+'%</div></div></div>'}).join("")
+  return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="circ">'+(ICONS[c]||"🏷️")+'</div><div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div></div></div>'}).join("")
   :'<p class="muted">No expenses this month yet. Tap + to add your first entry.</p>';
  var wk=[],wkMax=0;for(var wi=6;wi>=0;wi--){var wd=new Date(now.getFullYear(),now.getMonth(),now.getDate()-wi);var wkKey=wd.getFullYear()+"-"+String(wd.getMonth()+1).padStart(2,"0")+"-"+String(wd.getDate()).padStart(2,"0");var wkAmt=state.entries.filter(function(e){return e.type==="expense"&&e.date===wkKey}).reduce(function(sum,e){return sum+ +e.amount},0);wk.push({d:wd,amt:wkAmt});if(wkAmt>wkMax)wkMax=wkAmt}
- $("weekChart").innerHTML=wk.map(function(x){var hh=wkMax?Math.max(8,Math.round(x.amt/wkMax*88)):8;var cls=x.amt&&x.amt===wkMax?" max":(wkMax&&x.amt>=wkMax*.5?" mid":"");return '<div class="weekBar'+cls+'" title="'+fmt(x.amt)+'"><i style="height:'+hh+'px"></i>'+x.d.toLocaleDateString("en-IN",{weekday:"short"})+'</div>'}).join("");
+ $("weekChart").innerHTML=wk.map(function(x){var hh=wkMax?Math.max(8,Math.round(x.amt/wkMax*52)):8;var cls=x.amt&&x.amt===wkMax?" max":(wkMax&&x.amt>=wkMax*.5?" mid":"");return '<div class="weekBar'+cls+'" title="'+fmt(x.amt)+'"><i style="height:'+hh+'px"></i>'+x.d.toLocaleDateString("en-IN",{weekday:"short"})+'</div>'}).join("");
  var topCat=cats[0],topPct=topCat&&t.expense?Math.round(byCat[topCat]/t.expense*100):0;
  var segCols=["#4ade80","#38bdf8","#facc15","#2b332f"],segAt=0,segParts=[];
  cats.slice(0,3).forEach(function(c,i){var pp=t.expense?byCat[c]/t.expense*100:0;segParts.push(segCols[i]+" "+segAt+"% "+(segAt+pp)+"%");segAt+=pp});
