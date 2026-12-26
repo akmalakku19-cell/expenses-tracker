@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:13 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:14 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#090b0f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -716,6 +716,31 @@ html[data-theme="dark"] nav .plus{flex:0 0 42px!important;width:42px!important;h
 .txAmtWrap .amtNeg{color:var(--text)}
 .txAmtWrap .amtPos{color:#2dd4bf}
 .txWhen{display:block;color:var(--muted);font-size:11px;margin-top:3px;font-weight:600}
+
+/* Kudka saving goals */
+.kudkaTop{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.kudkaTop h3{margin:0}
+.kudkaAdd{background:linear-gradient(145deg,#fb923c,#f59e0b);color:#111;border:0;border-radius:99px;padding:9px 15px;font-weight:900;font-size:12.5px;cursor:pointer;box-shadow:0 8px 20px rgba(245,158,11,.35)}
+.kudkaSwipe{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 38% 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.kudkaSwipe::-webkit-scrollbar{display:none}
+.kudkaChip{scroll-snap-align:center;flex:0 0 auto;min-width:118px;max-width:190px;text-align:center;background:var(--surface);border:1px solid var(--border2);border-radius:15px;padding:11px 14px;cursor:pointer;opacity:.45;transform:scale(.92);transition:all .2s;color:var(--muted)}
+.kudkaChip b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kudkaChip small{font-size:10.5px}
+.kudkaChip.on{opacity:1;transform:scale(1);background:linear-gradient(145deg,#2a1d08,#171106);border-color:#f59e0b;color:#fff;box-shadow:0 10px 26px rgba(245,158,11,.25)}
+.kudkaChip.on small{color:#fbbf24}
+.kudkaDots{text-align:center;color:#f59e0b;font-size:11px;letter-spacing:4px;margin:2px 0 10px}
+.kudkaCard{background:linear-gradient(140deg,#3a2a08,#12161e 62%);border:1px solid rgba(212,175,55,.45);border-radius:20px;padding:16px;margin-top:4px}
+.kudkaSaved{font-size:27px;font-weight:950;letter-spacing:-.5px;margin-top:6px}
+.kudkaGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:14px}
+.kudkaBox{background:rgba(0,0,0,.45);border:1px solid #333a47;border-radius:11px;padding:8px 2px;text-align:center;font-size:9.5px;color:#9ca3af;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kudkaBox b{display:block;font-size:12.5px;color:#fff;margin:2px 0}
+.kudkaBox .kTick{font-size:12px}
+.kudkaBox.done{background:#12352c;border-color:#14b8a6;color:#5eead4}
+.kudkaBox.done b{color:#5eead4}
+.kudkaBox.today{border-color:#f59e0b;color:#fbbf24;box-shadow:0 0 0 1px #f59e0b inset}
+.kudkaForm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kudkaForm label{margin:0}
+.kudkaForm .full{grid-column:1/-1}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -764,6 +789,7 @@ html[data-theme="dark"] nav .plus{flex:0 0 42px!important;width:42px!important;h
  <div class="moneySec" id="msec-lent"><h3>Lent &amp; Borrow</h3><div class="card" id="lentBox"></div><button class="btn2" onclick="editLent()">+ Add lent / borrow</button></div>
  <div class="moneySec" id="msec-emi"><h3>EMI</h3><div id="emiBox"></div><div class="card"><b>EMI Calculator</b><div class="emiCalc" style="margin-top:8px"><label>Loan amount ₹<input id="emiCalcAmt" type="number" inputmode="decimal" min="0" placeholder="100000" oninput="calcEmi()"></label><label>Interest rate % / year<input id="emiCalcRate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="10" oninput="calcEmi()"></label><label class="full">Tenure (months)<input id="emiCalcMonths" type="number" inputmode="numeric" min="1" placeholder="12" oninput="calcEmi()"></label></div><div class="emiOut"><div><small>Monthly EMI</small><b id="emiCalcMonthly">—</b></div><div><small>Total interest</small><b id="emiCalcInterest">—</b></div><div><small>Total payable</small><b id="emiCalcTotal">—</b></div></div></div><button class="btn2" onclick="editEmi()">+ Add EMI</button></div>
  <div class="moneySec" id="msec-goals"><h3>Savings Goals</h3><div id="goalBox"></div><button class="btn2" onclick="editGoal()">+ Add savings goal</button></div>
+ <div class="moneySec" id="msec-kudka"><div class="kudkaTop"><h3>🏺 Kudka</h3><button class="kudkaAdd" onclick="openKudkaAdd()">+ Add Goal</button></div><div id="kudkaBox"></div></div>
  <div class="moneySec" id="msec-bills"><h3>Recurring Bills</h3><div id="billBox"></div><button class="btn2" onclick="editRecBill()">+ Add recurring bill</button></div>
  <div class="moneySec" id="msec-subscriptions"><h3>Subscriptions</h3><div id="subBox"></div><button class="btn2" onclick="editSub()">+ Add subscription</button></div>
 </section>
@@ -842,14 +868,14 @@ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 var DEFAULTS={entries:[],accounts:[{id:"cash",type:"cash",name:"Cash",opening:0}],cards:[],
  cats:{expense:["Food","Groceries","Shopping","Transport","Bills","Entertainment","Healthcare","Fuel","Clothing","EMI","Credit card bill","Subscriptions","Savings","Others"],
  income:["Salary","Business","Rent","Others"]},
- budgets:{overall:{amount:0,topups:[]},cats:{}},lent:[],emis:[],subscriptions:[],goals:[],bills:[],settings:{pinHash:"",faceIdCred:"",theme:"dark",defaultBankId:""}};
+ budgets:{overall:{amount:0,topups:[]},cats:{}},lent:[],emis:[],subscriptions:[],goals:[],bills:[],kudka:[],settings:{pinHash:"",faceIdCred:"",theme:"dark",defaultBankId:""}};
 var state;try{state=JSON.parse(localStorage.getItem(KEY))||structuredClone(DEFAULTS)}catch(e){state=structuredClone(DEFAULTS)}
 state=Object.assign(structuredClone(DEFAULTS),state);state.settings=Object.assign({},DEFAULTS.settings,state.settings);
 if(!state.accounts.some(function(a){return a.type==="cash"}))state.accounts.unshift({id:"cash",type:"cash",name:"Cash",opening:0});
 function normalizeState(){state.settings=Object.assign({},DEFAULTS.settings,state.settings||{});if(state.settings.theme!=="light"&&state.settings.theme!=="dark")state.settings.theme="dark";
  state.entries=state.entries||[];state.accounts=state.accounts||structuredClone(DEFAULTS.accounts);
  state.cards=state.cards||[];state.lent=state.lent||[];state.emis=state.emis||[];
- state.subscriptions=state.subscriptions||[];state.goals=state.goals||[];state.bills=state.bills||[];
+ state.subscriptions=state.subscriptions||[];state.goals=state.goals||[];state.bills=state.bills||[];state.kudka=Array.isArray(state.kudka)?state.kudka:[];state.kudka.forEach(function(g){g.ticks=g.ticks||{}});
  state.cats=state.cats||structuredClone(DEFAULTS.cats);state.budgets=state.budgets||structuredClone(DEFAULTS.budgets);
  if(!state.accounts.some(function(a){return a.type==="cash"}))state.accounts.unshift({id:"cash",type:"cash",name:"Cash",opening:0});
  var _oldUpis=state.upis||[];
@@ -1158,7 +1184,7 @@ function openMonthlyReport(monthVal){
  +'<div class="row noPrint" style="margin-top:14px"><button class="btn2" onclick="window.print()">⬇ Download / Print PDF</button><button class="btn" onclick="shareText(window.__monthlyText)">Share</button></div>')}
 
 /* My Money sheet + section pages */
-var MONEY_SECTIONS={accounts:"👛 Accounts",cash:"Cash",bank:"Bank Account",credit:"Credit Card",lent:"🤝 Lent & Borrow",emi:"EMI",subscriptions:"Subscriptions",goals:"Savings Goals",bills:"Recurring Bills"};
+var MONEY_SECTIONS={accounts:"👛 Accounts",cash:"Cash",bank:"Bank Account",credit:"Credit Card",lent:"🤝 Lent & Borrow",emi:"EMI",subscriptions:"Subscriptions",goals:"Savings Goals",kudka:"🏺 Kudka",bills:"Recurring Bills"};
 function openMoneySection(key){
  closeModal();show("money");
  document.querySelectorAll(".moneySec").forEach(function(e){e.classList.remove("on")});
@@ -1170,7 +1196,7 @@ function calcNetWorth(){
  var cashA=state.accounts.find(function(a){return a.type==="cash"});
  var cash=cashA?accountBalance(cashA):0;
  var bank=state.accounts.filter(function(a){return a.type==="bank"}).reduce(function(a,x){return a+accountBalance(x)},0);
- var goals=state.goals.reduce(function(a,g){return a+ +g.saved},0);
+ var goals=state.goals.reduce(function(a,g){return a+ +g.saved},0)+kudkaSavedTotal();
  var credit=state.cards.filter(function(c){return c.kind==="credit"}).reduce(function(a,c){return a+Math.max(0,cardOutstanding(c))},0);
  var emi=state.emis.reduce(function(a,m){return a+Math.max(0,(+m.months-(m.paid||[]).length))* +m.monthly},0);
  var lent=0,borrow=0;
@@ -1217,6 +1243,7 @@ function openMyMoney(){
  +opt("lent",stdSvg(STD_PATHS.Lent),"Lent &amp; Borrow","Get "+fmt(get)+" • Pay "+fmt(pay))
  +opt("emi",stdSvg(STD_PATHS.EMI),"EMI",state.emis.length?("Next due "+(nextDue||"—")+" • Remaining "+fmt(emiRem)):"No EMI yet")
  +opt("goals",stdSvg(STD_PATHS.Goal),"Savings Goals",state.goals.length?(fmt(state.goals.reduce(function(a,g){return a+ +g.saved},0))+" saved of "+fmt(state.goals.reduce(function(a,g){return a+ +g.target},0))+" • "+state.goals.length+(state.goals.length===1?" goal":" goals")):"No goals yet")
+ +opt("kudka","🏺","Kudka",state.kudka.length?(fmt(kudkaSavedTotal())+" saved • "+state.kudka.length+(state.kudka.length===1?" goal":" goals")):"Daily box saving — tap to start")
  +opt("bills",stdSvg(STD_PATHS.Receipt),"Recurring Bills",state.bills.length?(state.bills.length+(state.bills.length===1?" bill":" bills")+" • Next "+(state.bills.slice().sort(function(a,b){return (a.nextDate||"9999").localeCompare(b.nextDate||"9999")})[0].nextDate||"—")):"No recurring bills yet")
  +opt("subscriptions",stdSvg(STD_PATHS.Subscriptions),"Subscriptions",state.subscriptions.length?(fmt(subMonthlyTotal())+"/month • "+state.subscriptions.length+(state.subscriptions.length===1?" subscription":" subscriptions")+" • Next "+(subNextDate()||"—")):"No subscriptions yet")
  +'</div>');
@@ -1278,7 +1305,7 @@ function renderMoney(){
    +'<h3>Recent transactions</h3>'+detTx(mm.list)+'</div>'}).join("")
    :'<div class="card"><p class="muted">No credit card yet. Add below.</p></div>';
  })();
- renderAccounts();renderSubs();renderGoals();renderRecBills();
+ renderAccounts();renderSubs();renderGoals();renderRecBills();renderKudka();
 }
 
 function nextBillLabel(c){var now=new Date(),d=new Date(now.getFullYear(),now.getMonth(),Math.min(c.billDay||1,28));
@@ -1350,6 +1377,79 @@ function saveGoalMoney(id){var g=state.goals.find(function(x){return x.id===id})
  state.entries.push({id:uid(),type:"expense",amount:amt,date:$("gmDate").value||today(),cat:"Savings",
   desc:"Goal: "+g.name,payMethod:acct==="cash"?"cash":"bank",accountId:acct,goalId:id});
  g.saved=+g.saved+amt;save();closeModal();render();toast("Added to goal ✓ "+fmt(g.saved)+" saved")}
+
+/* Kudka daily box saving */
+var kudkaSelId="";
+function kudkaAmounts(g){var n=Math.max(1,Math.round(+g.days||1)),t=+g.target||0,out=[],prev=0;
+ for(var i=1;i<=n;i++){var cum=Math.round(t*i*(i+1)/(n*(n+1)));out.push(Math.max(0,cum-prev));prev=cum}return out}
+function kudkaSaved(g){var amts=kudkaAmounts(g),sum=0;Object.keys(g.ticks||{}).forEach(function(k){if(g.ticks[k]&&amts[+k]!=null)sum+=amts[+k]});return sum}
+function kudkaSavedTotal(){return (state.kudka||[]).reduce(function(a,g){return a+kudkaSaved(g)},0)}
+function kudkaGoal(){return state.kudka.find(function(g){return g.id===kudkaSelId})||state.kudka[0]||null}
+function kudkaDate(g,i){var d=new Date((g.start||today())+"T00:00:00");d.setDate(d.getDate()+i);
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function renderKudka(){var el=$("kudkaBox");if(!el)return;
+ if(!state.kudka.length){el.innerHTML='<div class="card" style="margin-top:14px"><p class="muted">No Kudka goal yet. Tap <b>+ Add Goal</b> — set target amount and number of days, daily boxes will be created. Save cheyyumbo box tap cheythal tick aavum ✓</p></div>';return}
+ var g=kudkaGoal();kudkaSelId=g.id;
+ var amts=kudkaAmounts(g),saved=kudkaSaved(g),done=Object.keys(g.ticks||{}).filter(function(k){return g.ticks[k]}).length;
+ var pct=g.target?Math.min(100,Math.round(saved/g.target*100)):0,td=today();
+ var chips=state.kudka.map(function(x){var xs=kudkaSaved(x);
+  return '<div class="kudkaChip'+(x.id===g.id?" on":"")+'" data-kid="'+x.id+'" onclick="selectKudka(\''+x.id+'\')"><b>'+esc(x.name)+'</b><small>'+fmt(xs)+' / '+fmt(x.target)+'</small></div>'}).join("");
+ var dots=state.kudka.map(function(x){return x.id===g.id?"●":"○"}).join("");
+ var boxes=amts.map(function(a,i){var dt=kudkaDate(g,i),isDone=!!(g.ticks&&g.ticks[i]);
+  var dl=new Date(dt+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+  return '<div class="kudkaBox'+(isDone?" done":"")+(dt===td?" today":"")+'" onclick="toggleKudkaTick(\''+g.id+'\','+i+')">Day '+(i+1)+'<b>'+fmt(a)+'</b><span class="kTick">'+(isDone?"✓":dt===td?"Tap":"☐")+'</span><br>'+dl+'</div>'}).join("");
+ el.innerHTML='<div class="kudkaSwipe" id="kudkaSwipe" onscroll="kudkaSwipeScroll()">'+chips+'</div>'
+  +'<div class="kudkaDots">'+dots+'</div>'
+  +'<div class="kudkaCard"><div class="between"><b>🏺 '+esc(g.name)+'</b><span class="muted">'+g.days+' days</span></div>'
+  +'<div class="kudkaSaved">'+fmt(saved)+' <small style="font-size:12px;color:#9ca3af;font-weight:600">saved of '+fmt(g.target)+' • '+pct+'%</small></div>'
+  +'<div class="bar" style="margin:12px 0 8px"><i style="width:'+pct+'%"></i></div>'
+  +'<div class="muted">'+done+'/'+g.days+' boxes ticked • Day 1 '+fmt(amts[0])+' → Day '+g.days+' '+fmt(amts[amts.length-1])+' • Started '+esc(g.start||"")+'</div>'
+  +'<div class="kudkaGrid">'+boxes+'</div>'
+  +'<div class="row" style="margin-top:14px"><button class="btn2" onclick="openKudkaAdd(\''+g.id+'\')">Edit goal</button><button class="btnDanger" style="width:auto;flex:1" onclick="deleteKudka(\''+g.id+'\')">Delete</button></div></div>';
+ var sw=$("kudkaSwipe");if(sw){var on=sw.querySelector(".kudkaChip.on");
+  if(on)sw.scrollLeft=on.offsetLeft-(sw.clientWidth-on.clientWidth)/2}}
+var kudkaScrollT=null;
+function kudkaSwipeScroll(){clearTimeout(kudkaScrollT);kudkaScrollT=setTimeout(function(){
+ var sw=$("kudkaSwipe");if(!sw)return;var mid=sw.scrollLeft+sw.clientWidth/2,best=null,bd=1e18;
+ sw.querySelectorAll(".kudkaChip").forEach(function(c){var d=Math.abs(c.offsetLeft+c.clientWidth/2-mid);if(d<bd){bd=d;best=c}});
+ if(best&&best.dataset.kid&&best.dataset.kid!==kudkaSelId){kudkaSelId=best.dataset.kid;renderKudka()}},140)}
+function selectKudka(id){kudkaSelId=id;renderKudka()}
+function toggleKudkaTick(id,i){var g=state.kudka.find(function(x){return x.id===id});if(!g)return;
+ g.ticks=g.ticks||{};if(g.ticks[i])delete g.ticks[i];else g.ticks[i]=true;
+ save();renderKudka();
+ var amts=kudkaAmounts(g);toast(g.ticks[i]?("✓ Day "+(i+1)+" "+fmt(amts[i])+" saved • Total "+fmt(kudkaSaved(g))):("Day "+(i+1)+" unticked"))}
+function openKudkaAdd(id){var g=id?state.kudka.find(function(x){return x.id===id}):null;
+ openModal('<div class="grab"></div><div class="between"><h2 style="font-size:20px;margin:0">'+(g?"Edit":"Add")+' Kudka Goal</h2>'
+ +'<button class="btn2" style="width:auto;border-radius:50%;padding:9px 14px" onclick="closeModal()">✕</button></div>'
+ +'<div class="kudkaForm" style="margin-top:14px">'
+ +'<label class="full">Goal name<input id="kName" placeholder="e.g. New Bike" value="'+esc(g?g.name:"")+'"></label>'
+ +'<label>Target amount ₹ *<input id="kTarget" type="number" inputmode="decimal" min="1" placeholder="200000" value="'+esc(g?g.target:"")+'" oninput="kudkaPreview()"></label>'
+ +'<label>Number of days *<input id="kDays" type="number" inputmode="numeric" min="1" max="3650" placeholder="365" value="'+esc(g?g.days:"")+'" oninput="kudkaPreview()"></label>'
+ +'<label class="full">Start date<input id="kStart" type="date" value="'+esc(g?(g.start||today()):today())+'"></label></div>'
+ +'<p class="muted" id="kPreview" style="margin-top:10px"></p>'
+ +'<button class="btn" onclick="saveKudka(\''+(g?g.id:"")+'\')">'+(g?"Save goal":"Add Goal")+'</button>'
+ +'<button class="btn2" style="margin-top:9px" onclick="closeModal()">Cancel</button>');
+ kudkaPreview()}
+function kudkaPreview(){var el=$("kPreview");if(!el)return;
+ var t=+$("kTarget").value,n=Math.round(+$("kDays").value);
+ if(!(t>0)||!(n>0)){el.textContent="Target amount and number of days are compulsory.";return}
+ var amts=kudkaAmounts({target:t,days:n});
+ el.textContent="Day 1 "+fmt(amts[0])+" → Day "+n+" "+fmt(amts[amts.length-1])+" • Total "+fmt(amts.reduce(function(a,b){return a+b},0))}
+function saveKudka(id){var name=$("kName").value.trim(),target=+$("kTarget").value,days=Math.round(+$("kDays").value),start=$("kStart").value||today();
+ if(!name)return toast("Enter goal name");
+ if(!(target>0))return toast("Target amount is compulsory");
+ if(!(days>0))return toast("Number of days is compulsory");
+ if(days>3650)return toast("Maximum 3650 days");
+ var g=id?state.kudka.find(function(x){return x.id===id}):null;
+ if(!g){g={id:uid(),ticks:{}};state.kudka.push(g)}
+ g.name=name;g.target=target;g.days=days;g.start=start;g.ticks=g.ticks||{};
+ Object.keys(g.ticks).forEach(function(k){if(+k>=days)delete g.ticks[k]});
+ kudkaSelId=g.id;save();closeModal();openMoneySection("kudka");render();toast("🏺 Kudka goal ready ✓")}
+function deleteKudka(id){var g=state.kudka.find(function(x){return x.id===id});if(!g)return;
+ if(!confirm("Delete Kudka goal '"+g.name+"'? Ticks will be removed."))return;
+ state.kudka=state.kudka.filter(function(x){return x.id!==id});kudkaSelId="";
+ save();render();toast("Kudka goal deleted")}
+
 /* Recurring bills */
 function recBillPayLabel(x){return payLabel({payMethod:x.payMethod,accountId:x.accountId,cardId:x.cardId})}
 function renderRecBills(){var el=$("billBox");if(!el)return;
