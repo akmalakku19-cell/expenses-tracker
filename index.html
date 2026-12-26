@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:19 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Expenses Tracker</title><meta name="theme-color" content="#090b0f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
+<!-- APP_VERSION:20 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Expenses Tracker</title><meta name="theme-color" content="#05070d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -825,6 +825,95 @@ html:not([data-theme="dark"]) .lentTabs{background:#eef2f7}
 .lentMiniBtns button{border:1px solid var(--border2);background:transparent;color:var(--text);border-radius:99px;padding:4px 9px;font-size:10px;font-weight:750;cursor:pointer}
 .lentEmpty{color:var(--muted);font-size:12px;text-align:center;padding:18px 8px}
 @media(max-width:380px){.mmSummaryGrid b{font-size:13.5px}.lentNet{font-size:27px}.lentAction{padding:11px}}
+/* ===== OVERALL THEME v20 — screenshot My Money standard, 70-75% ===== */
+html[data-theme="dark"]{--bg1:#05070d;--bg2:#070b13;--bg3:#05070d;--text:#f8fafc;--muted:#94a3b8;--label:#cbd5e1;--surface:#0d1320;--surface2:#101726;--surface3:#162033;--inputBg:#0b1120;--border:#22304a;--border2:#1e2a3f;--border3:#1a2538;--accent:#14b8a6;--accent1:#2dd4bf;--accent2:#0d9488;--accentText:#5eead4;--accentSoft:#123a36;--hero1:#101a2e;--hero2:#0a1120;--heroMuted:#94a3b8;--ringInner:#0d1320;--track:#1e2a3f;--catOn:#123a36;--ccBorder:#22304a;--navBg:rgba(10,15,26,.96);--plusBorder:#05070d;--shadow:#00000055;--shadow2:#00000077;--accentShadow:#14b8a633;--accentShadow2:#14b8a655;--accentShadow3:#14b8a622;--catGlow:#2dd4bf44;--dangerBg:#2a1420;--dangerText:#fb7185;--dangerBorder:#4c2436;--warnBg:#2a2110;--dueBg:#2a1420;--pos:#2dd4bf;--neg:#fb7185;--toastBg:#162033;--modalBg:rgba(2,4,10,.72);--chev:#64748b;--cashText:#ccfbf1;--onAccent:#04241f;--glass:rgba(148,163,184,.06);--glass2:rgba(45,212,191,.12);color-scheme:dark}
+html[data-theme="dark"] body{background:radial-gradient(120% 50% at 50% 0%,#0b1220 0%,#05070d 60%)}
+body{font-size:14px;line-height:1.45}
+.wrap{max-width:520px;padding:14px 14px 10px}
+h1{font-size:17px;letter-spacing:-.2px}h2{font-size:15px;letter-spacing:-.2px}h3{font-size:13px;margin:16px 0 8px}
+.muted{font-size:11.5px}.small{font-size:11px}
+/* cards — one radius / border / surface everywhere */
+.card,.wowCard,.shotHero,.shotStats,.mmSummary,.mmRows,.lentList,.lentAction,.emiCalc,.emiOut,.acctCard,.dashAcct,.catBox,.routStat,.moneySec,.detRow,.kudkaCard{background:var(--surface2);border:1px solid var(--border2);border-radius:18px;box-shadow:none}
+.card{padding:14px}
+.secHead,.shotSec{font-size:11px;letter-spacing:1.2px;font-weight:850;color:var(--muted);text-transform:uppercase}
+.seePill,.nearPill,.perDayPill,.payPill,.chip,.chipGold,.kudkaChip{border-radius:99px;font-size:10.5px;font-weight:800;padding:5px 10px}
+/* buttons */
+.btn,.btn2,.btnDanger{border-radius:14px;padding:11px 14px;font-size:13px;font-weight:850;min-height:42px}
+.btn{background:linear-gradient(135deg,#14b8a6,#0d9488);color:#04241f;border:0}
+.btn2{background:var(--surface3);color:var(--text);border:1px solid var(--border2)}
+.btnDanger{background:var(--dangerBg);color:var(--dangerText);border:1px solid var(--dangerBorder)}
+button{font-family:inherit}
+button:active{transform:scale(.985)}
+/* inputs / popups / sheets */
+input,select,textarea{background:var(--inputBg);border:1px solid var(--border2);border-radius:13px;color:var(--text);padding:11px 12px;font-size:13.5px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#14b8a6;box-shadow:0 0 0 3px rgba(20,184,166,.16)}
+label{font-size:11px;font-weight:750;color:var(--label)}
+.modal{background:var(--modalBg);backdrop-filter:blur(6px)}
+.sheet{background:#0c1220;border:1px solid var(--border2);border-bottom:0;border-radius:24px 24px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.55)}
+.grab{width:38px;height:4px;border-radius:99px;background:#26334d;margin:2px auto 12px}
+.addOpt,.mmOpt,.kudkaOpt{border-radius:16px}
+.addOpt{background:var(--surface2);border:1px solid var(--border2);padding:12px}
+.addHead,.mmSheetHead{font-size:17px;font-weight:900;letter-spacing:-.3px}
+.addClose,.mmClose{width:32px;height:32px;border-radius:50%;background:#0a0f1a;border:1px solid var(--border2);color:var(--label);display:grid;place-items:center}
+.addCancel{border-radius:14px;background:var(--surface3);border:1px solid var(--border2);color:var(--text);padding:11px;font-weight:800}
+.toast{background:var(--toastBg);border:1px solid var(--border2);border-radius:14px;color:var(--text);font-size:12.5px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+/* icon tiles — premium SVG, tinted tile, 70-75% */
+.txIcon,.mmIc,.addIc,.statIc,.acctIc,.lentActionIc,.lentAvatar{width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center}
+.txIcon svg,.mmIc svg,.addIc svg,.statIc svg,.acctIc svg,.lentActionIc svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nic svg,.ic{width:17px;height:17px}
+.et{width:38px;height:38px;border-radius:12px;font-size:13px}
+.bell,.themeBtn{width:34px;height:34px;border-radius:12px;background:var(--surface2);border:1px solid var(--border2);color:var(--label)}
+.myMoneyPill{background:#0f2e2a;border:1px solid rgba(45,212,191,.28);color:#5eead4;border-radius:99px;padding:8px 12px;font-size:12px;font-weight:850}
+.greet,.greetName{font-size:15px;font-weight:850;letter-spacing:-.2px}
+.greetLine,.avatarSub{font-size:11px;color:var(--muted)}
+/* hero / stats / categories */
+.shotHero{padding:15px;background:linear-gradient(160deg,#111a2c,#0c1322)}
+.shotAmt,.spentBig,.big{letter-spacing:-.8px}
+.shotStats{padding:12px 14px}
+.catCircles{gap:9px}
+.catBox{padding:11px 6px}
+.cring{border-radius:50%}
+.catAmt{font-size:12px;font-weight:850}.catPct{font-size:10px;color:var(--muted)}
+/* transactions / rows */
+.tx,.miniRow,.acctRow,.detRow{border-bottom:1px solid var(--border3)}
+.tx{padding:11px 2px}
+.txTitle{font-size:13px;font-weight:800}.txMeta,.txSub{font-size:10.5px;color:var(--muted)}
+.txAmtWrap b,.amt{font-size:13.5px;font-weight:900}
+.amtPos{color:#2dd4bf}.amtNeg{color:#fb7185}
+/* account cards keep black-gold identity, standard radius */
+.bankCard,.cc{border-radius:18px;border:1px solid rgba(216,185,120,.32)}
+.dashAcct{padding:12px}
+.acctMain b,.bankName{font-size:13px;font-weight:850}
+.acctAmt,.bal{font-size:15px;font-weight:900;letter-spacing:-.3px}
+.balLab,.cardNum,.cardKind{font-size:10px;color:var(--muted);letter-spacing:.6px}
+/* My Money + Lent (screenshot reference) */
+.mmSummary{padding:14px}
+.mmSummaryGrid b{font-size:15px;font-weight:900}
+.mmProgress{height:6px;border-radius:99px;background:#1e2a3f;overflow:hidden}
+.mmProgress i{display:block;height:100%;background:linear-gradient(90deg,#14b8a6,#2dd4bf);border-radius:99px}
+.mmRows{padding:2px 12px}
+.mmRows .mmOpt{padding:11px 0;border-bottom:1px solid var(--border3)}
+.mmRows .mmOpt:last-child{border-bottom:0}
+.lentHero{border-radius:20px}
+.lentTabs{background:#080d17;border:1px solid var(--border2);border-radius:15px}
+.lentTabs button.on{background:#1a2438;color:var(--text)}
+.lentFilter{border:1px solid var(--border2);border-radius:99px;padding:7px 13px;font-size:11.5px}
+.lentFilter.on{background:#e5e7eb;border-color:#e5e7eb;color:#0b1120}
+.lentList{padding:2px 12px}
+.lentPerson,.lentRecord{padding:11px 0;border-bottom:1px solid var(--border3)}
+/* Kudka */
+.kudkaCard{padding:14px}
+.kudkaBox{border-radius:14px;background:#131c2e;border:1px solid var(--border2);padding:10px 4px;font-size:11px}
+.kudkaChip.on,.kSchemePill.on,.kModePill.on{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#171208;border-color:transparent}
+.kSchemePill,.kModePill{border:1px solid var(--border2);background:var(--surface2);color:var(--muted);border-radius:99px;padding:9px 12px;font-size:12px;font-weight:850}
+.kudkaAdd{border-radius:99px;background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#171208;font-weight:900;padding:9px 14px;border:0}
+.kDot.on{background:#f59e0b}
+/* bottom nav */
+nav{background:var(--navBg);border-top:1px solid var(--border2);backdrop-filter:blur(14px);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+nav button{color:var(--muted);font-size:10px;font-weight:750;border-radius:13px;padding:6px 4px}
+nav button.on{color:#2dd4bf;background:rgba(20,184,166,.10)}
+nav .plus{width:50px;height:50px;border-radius:50%;background:linear-gradient(145deg,#fb923c,#f97316);color:#fff;font-size:26px;border:4px solid var(--plusBorder);box-shadow:0 10px 24px rgba(249,115,22,.35)}
+@media(max-width:380px){.wrap{padding:12px 12px 10px}.txIcon,.mmIc,.addIc,.statIc,.acctIc{width:36px;height:36px;flex-basis:36px;border-radius:12px}.btn,.btn2,.btnDanger{min-height:40px;padding:10px 12px}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
