@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:22 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:23 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#05070d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -244,6 +244,18 @@ html:not([data-theme="dark"]) nav button.on{background:#fff;color:var(--text)}
 .emiOut div{background:var(--surface2);border:1px solid var(--border2);border-radius:12px;padding:9px 4px}
 .emiOut small{display:block;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase}
 .emiOut b{font-size:14px}
+
+/* ===== STICKY BACK / CLOSE v23 ===== */
+.subTopBar{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:35;display:flex;align-items:center;gap:10px;margin:10px 0 12px;padding:8px;background:var(--navBg);border:1px solid var(--border2);border-radius:16px;backdrop-filter:blur(14px);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.subTopBar h2{flex:1;min-width:0;margin:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subBackBtn{min-width:104px;min-height:40px;padding:8px 13px;border-radius:99px;border:1px solid rgba(20,184,166,.45);background:rgba(20,184,166,.14);color:#5eead4;font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap}
+.subCloseBtn{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-size:15px;font-weight:900;cursor:pointer;display:grid;place-items:center}
+.modalCloseBar{position:sticky;top:-14px;z-index:20;display:flex;justify-content:flex-end;margin:-6px -4px 8px;padding:8px 4px 6px;background:linear-gradient(var(--surface) 78%,transparent)}
+.modalCloseBtn{min-height:38px;padding:8px 15px;border-radius:99px;border:1px solid rgba(20,184,166,.45);background:rgba(20,184,166,.14);color:#5eead4;font-size:13px;font-weight:900;cursor:pointer}
+.emiCalcHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.emiCalcHead b{flex:1;min-width:110px}
+.emiCalcBack{min-height:36px;padding:7px 12px;border-radius:99px;border:1px solid rgba(20,184,166,.45);background:rgba(20,184,166,.13);color:#5eead4;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap}
+@media print{.subTopBar,.modalCloseBar{display:none!important}}
 @media(max-width:380px){.emiOut b{font-size:12px}.card{padding:10px}}
 
 /* Premium dark fintech (approved preview) */
@@ -1016,16 +1028,16 @@ nav .plus{flex:0 0 46px!important;width:46px!important;height:46px!important;min
 </section>
 
 
-<section id="scr-money" class="screen"><div class="between" id="moneyHead" style="margin-top:16px"><h2 id="moneyTitle">My Money</h2><button class="btn2" style="width:auto" onclick="openMyMoney()">‹ My Money</button></div>
+<section id="scr-money" class="screen"><div class="subTopBar" id="moneyHead"><button class="subBackBtn" onclick="openMyMoney()" aria-label="Back to My Money">‹ My Money</button><h2 id="moneyTitle">My Money</h2><button class="subCloseBtn" onclick="show('home')" aria-label="Close">✕</button></div>
  <div class="moneySec" id="msec-accounts"><div id="accountsBox"></div>
  <button class="btn2" style="margin-top:14px" onclick="openTransfer()">Transfer between accounts</button></div>
- <div class="moneySec" id="msec-cash"><h3>Cash</h3><div id="cashBox"></div><div id="cashDetail"></div>
+ <div class="moneySec" id="msec-cash"><div id="cashBox"></div><div id="cashDetail"></div>
  <h3>Transfer</h3><button class="btn2" onclick="openTransfer()">Transfer between accounts</button></div>
- <div class="moneySec" id="msec-bank"><h3>Bank Account</h3><div class="swipe" id="bankSwipe"></div><div id="bankDetail"></div><button class="btn2" onclick="editAccount()">+ Add bank account</button>
+ <div class="moneySec" id="msec-bank"><div class="swipe" id="bankSwipe"></div><div id="bankDetail"></div><button class="btn2" onclick="editAccount()">+ Add bank account</button>
  <h3>Transfer</h3><button class="btn2" onclick="openTransfer()">Transfer between accounts</button></div>
- <div class="moneySec" id="msec-credit"><h3>Credit Card</h3><div class="swipe" id="cardSwipe"></div><div id="creditDetail"></div><button class="btn2" onclick="editCard()">+ Add card</button></div>
+ <div class="moneySec" id="msec-credit"><div class="swipe" id="cardSwipe"></div><div id="creditDetail"></div><button class="btn2" onclick="editCard()">+ Add card</button></div>
  <div class="moneySec" id="msec-lent"><div id="lentBox"></div></div>
- <div class="moneySec" id="msec-emi"><h3>EMI</h3><div id="emiBox"></div><div class="card emiCard"><div class="between"><b>EMI Calculator</b><span class="emiTag">Random calculation</span></div>
+ <div class="moneySec" id="msec-emi"><div id="emiBox"></div><div class="card emiCard"><div class="emiCalcHead"><b>EMI Calculator</b><span class="emiTag">Random calculation</span><button class="emiCalcBack" onclick="openMyMoney()" aria-label="Back to My Money">‹ My Money</button><button class="subCloseBtn" style="width:36px;height:36px;flex-basis:36px" onclick="show('home')" aria-label="Close">✕</button></div>
 <div class="emiField"><div class="between"><label for="emiCalcAmt">Loan amount ₹</label><input id="emiCalcAmt" class="emiNum" type="number" inputmode="decimal" min="0" value="500000" oninput="calcEmi('amt')"></div><input id="emiRangeAmt" class="emiRange" type="range" min="10000" max="5000000" step="5000" value="500000" oninput="calcEmi('rAmt')"></div>
 <div class="emiField"><div class="between"><label for="emiCalcRate">Interest rate % / year</label><input id="emiCalcRate" class="emiNum" type="number" inputmode="decimal" min="0" step="0.1" value="10" oninput="calcEmi('rate')"></div><input id="emiRangeRate" class="emiRange" type="range" min="0" max="24" step="0.1" value="10" oninput="calcEmi('rRate')"></div>
 <div class="emiField"><div class="between"><label for="emiCalcMonths">Tenure (months)</label><input id="emiCalcMonths" class="emiNum" type="number" inputmode="numeric" min="1" value="60" oninput="calcEmi('months')"></div><input id="emiRangeMonths" class="emiRange" type="range" min="6" max="360" step="1" value="60" oninput="calcEmi('rMonths')"></div>
@@ -1034,10 +1046,10 @@ nav .plus{flex:0 0 46px!important;width:46px!important;height:46px!important;min
 <div class="emiGrid2"><label>One-time prepayment ₹<input id="emiPrepay" type="number" inputmode="decimal" min="0" value="0" oninput="calcEmi()"></label><label>Prepay after (months)<input id="emiPrepayAfter" type="number" inputmode="numeric" min="0" value="12" oninput="calcEmi()"></label></div>
 <div class="emiOut"><div><small>Monthly EMI</small><b id="emiCalcMonthly">—</b></div><div><small>Payoff time</small><b id="emiPayoff">—</b></div><div><small>Total interest</small><b id="emiCalcInterest">—</b></div><div><small>Interest saved</small><b id="emiSaved" class="amtPos">—</b></div><div class="full"><small>Total payable</small><b id="emiCalcTotal">—</b></div></div>
 <div class="emiAmortHead">Amortization summary</div><div id="emiAmort" class="emiAmort"></div></div><button class="btn2" onclick="editEmi()">+ Add EMI</button></div>
- <div class="moneySec" id="msec-goals"><h3>Savings Goals</h3><div id="goalBox"></div><button class="btn2" onclick="editGoal()">+ Add savings goal</button></div>
- <div class="moneySec" id="msec-kudka"><div class="kudkaTop"><h3>🏺 Kudka</h3><button class="kudkaAdd" onclick="openKudkaAdd()">+ Add Goal</button></div><div id="kudkaBox"></div></div>
- <div class="moneySec" id="msec-bills"><h3>Recurring Bills</h3><div id="billBox"></div><button class="btn2" onclick="editRecBill()">+ Add recurring bill</button></div>
- <div class="moneySec" id="msec-subscriptions"><h3>Subscriptions</h3><div id="subBox"></div><button class="btn2" onclick="editSub()">+ Add subscription</button></div>
+ <div class="moneySec" id="msec-goals"><div id="goalBox"></div><button class="btn2" onclick="editGoal()">+ Add savings goal</button></div>
+ <div class="moneySec" id="msec-kudka"><div class="kudkaTop"><span></span><button class="kudkaAdd" onclick="openKudkaAdd()">+ Add Goal</button></div><div id="kudkaBox"></div></div>
+ <div class="moneySec" id="msec-bills"><div id="billBox"></div><button class="btn2" onclick="editRecBill()">+ Add recurring bill</button></div>
+ <div class="moneySec" id="msec-subscriptions"><div id="subBox"></div><button class="btn2" onclick="editSub()">+ Add subscription</button></div>
 </section>
 
 <section id="scr-category" class="screen"><div class="catTopBar"><button class="backBtn" onclick="goCatBack()" aria-label="Back">‹ Back</button><span>Category details</span></div>
@@ -1157,7 +1169,7 @@ function save(){localStorage.setItem(KEY,JSON.stringify(state));localStorage.set
 function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},2600)}
 function show(s){document.querySelectorAll(".screen").forEach(function(e){e.classList.remove("on")});$("scr-"+s).classList.add("on");
  document.querySelectorAll("[data-nav]").forEach(function(b){b.classList.toggle("on",b.dataset.nav===s)});window.scrollTo(0,0);render()}
-function openModal(html){$("sheet").innerHTML=html;$("modal").classList.add("on")}function closeModal(){$("modal").classList.remove("on")}
+function openModal(html){$("sheet").innerHTML='<div class="modalCloseBar noPrint"><button class="modalCloseBtn" onclick="closeModal()" aria-label="Close">✕ Close</button></div>'+html;$("sheet").scrollTop=0;$("modal").classList.add("on")}function closeModal(){$("modal").classList.remove("on")}
 $("modal").addEventListener("click",function(e){if(e.target.id==="modal")closeModal()});
 function inPeriod(d,p){var t=new Date(),x=new Date(d+"T00:00:00");if(p==="all")return true;
  if(p==="month")return x.getFullYear()===t.getFullYear()&&x.getMonth()===t.getMonth();
@@ -1445,7 +1457,7 @@ function openMoneySection(key){
  document.querySelectorAll(".moneySec").forEach(function(e){e.classList.remove("on")});
  var el=$("msec-"+key);if(el)el.classList.add("on");
  $("moneyTitle").textContent=MONEY_SECTIONS[key]||"My Money";
- var mh=$("moneyHead");if(mh)mh.style.display=key==="lent"?"none":"flex";
+ var mh=$("moneyHead");if(mh)mh.style.display="flex";
  window.scrollTo(0,0);
 }
 function calcNetWorth(){
@@ -1970,8 +1982,7 @@ function renderLent(){
      +'<div class="lentMiniBtns"><button onclick="toggleLent(\''+l.id+'\')">'+(l.settled?"Undo":"✓ Settle")+'</button><button onclick="editLent(\''+l.id+'\')">Edit</button></div></div></div>';
    }).join(""):'<div class="lentEmpty">No records here yet.</div>');
  }
- el.innerHTML='<div class="lentHead"><button class="lentBack" onclick="openMyMoney()" aria-label="Back">‹</button>'
-  +'<div><h2>Lent &amp; Borrowed</h2><div class="muted">Money between you and friends</div></div></div>'
+ el.innerHTML='<div class="muted" style="margin:2px 2px 10px">Money between you and friends</div>'
   +'<div class="lentHero"><div class="lentHeroTop"><span class="lentHeroLab">NET BALANCE</span>'
   +'<span class="lentOwedPill"><i></i>'+(net>0?"You're owed":net<0?"You owe":"All settled")+'</span></div>'
   +'<div class="lentNet">'+(net>0?"+":"")+fmt(net)+'</div>'
