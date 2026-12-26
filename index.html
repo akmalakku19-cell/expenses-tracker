@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:23 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:24 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#05070d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -991,6 +991,29 @@ nav .plus{flex:0 0 46px!important;width:46px!important;height:46px!important;min
 .emiAmortRow.head{position:sticky;top:0;background:var(--surface3);color:var(--muted);font-weight:850}
 .emiAmortRow:last-child{border-bottom:0}
 @media(max-width:380px){.wrap{padding-left:12px;padding-right:12px}.kudkaBox{height:76px;min-height:76px}.emiNum{width:104px;flex-basis:104px}}
+
+/* ===== GLASS MIRROR BOTTOM NAV v24 — 75% size, clean floating pill ===== */
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100% - 28px));height:54px;min-height:54px;padding:5px 8px;border-radius:99px;display:flex;align-items:center;gap:2px;z-index:40;
+background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.06) 45%,rgba(255,255,255,.03)),rgba(10,14,20,.55);
+border:1px solid rgba(255,255,255,.28);
+backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 18px 38px rgba(0,0,0,.45)}
+nav button{flex:1 1 0;min-width:0;height:42px;min-height:42px;padding:3px 2px;border:1px solid transparent;border-radius:99px;background:transparent;color:#94a3b8;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+nav button .nic{display:flex;align-items:center;justify-content:center;margin:0;opacity:.72;transition:opacity .25s,transform .25s}
+nav button .nic .ic{width:16px;height:16px;display:block}
+nav button.on{background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.08));border-color:rgba(255,255,255,.30);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(0,0,0,.28)}
+nav button.on .nic{opacity:1;transform:translateY(-1px)}
+nav .plus{flex:0 0 38px!important;width:38px!important;height:38px!important;min-width:38px;max-width:38px;min-height:38px;margin:-16px 3px 0;padding:0!important;border-radius:50%!important;display:grid;place-items:center;
+background:linear-gradient(145deg,#fcd34d,#f59e0b 60%,#d97706)!important;color:#171208!important;font-size:22px!important;font-weight:950;line-height:1;
+border:3px solid rgba(8,11,16,.85)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(245,158,11,.45)!important;cursor:pointer}
+nav .plus:active{transform:scale(.94)}
+html:not([data-theme="dark"]) nav{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.55)),rgba(255,255,255,.45);border-color:rgba(15,23,42,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 38px rgba(15,23,42,.16)}
+html:not([data-theme="dark"]) nav button{color:#64748b}
+html:not([data-theme="dark"]) nav button.on{background:rgba(255,255,255,.9);border-color:rgba(15,23,42,.10);color:#0f172a}
+.toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+@media(max-width:380px){nav{width:calc(100% - 20px);height:52px;min-height:52px;padding:5px 6px}nav button{height:40px;min-height:40px;font-size:9.5px}nav button .nic .ic{width:15px;height:15px}nav .plus{flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px;max-width:36px;min-height:36px;margin-top:-14px;font-size:21px!important}}
+@media print{nav{display:none!important}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
