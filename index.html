@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:7 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:8 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#090b0f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -420,6 +420,57 @@ html[data-theme="dark"] nav button.on{background:#1a2029;color:#fff;border-color
 html[data-theme="dark"] nav .plus{background:#f8fafc!important;color:#111827!important;border:0!important;width:38px!important;height:38px;margin-top:-10px}
 html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0d1117;border-color:#222a35;color:#f8fafc}
 html[data-theme="dark"] .sheet{background:#12161d;border:1px solid #222a35}
+
+/* Screenshot look (approved preview) */
+html[data-theme="dark"]{--bg1:#0b0e13;--bg2:#0b0e13;--bg3:#0b0e13;--surface:#141922;--surface2:#141922;--border:#29313d;--border2:#29313d;--border3:#29313d;--navBg:#171c24;--plusBorder:#0b0e13}
+html[data-theme="dark"] body{background:#0b0e13}
+html[data-theme="dark"] .wrap{padding:18px 18px 6px}
+html[data-theme="dark"] header.top{display:none}
+#scr-home .greetRow{align-items:center;margin-top:2px}
+#scr-home .greetLine{font-size:17px;font-weight:750}
+#scr-home #todayLabel{font-size:12px;color:#94a3b8;margin-top:3px}
+.myMoneyPill{background:#12352c;color:#5eead4;border:0;border-radius:99px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
+#scr-home .shotHero{background:linear-gradient(145deg,#171b22,#11151c 65%,#2a1d08)!important;border:1px solid #29313d!important;border-radius:24px;padding:19px!important;margin-top:16px!important;box-shadow:none!important}
+.shotHeroTop{display:flex;justify-content:space-between;align-items:center;color:#cbd5e1;font-size:13px}
+.nearPill{background:#3a2403;color:#fb923c;border-radius:99px;padding:6px 10px;font-size:12px;font-weight:850}
+.nearPill.ok{background:#12352c;color:#5eead4}
+.shotMid{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.shotAmt{font-size:42px;font-weight:950;letter-spacing:-1.5px;line-height:1.05}
+.shotMid .muted{color:#94a3b8;font-size:13px;margin-top:5px}
+.shotRing{width:104px;height:104px;flex:0 0 104px;border-radius:50%;background:conic-gradient(#f59e0b calc(var(--p,0)*1%),#2b323d 0);display:grid;place-items:center}
+.shotRing>div{width:80px;height:80px;border-radius:50%;background:#241806;display:grid;place-items:center;text-align:center}
+.shotRing b{font-size:24px;display:block;line-height:1}
+.shotRing small{color:#cbd5e1;font-size:11px}
+.shotBottom{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #29313d;margin-top:18px;padding-top:14px}
+.shotBottom span+span{border-left:1px solid #29313d;padding-left:18px}
+.shotBottom small{color:#94a3b8;display:block;font-size:12px}
+.shotBottom b{display:block;font-size:19px;margin-top:4px}
+.shotDots{display:flex;justify-content:center;gap:6px;margin:11px 0 2px}
+.shotDots i{width:7px;height:7px;border-radius:99px;background:#29313d}
+.shotDots i.on{width:28px;background:#14b8a6}
+#scr-home .shotStats{display:grid;grid-template-columns:repeat(3,1fr);background:#141922;border:1px solid #29313d;border-radius:20px;padding:15px;margin-top:11px;text-align:center;box-shadow:none}
+.shotStats .statIc{font-size:17px}
+.shotStats b{display:block;font-size:18px;margin:5px 0 2px}
+.shotStats small{color:#94a3b8;font-size:11px}
+.shotSec{align-items:end;margin:19px 0 11px}
+.shotSec small{letter-spacing:2px;color:#94a3b8;font-size:10px;font-weight:700}
+.shotSec h2{font-size:23px;margin:3px 0 0}
+.seePill{color:#5eead4;background:#12352c;border:0;border-radius:99px;padding:8px 12px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap}
+html[data-theme="dark"] #scr-home .catBox{background:#141922!important;border:1px solid #29313d!important;border-radius:22px;padding:17px 8px!important;margin:0}
+html[data-theme="dark"] #scr-home .catCircles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;overflow:visible;padding:0}
+html[data-theme="dark"] #scr-home .cc{min-width:0;flex:none;background:transparent!important;border:0;border-radius:0;padding:0;text-align:center;cursor:pointer}
+html[data-theme="dark"] #scr-home .cc .cring{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;margin:0 auto 9px}
+html[data-theme="dark"] #scr-home .cc .cring>div{width:47px;height:47px;border-radius:50%;background:#0b0e13;display:grid;place-items:center;font-size:17px}
+html[data-theme="dark"] #scr-home .cc b{display:block;font-size:11px;color:#cbd5e1;font-weight:600;white-space:normal;overflow:visible}
+html[data-theme="dark"] #scr-home .cc .catAmt{font-size:13px;font-weight:850;color:#f8fafc;margin-top:4px}
+html[data-theme="dark"] #scr-home .cc .catPct{font-size:11px;margin-top:2px}
+html[data-theme="dark"] #dashTx{background:#141922;border:1px solid #29313d;border-radius:22px;padding:6px 14px;margin:0}
+html[data-theme="dark"] #scr-home .tx{background:transparent;border:0;border-bottom:1px solid #222a35;border-radius:0;padding:13px 0;margin:0}
+html[data-theme="dark"] #scr-home .tx:last-child{border-bottom:0}
+html[data-theme="dark"] nav{background:#171c24;border:1px solid #29313d;border-radius:24px;padding:11px 8px}
+html[data-theme="dark"] nav button.on{background:transparent;color:#14b8a6;border-color:transparent}
+html[data-theme="dark"] nav .plus{width:58px!important;height:58px;margin-top:-28px;background:linear-gradient(145deg,#fb923c,#f59e0b)!important;color:#fff!important;border:6px solid #0b0e13!important;font-size:30px!important;box-shadow:none}
+@media(max-width:380px){.shotAmt{font-size:34px}.shotRing{width:88px;height:88px;flex-basis:88px}.shotRing>div{width:67px;height:67px}.myMoneyPill{padding:9px 11px}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -428,22 +479,27 @@ html[data-theme="dark"] .sheet{background:#12161d;border:1px solid #222a35}
 <button class="bell" onclick="openNotifications()" aria-label="Notifications">🔔<span class="badge" id="bellBadge" style="display:none">0</span></button></header>
 
 <section id="scr-home" class="screen on">
- <div class="between greetRow"><div><div id="greeting" class="greet">Good morning</div><div class="greetName">Abdul</div><div class="muted" id="todayLabel"></div></div>
- <div class="greetActions"><button class="btn2" style="width:auto" onclick="openMyMoney()">👛 My Money ⌄</button><div class="avatarA" aria-label="Abdul">A</div></div></div>
- <div class="card hero"><div class="balLab" id="balLab">Balance left</div><div class="big" id="leftMonth">₹0</div><span class="perDayPill"><span id="perDay">₹0</span> / day left</span><span id="heroSub"></span><button class="btn2" id="heroAddBank" style="width:auto;margin-top:10px;display:none" onclick="openMoneySection('bank')">+ Add bank account</button>
- <div class="weekChart" id="weekChart" aria-label="Daily spending last 7 days"></div></div>
- <div class="routStats"><div class="routStat"><span class="small">Income</span><b id="routIncome" style="color:#4ade80">₹0</b></div><div class="routStat"><span class="small">Expenses</span><b id="routExpense" style="color:#f87171">₹0</b></div></div>
- <div class="wowGrid"><div class="card wowCard"><span class="small" id="spentLabel">Spent this month</span><b class="spentBig" id="spentMonth">₹0</b><div class="muted" id="incomeMonth" style="font-size:12px;margin-top:3px">of ₹0 income</div>
- <div class="spentBar" id="spentRing" style="--p:0;margin-top:10px"><div class="spentFill"></div></div><div class="heroMeta"><span id="spentPct">0% used</span><span>This month</span></div></div>
- <div class="card wowCard"><div class="topDonut" id="topDonut"><div id="topDonutPct">0%</div></div><div class="donutLab" id="topDonutLab">No expenses yet</div></div></div>
- <div class="card miniRow"><div class="row" style="text-align:center"><div>📅<div><b id="dashBudget">₹0</b></div><div class="small">budget</div></div><div>⚡<div><b id="dashToday">₹0</b></div><div class="small">today</div></div><div>📈<div><b id="dashAvg">₹0</b></div><div class="small">avg/day</div></div></div></div>
+ <div class="between greetRow"><div><div class="greetLine"><span id="greeting">Good morning</span>, Abdul</div><div class="muted" id="todayLabel"></div></div>
+ <button class="myMoneyPill" onclick="openMyMoney()">▣ My Money ⌄</button></div>
+ <div class="card hero shotHero">
+  <div class="shotHeroTop"><span id="spentLabel">Spent this month</span><span class="nearPill" id="nearPill">● Near limit</span></div>
+  <div class="shotMid"><div><div class="shotAmt" id="spentMonth">₹0</div><div class="muted" id="incomeMonth">of ₹0 income</div>
+  <button class="btn2" id="heroAddBank" style="width:auto;margin-top:10px;display:none" onclick="openMoneySection('bank')">+ Add bank account</button></div>
+  <div class="shotRing" id="spentRing"><div><span><b id="spentPct">0%</b><small>used</small></span></div></div></div>
+  <div class="shotBottom"><span><small>Left</small><b id="leftMonth">₹0</b></span><span><small>Per day</small><b id="perDay">₹0</b></span></div>
+  <span id="balLab" style="display:none"></span><span id="heroSub" style="display:none"></span>
+ </div>
+ <div class="shotDots"><i class="on"></i><i></i></div>
+ <div class="card shotStats"><div><span class="statIc" style="color:#818cf8">▦</span><b id="dashBudget">₹0</b><small>budget</small></div><div><span class="statIc" style="color:#fb7185">⚡</span><b id="dashToday">₹0</b><small>today</small></div><div><span class="statIc" style="color:#2dd4bf">↗</span><b id="dashAvg" style="color:#2dd4bf">₹0</b><small>avg/day</small></div></div>
+ <div class="between shotSec"><div><small>WHERE IT WENT</small><h2>Categories</h2></div><button class="seePill" onclick="show('history')">See all →</button></div>
+ <div class="card catBox"><div class="catCircles" id="dashCats"></div></div>
+ <div class="between shotSec"><div><small>LATEST ACTIVITY</small><h2>Transactions</h2></div><button class="seePill" onclick="show('history')">See all →</button></div>
+ <div class="card" id="dashTx"></div>
  <div class="between secHead"><h2>Accounts</h2></div>
  <div class="dashSwipe" id="dashAccounts"></div>
- <div class="between secHead"><h2>Categories</h2><button class="btn2" style="width:auto" onclick="show('history')">See all →</button></div>
- <div class="card catBox"><div class="catCircles" id="dashCats"></div></div>
- <div class="between secHead"><h2>Recent</h2><button class="btn2" style="width:auto" onclick="show('history')">See all →</button></div>
- <div class="card" id="dashTx"></div>
+ <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
 </section>
+
 
 <section id="scr-money" class="screen"><div class="between" style="margin-top:16px"><h2 id="moneyTitle">👛 My Money</h2><button class="btn2" style="width:auto" onclick="openMyMoney()">‹ My Money</button></div>
  <div class="moneySec" id="msec-accounts"><div id="accountsBox"></div>
@@ -610,18 +666,18 @@ function budgetTotal(b){return (+b.amount||0)+(b.topups||[]).reduce(function(s,t
 function render(){
  var now=new Date(),h=now.getHours();
  $("greeting").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening");
- $("todayLabel").textContent=now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ $("todayLabel").textContent=now.toLocaleDateString("en-IN",{weekday:"long",month:"long",day:"numeric"});
  var m=periodEntries("month"),t=totals(m);
  var db=defaultBank(),ht=db?totals(m.filter(function(e){return e.accountId===db.id})):{income:0,expense:0,net:0};
  var left=db?accountBalance(db):0,ob=budgetTotal(state.budgets.overall);
  var pctDen=ob>0?ob:(left+ht.expense);
  var pct=pctDen>0?Math.min(999,Math.round(ht.expense/pctDen*100)):(ht.expense?100:0);
- $("balLab").textContent="Total balance";$("heroSub").textContent=db?db.name:"";
+ $("balLab").textContent="Spent this month";$("heroSub").textContent=db?db.name:"";
  $("spentLabel").textContent="Spent this month";$("routIncome").textContent=fmt(t.income);$("routExpense").textContent=fmt(t.expense);
  $("spentMonth").textContent=fmt(ht.expense);
- $("incomeMonth").textContent=db?("Balance "+fmt(left)+" • "+db.name+(ht.income?" • Income "+fmt(ht.income):"")):"Add a bank account to see bank spending here";
+ $("incomeMonth").textContent=db?("of "+fmt(ht.income)+" income • "+db.name):"Add a bank account to see bank spending here";
  $("heroAddBank").style.display=db?"none":"block";
- $("spentRing").style.setProperty("--p",Math.min(100,pct));$("spentPct").textContent=pct+"% used";
+ $("spentRing").style.setProperty("--p",Math.min(100,pct));$("spentPct").textContent=pct+"%";var np=$("nearPill");np.textContent=pct>=70?"● Near limit":"● On track";np.className="nearPill"+(pct>=70?"":" ok");
  var daysLeft=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate()+1;
  $("leftMonth").textContent=fmt(left);$("perDay").textContent=fmt(daysLeft?left/daysLeft:0);
  $("dashBudget").textContent=fmt(Math.max(0,ob-t.expense));
@@ -632,18 +688,11 @@ function render(){
  var catGrads={Others:"linear-gradient(145deg,#14532d,#0b1712)",Other:"linear-gradient(145deg,#14532d,#0b1712)",Fuel:"linear-gradient(145deg,#1e3a8a,#0b1224)",Bills:"linear-gradient(145deg,#713f12,#171006)",Food:"linear-gradient(145deg,#7f1d1d,#1c0a0a)",Groceries:"linear-gradient(145deg,#134e4a,#071816)",Shopping:"linear-gradient(145deg,#581c87,#170a24)",Transport:"linear-gradient(145deg,#312e81,#0d0b24)",Entertainment:"linear-gradient(145deg,#6d28d9,#1b0b33)",Healthcare:"linear-gradient(145deg,#155e75,#071a21)",Clothing:"linear-gradient(145deg,#831843,#210713)",EMI:"linear-gradient(145deg,#7c2d12,#1d0d05)","Credit card bill":"linear-gradient(145deg,#334155,#0b1120)",Subscriptions:"linear-gradient(145deg,#4c1d95,#140826)",Savings:"linear-gradient(145deg,#166534,#07170d)"};
  var catGradFallback=["linear-gradient(145deg,#14532d,#0b1712)","linear-gradient(145deg,#1e3a8a,#0b1224)","linear-gradient(145deg,#713f12,#171006)","linear-gradient(145deg,#581c87,#170a24)","linear-gradient(145deg,#134e4a,#071816)","linear-gradient(145deg,#7f1d1d,#1c0a0a)"];
  function catGradient(c){if(catGrads[c])return catGrads[c];var h=0;for(var i=0;i<c.length;i++)h=(h*31+c.charCodeAt(i))>>>0;return catGradFallback[h%catGradFallback.length]}
- $("dashCats").innerHTML=cats.length?cats.map(function(c){
-  return '<div class="cc" style="background:'+catGradient(c)+'" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="circ">'+(ICONS[c]||"🏷️")+'</div><div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div></div></div>'}).join("")
+ var catCols=["#cbd5e1","#ef4444","#14b8a6","#3b82f6","#f59e0b","#a78bfa"];
+ $("dashCats").innerHTML=cats.length?cats.slice(0,4).map(function(c,i){
+  var pp=t.expense?Math.round(byCat[c]/t.expense*100):0;
+  return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="cring" style="background:conic-gradient('+catCols[i%catCols.length]+' '+pp+'%,#222a35 0)"><div>'+(ICONS[c]||"🏷️")+'</div></div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div><div class="catPct" style="color:'+catCols[i%catCols.length]+'">'+pp+'%</div></div>'}).join("")
   :'<p class="muted">No expenses this month yet. Tap + to add your first entry.</p>';
- var wk=[],wkMax=0;for(var wi=6;wi>=0;wi--){var wd=new Date(now.getFullYear(),now.getMonth(),now.getDate()-wi);var wkKey=wd.getFullYear()+"-"+String(wd.getMonth()+1).padStart(2,"0")+"-"+String(wd.getDate()).padStart(2,"0");var wkAmt=state.entries.filter(function(e){return e.type==="expense"&&e.date===wkKey}).reduce(function(sum,e){return sum+ +e.amount},0);wk.push({d:wd,amt:wkAmt});if(wkAmt>wkMax)wkMax=wkAmt}
- $("weekChart").innerHTML=wk.map(function(x){var hh=wkMax?Math.max(8,Math.round(x.amt/wkMax*52)):8;var cls=x.amt&&x.amt===wkMax?" max":(wkMax&&x.amt>=wkMax*.5?" mid":"");return '<div class="weekBar'+cls+'" title="'+fmt(x.amt)+'"><i style="height:'+hh+'px"></i>'+x.d.toLocaleDateString("en-IN",{weekday:"short"})+'</div>'}).join("");
- var topCat=cats[0],topPct=topCat&&t.expense?Math.round(byCat[topCat]/t.expense*100):0;
- var segCols=["#4ade80","#38bdf8","#facc15","#2b332f"],segAt=0,segParts=[];
- cats.slice(0,3).forEach(function(c,i){var pp=t.expense?byCat[c]/t.expense*100:0;segParts.push(segCols[i]+" "+segAt+"% "+(segAt+pp)+"%");segAt+=pp});
- if(segAt<100)segParts.push("#2b332f "+segAt+"% 100%");
- $("topDonut").style.background=t.expense?("conic-gradient("+segParts.join(",")+")"):"#2b332f";
- $("topDonutPct").textContent=topPct+"%";
- $("topDonutLab").textContent=topCat?(topCat+" top category"):"No expenses yet";
  var recent=state.entries.slice().sort(function(a,b){return b.date.localeCompare(a.date)}).slice(0,6);
  $("dashTx").innerHTML=recent.length?recent.map(function(e){return txHtml(e,true)}).join(""):'<p class="muted">No transactions yet.</p>';
  renderDashAccounts();renderMoney();renderBudget();renderHistory();renderSettings();renderBell();
