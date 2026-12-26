@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:29 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:30 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#05070d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -1077,6 +1077,21 @@ html:not([data-theme="dark"]) .catPill .ic{background:#fff}
 .catCheck{margin-left:auto;flex:0 0 auto;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:var(--accent1);color:#04241f;font-size:11px;font-weight:950}
 .catPill:active{transform:scale(.98)}
 @media(max-width:360px){.catPills{gap:7px}.catPill{padding-right:9px;font-size:12px;gap:6px}}
+
+/* CATEGORY BLACK GOLD CIRCLES v30 */
+.catHead{align-items:center}
+.catNewBtn{border-color:rgba(245,158,11,.45);background:linear-gradient(145deg,#1c1917,#000);color:#fbbf24;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.catPills{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px}
+.catPill{min-height:86px;flex-direction:column;justify-content:flex-start;gap:7px;padding:3px 2px;border:0;border-radius:16px;background:transparent;box-shadow:none;text-align:center;font-size:11.5px;line-height:1.15;position:relative;overflow:visible}
+.catPill .ic{width:58px;height:58px;flex-basis:58px;border-radius:50%;background:linear-gradient(145deg,#211c15,#000 62%);border:1px solid rgba(245,158,11,.72);color:#fbbf24;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -8px 16px rgba(245,158,11,.08),0 8px 18px rgba(0,0,0,.32)}
+.catPill .ic svg{width:24px;height:24px;stroke-width:2.15}
+.catPillName{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;overflow-wrap:anywhere;color:var(--text)}
+.catPill.on{background:transparent;box-shadow:none}
+.catPill.on .ic{background:linear-gradient(145deg,#29200f,#050505 65%);border:2px solid #f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.18),0 0 22px rgba(245,158,11,.28),inset 0 1px 0 rgba(255,255,255,.16)}
+.catPill.on .catPillName{color:#fbbf24}
+.catCheck{position:absolute;top:0;right:calc(50% - 36px);margin:0;width:20px;height:20px;background:linear-gradient(145deg,#fbbf24,#f59e0b);color:#171106;border:2px solid #05070d;box-shadow:0 4px 10px rgba(245,158,11,.35);z-index:2}
+html[data-theme="light"] .catPill .ic{background:linear-gradient(145deg,#292524,#000);color:#fbbf24}
+@media(max-width:380px){.catPills{gap:12px 5px}.catPill{min-height:82px;font-size:11px}.catPill .ic{width:54px;height:54px;flex-basis:54px}.catCheck{right:calc(50% - 34px)}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
