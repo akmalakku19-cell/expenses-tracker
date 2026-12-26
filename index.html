@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:15 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:16 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#090b0f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -740,7 +740,7 @@ html[data-theme="dark"] nav .plus{flex:0 0 42px!important;width:42px!important;h
 .kudkaBox.today{border-color:#f59e0b;color:#fbbf24;box-shadow:0 0 0 1px #f59e0b inset}
 .kudkaBox{transition:all .35s ease}.kudkaBox.vanish{opacity:0;transform:scale(.55) rotate(-4deg);background:#12352c;border-color:#14b8a6;color:#5eead4}
 .kudkaCount{display:flex;gap:8px;margin-top:10px}.kudkaCount span{flex:1;background:rgba(0,0,0,.4);border:1px solid #333a47;border-radius:13px;padding:10px;text-align:center;font-size:11px;color:#9ca3af}.kudkaCount b{display:block;font-size:19px;color:#fff}.kudkaUndo{background:#12352c;color:#5eead4;border:1px solid #14b8a655;border-radius:99px;padding:7px 12px;font-weight:850;font-size:11px;cursor:pointer}
-.kudkaForm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kudkaOpt{display:flex;justify-content:space-between;align-items:center;width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:15px;padding:14px 15px;margin-top:9px;color:var(--text);font-weight:850;font-size:14px;cursor:pointer;text-align:left}.kudkaOpt small{display:block;color:var(--muted);font-weight:600;font-size:11px;margin-top:2px}.kudkaOpt.danger{color:#fb7185;border-color:rgba(251,113,133,.4)}.kudkaForm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kudkaForm label{margin:0}
 .kudkaForm .full{grid-column:1/-1}
 </style></head><body>
@@ -1399,17 +1399,17 @@ function renderKudka(){var el=$("kudkaBox");if(!el)return;
  var dots=state.kudka.map(function(x){return x.id===g.id?"●":"○"}).join("");
  var boxes=amts.map(function(a,i){if(g.ticks&&g.ticks[i])return "";var dt=kudkaDate(g,i);
   var dl=new Date(dt+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
-  return '<div class="kudkaBox'+(dt===td?" today":"")+'" onclick="toggleKudkaTick(\''+g.id+'\','+i+',this)">Day '+(i+1)+'<b>'+fmt(a)+'</b><span class="kTick">'+(dt===td?"Tap":"☐")+'</span><br>'+dl+'</div>'}).join("");
+  return '<div class="kudkaBox'+(dt===td?" today":"")+'" onclick="event.stopPropagation();toggleKudkaTick(\''+g.id+'\','+i+',this)">Day '+(i+1)+'<b>'+fmt(a)+'</b><span class="kTick">'+(dt===td?"Tap":"☐")+'</span><br>'+dl+'</div>'}).join("");
  if(!boxes)boxes='<div class="muted" style="grid-column:1/-1;text-align:center;padding:18px">🎉 All days completed!</div>';
  el.innerHTML='<div class="kudkaSwipe" id="kudkaSwipe" onscroll="kudkaSwipeScroll()">'+chips+'</div>'
   +'<div class="kudkaDots">'+dots+'</div>'
-  +'<div class="kudkaCard"><div class="between"><b>🏺 '+esc(g.name)+'</b><span class="muted">'+g.days+' days</span></div>'
+  +'<div class="kudkaCard" onclick="openKudkaOptions(\''+g.id+'\')" title="Tap for options"><div class="between"><b>🏺 '+esc(g.name)+'</b><span class="muted">'+g.days+' days</span></div>'
   +'<div class="kudkaSaved">'+fmt(saved)+' <small style="font-size:12px;color:#9ca3af;font-weight:600">saved of '+fmt(g.target)+' • '+pct+'%</small></div>'
   +'<div class="bar" style="margin:12px 0 8px"><i style="width:'+pct+'%"></i></div>'
   +'<div class="kudkaCount"><span><b>'+done+' / '+g.days+'</b>days completed ✓</span><span><b>'+(g.days-done)+'</b>days remaining</span><span><b>'+fmt(Math.max(0,g.target-saved))+'</b>amount remaining</span></div>'
-  +'<div class="between" style="margin-top:10px"><span class="muted">Day 1 '+fmt(amts[0])+' → Day '+g.days+' '+fmt(amts[amts.length-1])+'</span>'+(kudkaLast&&kudkaLast.id===g.id?'<button class="kudkaUndo" onclick="undoKudka()">↩ Undo Day '+(kudkaLast.i+1)+'</button>':"")+'</div>'
+  +'<div class="between" style="margin-top:10px"><span class="muted">Day 1 '+fmt(amts[0])+' → Day '+g.days+' '+fmt(amts[amts.length-1])+'</span>'+(kudkaLast&&kudkaLast.id===g.id?'<button class="kudkaUndo" onclick="event.stopPropagation();undoKudka()">↩ Undo Day '+(kudkaLast.i+1)+'</button>':"")+'</div>'
   +'<div class="kudkaGrid">'+boxes+'</div>'
-  +'<div class="row" style="margin-top:14px"><button class="btn2" onclick="openKudkaAdd(\''+g.id+'\')">Edit goal</button><button class="btnDanger" style="width:auto;flex:1" onclick="deleteKudka(\''+g.id+'\')">Delete</button></div></div>';
+  +'<p class="muted" style="text-align:center;margin:13px 0 0;font-size:11px">Tap card for Edit / Reset / Delete options</p></div>';
  var sw=$("kudkaSwipe");if(sw){var on=sw.querySelector(".kudkaChip.on");
   if(on)sw.scrollLeft=on.offsetLeft-(sw.clientWidth-on.clientWidth)/2}}
 var kudkaScrollT=null;
@@ -1426,6 +1426,17 @@ function toggleKudkaTick(id,i,el){var g=state.kudka.find(function(x){return x.id
   toast("✓ Day "+(i+1)+" "+fmt(amts[i])+" saved • "+done+"/"+g.days+" days completed")},360)}
 function undoKudka(){if(!kudkaLast)return;var g=state.kudka.find(function(x){return x.id===kudkaLast.id});if(!g)return;
  delete g.ticks[kudkaLast.i];var d=kudkaLast.i+1;kudkaLast=null;save();renderKudka();toast("↩ Day "+d+" back")}
+function openKudkaOptions(id){var g=state.kudka.find(function(x){return x.id===id});if(!g)return;var done=Object.keys(g.ticks||{}).filter(function(k){return g.ticks[k]}).length;
+ openModal('<div class="grab"></div><div class="between"><h2 style="font-size:20px;margin:0">🏺 '+esc(g.name)+'</h2>'
+ +'<button class="btn2" style="width:auto;border-radius:50%;padding:9px 14px" onclick="closeModal()">✕</button></div>'
+ +'<p class="muted" style="margin:8px 0 4px">'+fmt(kudkaSaved(g))+' saved of '+fmt(g.target)+' • '+done+'/'+g.days+' days completed</p>'
+ +'<button class="kudkaOpt" onclick="openKudkaAdd(\''+g.id+'\')"><span>✎ Edit Goal<small>Name, target, days, start date</small></span><span>›</span></button>'
+ +'<button class="kudkaOpt" onclick="resetKudkaTicks(\''+g.id+'\')"><span>↩ Reset ticks<small>All boxes come back, saved becomes ₹0</small></span><span>›</span></button>'
+ +'<button class="kudkaOpt danger" onclick="deleteKudka(\''+g.id+'\')"><span>🗑 Delete Goal<small>Goal and ticks removed</small></span><span>›</span></button>'
+ +'<button class="btn2" style="margin-top:12px" onclick="closeModal()">Cancel</button>')}
+function resetKudkaTicks(id){var g=state.kudka.find(function(x){return x.id===id});if(!g)return;
+ if(!confirm("Reset all ticks for '"+g.name+"'? All day boxes will come back."))return;
+ g.ticks={};if(kudkaLast&&kudkaLast.id===id)kudkaLast=null;save();closeModal();render();toast("↩ Kudka ticks reset")}
 function openKudkaAdd(id){var g=id?state.kudka.find(function(x){return x.id===id}):null;
  openModal('<div class="grab"></div><div class="between"><h2 style="font-size:20px;margin:0">'+(g?"Edit":"Add")+' Kudka Goal</h2>'
  +'<button class="btn2" style="width:auto;border-radius:50%;padding:9px 14px" onclick="closeModal()">✕</button></div>'
@@ -1455,8 +1466,8 @@ function saveKudka(id){var name=$("kName").value.trim(),target=+$("kTarget").val
  kudkaSelId=g.id;save();closeModal();openMoneySection("kudka");render();toast("🏺 Kudka goal ready ✓")}
 function deleteKudka(id){var g=state.kudka.find(function(x){return x.id===id});if(!g)return;
  if(!confirm("Delete Kudka goal '"+g.name+"'? Ticks will be removed."))return;
- state.kudka=state.kudka.filter(function(x){return x.id!==id});kudkaSelId="";
- save();render();toast("Kudka goal deleted")}
+ state.kudka=state.kudka.filter(function(x){return x.id!==id});kudkaSelId="";if(kudkaLast&&kudkaLast.id===id)kudkaLast=null;
+ save();closeModal();render();toast("Kudka goal deleted")}
 
 /* Recurring bills */
 function recBillPayLabel(x){return payLabel({payMethod:x.payMethod,accountId:x.accountId,cardId:x.cardId})}
