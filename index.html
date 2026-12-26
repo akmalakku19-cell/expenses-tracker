@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:9 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:10 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#090b0f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -533,6 +533,41 @@ html[data-theme="dark"] nav .plus{width:43px!important;height:43px;margin-top:-2
 .catMeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .catMeta span{background:#ffffff14;border:1px solid #ffffff22;border-radius:99px;padding:6px 10px;font-size:11px;font-weight:800}
 @media(max-width:380px){.shotAmt{font-size:29px}.shotRing{width:70px;height:70px;flex-basis:70px}.shotRing>div{width:55px;height:55px}}
+
+/* Screenshot corrections: true 75% size, 4 categories fit, circle plus */
+html[data-theme="dark"] .wrap{padding:12px 14px 6px}
+#scr-home .greetLine{font-size:13px}
+#scr-home #todayLabel{font-size:10px}
+.myMoneyPill{padding:6px 9px;font-size:10px}
+.heroSwipe{margin-top:10px;border-radius:17px}
+#scr-home .shotHero{border-radius:17px;padding:12px!important}
+.heroChart{min-height:150px;border-radius:17px;padding:12px}
+#dailyChart svg{height:78px}
+.shotHeroTop{font-size:10px}.nearPill{padding:4px 7px;font-size:9px}
+.shotMid{margin-top:10px;gap:8px}.shotAmt{font-size:28px;letter-spacing:-1px}
+.shotMid .muted{font-size:10px;margin-top:3px}
+.shotRing{width:66px;height:66px;flex:0 0 66px}.shotRing>div{width:52px;height:52px}
+.shotRing b{font-size:15px}.shotRing small{font-size:9px}
+.shotBottom{margin-top:10px;padding-top:8px}.shotBottom small{font-size:10px}.shotBottom b{font-size:14px;margin-top:2px}
+.shotDots{margin:6px 0 0}.shotDots button.on{width:20px}
+#scr-home .shotStats{border-radius:15px;padding:9px;margin-top:8px}
+.shotStats .statIc{font-size:12px}.shotStats b{font-size:13px;margin:2px 0 0}.shotStats small{font-size:9px}
+.shotSec{margin:12px 0 7px}.shotSec h2{font-size:16px}.seePill{padding:5px 8px;font-size:9px}
+html[data-theme="dark"] #scr-home .catBox{border-radius:16px;padding:10px 5px!important;overflow:hidden}
+html[data-theme="dark"] #scr-home .catCircles{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px;overflow:hidden!important;width:100%}
+html[data-theme="dark"] #scr-home .cc{width:auto!important;min-width:0!important;max-width:100%;flex:none!important;display:block!important;padding:0!important;overflow:hidden}
+html[data-theme="dark"] #scr-home .cc .cring{width:42px;height:42px;margin:0 auto 5px}
+html[data-theme="dark"] #scr-home .cc .cring>div{width:32px;height:32px;font-size:12px}
+html[data-theme="dark"] #scr-home .cc b{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="dark"] #scr-home .cc .catAmt{font-size:10px;margin-top:2px;white-space:nowrap}
+html[data-theme="dark"] #scr-home .cc .catPct{font-size:9px}
+html[data-theme="dark"] #dashTx{border-radius:16px;padding:3px 11px}
+html[data-theme="dark"] #scr-home .tx{padding:8px 0}
+html[data-theme="dark"] nav{border-radius:17px;padding:6px 7px;width:min(430px,calc(100% - 20px))}
+html[data-theme="dark"] nav button{font-size:8px;padding:3px 2px}
+html[data-theme="dark"] nav .nic .ic{width:13px;height:13px}
+html[data-theme="dark"] nav .plus{flex:0 0 38px!important;width:38px!important;height:38px!important;min-width:38px;max-width:38px;aspect-ratio:1/1;border-radius:50%!important;margin-top:-18px;padding:0!important;border-width:4px!important;font-size:20px!important;line-height:1;display:grid;place-items:center}
+@media(max-width:380px){.shotAmt{font-size:26px}.shotRing{width:62px;height:62px;flex-basis:62px}.shotRing>div{width:49px;height:49px}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -758,12 +793,12 @@ function render(){
  var m=periodEntries("month"),t=totals(m);
  var db=defaultBank(),ht=db?totals(m.filter(function(e){return e.accountId===db.id})):{income:0,expense:0,net:0};
  var left=db?accountBalance(db):0,ob=budgetTotal(state.budgets.overall);
- var pctDen=ob>0?ob:(left+ht.expense);
+ var pctDen=ht.income>0?ht.income:(ob>0?ob:(left+ht.expense));
  var pct=pctDen>0?Math.min(999,Math.round(ht.expense/pctDen*100)):(ht.expense?100:0);
  $("balLab").textContent="Spent this month";$("heroSub").textContent=db?db.name:"";
  $("spentLabel").textContent="Spent this month";$("routIncome").textContent=fmt(t.income);$("routExpense").textContent=fmt(t.expense);
  $("spentMonth").textContent=fmt(ht.expense);
- $("incomeMonth").textContent=db?("of "+fmt(ht.income)+" income • "+db.name):"Add a bank account to see bank spending here";
+ $("incomeMonth").textContent=db?(ht.income>0?("of "+fmt(ht.income)+" income • "+db.name):("Balance basis • "+db.name)):"Add a bank account to see bank spending here";
  $("heroAddBank").style.display=db?"none":"block";
  $("spentRing").style.setProperty("--p",Math.min(100,pct));$("spentPct").textContent=pct+"%";var np=$("nearPill");np.textContent=pct>=70?"● Near limit":"● On track";np.className="nearPill"+(pct>=70?"":" ok");
  var daysLeft=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate()+1;
