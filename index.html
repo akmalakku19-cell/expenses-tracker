@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:32 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:33 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#05070d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -1121,6 +1121,81 @@ html body .catPills .catPill:nth-child(8n+6) .ic{color:#a78bfa!important}
 html body .catPills .catPill:nth-child(8n+7) .ic{color:#fb923c!important}
 html body .catPills .catPill:nth-child(8n) .ic{color:#38bdf8!important}
 @media(max-width:380px){html body .catPills .catPill .ic svg{width:28px!important;height:28px!important}}
+
+/* ===== MY MONEY THEME OVERALL v33 — screenshot standard on every screen =====
+   Dark navy, grouped rounded cards, tinted icon tiles + colourful line icons,
+   clean rows with dividers. Category charcoal circles + bottom nav preserved. */
+html[data-theme="dark"]{--bg1:#05080f;--bg2:#070c16;--bg3:#05080f;--surface:#0a101d;--surface2:#0d1526;--surface3:#131e33;--inputBg:#0a1220;--border:#223354;--border2:#1d2a44;--border3:#18243c;--muted:#8b98ad;--label:#c3cede;--text:#f8fafc;--track:#1d2a44;--navBg:#0d1320;--toastBg:#131e33;--ringInner:#0d1526;--hero1:#101a2e;--hero2:#0a1220}
+html[data-theme="dark"] body{background:radial-gradient(120% 46% at 50% 0%,#0b1424 0%,#05080f 62%)}
+/* grouped rounded cards everywhere */
+.card,.shotHero,.shotStats,.mmSummary,.mmRows,.lentList,.lentHero,.kudkaCard,.emiCard,.catBox,.dashAcct,.acctCard,.moneySec .card{background:var(--surface2);border:1px solid var(--border2);border-radius:22px;box-shadow:none}
+.card{padding:16px}
+html[data-theme="dark"] .shotHero{padding:17px;background:linear-gradient(160deg,#111c31,#0b1322)}
+.shotStats{padding:14px}
+.mmSummary{padding:17px 16px;border-radius:22px}
+.mmSummaryGrid small{font-size:12px;color:var(--muted);font-weight:700}
+.mmSummaryGrid b{font-size:19px;font-weight:900;letter-spacing:-.3px}
+.mmProgress{height:7px;background:var(--track);margin-top:14px}
+.mmSummaryNote{font-size:12.5px;color:var(--muted);margin-top:9px}
+.sheet{background:var(--surface);border:1px solid var(--border2);border-bottom:0;border-radius:26px 26px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.grab{background:#26334d}
+.mmSheetHead h2,.addHead h2{font-size:21px;font-weight:900;letter-spacing:-.4px}
+.mmSheetHead .muted,.addHead p{font-size:13px;color:var(--muted);margin-top:3px}
+/* clean grouped rows — My Money row standard on all list rows */
+.mmRows{padding:4px 16px}
+.mmRows .mmOpt,.addOpt{min-height:74px;display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border3);background:transparent;border-top:0;border-left:0;border-right:0;border-radius:0;width:100%;text-align:left;color:var(--text);cursor:pointer}
+.mmRows .mmOpt:last-child{border-bottom:0}
+.addOpt{padding:12px 2px}
+.mmOpt b,.addOpt b{font-size:16px;font-weight:850;letter-spacing:-.2px}
+.mmOpt .muted,.addOpt small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.mmChev,.addChev{margin-left:auto;color:#5b6b84;font-size:20px;font-weight:700;flex:0 0 auto}
+/* tinted icon tiles + colourful line icons (screenshot size) */
+.mmIc,.addIc,.acctIc,.lentActionIc{width:50px!important;height:50px!important;flex:0 0 50px!important;border-radius:16px!important;display:grid;place-items:center;border:0!important}
+.mmIc svg,.addIc svg,.acctIc svg,.lentActionIc svg{width:23px!important;height:23px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.addIc.teal{background:rgba(20,184,166,.14);color:#2dd4bf}
+.addIc.orange{background:rgba(249,115,22,.14);color:#fb923c}
+.acctIc.bank{background:rgba(56,189,248,.14);color:#38bdf8}
+.acctIc.credit{background:rgba(167,139,250,.15);color:#a78bfa}
+.acctIc.cash{background:rgba(45,212,191,.14);color:#2dd4bf}
+.lentAvatar{width:46px;height:46px;flex:0 0 46px;border-radius:15px;font-size:15px;font-weight:900}
+.statIc{width:34px!important;height:34px!important;border-radius:11px!important;background:rgba(148,163,184,.10)!important;border:0!important}
+.statIc svg{width:17px!important;height:17px!important;fill:none;stroke:currentColor;stroke-width:2}
+/* transactions — same row language */
+.tx{padding:13px 2px;border-bottom:1px solid var(--border3)}
+.tx .txIcon{width:48px!important;height:48px!important;flex:0 0 48px!important;border-radius:15px!important;border:0!important}
+.tx .txIcon svg{width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important}
+.txTitle{font-size:14.5px;font-weight:850}
+.txMeta,.txSub{font-size:11.5px;color:var(--muted)}
+.txAmtWrap b,.amt{font-size:14.5px;font-weight:900}
+/* lent / kudka / emi / detail rows */
+.lentList{padding:4px 16px}
+.lentPerson,.lentRecord{padding:13px 0;border-bottom:1px solid var(--border3)}
+.lentPersonMain b,.lentRecordMain b{font-size:14.5px;font-weight:850}
+.lentPersonMain small,.lentRecordMain small{font-size:11.5px;color:var(--muted)}
+.detRow,.miniRow,.acctRow{padding:12px 0;border-bottom:1px solid var(--border3);font-size:13.5px}
+.detRow:last-child,.miniRow:last-child,.acctRow:last-child{border-bottom:0}
+.kudkaCard{padding:16px}
+.kudkaBox{background:var(--surface3);border:1px solid var(--border2);border-radius:15px}
+.emiOut>div{background:var(--surface3);border:1px solid var(--border2);border-radius:15px}
+.emiAmort{border:1px solid var(--border2);border-radius:15px}
+.emiAmortRow{border-bottom:1px solid var(--border3)}
+.emiAmortRow.head{background:var(--surface3)}
+/* inputs / buttons / chips — same navy family */
+input,select,textarea{background:var(--inputBg);border:1px solid var(--border2);border-radius:14px;padding:12px 13px;font-size:14px}
+.btn{border-radius:15px;min-height:46px;font-size:14px}
+.btn2,.btnDanger{border-radius:15px;min-height:46px;background:var(--surface3);border:1px solid var(--border2);color:var(--text);font-size:13.5px}
+.btnDanger{background:var(--dangerBg);border-color:var(--dangerBorder);color:var(--dangerText)}
+.chip{border:1px solid var(--border2);background:var(--surface2);border-radius:99px}
+.chip.on{background:rgba(20,184,166,.16);border-color:rgba(45,212,191,.55);color:#5eead4}
+.bell,.themeBtn{width:38px;height:38px;border-radius:13px;background:var(--surface2);border:1px solid var(--border2)}
+.myMoneyPill{background:rgba(20,184,166,.13);border:1px solid rgba(45,212,191,.30);color:#5eead4}
+.catBox{padding:13px 6px;border-radius:20px}
+.bankCard,.cc{border-radius:22px}
+.subTopBar{background:var(--navBg);border:1px solid var(--border2);border-radius:18px}
+.toast{background:var(--toastBg);border:1px solid var(--border);border-radius:15px}
+/* one Close only — inner duplicate ✕ hidden even before JS strip */
+#sheet .mmClose,#sheet .addClose{display:none!important}
+@media(max-width:380px){.mmIc,.addIc,.acctIc,.lentActionIc{width:46px!important;height:46px!important;flex-basis:46px!important;border-radius:15px!important}.mmRows .mmOpt,.addOpt{min-height:68px;gap:12px}.mmOpt b,.addOpt b{font-size:15px}.tx .txIcon{width:44px!important;height:44px!important;flex-basis:44px!important}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -1167,7 +1242,7 @@ html body .catPills .catPill:nth-child(8n) .ic{color:#38bdf8!important}
  <h3>Transfer</h3><button class="btn2" onclick="openTransfer()">Transfer between accounts</button></div>
  <div class="moneySec" id="msec-credit"><div class="swipe" id="cardSwipe"></div><div id="creditDetail"></div><button class="btn2" onclick="editCard()">+ Add card</button></div>
  <div class="moneySec" id="msec-lent"><div id="lentBox"></div></div>
- <div class="moneySec" id="msec-emi"><div id="emiBox"></div><div class="card emiCard"><div class="emiCalcHead"><b>EMI Calculator</b><span class="emiTag">Random calculation</span><button class="emiCalcBack" onclick="openMyMoney()" aria-label="Back to My Money">‹ My Money</button><button class="subCloseBtn" style="width:36px;height:36px;flex-basis:36px" onclick="show('home')" aria-label="Close">✕</button></div>
+ <div class="moneySec" id="msec-emi"><div id="emiBox"></div><div class="card emiCard"><div class="emiCalcHead"><b>EMI Calculator</b><span class="emiTag">Random calculation</span></div>
 <div class="emiField"><div class="between"><label for="emiCalcAmt">Loan amount ₹</label><input id="emiCalcAmt" class="emiNum" type="number" inputmode="decimal" min="0" value="500000" oninput="calcEmi('amt')"></div><input id="emiRangeAmt" class="emiRange" type="range" min="10000" max="5000000" step="5000" value="500000" oninput="calcEmi('rAmt')"></div>
 <div class="emiField"><div class="between"><label for="emiCalcRate">Interest rate % / year</label><input id="emiCalcRate" class="emiNum" type="number" inputmode="decimal" min="0" step="0.1" value="10" oninput="calcEmi('rate')"></div><input id="emiRangeRate" class="emiRange" type="range" min="0" max="24" step="0.1" value="10" oninput="calcEmi('rRate')"></div>
 <div class="emiField"><div class="between"><label for="emiCalcMonths">Tenure (months)</label><input id="emiCalcMonths" class="emiNum" type="number" inputmode="numeric" min="1" value="60" oninput="calcEmi('months')"></div><input id="emiRangeMonths" class="emiRange" type="range" min="6" max="360" step="1" value="60" oninput="calcEmi('rMonths')"></div>
@@ -1299,7 +1374,7 @@ function save(){localStorage.setItem(KEY,JSON.stringify(state));localStorage.set
 function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},2600)}
 function show(s){document.querySelectorAll(".screen").forEach(function(e){e.classList.remove("on")});$("scr-"+s).classList.add("on");
  document.querySelectorAll("[data-nav]").forEach(function(b){b.classList.toggle("on",b.dataset.nav===s)});window.scrollTo(0,0);render()}
-function openModal(html){$("sheet").innerHTML='<div class="modalCloseBar noPrint"><button class="modalCloseBtn" onclick="closeModal()" aria-label="Close">✕ Close</button></div>'+html;$("sheet").scrollTop=0;$("modal").classList.add("on")}function closeModal(){$("modal").classList.remove("on")}
+function openModal(html){$("sheet").innerHTML='<div class="modalCloseBar noPrint"><button class="modalCloseBtn" onclick="closeModal()" aria-label="Close">✕ Close</button></div>'+html;$("sheet").querySelectorAll("button").forEach(function(b){if(!b.classList.contains("modalCloseBtn")&&/closeModal/.test(b.getAttribute("onclick")||"")&&/^[✕×x]$/.test(b.textContent.trim()))b.remove()});$("sheet").scrollTop=0;$("modal").classList.add("on")}function closeModal(){$("modal").classList.remove("on")}
 $("modal").addEventListener("click",function(e){if(e.target.id==="modal")closeModal()});
 function inPeriod(d,p){var t=new Date(),x=new Date(d+"T00:00:00");if(p==="all")return true;
  if(p==="month")return x.getFullYear()===t.getFullYear()&&x.getMonth()===t.getMonth();
