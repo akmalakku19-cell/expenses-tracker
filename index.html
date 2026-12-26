@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:17 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:18 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#090b0f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -747,6 +747,84 @@ html[data-theme="dark"] nav .plus{flex:0 0 42px!important;width:42px!important;h
 .kudkaOpt{display:flex;justify-content:space-between;align-items:center;width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:15px;padding:14px 15px;margin-top:9px;color:var(--text);font-weight:850;font-size:14px;cursor:pointer;text-align:left}.kudkaOpt small{display:block;color:var(--muted);font-weight:600;font-size:11px;margin-top:2px}.kudkaOpt.danger{color:#fb7185;border-color:rgba(251,113,133,.4)}.kudkaForm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kudkaForm label{margin:0}
 .kudkaForm .full{grid-column:1/-1}
+
+/* My Money sheet + Lent & Borrowed — standard premium 70-75% */
+.mmSheetHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mmSheetHead h2{font-size:19px;margin:0;line-height:1.15}
+.mmSheetHead .muted{font-size:11px;margin-top:3px}
+.mmClose{width:32px;height:32px;flex:0 0 32px;border-radius:50%;border:1px solid var(--border2);background:#080a0e;color:var(--text);font-size:14px;cursor:pointer;display:grid;place-items:center}
+html:not([data-theme="dark"]) .mmClose{background:#fff}
+.mmSummary{background:var(--surface2);border:1px solid var(--border2);border-radius:18px;padding:13px 14px;margin:12px 0}
+.mmSummaryGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mmSummaryGrid small{display:block;color:var(--muted);font-size:10.5px;font-weight:650;margin-bottom:3px}
+.mmSummaryGrid b{font-size:15px;font-weight:900;letter-spacing:-.2px;white-space:nowrap}
+.mmSummary .mmSpent{color:#fb7185}.mmSummary .mmSaved{color:#2dd4bf}
+.mmProgress{height:6px;background:var(--track);border-radius:99px;overflow:hidden;margin:12px 0 7px}
+.mmProgress i{display:block;height:100%;background:linear-gradient(90deg,#0d9488,#14b8a6);border-radius:99px}
+.mmSummaryNote{color:var(--muted);font-size:11px}
+.mmRows{background:var(--surface2);border:1px solid var(--border2);border-radius:18px;padding:2px 12px}
+.mmRows .mmOpt{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--border3);cursor:pointer;background:transparent}
+.mmRows .mmOpt:last-child{border-bottom:0}
+.mmRows .mmIc{width:36px;height:36px;flex:0 0 36px;border-radius:12px;display:grid;place-items:center;border:0}
+.mmRows .mmIc svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mmRows .mmOpt b{font-size:13.5px;font-weight:800}
+.mmRows .mmOpt .muted{font-size:10.5px;margin-top:1px}
+.mmNew{display:inline-block;background:#0f766e;color:#ccfbf1;border-radius:99px;padding:2px 7px;font-size:8.5px;font-weight:900;letter-spacing:.6px;vertical-align:2px;margin-left:5px}
+.mmRows .mmChev{margin-left:auto;color:var(--muted);font-size:19px;font-weight:300}
+.lentHead{display:flex;align-items:center;gap:11px;margin:14px 0 12px}
+.lentBack{width:36px;height:36px;flex:0 0 36px;border-radius:12px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-size:20px;cursor:pointer;display:grid;place-items:center}
+.lentHead h2{font-size:19px;margin:0;line-height:1.15}
+.lentHead .muted{font-size:11px;margin-top:2px}
+.lentHero{position:relative;overflow:hidden;border-radius:20px;padding:15px;background:radial-gradient(circle at 92% 0,rgba(99,102,241,.55),transparent 48%),linear-gradient(135deg,#111827,#1e1b4b 62%,#312e81);border:1px solid rgba(129,140,248,.35);color:#fff}
+.lentHeroTop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lentHeroLab{font-size:10px;letter-spacing:1.8px;font-weight:850;color:#c7d2fe}
+.lentOwedPill{background:rgba(14,116,144,.55);color:#cffafe;border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:800;white-space:nowrap}
+.lentOwedPill i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#22d3ee;margin-right:5px}
+.lentNet{font-size:30px;font-weight:950;letter-spacing:-.7px;margin:7px 0 12px}
+.lentBar{height:6px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;display:flex}
+.lentBar i{display:block;height:100%;background:#22d3ee;border-radius:99px}
+.lentBar em{display:block;height:100%;background:#fb7185}
+.lentHeroSplit{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:rgba(255,255,255,.06);border-radius:14px;padding:10px 12px;margin-top:12px}
+.lentHeroSplit span{font-size:11px;color:#cbd5e1}
+.lentHeroSplit b{display:block;font-size:14px;color:#fff;margin-top:2px}
+.lentDot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}
+.lentActions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:11px 0}
+.lentAction{text-align:left;background:var(--surface2);border:1px solid var(--border2);border-radius:18px;padding:12px;cursor:pointer;color:var(--text)}
+.lentActionTop{display:flex;justify-content:space-between;align-items:flex-start}
+.lentActionIc{width:38px;height:38px;border-radius:13px;display:grid;place-items:center}
+.lentActionIc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lentActionIc.get{background:#38bdf8;color:#082f49}.lentActionIc.owe{background:#fb7185;color:#4c0519}
+.lentPlus{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:800}
+.lentPlus.get{background:rgba(20,184,166,.18);color:#2dd4bf}.lentPlus.owe{background:rgba(244,63,94,.16);color:#fb7185}
+.lentAction b{display:block;font-size:14px;margin-top:11px}
+.lentAction small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}
+.lentTabs{display:grid;grid-template-columns:1fr 1fr;background:#080a0e;border:1px solid var(--border2);border-radius:15px;padding:4px;margin:4px 0 11px}
+html:not([data-theme="dark"]) .lentTabs{background:#eef2f7}
+.lentTabs button{border:0;background:transparent;color:var(--muted);border-radius:12px;padding:8px;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+.lentTabs button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lentTabs button.on{background:var(--surface3);color:var(--text)}
+.lentFilters{display:flex;gap:7px;overflow-x:auto;padding:1px 0 11px;scrollbar-width:none}
+.lentFilters::-webkit-scrollbar{display:none}
+.lentFilter{flex:0 0 auto;border:1px solid var(--border2);background:transparent;color:var(--muted);border-radius:99px;padding:7px 13px;font-size:11.5px;font-weight:750;cursor:pointer}
+.lentFilter.on{background:#e5e7eb;border-color:#e5e7eb;color:#111827}
+.lentList{background:var(--surface2);border:1px solid var(--border2);border-radius:18px;padding:2px 12px}
+.lentPerson{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--border3);cursor:pointer}
+.lentPerson:last-child{border-bottom:0}
+.lentAvatar{width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:grid;place-items:center;font-size:15px;font-weight:900}
+.lentPersonMain{flex:1;min-width:0}.lentPersonMain b{font-size:13.5px}
+.lentPersonMain small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}
+.lentPersonAmt{text-align:right;white-space:nowrap}
+.lentPersonAmt b{font-size:14px}.lentPersonAmt small{display:block;font-size:10px;margin-top:2px}
+.lentGet{color:#38bdf8}.lentOwe{color:#fb7185}.lentSettled{color:#a78bfa}
+.lentRecord{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--border3)}
+.lentRecord:last-child{border-bottom:0}
+.lentRecordMain{flex:1;min-width:0}.lentRecordMain b{font-size:13px}
+.lentRecordMain small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px;line-height:1.4}
+.lentRecordSide{text-align:right;white-space:nowrap}.lentRecordSide>b{font-size:14px}
+.lentMiniBtns{display:flex;gap:5px;margin-top:6px;justify-content:flex-end}
+.lentMiniBtns button{border:1px solid var(--border2);background:transparent;color:var(--text);border-radius:99px;padding:4px 9px;font-size:10px;font-weight:750;cursor:pointer}
+.lentEmpty{color:var(--muted);font-size:12px;text-align:center;padding:18px 8px}
+@media(max-width:380px){.mmSummaryGrid b{font-size:13.5px}.lentNet{font-size:27px}.lentAction{padding:11px}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -784,7 +862,7 @@ html[data-theme="dark"] nav .plus{flex:0 0 42px!important;width:42px!important;h
 </section>
 
 
-<section id="scr-money" class="screen"><div class="between" style="margin-top:16px"><h2 id="moneyTitle">My Money</h2><button class="btn2" style="width:auto" onclick="openMyMoney()">‹ My Money</button></div>
+<section id="scr-money" class="screen"><div class="between" id="moneyHead" style="margin-top:16px"><h2 id="moneyTitle">My Money</h2><button class="btn2" style="width:auto" onclick="openMyMoney()">‹ My Money</button></div>
  <div class="moneySec" id="msec-accounts"><div id="accountsBox"></div>
  <button class="btn2" style="margin-top:14px" onclick="openTransfer()">Transfer between accounts</button></div>
  <div class="moneySec" id="msec-cash"><h3>Cash</h3><div id="cashBox"></div><div id="cashDetail"></div>
@@ -792,7 +870,7 @@ html[data-theme="dark"] nav .plus{flex:0 0 42px!important;width:42px!important;h
  <div class="moneySec" id="msec-bank"><h3>Bank Account</h3><div class="swipe" id="bankSwipe"></div><div id="bankDetail"></div><button class="btn2" onclick="editAccount()">+ Add bank account</button>
  <h3>Transfer</h3><button class="btn2" onclick="openTransfer()">Transfer between accounts</button></div>
  <div class="moneySec" id="msec-credit"><h3>Credit Card</h3><div class="swipe" id="cardSwipe"></div><div id="creditDetail"></div><button class="btn2" onclick="editCard()">+ Add card</button></div>
- <div class="moneySec" id="msec-lent"><h3>Lent &amp; Borrow</h3><div class="card" id="lentBox"></div><button class="btn2" onclick="editLent()">+ Add lent / borrow</button></div>
+ <div class="moneySec" id="msec-lent"><div id="lentBox"></div></div>
  <div class="moneySec" id="msec-emi"><h3>EMI</h3><div id="emiBox"></div><div class="card"><b>EMI Calculator</b><div class="emiCalc" style="margin-top:8px"><label>Loan amount ₹<input id="emiCalcAmt" type="number" inputmode="decimal" min="0" placeholder="100000" oninput="calcEmi()"></label><label>Interest rate % / year<input id="emiCalcRate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="10" oninput="calcEmi()"></label><label class="full">Tenure (months)<input id="emiCalcMonths" type="number" inputmode="numeric" min="1" placeholder="12" oninput="calcEmi()"></label></div><div class="emiOut"><div><small>Monthly EMI</small><b id="emiCalcMonthly">—</b></div><div><small>Total interest</small><b id="emiCalcInterest">—</b></div><div><small>Total payable</small><b id="emiCalcTotal">—</b></div></div></div><button class="btn2" onclick="editEmi()">+ Add EMI</button></div>
  <div class="moneySec" id="msec-goals"><h3>Savings Goals</h3><div id="goalBox"></div><button class="btn2" onclick="editGoal()">+ Add savings goal</button></div>
  <div class="moneySec" id="msec-kudka"><div class="kudkaTop"><h3>🏺 Kudka</h3><button class="kudkaAdd" onclick="openKudkaAdd()">+ Add Goal</button></div><div id="kudkaBox"></div></div>
@@ -865,7 +943,13 @@ Receipt:'<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21V3Z"/><path d=
 Trend:'<path d="m4 16 5-5 4 3 6-7M15 7h4v4"/>',
 Down:'<path d="M12 4v13M6 12l6 6 6-6M5 21h14"/>',
 Up:'<path d="M12 20V7M6 12l6-6 6 6M5 3h14"/>',
-Tag:'<path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/>'
+Tag:'<path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/>',
+Shield:'<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
+Chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+People:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .7 3 2.4 3 5"/>',
+List:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+Pot:'<path d="M8 4h8M9 4c0 2-3 3-3 7a6 6 0 0 0 12 0c0-4-3-5-3-7"/><path d="M7 20h10M12 11v.01"/>',
+Swap:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>'
 };
 STD_PATHS.Other=STD_PATHS.Others;STD_PATHS.Borrow=STD_PATHS.Lent;
 function catIcon(c){return stdSvg(STD_PATHS[c]||STD_PATHS.Tag)}
@@ -906,6 +990,7 @@ function applyTheme(){var t=state.settings.theme==="light"?"light":"dark";docume
 function setTheme(t){state.settings.theme=t==="light"?"light":"dark";applyTheme();save();toast(state.settings.theme==="dark"?"Dark theme":"Light theme")}
 function $(id){return document.getElementById(id)}function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmt(n){n=Math.round(+n||0);return (n<0?"-₹":"₹")+Math.abs(n).toLocaleString("en-IN")}
+function fmtK(n){n=+n||0;var a=Math.abs(n);if(a>=100000)return (n<0?"-₹":"₹")+(a/100000).toFixed(a%100000?1:0).replace(/\.0$/,"")+"L";if(a>=1000)return (n<0?"-₹":"₹")+(a/1000).toFixed(a%1000?1:0).replace(/\.0$/,"")+"K";return fmt(n)}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(KEY+".updatedAt",String(Date.now()));if(window.__driveScheduleSync)window.__driveScheduleSync()}
 function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},2600)}
 function show(s){document.querySelectorAll(".screen").forEach(function(e){e.classList.remove("on")});$("scr-"+s).classList.add("on");
@@ -1190,12 +1275,13 @@ function openMonthlyReport(monthVal){
  +'<div class="row noPrint" style="margin-top:14px"><button class="btn2" onclick="window.print()">⬇ Download / Print PDF</button><button class="btn" onclick="shareText(window.__monthlyText)">Share</button></div>')}
 
 /* My Money sheet + section pages */
-var MONEY_SECTIONS={accounts:"👛 Accounts",cash:"Cash",bank:"Bank Account",credit:"Credit Card",lent:"🤝 Lent & Borrow",emi:"EMI",subscriptions:"Subscriptions",goals:"Savings Goals",kudka:"🏺 Kudka",bills:"Recurring Bills"};
+var MONEY_SECTIONS={accounts:"Accounts",cash:"Cash",bank:"Bank Account",credit:"Credit Card",lent:"Lent & Borrowed",emi:"EMI",subscriptions:"Subscriptions",goals:"My Savings",kudka:"Kudka",bills:"Recurring Bills"};
 function openMoneySection(key){
  closeModal();show("money");
  document.querySelectorAll(".moneySec").forEach(function(e){e.classList.remove("on")});
  var el=$("msec-"+key);if(el)el.classList.add("on");
  $("moneyTitle").textContent=MONEY_SECTIONS[key]||"My Money";
+ var mh=$("moneyHead");if(mh)mh.style.display=key==="lent"?"none":"flex";
  window.scrollTo(0,0);
 }
 function calcNetWorth(){
@@ -1211,7 +1297,7 @@ function calcNetWorth(){
   total:cash+bank+goals-credit-emi-borrow+lent}}
 function openMyMoney(){
  var now=new Date(),y=now.getFullYear(),mo=now.getMonth();
- var lastDay=new Date(y,mo+1,0).getDate(),daysLeft=lastDay-now.getDate();
+ var lastDay=new Date(y,mo+1,0).getDate(),daysLeft=Math.max(0,lastDay-now.getDate());
  var mon=now.toLocaleDateString("en-IN",{month:"short"});
  var m=periodEntries("month"),t=totals(m);
  var saved=m.filter(function(e){return e.type==="expense"&&/saving/i.test(e.cat)}).reduce(function(s2,e){return s2+ +e.amount},0);
@@ -1224,34 +1310,35 @@ function openMyMoney(){
  var outstanding=creditCards.reduce(function(s2,c){return s2+Math.max(0,cardOutstanding(c))},0);
  var get=0,pay=0;
  state.lent.filter(function(l){return !l.settled}).forEach(function(l){if(l.kind==="lent")get+=+l.amount;else pay+=+l.amount});
+ var goalsSaved=state.goals.reduce(function(a,g){return a+ +g.saved},0);
  var emiRem=0,nextDue="";
  state.emis.forEach(function(mm){var paid=(mm.paid||[]).length;emiRem+=Math.max(0,(+mm.months-paid))* +mm.monthly;
   var d=nextEmiDue(mm);if(d&&(!nextDue||d<nextDue))nextDue=d});
- function opt(key,icon,title,sub){
-  return '<div class="mmOpt" onclick="openMoneySection(\''+key+'\')"><div class="mmIc">'+icon+'</div><div><b>'+title+'</b><div class="muted">'+sub+'</div></div><div class="mmChev">›</div></div>';
+ function row(action,icon,color,bg,title,sub){
+  return '<div class="mmOpt" onclick="'+action+'"><div class="mmIc" style="color:'+color+';background:'+bg+'">'+icon+'</div><div><b>'+title+'</b><div class="muted">'+sub+'</div></div><div class="mmChev">›</div></div>';
  }
- openModal('<div class="grab"></div><div class="between"><div><h2 style="font-size:22px;margin:0">My Money</h2>'
- +'<div class="muted">1 '+mon+' – '+lastDay+' '+mon+' • '+daysLeft+' days left</div></div>'
- +'<button class="btn2" style="width:auto;border-radius:50%;padding:9px 14px" onclick="closeModal()">✕</button></div>'
- +(function(){var nw=calcNetWorth();
-  return '<div class="card hero" style="margin:12px 0"><div class="muted">Net worth</div><div class="big">'+fmt(nw.total)+'</div>'
-  +'<div class="small" style="color:var(--heroMuted)">Cash '+fmt(nw.cash)+' + Bank '+fmt(nw.bank)+' + Goals '+fmt(nw.goals)+' + Lent '+fmt(nw.lent)
-  +'<br>− Card '+fmt(nw.credit)+' − EMI '+fmt(nw.emi)+' − Borrow '+fmt(nw.borrow)+'</div></div>'})()
- +'<div class="mmSum"><div class="row" style="text-align:left">'
- +'<div><div class="small">Income</div><b>'+fmt(t.income)+'</b></div>'
- +'<div><div class="small">Spent</div><b class="amtNeg">'+fmt(spent)+'</b></div>'
- +'<div><div class="small">Saved</div><b style="color:var(--pos)">'+fmt(saved)+'</b></div>'
- +'<div><div class="small">Left</div><b>'+fmt(left)+'</b></div></div>'
- +'<div class="bar" style="margin:14px 0 8px"><i style="width:'+pct+'%"></i></div>'
- +'<div class="muted">'+pct+'% of your income spent or saved</div></div>'
- +'<div class="card" style="padding:4px 14px">'
- +opt("accounts",stdSvg(STD_PATHS.Wallet),"Accounts","Balance "+fmt((cash?accountBalance(cash):0)+bankTotal)+" • Card outstanding "+fmt(outstanding))
- +opt("lent",stdSvg(STD_PATHS.Lent),"Lent &amp; Borrow","Get "+fmt(get)+" • Pay "+fmt(pay))
- +opt("emi",stdSvg(STD_PATHS.EMI),"EMI",state.emis.length?("Next due "+(nextDue||"—")+" • Remaining "+fmt(emiRem)):"No EMI yet")
- +opt("goals",stdSvg(STD_PATHS.Goal),"Savings Goals",state.goals.length?(fmt(state.goals.reduce(function(a,g){return a+ +g.saved},0))+" saved of "+fmt(state.goals.reduce(function(a,g){return a+ +g.target},0))+" • "+state.goals.length+(state.goals.length===1?" goal":" goals")):"No goals yet")
- +opt("kudka","🏺","Kudka",state.kudka.length?(fmt(kudkaSavedTotal())+" saved • "+state.kudka.length+(state.kudka.length===1?" goal":" goals")):"Daily box saving — tap to start")
- +opt("bills",stdSvg(STD_PATHS.Receipt),"Recurring Bills",state.bills.length?(state.bills.length+(state.bills.length===1?" bill":" bills")+" • Next "+(state.bills.slice().sort(function(a,b){return (a.nextDate||"9999").localeCompare(b.nextDate||"9999")})[0].nextDate||"—")):"No recurring bills yet")
- +opt("subscriptions",stdSvg(STD_PATHS.Subscriptions),"Subscriptions",state.subscriptions.length?(fmt(subMonthlyTotal())+"/month • "+state.subscriptions.length+(state.subscriptions.length===1?" subscription":" subscriptions")+" • Next "+(subNextDate()||"—")):"No subscriptions yet")
+ function sec(key,icon,color,bg,title,sub){return row("openMoneySection('"+key+"')",icon,color,bg,title,sub)}
+ openModal('<div class="grab"></div>'
+ +'<div class="mmSheetHead"><div><h2>My Money</h2><div class="muted">1 '+mon+' – '+lastDay+' '+mon+' • '+daysLeft+' days left</div></div>'
+ +'<button class="mmClose" onclick="closeModal()" aria-label="Close">✕</button></div>'
+ +'<div class="mmSummary"><div class="mmSummaryGrid">'
+ +'<div><small>Income</small><b>'+fmtK(t.income)+'</b></div>'
+ +'<div><small>Spent</small><b class="mmSpent">'+fmtK(spent)+'</b></div>'
+ +'<div><small>Saved</small><b class="mmSaved">'+fmtK(saved)+'</b></div>'
+ +'<div><small>Left</small><b>'+fmtK(left)+'</b></div></div>'
+ +'<div class="mmProgress"><i style="width:'+pct+'%"></i></div>'
+ +'<div class="mmSummaryNote">'+pct+'% of your income spent or saved</div></div>'
+ +'<div class="mmRows">'
+ +row("openEntry(null,'income')",stdSvg(STD_PATHS.Wallet),"#2dd4bf","rgba(20,184,166,.14)","Income"+'<span class="mmNew">NEW</span>',fmtK(t.income)+" this month")
+ +sec("goals",stdSvg(STD_PATHS.Shield),"#2dd4bf","rgba(20,184,166,.14)","My Savings",fmtK(saved+goalsSaved+kudkaSavedTotal())+" saved")
+ +sec("lent",stdSvg(STD_PATHS.Swap),"#a78bfa","rgba(139,92,246,.16)","Lent &amp; Borrowed",get>=pay?("Get "+fmtK(get-pay)):("Pay "+fmtK(pay-get)))
+ +row("closeModal();openReport()",stdSvg(STD_PATHS.Chart),"#a78bfa","rgba(139,92,246,.16)","Analytics","Reports and trends")
+ +row("closeModal();show('settings')",stdSvg(STD_PATHS.Tag),"#f59e0b","rgba(245,158,11,.14)","Categories","Create your own")
+ +sec("kudka",stdSvg(STD_PATHS.Pot),"#fbbf24","rgba(245,158,11,.14)","Kudka",state.kudka.length?(fmt(kudkaSavedTotal())+" saved • "+state.kudka.length+(state.kudka.length===1?" goal":" goals")):"Daily box saving — tap to start")
+ +sec("accounts",stdSvg(STD_PATHS.Bank),"#38bdf8","rgba(56,189,248,.14)","Accounts","Balance "+fmt((cash?accountBalance(cash):0)+bankTotal)+" • Card outstanding "+fmt(outstanding))
+ +sec("emi",stdSvg(STD_PATHS.EMI),"#fb7185","rgba(244,63,94,.13)","EMI",state.emis.length?("Next due "+(nextDue||"—")+" • Remaining "+fmt(emiRem)):"No EMI yet")
+ +sec("bills",stdSvg(STD_PATHS.Receipt),"#facc15","rgba(250,204,21,.12)","Recurring Bills",state.bills.length?(state.bills.length+(state.bills.length===1?" bill":" bills")+" • Next "+(state.bills.slice().sort(function(a,b){return (a.nextDate||"9999").localeCompare(b.nextDate||"9999")})[0].nextDate||"—")):"No recurring bills yet")
+ +sec("subscriptions",stdSvg(STD_PATHS.Subscriptions),"#c084fc","rgba(192,132,252,.13)","Subscriptions",state.subscriptions.length?(fmt(subMonthlyTotal())+"/month • "+state.subscriptions.length+(state.subscriptions.length===1?" subscription":" subscriptions")+" • Next "+(subNextDate()||"—")):"No subscriptions yet")
  +'</div>');
 }
 /* My Money */
@@ -1266,10 +1353,7 @@ function renderMoney(){
   return '<div class="acct bankCard" style="'+(c.kind==="credit"?creditStyle(c.bank):bankStyle(c.bank))+'"><div class="between"><div class="bankName">'+esc(c.bank)+'</div><div class="cardKind">BLACK</div></div><div class="bal">'+(c.kind==="credit"?fmt(out):"—")+'</div><div class="sub">'+(c.kind==="credit"?'Outstanding • Due '+ordinalDay(c.dueDay)+' • Spent '+fmt(cardMonth(c).spent)+' this month • Bill day '+c.billDay+(c.limit?" • Limit "+fmt(c.limit):""):'Debit card')+'</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(c.last4)+'</div></div>'
   +'<div class="row" style="margin-top:12px"><button class="btn2" onclick="editCard(\''+c.id+'\')">Edit</button>'+(c.kind==="credit"?'<button class="btn2" onclick="openBill(\''+c.id+'\')">👁 Bill report</button><button class="btn2" onclick="payBill(\''+c.id+'\')">Pay bill</button>':"")+'</div></div>'}).join("")
   :'<div class="card" style="min-width:82%"><p class="muted">No cards yet. Add debit / credit card below.</p></div>';
- var lentTotal=0,borrowTotal=0;
- state.lent.filter(function(l){return !l.settled}).forEach(function(l){if(l.kind==="lent")lentTotal+=+l.amount;else borrowTotal+=+l.amount});
- $("lentBox").innerHTML='<div class="row" style="text-align:center"><div><div class="small">Lent pending</div><b>'+fmt(lentTotal)+'</b></div><div><div class="small">Borrow pending</div><b>'+fmt(borrowTotal)+'</b></div></div>'
- +(state.lent.length?state.lent.map(function(l){return '<div class="tx"><div><b>'+(l.kind==="lent"?"➡ Lent to ":"⬅ Borrowed from ")+esc(l.person)+'</b><div class="small">'+esc(l.date)+(l.note?" • "+esc(l.note):"")+" • "+(l.settled?"Settled ✓":"Pending")+'</div></div><div><b>'+fmt(l.amount)+'</b><div><button class="btn2" style="width:auto;padding:6px 10px" onclick="toggleLent(\''+l.id+'\')">'+(l.settled?"Undo":"✓ Settle")+'</button> <button class="btn2" style="width:auto;padding:6px 10px" onclick="editLent(\''+l.id+'\')">Edit</button></div></div></div>'}).join(""):'<p class="muted">No lent / borrow yet.</p>');
+ renderLent();
  $("emiBox").innerHTML=state.emis.length?state.emis.map(function(m){
   var paid=(m.paid||[]).length,total=+m.monthly* +m.months,rem=(+m.months-paid)* +m.monthly;
   return '<div class="card"><div class="between"><b>📆 '+esc(m.name)+'</b><button class="btn2" style="width:auto;padding:7px 11px" onclick="editEmi(\''+m.id+'\')">Edit</button></div>'
@@ -1626,8 +1710,84 @@ function saveTransfer(){var f=$("tFrom").value,to=$("tTo").value,amt=+$("tAmt").
  state.entries.push({id:uid(),type:"transfer-out",amount:amt,date:$("tDate").value,cat:"Transfer",desc:"To "+ta.name,payMethod:"bank",accountId:f});
  state.entries.push({id:uid(),type:"transfer-in",amount:amt,date:$("tDate").value,cat:"Transfer",desc:"From "+fa.name,payMethod:"bank",accountId:to});
  save();closeModal();render();toast("Transferred ✓")}
+/* Lent & Borrowed screen */
+var lentTab="people",lentFilter="all",lentPerson="";
+function setLentTab(t){lentTab=t;renderLent()}
+function setLentFilter(f){lentFilter=f;renderLent()}
+function openLentPerson(name){lentPerson=name;lentTab="records";renderLent()}
+function clearLentPerson(){lentPerson="";renderLent()}
+function lentAvatar(name){
+ var pal=[["#fb7185","rgba(244,63,94,.16)"],["#2dd4bf","rgba(20,184,166,.15)"],["#60a5fa","rgba(59,130,246,.16)"],["#a78bfa","rgba(139,92,246,.16)"],["#fbbf24","rgba(245,158,11,.15)"],["#4ade80","rgba(34,197,94,.14)"]];
+ var h=0,st=String(name||"?");for(var i=0;i<st.length;i++)h=(h*31+st.charCodeAt(i))>>>0;
+ var c=pal[h%pal.length],initial=(st.trim()[0]||"?").toUpperCase();
+ return '<div class="lentAvatar" style="color:'+c[0]+';background:'+c[1]+'">'+esc(initial)+'</div>';
+}
+function renderLent(){
+ var el=$("lentBox");if(!el)return;
+ var get=0,owe=0;
+ state.lent.filter(function(l){return !l.settled}).forEach(function(l){if(l.kind==="lent")get+=+l.amount;else owe+=+l.amount});
+ var net=get-owe,total=get+owe,getPct=total?Math.round(get/total*100):0;
+ var peopleMap={},people=[];
+ state.lent.forEach(function(l){
+  var key=String(l.person||"").trim().toLowerCase()||"unknown";
+  if(!peopleMap[key]){peopleMap[key]={name:l.person||"Unknown",open:0,net:0,records:0};people.push(peopleMap[key])}
+  var p=peopleMap[key];p.records++;
+  if(!l.settled){p.open++;p.net+=(l.kind==="lent"?+l.amount:-+l.amount)}
+ });
+ people.sort(function(a,b){return (b.open>0)-(a.open>0)||Math.abs(b.net)-Math.abs(a.net)||a.name.localeCompare(b.name)});
+ var shownPeople=people.filter(function(p){
+  if(lentFilter==="get")return p.open>0&&p.net>0;
+  if(lentFilter==="owe")return p.open>0&&p.net<0;
+  if(lentFilter==="settled")return p.open===0;
+  return true;
+ });
+ var records=state.lent.slice().sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""))});
+ if(lentPerson)records=records.filter(function(l){return String(l.person||"").trim().toLowerCase()===lentPerson.trim().toLowerCase()});
+ records=records.filter(function(l){
+  if(lentFilter==="get")return !l.settled&&l.kind==="lent";
+  if(lentFilter==="owe")return !l.settled&&l.kind!=="lent";
+  if(lentFilter==="settled")return !!l.settled;
+  return true;
+ });
+ function filterBtn(key,label){return '<button class="lentFilter'+(lentFilter===key?" on":"")+'" onclick="setLentFilter(\''+key+'\')">'+label+'</button>'}
+ var listHtml="";
+ if(lentTab==="people"){
+  listHtml=shownPeople.length?shownPeople.map(function(p){
+   var right=p.open===0?'<b class="lentSettled">✓</b><small class="lentSettled">settled</small>'
+    :'<b class="'+(p.net>=0?"lentGet":"lentOwe")+'">'+fmt(Math.abs(p.net))+'</b><small class="'+(p.net>=0?"lentGet":"lentOwe")+'">'+(p.net>=0?"owes you":"you owe")+'</small>';
+   return '<div class="lentPerson" onclick="openLentPerson(\''+esc(p.name).replace(/'/g,"\\'")+'\')">'+lentAvatar(p.name)
+    +'<div class="lentPersonMain"><b>'+esc(p.name)+'</b><small>'+(p.open?p.open+" open":"All settled")+'</small></div>'
+    +'<div class="lentPersonAmt">'+right+'</div></div>';
+  }).join(""):'<div class="lentEmpty">No people here yet.</div>';
+ }else{
+  listHtml=(lentPerson?'<div class="lentPerson"><div class="lentPersonMain"><b>'+esc(lentPerson)+'</b><small>Records</small></div><button class="lentFilter on" onclick="clearLentPerson()">Show all</button></div>':"")
+   +(records.length?records.map(function(l){
+    var isLent=l.kind==="lent";
+    return '<div class="lentRecord">'+lentAvatar(l.person)
+     +'<div class="lentRecordMain"><b>'+esc(l.person)+'</b><small>'+(isLent?"I lent":"I borrowed")+' • '+esc(l.date||"")+(l.note?" • "+esc(l.note):"")+' • '+(l.settled?"Settled ✓":"Pending")+'</small></div>'
+     +'<div class="lentRecordSide"><b class="'+(isLent?"lentGet":"lentOwe")+'">'+(isLent?"+":"-")+fmt(l.amount)+'</b>'
+     +'<div class="lentMiniBtns"><button onclick="toggleLent(\''+l.id+'\')">'+(l.settled?"Undo":"✓ Settle")+'</button><button onclick="editLent(\''+l.id+'\')">Edit</button></div></div></div>';
+   }).join(""):'<div class="lentEmpty">No records here yet.</div>');
+ }
+ el.innerHTML='<div class="lentHead"><button class="lentBack" onclick="openMyMoney()" aria-label="Back">‹</button>'
+  +'<div><h2>Lent &amp; Borrowed</h2><div class="muted">Money between you and friends</div></div></div>'
+  +'<div class="lentHero"><div class="lentHeroTop"><span class="lentHeroLab">NET BALANCE</span>'
+  +'<span class="lentOwedPill"><i></i>'+(net>0?"You're owed":net<0?"You owe":"All settled")+'</span></div>'
+  +'<div class="lentNet">'+(net>0?"+":"")+fmt(net)+'</div>'
+  +'<div class="lentBar"><i style="width:'+getPct+'%"></i><em style="width:'+(100-getPct)+'%"></em></div>'
+  +'<div class="lentHeroSplit"><span><span class="lentDot" style="background:#22d3ee"></span>You\'ll get<b>'+fmt(get)+'</b></span>'
+  +'<span><span class="lentDot" style="background:#fb7185"></span>You owe<b>'+fmt(owe)+'</b></span></div></div>'
+  +'<div class="lentActions">'
+  +'<button class="lentAction" onclick="editLent(null,\'lent\')"><span class="lentActionTop"><span class="lentActionIc get">'+stdSvg('<path d="M12 19V5M6 11l6-6 6 6"/>')+'</span><span class="lentPlus get">+</span></span><b>I lent</b><small>They pay you back</small></button>'
+  +'<button class="lentAction" onclick="editLent(null,\'borrow\')"><span class="lentActionTop"><span class="lentActionIc owe">'+stdSvg('<path d="M12 5v14M6 13l6 6 6-6"/>')+'</span><span class="lentPlus owe">+</span></span><b>I borrowed</b><small>You pay them back</small></button>'
+  +'</div>'
+  +'<div class="lentTabs"><button class="'+(lentTab==="people"?"on":"")+'" onclick="setLentTab(\'people\')">'+stdSvg(STD_PATHS.People)+'People</button>'
+  +'<button class="'+(lentTab==="records"?"on":"")+'" onclick="setLentTab(\'records\')">'+stdSvg(STD_PATHS.List)+'Records</button></div>'
+  +'<div class="lentFilters">'+filterBtn("all","All")+filterBtn("get","You\'ll get")+filterBtn("owe","You owe")+filterBtn("settled","Settled")+'</div>'
+  +'<div class="lentList">'+listHtml+'</div>';
+}
 /* Lent & EMI */
-function editLent(id){var l=id?state.lent.find(function(x){return x.id===id}):{id:uid(),kind:"lent",person:"",amount:"",date:today(),note:"",settled:false,accountId:"",adjust:false};
+function editLent(id,kind){var l=id?state.lent.find(function(x){return x.id===id}):{id:uid(),kind:kind==="borrow"?"borrow":"lent",person:"",amount:"",date:today(),note:"",settled:false,accountId:"",adjust:false};
  openModal('<h2>'+(id?"Edit":"Add")+' lent / borrow</h2><label>Type</label><select id="lKind"><option value="lent" '+(l.kind==="lent"?"selected":"")+'>I lent</option><option value="borrow" '+(l.kind==="borrow"?"selected":"")+'>I borrowed</option></select>'
  +'<label>Person name</label><input id="lPerson" value="'+esc(l.person)+'"><label>Amount ₹</label><input id="lAmt" type="number" value="'+esc(l.amount)+'">'
  +'<label>Date</label><input id="lDate" type="date" value="'+l.date+'"><label>Note</label><input id="lNote" value="'+esc(l.note||"")+'">'
