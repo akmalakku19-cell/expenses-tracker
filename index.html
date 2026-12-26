@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:20 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:21 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#05070d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -1054,7 +1054,7 @@ if(!state.accounts.some(function(a){return a.type==="cash"}))state.accounts.unsh
 function normalizeState(){state.settings=Object.assign({},DEFAULTS.settings,state.settings||{});if(state.settings.theme!=="light"&&state.settings.theme!=="dark")state.settings.theme="dark";
  state.entries=state.entries||[];state.accounts=state.accounts||structuredClone(DEFAULTS.accounts);
  state.cards=state.cards||[];state.lent=state.lent||[];state.emis=state.emis||[];
- state.subscriptions=state.subscriptions||[];state.goals=state.goals||[];state.bills=state.bills||[];state.kudka=Array.isArray(state.kudka)?state.kudka:[];state.kudka.forEach(function(g){g.ticks=g.ticks||{}});
+ state.subscriptions=state.subscriptions||[];state.goals=state.goals||[];state.bills=state.bills||[];state.kudka=Array.isArray(state.kudka)?state.kudka:[];state.kudka.forEach(function(g){g.ticks=g.ticks||{}});migrateKudkaGoals();
  state.cats=state.cats||structuredClone(DEFAULTS.cats);state.budgets=state.budgets||structuredClone(DEFAULTS.budgets);
  if(!state.accounts.some(function(a){return a.type==="cash"}))state.accounts.unshift({id:"cash",type:"cash",name:"Cash",opening:0});
  var _oldUpis=state.upis||[];
@@ -1559,17 +1559,33 @@ function saveGoalMoney(id){var g=state.goals.find(function(x){return x.id===id})
 
 /* Kudka daily box saving */
 var kudkaSelId="";
-function kudkaIsScheme(g){return g&&g.mode==="scheme"}
-function kudkaPeriod(g){return kudkaIsScheme(g)?(g.period||"day"):"day"}
-function kudkaCount(g){return Math.max(1,Math.round(+(kudkaIsScheme(g)?g.periods:g.days)||1))}
-function kudkaTarget(g){return kudkaIsScheme(g)?(+g.amountPer||0)*kudkaCount(g):(+g.target||0)}
+function kudkaPeriod(g){return g&&["day","week","month"].includes(g.period)?g.period:"day"}
+function kudkaLockDays(g){return Math.max(1,Math.round(+(g.lockDays||g.days)||1))}
+function kudkaCountFor(lockDays,period,start){lockDays=Math.max(1,Math.round(lockDays||1));
+ if(period==="week")return Math.ceil(lockDays/7);
+ if(period==="month"){var base=new Date((start||today())+"T00:00:00"),n=0;
+  while(n<1200){var d=new Date(base);var od=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(od,last));
+   if(Math.round((d-base)/86400000)>=lockDays)break;n++}return Math.max(1,n)}
+ return lockDays}
+function kudkaCount(g){return kudkaCountFor(kudkaLockDays(g),kudkaPeriod(g),g.start)}
+function kudkaTarget(g){return +g.target||0}
 function kudkaUnit(g){var p=kudkaPeriod(g);return p==="week"?"Week":p==="month"?"Month":"Day"}
 function kudkaUnits(g){var p=kudkaPeriod(g);return p==="week"?"weeks":p==="month"?"months":"days"}
-function kudkaPerLabel(g){var p=kudkaPeriod(g);return p==="week"?"per week":p==="month"?"per month":"per day"}
-function kudkaAmounts(g){var n=kudkaCount(g);
- if(kudkaIsScheme(g))return Array.from({length:n},function(){return +g.amountPer||0});
- var t=+g.target||0,out=[],prev=0;
- for(var i=1;i<=n;i++){var cum=Math.round(t*i*(i+1)/(n*(n+1)));out.push(Math.max(0,cum-prev));prev=cum}return out}
+function kudkaPerLabel(g){var p=kudkaPeriod(g);return p==="week"?"Weekly":p==="month"?"Monthly":"Per Day"}
+function kudkaOldAmounts(g){var n=g.mode==="scheme"?Math.max(1,Math.round(+g.periods||1)):Math.max(1,Math.round(+g.days||1));
+ if(g.mode==="scheme")return Array.from({length:n},function(){return +g.amountPer||0});
+ var t=+g.target||0,out=[],prev=0;for(var i=1;i<=n;i++){var cum=Math.round(t*i*(i+1)/(n*(n+1)));out.push(Math.max(0,cum-prev));prev=cum}return out}
+function migrateKudkaGoals(){(state.kudka||[]).forEach(function(g){if(g.lockDays&&g.period&&g.target!=null&&!g.mode)return;
+ var old=kudkaOldAmounts(g);g.tickAmounts=g.tickAmounts||{};
+ Object.keys(g.ticks||{}).forEach(function(k){if(g.ticks[k]&&old[+k]!=null&&g.tickAmounts[k]==null)g.tickAmounts[k]=old[+k]});
+ if(g.mode==="scheme"){var periods=Math.max(1,Math.round(+g.periods||1));g.target=(+g.amountPer||0)*periods;
+  g.lockDays=g.period==="week"?periods*7:g.period==="month"?Math.round(periods*30.4375):periods}
+ else{g.period="day";g.lockDays=Math.max(1,Math.round(+g.days||1))}
+ g.days=g.lockDays;delete g.mode;delete g.amountPer;delete g.periods})}
+function kudkaAmounts(g){var n=kudkaCount(g),target=kudkaTarget(g),out=new Array(n).fill(0),locked=0,rem=[];
+ for(var i=0;i<n;i++){if(g.ticks&&g.ticks[i]&&g.tickAmounts&&g.tickAmounts[i]!=null){out[i]=+g.tickAmounts[i]||0;locked+=out[i]}else rem.push(i)}
+ var rest=Math.max(0,target-locked),weights=rem.map(function(i){return i+1}),wsum=weights.reduce(function(a,b){return a+b},0),prev=0,cumw=0;
+ rem.forEach(function(idx,j){cumw+=weights[j];var cum=Math.round(rest*cumw/wsum);out[idx]=Math.max(0,cum-prev);prev=cum});return out}
 function kudkaSaved(g){var amts=kudkaAmounts(g),sum=0;Object.keys(g.ticks||{}).forEach(function(k){if(g.ticks[k]&&amts[+k]!=null)sum+=amts[+k]});return sum}
 function kudkaSavedTotal(){return (state.kudka||[]).reduce(function(a,g){return a+kudkaSaved(g)},0)}
 function kudkaGoal(){return state.kudka.find(function(g){return g.id===kudkaSelId})||state.kudka[0]||null}
@@ -1577,12 +1593,12 @@ function kudkaDate(g,i){var d=new Date((g.start||today())+"T00:00:00"),p=kudkaPe
  if(p==="month"){var od=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+i);var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(od,last))}else d.setDate(d.getDate()+i*(p==="week"?7:1));
  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function renderKudka(){var el=$("kudkaBox");if(!el)return;
- if(!state.kudka.length){el.innerHTML='<div class="card" style="margin-top:14px"><p class="muted">No Kudka goal yet. Tap <b>+ Add Goal</b> — choose Per Day / Weekly / Monthly, amount and lock period — boxes will be created. Save cheyyumbo box tap cheythal tick aavum ✓</p></div>';return}
+ if(!state.kudka.length){el.innerHTML='<div class="card" style="margin-top:14px"><p class="muted">No Kudka goal yet. Tap <b>+ Add Goal</b> — enter amount, locking period and Per Day / Weekly / Monthly — boxes will be created. Save cheyyumbo box tap cheythal tick aavum ✓</p></div>';return}
  var g=kudkaGoal();kudkaSelId=g.id;
  var amts=kudkaAmounts(g),saved=kudkaSaved(g),done=Object.keys(g.ticks||{}).filter(function(k){return g.ticks[k]}).length;
  var target=kudkaTarget(g),count=kudkaCount(g),unit=kudkaUnit(g),units=kudkaUnits(g),pct=target?Math.min(100,Math.round(saved/target*100)):0,td=today();
  var chips=state.kudka.map(function(x){
-  return '<div class="kudkaChip'+(x.id===g.id?" on":"")+'" data-kid="'+x.id+'" onclick="selectKudka(\''+x.id+'\')"><b>'+esc(x.name)+'</b><small>'+fmt(kudkaTarget(x))+' · '+kudkaCount(x)+' '+kudkaUnits(x)+'</small></div>'}).join("");
+  return '<div class="kudkaChip'+(x.id===g.id?" on":"")+'" data-kid="'+x.id+'" onclick="selectKudka(\''+x.id+'\')"><b>'+esc(x.name)+'</b><small>'+fmt(kudkaTarget(x))+' · '+kudkaLockDays(x)+' days · '+kudkaPerLabel(x)+'</small></div>'}).join("");
  var dots=state.kudka.map(function(x){return '<span class="kDot'+(x.id===g.id?" on":"")+'"></span>'}).join("");
  var boxes=amts.map(function(a,i){if(g.ticks&&g.ticks[i])return "";var dt=kudkaDate(g,i);
   var dl=new Date(dt+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
@@ -1590,11 +1606,11 @@ function renderKudka(){var el=$("kudkaBox");if(!el)return;
  if(!boxes)boxes='<div class="muted" style="grid-column:1/-1;text-align:center;padding:18px">🎉 All periods completed!</div>';
  el.innerHTML='<div class="kudkaSwipe" id="kudkaSwipe" onscroll="kudkaSwipeScroll()">'+chips+'</div>'
   +'<div class="kudkaDots">'+dots+'</div>'
-  +'<div class="kudkaCard" onclick="openKudkaOptions(\''+g.id+'\')" title="Tap for options"><div class="between"><b>🏺 '+esc(g.name)+'</b><span class="muted">'+(kudkaIsScheme(g)?fmt(g.amountPer)+' '+kudkaPerLabel(g)+' · ':'')+count+' '+units+'</span></div>'
+  +'<div class="kudkaCard" onclick="openKudkaOptions(\''+g.id+'\')" title="Tap for options"><div class="between"><b>🏺 '+esc(g.name)+'</b><span class="muted">'+kudkaPerLabel(g)+' · '+kudkaLockDays(g)+' days lock'+'</span></div>'
   +'<div class="kudkaSaved">'+fmt(saved)+' <small style="font-size:12px;color:#9ca3af;font-weight:600">saved of '+fmt(target)+' • '+pct+'%</small></div>'
   +'<div class="bar" style="margin:12px 0 8px"><i style="width:'+pct+'%"></i></div>'
   +'<div class="kudkaCount"><span><b>'+done+' / '+count+'</b>'+units+' completed ✓</span><span><b>'+(count-done)+'</b>'+units+' remaining</span><span><b>'+fmt(Math.max(0,target-saved))+'</b>amount remaining</span></div>'
-  +'<div class="between" style="margin-top:10px"><span class="muted">'+(kudkaIsScheme(g)?fmt(g.amountPer)+' every '+unit.toLowerCase()+' · Total '+fmt(target):'Day 1 '+fmt(amts[0])+' → Day '+count+' '+fmt(amts[amts.length-1]))+'</span>'+(kudkaLast&&kudkaLast.id===g.id?'<button class="kudkaUndo" onclick="event.stopPropagation();undoKudka()">↩ Undo '+unit+' '+(kudkaLast.i+1)+'</button>':"")+'</div>'
+  +'<div class="between" style="margin-top:10px"><span class="muted">'+unit+' 1 '+fmt(amts[0])+' → '+unit+' '+count+' '+fmt(amts[amts.length-1])+' · Total '+fmt(target)+'</span>'+(kudkaLast&&kudkaLast.id===g.id?'<button class="kudkaUndo" onclick="event.stopPropagation();undoKudka()">↩ Undo '+unit+' '+(kudkaLast.i+1)+'</button>':"")+'</div>'
   +'<div class="kudkaGrid">'+boxes+'</div>'
   +'<p class="muted" style="text-align:center;margin:13px 0 0;font-size:11px">Tap card for Edit / Reset / Delete options</p></div>';
  var sw=$("kudkaSwipe");if(sw){var on=sw.querySelector(".kudkaChip.on");
@@ -1616,81 +1632,60 @@ function selectKudka(id){if(id===kudkaSelId)return;var sw=$("kudkaSwipe");
 var kudkaLast=null;
 function toggleKudkaTick(id,i,el){var g=state.kudka.find(function(x){return x.id===id});if(!g||(g.ticks&&g.ticks[i]))return;
  if(el){el.classList.add("vanish");el.querySelector(".kTick").textContent="✓"}
- setTimeout(function(){g.ticks=g.ticks||{};g.ticks[i]=true;kudkaLast={id:id,i:i};save();renderKudka();
+ setTimeout(function(){g.ticks=g.ticks||{};g.tickAmounts=g.tickAmounts||{};g.tickAmounts[i]=kudkaAmounts(g)[i];g.ticks[i]=true;kudkaLast={id:id,i:i};save();renderKudka();
   var amts=kudkaAmounts(g),done=Object.keys(g.ticks).filter(function(k){return g.ticks[k]}).length;
   toast("✓ "+kudkaUnit(g)+" "+(i+1)+" "+fmt(amts[i])+" saved • "+done+"/"+kudkaCount(g)+" "+kudkaUnits(g)+" completed")},360)}
 function undoKudka(){if(!kudkaLast)return;var g=state.kudka.find(function(x){return x.id===kudkaLast.id});if(!g)return;
- delete g.ticks[kudkaLast.i];var d=kudkaLast.i+1;kudkaLast=null;save();renderKudka();toast("↩ "+kudkaUnit(g)+" "+d+" back")}
+ delete g.ticks[kudkaLast.i];if(g.tickAmounts)delete g.tickAmounts[kudkaLast.i];var d=kudkaLast.i+1;kudkaLast=null;save();renderKudka();toast("↩ "+kudkaUnit(g)+" "+d+" back")}
 function openKudkaOptions(id){var g=state.kudka.find(function(x){return x.id===id});if(!g)return;var done=Object.keys(g.ticks||{}).filter(function(k){return g.ticks[k]}).length;
  openModal('<div class="grab"></div><div class="between"><h2 style="font-size:20px;margin:0">🏺 '+esc(g.name)+'</h2>'
  +'<button class="btn2" style="width:auto;border-radius:50%;padding:9px 14px" onclick="closeModal()">✕</button></div>'
  +'<p class="muted" style="margin:8px 0 4px">'+fmt(kudkaSaved(g))+' saved of '+fmt(kudkaTarget(g))+' • '+done+'/'+kudkaCount(g)+' '+kudkaUnits(g)+' completed</p>'
- +'<button class="kudkaOpt" onclick="openKudkaAdd(\''+g.id+'\')"><span>✎ Edit Goal<small>Name, scheme / target, lock period, start date</small></span><span>›</span></button>'
+ +'<button class="kudkaOpt" onclick="openKudkaAdd(\''+g.id+'\')"><span>✎ Edit Goal<small>Name, amount, locking period, frequency</small></span><span>›</span></button>'
  +'<button class="kudkaOpt" onclick="resetKudkaTicks(\''+g.id+'\')"><span>↩ Reset ticks<small>All boxes come back, saved becomes ₹0</small></span><span>›</span></button>'
  +'<button class="kudkaOpt danger" onclick="deleteKudka(\''+g.id+'\')"><span>🗑 Delete Goal<small>Goal and ticks removed</small></span><span>›</span></button>'
  +'<button class="btn2" style="margin-top:12px" onclick="closeModal()">Cancel</button>')}
 function resetKudkaTicks(id){var g=state.kudka.find(function(x){return x.id===id});if(!g)return;
  if(!confirm("Reset all ticks for '"+g.name+"'? All boxes will come back."))return;
- g.ticks={};if(kudkaLast&&kudkaLast.id===id)kudkaLast=null;save();closeModal();render();toast("↩ Kudka ticks reset")}
-var kudkaDraftMode="scheme",kudkaDraftPeriod="day";
-function kudkaSetMode(m){kudkaDraftMode=m;document.querySelectorAll(".kModePill").forEach(function(e){e.classList.toggle("on",e.dataset.mode===m)});
- var sf=$("kSchemeFields"),tf=$("kTargetFields");if(sf)sf.style.display=m==="scheme"?"":"none";if(tf)tf.style.display=m==="target"?"":"none";kudkaPreview()}
-function kudkaSetPeriod(p){kudkaDraftPeriod=p;document.querySelectorAll(".kSchemePill").forEach(function(e){e.classList.toggle("on",e.dataset.period===p)});
- var l=$("kLockLabel");if(l)l.textContent="Lock period ("+(p==="week"?"weeks":p==="month"?"months":"days")+") *";
- var a=$("kAmtLabel");if(a)a.textContent="Amount "+(p==="week"?"per week":p==="month"?"per month":"per day")+" ₹ *";kudkaPreview()}
+ g.ticks={};g.tickAmounts={};if(kudkaLast&&kudkaLast.id===id)kudkaLast=null;save();closeModal();render();toast("↩ Kudka ticks reset")}
+var kudkaDraftPeriod="day";
+function kudkaSetPeriod(p){kudkaDraftPeriod=p;document.querySelectorAll(".kSchemePill").forEach(function(e){e.classList.toggle("on",e.dataset.period===p)});kudkaPreview()}
 function openKudkaAdd(id){var g=id?state.kudka.find(function(x){return x.id===id}):null;
- kudkaDraftMode=g?(kudkaIsScheme(g)?"scheme":"target"):"scheme";
  kudkaDraftPeriod=g?kudkaPeriod(g):"day";
  openModal('<div class="grab"></div><div class="between"><h2 style="font-size:20px;margin:0">'+(g?"Edit":"Add")+' Kudka Goal</h2>'
  +'<button class="btn2" style="width:auto;border-radius:50%;padding:9px 14px" onclick="closeModal()">✕</button></div>'
- +'<div class="kModePills"><span class="kModePill'+(kudkaDraftMode==="scheme"?" on":"")+'" data-mode="scheme" onclick="kudkaSetMode(\'scheme\')">🏺 Scheme</span><span class="kModePill'+(kudkaDraftMode==="target"?" on":"")+'" data-mode="target" onclick="kudkaSetMode(\'target\')">🎯 Target</span></div>'
  +'<div class="kudkaForm" style="margin-top:14px">'
- +'<label class="full">Goal name<input id="kName" placeholder="e.g. New Bike" value="'+esc(g?g.name:"")+'"></label></div>'
- +'<div id="kSchemeFields" style="display:'+(kudkaDraftMode==="scheme"?"block":"none")+'">'
+ +'<label class="full">Target goal name<input id="kName" placeholder="e.g. Car" value="'+esc(g?g.name:"")+'"></label>'
+ +'<label>Amount ₹ *<input id="kTarget" type="number" inputmode="decimal" min="1" placeholder="200000" value="'+esc(g?kudkaTarget(g):"")+'" oninput="kudkaPreview()"></label>'
+ +'<label>Locking period (number of days) *<input id="kLockDays" type="number" inputmode="numeric" min="1" max="3650" placeholder="365" value="'+esc(g?kudkaLockDays(g):"")+'" oninput="kudkaPreview()"></label></div>'
  +'<div class="kSchemePills"><span class="kSchemePill'+(kudkaDraftPeriod==="day"?" on":"")+'" data-period="day" onclick="kudkaSetPeriod(\'day\')">Per Day</span><span class="kSchemePill'+(kudkaDraftPeriod==="week"?" on":"")+'" data-period="week" onclick="kudkaSetPeriod(\'week\')">Weekly</span><span class="kSchemePill'+(kudkaDraftPeriod==="month"?" on":"")+'" data-period="month" onclick="kudkaSetPeriod(\'month\')">Monthly</span></div>'
- +'<div class="kudkaForm" style="margin-top:12px">'
- +'<label><span id="kAmtLabel">Amount per day ₹ *</span><input id="kAmountPer" type="number" inputmode="decimal" min="1" placeholder="500" value="'+esc(g&&kudkaIsScheme(g)?g.amountPer:"")+'" oninput="kudkaPreview()"></label>'
- +'<label><span id="kLockLabel">Lock period (days) *</span><input id="kPeriods" type="number" inputmode="numeric" min="1" max="3650" placeholder="365" value="'+esc(g&&kudkaIsScheme(g)?g.periods:"")+'" oninput="kudkaPreview()"></label></div></div>'
- +'<div id="kTargetFields" style="display:'+(kudkaDraftMode==="target"?"block":"none")+'"><div class="kudkaForm" style="margin-top:12px">'
- +'<label>Target amount ₹ *<input id="kTarget" type="number" inputmode="decimal" min="1" placeholder="200000" value="'+esc(g&&!kudkaIsScheme(g)?g.target:"")+'" oninput="kudkaPreview()"></label>'
- +'<label>Number of days *<input id="kDays" type="number" inputmode="numeric" min="1" max="3650" placeholder="365" value="'+esc(g&&!kudkaIsScheme(g)?g.days:"")+'" oninput="kudkaPreview()"></label></div></div>'
- +'<div class="kudkaForm" style="margin-top:12px"><label class="full">Start date<input id="kStart" type="date" value="'+esc(g?(g.start||today()):today())+'"></label></div>'
- +'<p class="muted" id="kPreview" style="margin-top:10px"></p>'
- +'<button class="btn" onclick="saveKudka(\''+(g?g.id:"")+'\')">'+(g?"Save goal":"Add Goal")+'</button>'
+ +'<div id="kPreview" style="margin-top:14px;background:var(--surface2);border:1px solid var(--border2);border-radius:16px;padding:13px"></div>'
+ +'<button class="btn" style="margin-top:14px" onclick="saveKudka(\''+(g?g.id:"")+'\')">'+(g?"Save goal":"Submit")+'</button>'
  +'<button class="btn2" style="margin-top:9px" onclick="closeModal()">Cancel</button>');
- kudkaSetPeriod(kudkaDraftPeriod)}
+ kudkaPreview()}
 function kudkaPreview(){var el=$("kPreview");if(!el)return;
- if(kudkaDraftMode==="scheme"){
-  var amt=+$("kAmountPer").value,n=Math.round(+$("kPeriods").value);
-  if(!(amt>0)||!(n>0)){el.textContent="Amount and lock period are compulsory. Total auto calculate aavum.";return}
-  var unit=kudkaDraftPeriod==="week"?"Week":kudkaDraftPeriod==="month"?"Month":"Day";
-  var units=kudkaDraftPeriod==="week"?"weeks":kudkaDraftPeriod==="month"?"months":"days";
-  el.textContent=fmt(amt)+" × "+n+" "+units+" • Total "+fmt(amt*n)+" • "+n+" boxes ("+unit+" 1 → "+unit+" "+n+")";return}
- var t=+$("kTarget").value,n2=Math.round(+$("kDays").value);
- if(!(t>0)||!(n2>0)){el.textContent="Target amount and number of days are compulsory.";return}
- var amts=kudkaAmounts({target:t,days:n2});
- el.textContent="Day 1 "+fmt(amts[0])+" → Day "+n2+" "+fmt(amts[amts.length-1])+" • Total "+fmt(amts.reduce(function(a,b){return a+b},0))}
-function saveKudka(id){var name=$("kName").value.trim(),start=$("kStart").value||today();
- if(!name)return toast("Enter goal name");
+ var t=+$("kTarget").value,lock=Math.round(+$("kLockDays").value);
+ if(!(t>0)||!(lock>0)){el.innerHTML='<b>Breakdown</b><p class="muted" style="margin:6px 0 0">Amount and locking period are compulsory. Boxes auto calculate aavum.</p>';return}
+ var n=kudkaCountFor(lock,kudkaDraftPeriod,today()),amts=kudkaAmounts({target:t,lockDays:lock,period:kudkaDraftPeriod,start:today(),ticks:{}});
+ var unit=kudkaDraftPeriod==="week"?"Week":kudkaDraftPeriod==="month"?"Month":"Day";
+ el.innerHTML='<b>Breakdown</b><div class="between" style="margin-top:9px"><span class="muted">Total amount</span><b>'+fmt(t)+'</b></div>'
+ +'<div class="between" style="margin-top:6px"><span class="muted">Locking period</span><b>'+lock+' days</b></div>'
+ +'<div class="between" style="margin-top:6px"><span class="muted">Boxes</span><b>'+n+' '+unit.toLowerCase()+' boxes</b></div>'
+ +'<div class="between" style="margin-top:6px"><span class="muted">Increasing amount</span><b>'+unit+' 1 '+fmt(amts[0])+' → '+unit+' '+n+' '+fmt(amts[amts.length-1])+'</b></div>'
+ +'<div class="between" style="margin-top:6px"><span class="muted">Average</span><b>'+fmt(Math.round(t/n))+' / '+unit.toLowerCase()+'</b></div>'}
+function saveKudka(id){var name=$("kName").value.trim();
+ if(!name)return toast("Enter target goal name");
+ var target=+$("kTarget").value,lock=Math.round(+$("kLockDays").value);
+ if(!(target>0))return toast("Amount is compulsory");
+ if(!(lock>0))return toast("Locking period is compulsory");
+ if(lock>3650)return toast("Maximum 3650 days");
  var g=id?state.kudka.find(function(x){return x.id===id}):null;
- if(!g){g={id:uid(),ticks:{}};state.kudka.push(g)}
- g.name=name;g.start=start;g.ticks=g.ticks||{};
- if(kudkaDraftMode==="scheme"){
-  var amt=+$("kAmountPer").value,periods=Math.round(+$("kPeriods").value);
-  if(!(amt>0))return toast("Amount is compulsory");
-  if(!(periods>0))return toast("Lock period is compulsory");
-  if(periods>3650)return toast("Maximum 3650 periods");
-  g.mode="scheme";g.period=kudkaDraftPeriod;g.amountPer=amt;g.periods=periods;
-  g.target=amt*periods;g.days=periods;
- }else{
-  var target=+$("kTarget").value,days=Math.round(+$("kDays").value);
-  if(!(target>0))return toast("Target amount is compulsory");
-  if(!(days>0))return toast("Number of days is compulsory");
-  if(days>3650)return toast("Maximum 3650 days");
-  g.mode="target";delete g.period;delete g.amountPer;delete g.periods;
-  g.target=target;g.days=days;
- }
- Object.keys(g.ticks).forEach(function(k){if(+k>=kudkaCount(g))delete g.ticks[k]});
+ if(g){var lockedSaved=Object.keys(g.ticks||{}).reduce(function(a,k){return a+(g.ticks[k]&&g.tickAmounts&&g.tickAmounts[k]!=null?+g.tickAmounts[k]:0)},0);
+  if(target<lockedSaved)return toast("Amount cannot be less than already saved "+fmt(lockedSaved))}
+ if(!g){g={id:uid(),ticks:{},tickAmounts:{},start:today()};state.kudka.push(g)}
+ g.name=name;g.target=target;g.lockDays=lock;g.days=lock;g.period=kudkaDraftPeriod;g.ticks=g.ticks||{};g.tickAmounts=g.tickAmounts||{};
+ delete g.mode;delete g.amountPer;delete g.periods;
+ Object.keys(g.ticks).forEach(function(k){if(+k>=kudkaCount(g)){delete g.ticks[k];delete g.tickAmounts[k]}});
  kudkaSelId=g.id;save();closeModal();openMoneySection("kudka");render();toast("🏺 Kudka goal ready ✓")}
 function deleteKudka(id){var g=state.kudka.find(function(x){return x.id===id});if(!g)return;
  if(!confirm("Delete Kudka goal '"+g.name+"'? Ticks will be removed."))return;
