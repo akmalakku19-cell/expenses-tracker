@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:5 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:6 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#07090c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -356,6 +356,17 @@ nav .nic .ic{width:17px;height:17px}
 nav .plus{width:38px!important;height:38px;margin-top:-12px;font-size:21px!important}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 @media(max-width:380px){.wrap{padding-left:15px;padding-right:15px}#scr-home .dashSwipe{margin:0 -15px;padding-left:15px;padding-right:15px}#scr-home .hero .big{font-size:33px}#scr-home .cc{padding:10px 2px}}
+
+/* Gradient pill categories (approved preview) */
+#scr-home .catCircles{display:flex;gap:9px;overflow-x:auto;overflow-y:hidden;padding:2px 0 6px;scrollbar-width:none;scroll-snap-type:x proximity}
+#scr-home .catCircles::-webkit-scrollbar{display:none}
+#scr-home .cc{flex:0 0 106px;width:106px;min-width:106px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:12px 10px;text-align:center;color:#fff;cursor:pointer;scroll-snap-align:start;box-shadow:0 8px 20px rgba(0,0,0,.28)}
+#scr-home .cc:active{transform:scale(.98)}
+#scr-home .cc .circ{width:auto;height:auto;font-size:15px;line-height:1;border:0;background:transparent!important;margin:0}
+#scr-home .cc b{display:block;font-size:11px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#scr-home .cc .catAmt{font-size:14px;font-weight:850;color:#fff;margin-top:1px;white-space:nowrap}
+#scr-home .catCircles .muted{flex:1}
+@media(max-width:380px){#scr-home .cc{flex-basis:98px;width:98px;min-width:98px;padding:11px 8px}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -564,8 +575,11 @@ function render(){
  $("dashAvg").textContent=fmt(t.expense/now.getDate());
  var byCat={};m.filter(function(e){return e.type==="expense"}).forEach(function(e){byCat[e.cat]=(byCat[e.cat]||0)+ +e.amount});
  var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
- $("dashCats").innerHTML=cats.length?cats.map(function(c){var p=t.expense?Math.round(byCat[c]/t.expense*100):0;
-  return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="circ">'+(ICONS[c]||"🏷️")+'</div><div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div></div></div>'}).join("")
+ var catGrads={Others:"linear-gradient(145deg,#14532d,#0b1712)",Other:"linear-gradient(145deg,#14532d,#0b1712)",Fuel:"linear-gradient(145deg,#1e3a8a,#0b1224)",Bills:"linear-gradient(145deg,#713f12,#171006)",Food:"linear-gradient(145deg,#7f1d1d,#1c0a0a)",Groceries:"linear-gradient(145deg,#134e4a,#071816)",Shopping:"linear-gradient(145deg,#581c87,#170a24)",Transport:"linear-gradient(145deg,#312e81,#0d0b24)",Entertainment:"linear-gradient(145deg,#6d28d9,#1b0b33)",Healthcare:"linear-gradient(145deg,#155e75,#071a21)",Clothing:"linear-gradient(145deg,#831843,#210713)",EMI:"linear-gradient(145deg,#7c2d12,#1d0d05)","Credit card bill":"linear-gradient(145deg,#334155,#0b1120)",Subscriptions:"linear-gradient(145deg,#4c1d95,#140826)",Savings:"linear-gradient(145deg,#166534,#07170d)"};
+ var catGradFallback=["linear-gradient(145deg,#14532d,#0b1712)","linear-gradient(145deg,#1e3a8a,#0b1224)","linear-gradient(145deg,#713f12,#171006)","linear-gradient(145deg,#581c87,#170a24)","linear-gradient(145deg,#134e4a,#071816)","linear-gradient(145deg,#7f1d1d,#1c0a0a)"];
+ function catGradient(c){if(catGrads[c])return catGrads[c];var h=0;for(var i=0;i<c.length;i++)h=(h*31+c.charCodeAt(i))>>>0;return catGradFallback[h%catGradFallback.length]}
+ $("dashCats").innerHTML=cats.length?cats.map(function(c){
+  return '<div class="cc" style="background:'+catGradient(c)+'" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="circ">'+(ICONS[c]||"🏷️")+'</div><div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div></div></div>'}).join("")
   :'<p class="muted">No expenses this month yet. Tap + to add your first entry.</p>';
  var wk=[],wkMax=0;for(var wi=6;wi>=0;wi--){var wd=new Date(now.getFullYear(),now.getMonth(),now.getDate()-wi);var wkKey=wd.getFullYear()+"-"+String(wd.getMonth()+1).padStart(2,"0")+"-"+String(wd.getDate()).padStart(2,"0");var wkAmt=state.entries.filter(function(e){return e.type==="expense"&&e.date===wkKey}).reduce(function(sum,e){return sum+ +e.amount},0);wk.push({d:wd,amt:wkAmt});if(wkAmt>wkMax)wkMax=wkAmt}
  $("weekChart").innerHTML=wk.map(function(x){var hh=wkMax?Math.max(8,Math.round(x.amt/wkMax*52)):8;var cls=x.amt&&x.amt===wkMax?" max":(wkMax&&x.amt>=wkMax*.5?" mid":"");return '<div class="weekBar'+cls+'" title="'+fmt(x.amt)+'"><i style="height:'+hh+'px"></i>'+x.d.toLocaleDateString("en-IN",{weekday:"short"})+'</div>'}).join("");
