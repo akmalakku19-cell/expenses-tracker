@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:12 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:13 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#090b0f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -695,6 +695,27 @@ html[data-theme="dark"] nav .plus{flex:0 0 42px!important;width:42px!important;h
 #scr-home .dashSwipe .bankCard .cardNum{margin:0;font-size:13px;letter-spacing:3px;opacity:1}
 #scr-home .dashSwipe .bankCard .bal{font-size:31px;margin:24px 0 5px;white-space:nowrap}
 @media(max-width:380px){#scr-home .dashSwipe{margin:0 -12px;padding-left:12px;padding-right:12px}#scr-home .dashSwipe .bankCard{flex-basis:88%;width:88%;min-width:88%;padding:16px}.bankCard .bal,.bankCard .amt{font-size:28px}}
+
+/* Screenshot transaction rows */
+#dashTx,#historyTx,#catPageTx{padding:2px 14px!important;border-radius:18px}
+.tx{display:flex;align-items:center;gap:12px;padding:12px 0!important;border-bottom:1px solid var(--border3)}
+.tx:last-child{border-bottom:0}
+.tx .txIcon{width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:14px!important;border:0!important;display:grid;place-items:center}
+.tx .txIcon svg{width:21px;height:21px}
+.tx .thumb{width:46px;height:46px;flex:0 0 46px;border-radius:14px}
+.txDetails{flex:1;min-width:0}
+.txTitle{font-size:14px;font-weight:750;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txMeta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:5px;font-size:11px;color:var(--muted)}
+.txDot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:1px}
+.payPill{display:inline-flex;align-items:center;gap:4px;background:rgba(127,140,160,.14);border-radius:99px;padding:3px 8px;font-size:10.5px;font-weight:800}
+.payPill svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.txAcct{display:inline-flex;align-items:center;gap:4px;font-weight:700}
+.txAcct svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.txAmtWrap{flex:0 0 auto;text-align:right;white-space:nowrap}
+.txAmtWrap .amtPos,.txAmtWrap .amtNeg{font-size:15px;font-weight:850;letter-spacing:-.2px}
+.txAmtWrap .amtNeg{color:var(--text)}
+.txAmtWrap .amtPos{color:#2dd4bf}
+.txWhen{display:block;color:var(--muted);font-size:11px;margin-top:3px;font-weight:600}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -877,13 +898,28 @@ function cardOutstanding(c){var b=0;state.entries.forEach(function(e){if(e.cardI
 function payLabel(e){if(e.payMethod==="cash")return"Cash";if(e.payMethod==="card"){var c=state.cards.find(function(x){return x.id===e.cardId});return c?("Credit Card • "+c.bank+(c.last4?" ••••"+c.last4:"")):"Credit Card"}
  var a=state.accounts.find(function(x){return x.id===e.accountId});return a?a.name:"Bank"}
 function txDateLabel(d){var x=new Date(d+"T00:00:00");return isNaN(x)?d:x.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+var CAT_COLS={Others:"#cbd5e1",Other:"#cbd5e1","Credit card bill":"#ef4444",Food:"#14b8a6",Shopping:"#3b82f6",Fuel:"#fb923c",Bills:"#facc15",Groceries:"#4ade80",Transport:"#818cf8",Entertainment:"#c084fc",Healthcare:"#22d3ee",Clothing:"#f472b6",EMI:"#f87171",Subscriptions:"#a78bfa",Savings:"#34d399",Salary:"#2dd4bf",Business:"#38bdf8",Rent:"#fbbf24",Transfer:"#94a3b8",Lent:"#f59e0b",Borrow:"#f59e0b"};
+function catCol(c){if(CAT_COLS[c])return CAT_COLS[c];var pal=["#14b8a6","#3b82f6","#f59e0b","#a78bfa","#fb7185","#4ade80"],h=0,st=String(c||"");for(var i=0;i<st.length;i++)h=(h*31+st.charCodeAt(i))>>>0;return pal[h%pal.length]}
+function txWhen(d){var x=new Date(d+"T00:00:00");if(isNaN(x))return d;var t=new Date();t.setHours(0,0,0,0);var diff=Math.round((t-x)/86400000);
+ if(diff===0)return"Today";if(diff===1)return"Yesterday";if(diff>1&&diff<7)return diff+" days ago";
+ return x.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:x.getFullYear()!==t.getFullYear()?"numeric":undefined})}
 function txHtml(e,clickable){var sign=e.type==="income"?"+":e.type==="expense"?"-":"";
+ var col=catCol(e.cat),title=e.desc||e.cat||"Others";
  var thumb=e.receipt?'<img class="thumb" src="'+e.receipt+'" alt="Receipt" onclick="event.stopPropagation();viewReceipt(\''+e.id+'\')">':"";
- var payWord=e.type==="income"?"Received in":"Paid by";
- return '<div class="tx" '+(clickable?'onclick="openEntry(\''+e.id+'\')" style="cursor:pointer"':"")+'>'+(thumb||'<div class="txIcon">'+catIcon(e.cat)+'</div>')+'<div class="txDetails">'
- +'<div class="txCat">'+esc(e.cat||"Others")+'</div>'
- +'<div class="txSub">'+esc(e.desc||"—")+' • '+esc(txDateLabel(e.date))+' • '+payWord+': '+esc(payLabel(e))+'</div>'
- +'</div><div class="txAmtWrap"><span class="'+(e.type==="income"?"amtPos":"amtNeg")+'">'+sign+fmt(e.amount)+'</span></div></div>'}
+ var pay,acct,acctCol;
+ if(e.payMethod==="cash"){pay=["Cash","#4ade80","Cash"];acct="Wallet";acctCol="#4ade80"}
+ else if(e.payMethod==="card"){var c=state.cards.find(function(x){return x.id===e.cardId});
+  pay=["Credit Card","#a78bfa","Card"];acct=c?(c.bank+(c.last4?" ••••"+c.last4:"")):"Credit Card";acctCol=c?bankTheme(c.bank).ac:"#a78bfa"}
+ else{var a=state.accounts.find(function(x){return x.id===e.accountId});
+  pay=["Bank","#38bdf8","Bank"];acct=a?a.name:"Bank";acctCol=a?bankTheme(a.name).ac:"#38bdf8"}
+ return '<div class="tx" '+(clickable?'onclick="openEntry(\''+e.id+'\')" style="cursor:pointer"':"")+'>'
+ +(thumb||'<div class="txIcon" style="color:'+col+';background:color-mix(in srgb,'+col+' 16%,transparent)">'+catIcon(e.cat)+'</div>')
+ +'<div class="txDetails"><div class="txTitle">'+esc(title)+'</div>'
+ +'<div class="txMeta"><span><span class="txDot" style="background:'+col+'"></span>'+esc(e.cat||"Others")+'</span>'
+ +'<span class="payPill" style="color:'+pay[1]+'">'+stdSvg(STD_PATHS[pay[2]])+pay[0]+'</span>'
+ +'<span class="txAcct" style="color:'+acctCol+'">'+stdSvg(STD_PATHS.Bank)+esc(acct)+'</span></div></div>'
+ +'<div class="txAmtWrap"><span class="'+(e.type==="income"?"amtPos":"amtNeg")+'">'+sign+fmt(e.amount)+'</span>'
+ +'<span class="txWhen" title="'+esc(txDateLabel(e.date))+'">'+esc(txWhen(e.date))+'</span></div></div>'}
 function viewReceipt(id){var e=state.entries.find(function(x){return x.id===id});if(!e||!e.receipt)return;
  openModal('<div class="between"><h2>Receipt</h2><button class="btn2" style="width:auto" onclick="closeModal()">✕</button></div><p class="muted">'+esc(e.date)+' • '+esc(e.desc||e.cat)+' • '+fmt(e.amount)+'</p><img src="'+e.receipt+'" style="width:100%;border-radius:16px" alt="Receipt photo">')}
 
