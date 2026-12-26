@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:2 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Expenses Tracker</title><meta name="theme-color" content="#05080f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
+<!-- APP_VERSION:3 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Expenses Tracker</title><meta name="theme-color" content="#07090c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -245,6 +245,40 @@ html:not([data-theme="dark"]) nav button.on{background:#fff;color:var(--text)}
 .emiOut small{display:block;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase}
 .emiOut b{font-size:14px}
 @media(max-width:380px){.emiOut b{font-size:12px}.card{padding:10px}}
+
+/* Premium dark fintech (approved preview) */
+html[data-theme="dark"]{--bg1:#07090c;--bg2:#07090c;--bg3:#07090c;--text:#ffffff;--muted:#94a3b8;--label:#cbd5e1;--surface:#0f141b;--surface2:#111827;--surface3:#162033;--inputBg:#0b1017;--border:#26332c;--border2:#1f2937;--border3:#1f2937;--navBg:#0f141b;--plusBorder:#07090c}
+.wrap{padding-left:18px;padding-right:18px}
+.hero{background:transparent!important;border:0!important;padding:14px 0 4px!important;margin:6px 0 0!important;box-shadow:none!important}
+.hero .balLab{color:#94a3b8;font-size:12px}
+.hero .big{font-size:36px;font-weight:850;letter-spacing:-.5px;margin:5px 0;line-height:1.05}
+.perDayPill{display:inline-flex;align-items:center;gap:6px;background:#13251b;color:#4ade80;border:1px solid #24543c;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:750}
+.heroSpent{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:16px;font-size:12px;color:#94a3b8}
+.heroSpent b{color:#fff;font-size:15px}
+.hero .spentBar{margin-top:8px}
+.dashSwipe{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;overflow:visible;margin:16px 0 4px;padding:0}
+.dashSwipe .bankCard{min-width:0;flex:none;border-radius:18px;padding:15px}
+.dashSwipe .bankCard .bankName{font-size:13px;letter-spacing:.6px}
+.dashSwipe .bankCard .bal{font-size:18px;margin-top:18px}
+.dashSwipe .bankCard .sub{font-size:11px}
+.dashSwipe .bankCard .cardNum{margin:8px 0 0;font-size:12px}
+.dashSwipe .chipGold{width:34px;height:25px}
+#dashTx{background:transparent;border:0;padding:0;box-shadow:none}
+.tx{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #1f2937}
+.txIcon{width:40px;height:40px;flex:0 0 40px;border-radius:13px;background:#000;border:1px solid #26332c;display:grid;place-items:center;font-size:17px}
+html:not([data-theme="dark"]) .txIcon{background:#fff}
+.txDetails{flex:1;min-width:0;line-height:1.35}
+.txCat{font-weight:750}
+.txSub{color:#94a3b8;font-size:12px;overflow-wrap:anywhere}
+.txAmtWrap{text-align:right;white-space:nowrap}
+.txAmtWrap .amtPos{color:#4ade80;font-weight:800}
+.txAmtWrap .amtNeg{color:#f87171;font-weight:800}
+.secHead{margin-top:18px}
+nav{background:#0f141b;border:1px solid #1f2937;border-radius:20px;padding:11px 7px}
+nav button{color:#94a3b8;font-size:11px}
+nav button.on{background:#000;color:#fff;border-color:#26332c;box-shadow:none}
+nav .plus{background:#000!important;color:#fff!important;border:1px solid #26332c!important;width:44px;height:44px;margin-top:-16px}
+@media(max-width:380px){.dashSwipe{grid-template-columns:1fr 1fr}.hero .big{font-size:32px}}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -255,9 +289,9 @@ html:not([data-theme="dark"]) nav button.on{background:#fff;color:var(--text)}
 <section id="scr-home" class="screen on">
  <div class="between greetRow"><div><div id="greeting" class="greet">Good morning, Abdul</div><div class="muted" id="todayLabel"></div></div>
  <button class="btn2" style="width:auto" onclick="openMyMoney()">👛 My Money ⌄</button></div>
- <div class="card hero"><div class="muted" id="spentLabel">Spent this month</div><div class="big" id="spentMonth">₹0</div><div class="muted" id="incomeMonth">of ₹0 income</div><button class="btn2" id="heroAddBank" style="width:auto;margin-top:10px;display:none" onclick="openMoneySection('bank')">+ Add bank account</button>
- <div class="spentBar" id="spentRing" style="--p:0"><div class="spentFill"></div></div><div class="heroMeta"><span id="spentPct">0% used</span><span>This month</span></div>
- <hr style="border:0;border-top:1px solid #ffffff44;margin:14px 0"><div class="row"><div><div class="muted">Balance left</div><b id="leftMonth">₹0</b></div><div><div class="muted">Per day</div><b id="perDay">₹0</b></div></div></div>
+ <div class="card hero"><div class="balLab">Balance left</div><div class="big" id="leftMonth">₹0</div><span class="perDayPill"><span id="perDay">₹0</span> / day</span><button class="btn2" id="heroAddBank" style="width:auto;margin-top:10px;display:none" onclick="openMoneySection('bank')">+ Add bank account</button>
+ <div class="heroSpent"><span id="spentLabel">Spent this month</span><b id="spentMonth">₹0</b></div><div class="muted" id="incomeMonth" style="font-size:12px;margin-top:3px">of ₹0 income</div>
+ <div class="spentBar" id="spentRing" style="--p:0"><div class="spentFill"></div></div><div class="heroMeta"><span id="spentPct">0% used</span><span>This month</span></div></div>
  <div class="card miniRow"><div class="row" style="text-align:center"><div>📅<div><b id="dashBudget">₹0</b></div><div class="small">budget</div></div><div>⚡<div><b id="dashToday">₹0</b></div><div class="small">today</div></div><div>📈<div><b id="dashAvg">₹0</b></div><div class="small">avg/day</div></div></div></div>
  <div class="between secHead"><h2>Accounts</h2></div>
  <div class="dashSwipe" id="dashAccounts"></div>
@@ -380,12 +414,10 @@ function txDateLabel(d){var x=new Date(d+"T00:00:00");return isNaN(x)?d:x.toLoca
 function txHtml(e,clickable){var sign=e.type==="income"?"+":e.type==="expense"?"-":"";
  var thumb=e.receipt?'<img class="thumb" src="'+e.receipt+'" alt="Receipt" onclick="event.stopPropagation();viewReceipt(\''+e.id+'\')">':"";
  var payWord=e.type==="income"?"Received in":"Paid by";
- return '<div class="tx" '+(clickable?'onclick="openEntry(\''+e.id+'\')" style="cursor:pointer"':"")+'><div class="txMain">'+thumb+'<div class="txDetails">'
- +'<div class="txLine"><span class="txLabel">Category:</span> <span class="txCat">'+(ICONS[e.cat]||"🏷️")+" "+esc(e.cat||"Others")+'</span></div>'
- +'<div class="txLine"><span class="txLabel">Description:</span> <span class="txDesc">'+esc(e.desc||"—")+'</span></div>'
- +'<div class="txLine"><span class="txLabel">Date:</span> '+esc(txDateLabel(e.date))+'</div>'
- +'<div class="txLine"><span class="txLabel">'+payWord+':</span> '+esc(payLabel(e))+'</div>'
- +'</div></div><div class="txAmtWrap"><span class="txAmtLabel">Amount</span><span class="'+(e.type==="income"?"amtPos":"amtNeg")+'">'+sign+fmt(e.amount)+'</span></div></div>'}
+ return '<div class="tx" '+(clickable?'onclick="openEntry(\''+e.id+'\')" style="cursor:pointer"':"")+'>'+(thumb||'<div class="txIcon">'+(ICONS[e.cat]||"🏷️")+'</div>')+'<div class="txDetails">'
+ +'<div class="txCat">'+esc(e.cat||"Others")+'</div>'
+ +'<div class="txSub">'+esc(e.desc||"—")+' • '+esc(txDateLabel(e.date))+' • '+payWord+': '+esc(payLabel(e))+'</div>'
+ +'</div><div class="txAmtWrap"><span class="'+(e.type==="income"?"amtPos":"amtNeg")+'">'+sign+fmt(e.amount)+'</span></div></div>'}
 function viewReceipt(id){var e=state.entries.find(function(x){return x.id===id});if(!e||!e.receipt)return;
  openModal('<div class="between"><h2>🧾 Receipt</h2><button class="btn2" style="width:auto" onclick="closeModal()">✕</button></div><p class="muted">'+esc(e.date)+' • '+esc(e.desc||e.cat)+' • '+fmt(e.amount)+'</p><img src="'+e.receipt+'" style="width:100%;border-radius:16px" alt="Receipt photo">')}
 
