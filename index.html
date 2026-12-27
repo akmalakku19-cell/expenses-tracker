@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:33 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:34 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#05070d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -1196,6 +1196,41 @@ input,select,textarea{background:var(--inputBg);border:1px solid var(--border2);
 /* one Close only — inner duplicate ✕ hidden even before JS strip */
 #sheet .mmClose,#sheet .addClose{display:none!important}
 @media(max-width:380px){.mmIc,.addIc,.acctIc,.lentActionIc{width:46px!important;height:46px!important;flex-basis:46px!important;border-radius:15px!important}.mmRows .mmOpt,.addOpt{min-height:68px;gap:12px}.mmOpt b,.addOpt b{font-size:15px}.tx .txIcon{width:44px!important;height:44px!important;flex-basis:44px!important}}
+
+/* LEDGER COMPACT SCALE v34 — matched to Turf Ledger final compact CSS */
+body{font-size:14px!important;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+.wrap{padding:12px 12px 6px!important}
+h1{font-size:19px!important}h2{font-size:16px!important;margin:0 0 8px!important}h3{font-size:14px!important;margin:12px 0 6px!important}
+.muted{font-size:12px!important}.small{font-size:11px!important}
+.card{border-radius:14px!important;padding:13px!important;margin:10px 0!important}
+.btn,.btn2,.btnDanger{min-height:36px!important;padding:7px 12px!important;border-radius:999px!important;font-size:13px!important}
+input,select,textarea{padding:10px 11px!important;border-radius:11px!important;font-size:14px!important;margin:4px 0 8px!important}
+label{font-size:12px!important}
+.chip{padding:5px 10px!important;font-size:12px!important}
+.et,.bell{width:38px!important;height:38px!important;border-radius:11px!important}
+.et svg,.bell svg{width:21px!important;height:21px!important}
+.tx,.detRow,.acctRow,.lentPerson{padding:10px 11px!important;border-radius:13px!important;margin-top:8px!important}
+.txIcon,.acctIc,.addIc,.lentActionIc,.statIc{width:38px!important;height:38px!important;border-radius:11px!important;flex:none!important}
+.txIcon svg,.acctIc svg,.addIc svg,.lentActionIc svg,.statIc svg{width:21px!important;height:21px!important}
+.txTitle{font-size:14px!important}.txMeta,.txWhen,.txAcct{font-size:11px!important}
+.bankCard{border-radius:14px!important;padding:13px!important;min-height:0!important}
+.bankName{font-size:13px!important}.bankCard .bal{font-size:25px!important;margin-top:3px!important}
+.catPill .ic{width:52px!important;height:52px!important}
+.catPill .ic svg{width:24px!important;height:24px!important}
+.catPillName{font-size:11px!important}
+nav{padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))!important;border-radius:18px!important;bottom:8px!important}
+nav button{min-height:44px!important;border-radius:12px!important;font-size:11px!important;padding:5px 2px!important;gap:2px!important}
+nav button svg,nav .nic svg{width:21px!important;height:21px!important}
+nav .plus,nav .navPlus,.plusBtn{width:48px!important;height:48px!important;font-size:26px!important}
+.addOpt,.moneyRow,.mmRow{min-height:52px!important;padding:8px 10px!important;border-radius:13px!important;font-size:13px!important}
+.sheet,.modalCard{border-radius:18px 18px 0 0!important;padding:14px 12px calc(12px + env(safe-area-inset-bottom,0px))!important}
+.big{font-size:28px!important}
+
+nav>button:not(.plus){height:44px!important;min-height:44px!important;font-size:11px!important}
+nav>button:not(.plus) .nic{width:30px!important;height:24px!important}
+nav>button:not(.plus) .nic svg.ic{width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important}
+nav .plus{flex-basis:48px!important;width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;min-height:48px!important;font-size:26px!important;transform:translateY(-24px)!important}
+nav .plus:active{transform:translateY(-24px) scale(.94)!important}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
