@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:36 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:37 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#faf6ef"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -1300,6 +1300,58 @@ nav .plus{background:#2b2118!important;color:#fbbf24!important;border:4px solid 
 #scr-home .cc .catAmt{font-size:11.5px!important;font-weight:850!important;color:#ffffff!important;margin-top:3px!important;white-space:nowrap!important}
 #scr-home .cc .catPct{font-size:10px!important;font-weight:800!important;margin-top:1px!important}
 @media(max-width:380px){#scr-home .cc .cring{width:46px!important;height:46px!important}#scr-home .cc .cring>div{width:35px!important;height:35px!important}#scr-home .cc{padding:9px 2px!important}}
+
+
+/* WARM SAND CONTRAST v37 — dark/carbon cards get white-cream text (brown-on-black fix) */
+html[data-theme] body #scr-home .shotHero,html[data-theme] body .heroChart{background:linear-gradient(150deg,#1b1e24,#101216 62%,#2a1d08)!important;border:1px solid #333a47!important;color:#fff7e6!important;box-shadow:0 12px 28px rgba(23,26,32,.22)!important}
+html[data-theme] body #scr-home .shotHero .shotHeroTop,html[data-theme] body #scr-home .shotHero #spentLabel{color:#f3e7cf!important}
+html[data-theme] body #scr-home .shotHero .shotAmt,html[data-theme] body #scr-home .shotHero #spentMonth{color:#ffffff!important}
+html[data-theme] body #scr-home .shotHero .muted,html[data-theme] body #scr-home .shotHero #incomeMonth{color:#e8dcc3!important}
+html[data-theme] body #scr-home .shotHero .shotBottom{border-top:1px solid rgba(255,247,230,.22)!important}
+html[data-theme] body #scr-home .shotHero .shotBottom span+span{border-left:1px solid rgba(255,247,230,.22)!important}
+html[data-theme] body #scr-home .shotHero .shotBottom small{color:#e8dcc3!important}
+html[data-theme] body #scr-home .shotHero .shotBottom b,html[data-theme] body #scr-home .shotHero #leftMonth,html[data-theme] body #scr-home .shotHero #perDay{color:#ffffff!important}
+html[data-theme] body #scr-home .shotHero .nearPill{background:#fef3c7!important;color:#92400e!important;border:1px solid #fde68a!important}
+html[data-theme] body #scr-home .shotHero .shotRing>div{background:#ffffff!important}
+html[data-theme] body #scr-home .shotHero .shotRing b{color:#2b2118!important}
+html[data-theme] body #scr-home .shotHero .shotRing small{color:#8a7a63!important}
+html[data-theme] body #scr-home .shotHero #heroAddBank{background:rgba(255,247,230,.10)!important;border:1px solid rgba(255,247,230,.45)!important;color:#fff7e6!important}
+html[data-theme] body .heroChart .heroChartTop b{color:#ffffff!important}
+html[data-theme] body .heroChart .heroChartTop span{color:#fbbf24!important}
+html[data-theme] body .heroChart .heroChartFoot{color:#e8dcc3!important}
+/* Carbon category tiles + container */
+html[data-theme] body #scr-home .catBox{background:#14171d!important;border:1px solid #262b35!important;box-shadow:0 10px 24px rgba(23,26,32,.18)!important}
+html[data-theme] body #scr-home .cc b{color:#f3e7cf!important}
+html[data-theme] body #scr-home .cc .catAmt{color:#ffffff!important}
+/* Black-gold account cards */
+html[data-theme] body .bankCard{color:#fff7e6!important}
+html[data-theme] body .bankCard .bal,html[data-theme] body .bankCard .amt,html[data-theme] body .bankCard .cardNum{color:#ffffff!important}
+html[data-theme] body .bankCard .sub,html[data-theme] body .bankCard .small{color:rgba(255,247,230,.82)!important}
+html[data-theme] body .bankCard .bankName,html[data-theme] body .bankCard .cardKind,html[data-theme] body .bankCard .lab,html[data-theme] body .bankCard .defStar{color:#f5d67b!important}
+/* Lent hero (indigo dark) + Kudka card (dark gold): restore dark surface, cream text */
+html[data-theme] body .lentHero{background:radial-gradient(circle at 92% 0,rgba(99,102,241,.55),transparent 48%),linear-gradient(135deg,#111827,#1e1b4b 62%,#312e81)!important;border:1px solid rgba(129,140,248,.35)!important;color:#ffffff!important}
+html[data-theme] body .lentHero .lentHeroLab{color:#c7d2fe!important}
+html[data-theme] body .lentHero .lentNet{color:#ffffff!important}
+html[data-theme] body .lentHero .lentHeroSplit{background:rgba(255,255,255,.08)!important}
+html[data-theme] body .lentHero .lentHeroSplit span{color:#e0e7ff!important}
+html[data-theme] body .lentHero .lentHeroSplit b{color:#ffffff!important}
+html[data-theme] body .kudkaCard{background:linear-gradient(140deg,#3a2a08,#12161e 62%)!important;border:1px solid rgba(212,175,55,.45)!important;color:#fff7e6!important}
+html[data-theme] body .kudkaCard b,html[data-theme] body .kudkaCard .kudkaSaved{color:#ffffff!important}
+html[data-theme] body .kudkaCard .muted,html[data-theme] body .kudkaCard small{color:#e8dcc3!important}
+html[data-theme] body .kudkaCard .kudkaBox{background:rgba(0,0,0,.45)!important;border:1px solid #454e5e!important;color:#e8dcc3!important}
+html[data-theme] body .kudkaCard .kudkaBox b{color:#ffffff!important}
+html[data-theme] body .kudkaCard .kudkaCount span{background:rgba(0,0,0,.4)!important;border:1px solid #454e5e!important;color:#e8dcc3!important}
+html[data-theme] body .kudkaCard .kudkaCount b{color:#ffffff!important}
+/* Bottom nav (dark in screenshot): cream labels, clear active, orange plus kept */
+html[data-theme] body nav{background:#14171d!important;border:1px solid #2b323f!important;box-shadow:0 14px 34px rgba(23,26,32,.35)!important}
+html[data-theme] body nav button{color:#e8dcc3!important;background:transparent!important}
+html[data-theme] body nav button.on{background:rgba(245,158,11,.16)!important;color:#fbbf24!important;border-color:rgba(245,158,11,.45)!important}
+html[data-theme] body nav button.on svg,html[data-theme] body nav button.on .nic{color:#fbbf24!important}
+html[data-theme] body nav .plus{background:linear-gradient(145deg,#fb923c,#f59e0b)!important;color:#ffffff!important;border:4px solid #faf6ef!important}
+html[data-theme] body #scr-category .card.hero{background:linear-gradient(150deg,#1b1e24,#101216 62%,#2a1d08)!important;border:1px solid #333a47!important;color:#fff7e6!important}
+html[data-theme] body #scr-category .card.hero h2,html[data-theme] body #scr-category .card.hero .big{color:#ffffff!important}
+html[data-theme] body #scr-category .card.hero .muted,html[data-theme] body #scr-category .card.hero .catMeta{color:#e8dcc3!important}
+html[data-theme] body .toast{background:#2b2118!important;color:#fff7e6!important}
 
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
