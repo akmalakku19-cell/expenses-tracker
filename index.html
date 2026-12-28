@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:56 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:57 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e6b3a'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -93,9 +93,9 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .catCircles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .cc{text-align:center;cursor:pointer;padding:4px 2px;border-radius:var(--r-sm)}
 .cc:active{background:var(--pale)}
-.cring{width:46px;height:46px;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center}
-.cring>div{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center}
-.cring svg{width:18px;height:18px}
+.cring{width:40px;height:40px;margin:0 auto 5px;border-radius:13px;display:grid;place-items:center;color:#fff;
+ box-shadow:0 4px 10px rgba(20,60,35,.18),inset 0 1px 0 rgba(255,255,255,.35)}
+.cring svg{width:19px;height:19px}
 .cc b{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .catAmt{font-size:12px;font-weight:800}
 .catPct{font-size:11.5px;font-weight:700}
@@ -112,17 +112,19 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .txDayTotal{font-weight:800;color:var(--muted);white-space:nowrap}
 .txDayTotal.pos{color:var(--forest)}
 .txCard{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);
- box-shadow:var(--shadow);padding:1px 10px;overflow:hidden}
-.txWrap{position:relative;overflow:hidden}
-.txWrap+.txWrap{border-top:1px solid var(--line2)}
+ box-shadow:var(--shadow);padding:5px 8px;overflow:hidden}
+.txWrap{position:relative;overflow:hidden;border-radius:12px;margin:3px 0}
 .txActions{position:absolute;top:0;right:0;bottom:0;display:flex;gap:5px;align-items:stretch;padding:5px 0 5px 5px}
 .txAct{min-width:52px;border-radius:10px;font-weight:800;font-size:12px;padding:0 9px}
 .txAct.edit{background:var(--amberBg);color:var(--amber)}
 .txAct.del{background:var(--dangerBg);color:var(--danger)}
-.tx{position:relative;display:flex;align-items:center;gap:9px;padding:7px 0;background:var(--card);
- transition:transform .18s ease;touch-action:pan-y}
+.tx{position:relative;display:flex;align-items:center;gap:9px;padding:7px 9px 7px 8px;background:#fdfaf0;
+ border-radius:12px;transition:transform .18s ease;touch-action:pan-y}
+.tx::before{content:"";flex:0 0 4px;align-self:stretch;border-radius:99px;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--txc,#64748b) 72%,#fff),var(--txc,#64748b))}
 .txWrap.open .tx{transform:translateX(-118px)}
-.txIcon,.thumb{flex:0 0 34px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;object-fit:cover}
+.txIcon,.thumb{flex:0 0 34px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;object-fit:cover;color:#fff;
+ box-shadow:0 3px 8px rgba(20,60,35,.16),inset 0 1px 0 rgba(255,255,255,.35)}
 .txIcon svg{width:18px;height:18px}
 .txDetails{flex:1;min-width:0}
 .txTitle{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -186,19 +188,23 @@ input[type=file]{padding:10px;font-size:14px}
 .chip{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:7px 11px;margin:4px 6px 0 0;
  background:var(--card);border:1px solid var(--line);border-radius:99px;font-size:12.5px;font-weight:600;cursor:pointer}
 .chip svg{width:16px;height:16px}
+.chip .chipIc{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:0 0 24px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.chip .chipIc svg{width:14px;height:14px}
 .chip.on{background:var(--forest);border-color:var(--forest);color:#fff}
 .catHead{display:flex;align-items:flex-end;justify-content:space-between;gap:9px}
 .catHint{font-size:11.5px;color:var(--muted);padding-bottom:5px;white-space:nowrap}
 .catPills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 .catPill{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;
  padding:8px 2px 7px;background:var(--card);border:1.5px solid var(--line2);border-radius:var(--r);min-height:68px}
-.catPill .ic{width:34px;height:34px;border-radius:50%;background:var(--pale);color:var(--forest2);display:grid;place-items:center}
+.catPill .ic{width:36px;height:36px;border-radius:12px;background:var(--pale);color:#fff;display:grid;place-items:center;
+ box-shadow:0 3px 8px rgba(20,60,35,.16),inset 0 1px 0 rgba(255,255,255,.35)}
 .catPill .ic svg{width:18px;height:18px}
 .catPillName{font-size:10.5px;font-weight:600;text-align:center;line-height:1.25;max-width:100%;
  overflow-wrap:break-word;word-break:break-word}
 .catPillName.long{font-size:8.8px;letter-spacing:-.2px}
 .catPill.catAdd{border-style:dashed;border-color:var(--forest);background:transparent;color:var(--forest2)}
-.catPill.catAdd .ic{background:var(--forest);color:#fff;font-size:19px;font-weight:800}
+.catPill.catAdd .ic{background:linear-gradient(145deg,#2e8b57,var(--forest));color:#fff;font-size:19px;font-weight:800}
 .catPill.catAdd .catPillName{font-weight:800;color:var(--forest2)}
 .catPill.on{border-color:var(--forest);background:#f2f7e4}
 .catCheck{position:absolute;top:6px;right:6px;width:19px;height:19px;border-radius:50%;
@@ -343,7 +349,8 @@ button.anDay:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
 .anDateEmpty{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:18px 12px;text-align:center;color:var(--muted);font-size:12.5px;box-shadow:var(--shadow)}
 .anRow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line2)}
 .anRow:last-child{border-bottom:0}
-.anIc{flex:0 0 30px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
+.anIc{flex:0 0 30px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+ box-shadow:0 3px 7px rgba(20,60,35,.15),inset 0 1px 0 rgba(255,255,255,.35)}
 .anIc svg{width:16px;height:16px}
 .anRowMid{flex:1;min-width:0}
 .anRowMid b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -796,6 +803,8 @@ function payLabel(e){if(e.payMethod==="cash")return"Cash";if(e.payMethod==="card
 function txDateLabel(d){var x=new Date(d+"T00:00:00");return isNaN(x)?d:x.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
 var CAT_COLS={Others:"#64748b",Other:"#64748b","Credit card bill":"#ef4444",Food:"#1e6b3a",Shopping:"#3b82f6",Fuel:"#fb923c",Bills:"#ca8a04",Groceries:"#16a34a",Transport:"#6366f1",Entertainment:"#9333ea",Healthcare:"#0891b2",Clothing:"#db2777",EMI:"#f87171",Subscriptions:"#7c3aed",Savings:"#059669",Salary:"#0f766e",Business:"#0284c7",Rent:"#b45309",Transfer:"#64748b",Lent:"#b45309",Borrow:"#b45309"};
 function catCol(c){if(CAT_COLS[c])return CAT_COLS[c];var pal=["#1e6b3a","#3b82f6","#b45309","#7c3aed","#e11d48","#16a34a"],h=0,st=String(c||"");for(var i=0;i<st.length;i++)h=(h*31+st.charCodeAt(i))>>>0;return pal[h%pal.length]}
+function catGrad(c){var col=typeof c==="string"&&c.charAt(0)==="#"?c:catCol(c);
+ return "linear-gradient(145deg,color-mix(in srgb,"+col+" 68%,#fff),"+col+" 58%,color-mix(in srgb,"+col+" 82%,#000))"}
 function txWhen(d){var x=new Date(d+"T00:00:00");if(isNaN(x))return d;var t=new Date();t.setHours(0,0,0,0);var diff=Math.round((t-x)/86400000);
  if(diff===0)return"Today";if(diff===1)return"Yesterday";if(diff>1&&diff<7)return diff+" days ago";
  return x.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:x.getFullYear()!==t.getFullYear()?"numeric":undefined})}
@@ -811,8 +820,8 @@ function txHtml(e,clickable,grouped){
  var sign=e.type==="income"||e.type==="transfer-in"?"+":e.type==="expense"||e.type==="transfer-out"?"-":"";
  var col=catCol(e.cat),title=e.desc||e.cat||"Others",acct=txAcctInfo(e);
  var thumb=e.receipt?'<img class="thumb" src="'+e.receipt+'" alt="Receipt" onclick="event.stopPropagation();viewReceipt(\''+e.id+'\')">':"";
- var row='<div class="tx" '+(clickable?'onclick="txRowTap(this,\''+e.id+'\')" style="cursor:pointer"':"")+'>'
- +(thumb||'<div class="txIcon" style="color:'+col+';background:color-mix(in srgb,'+col+' 16%,transparent)">'+catIcon(e.cat)+'</div>')
+ var row='<div class="tx" style="--txc:'+col+(clickable?';cursor:pointer':"")+'" '+(clickable?'onclick="txRowTap(this,\''+e.id+'\')"':"")+'>'
+ +(thumb||'<div class="txIcon" style="background:'+catGrad(col)+'">'+catIcon(e.cat)+'</div>')
  +'<div class="txDetails"><div class="txTitle">'+esc(title)+'</div>'
  +'<div class="txMeta"><span class="txCatLab">'+esc(e.cat||"Others")+'</span><span class="txSep">\u2022</span>'
  +'<span class="txAcct" style="color:'+acct.fg+';background:'+acct.bg+'">'+esc(acct.name)+'</span></div></div>'
@@ -957,7 +966,8 @@ function render(){
  var catCols=["#d97706","#0284c7","#7c3aed","#e11d48","#0f766e","#65a30d"];
  $("dashCats").innerHTML=cats.length?cats.slice(0,4).map(function(c,i){
   var pp=t.expense?Math.round(byCat[c]/t.expense*100):0;
-  return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="cring" style="background:conic-gradient('+catCols[i%catCols.length]+' '+pp+'%,#dfe6cf 0)"><div style="color:'+catCols[i%catCols.length]+'">'+catIcon(c)+'</div></div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div><div class="catPct" style="color:'+catCols[i%catCols.length]+'">'+pp+'%</div></div>'}).join("")
+  var cc=catCol(c);
+  return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="cring" style="background:'+catGrad(cc)+'">'+catIcon(c)+'</div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div><div class="catPct" style="color:'+cc+'">'+pp+'%</div></div>'}).join("")
   :'<p class="muted">No expenses this month yet. Tap + to add your first entry.</p>';
  $("catNote").textContent=cats.length?("Categories = all payments, total "+fmt(t.expense)+" this month. Hero above shows "+(db?db.name+" only":"your default bank only")+"."):"";
  $("txMonthLab").textContent=now.toLocaleDateString("en-IN",{month:"short",year:"numeric"});
@@ -998,7 +1008,7 @@ function renderSettings(){applyTheme();
  $("faceBtn").textContent=state.settings.faceIdCred?"Disable Face ID":"Enable Face ID";
  $("catManage").innerHTML=["expense","income"].map(function(type){
   return '<div class="small" style="margin-top:8px">'+type.toUpperCase()+'</div>'+state.cats[type].map(function(c){
-   return '<span class="chip" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\''+type+'\',\'settings\')">'+catIcon(c)+esc(c)+'</span>'}).join("")}).join("");
+   return '<span class="chip" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\''+type+'\',\'settings\')"><span class="chipIc" style="background:'+catGrad(c)+'">'+catIcon(c)+'</span>'+esc(c)+'</span>'}).join("")}).join("");
 }
 /* Entry */
 var draft=null;
@@ -1024,7 +1034,7 @@ function drawEntry(isEdit){
  +'<div class="row"><button class="btn2'+(draft.type==="income"?" on":"")+'" onclick="setType(\'income\')">Income</button><button class="btn2'+(draft.type==="expense"?" on":"")+'" onclick="setType(\'expense\')">Expense</button></div>'
  +'<label>Amount ₹</label><input id="eAmt" type="number" inputmode="decimal" style="font-size:21px;font-weight:900" value="'+esc(draft.amount)+'">'
  +'<div class="catHead"><label>Category</label><span class="catHint">tap + tile to add</span></div><div id="newCatBox"></div>'
- +'<div class="catPills"><button type="button" class="catPill catAdd" onclick="newCat()"><span class="ic">+</span><span class="catPillName">Add category</span></button>'+cats.map(function(c){return '<button type="button" class="catPill '+(draft.cat===c?"on":"")+'" onclick="pickCat(\''+esc(c).replace(/'/g,"\\'")+'\')"><span class="ic">'+catIcon(c)+'</span><span class="catPillName'+(c.length>11?" long":"")+'">'+esc(c)+'</span>'+(draft.cat===c?'<span class="catCheck">✓</span>':"")+'</button>'}).join("")
+ +'<div class="catPills"><button type="button" class="catPill catAdd" onclick="newCat()"><span class="ic">+</span><span class="catPillName">Add category</span></button>'+cats.map(function(c){return '<button type="button" class="catPill '+(draft.cat===c?"on":"")+'" onclick="pickCat(\''+esc(c).replace(/'/g,"\\'")+'\')"><span class="ic" style="background:'+catGrad(c)+'">'+catIcon(c)+'</span><span class="catPillName'+(c.length>11?" long":"")+'">'+esc(c)+'</span>'+(draft.cat===c?'<span class="catCheck">✓</span>':"")+'</button>'}).join("")
  +'</div>'
  +'<label>Date</label><input id="eDate" type="date" value="'+draft.date+'">'
  +'<label>Description / note</label><input id="eDesc" placeholder="e.g. Dinner, Salary…" value="'+esc(draft.desc||"")+'">'
@@ -1972,7 +1982,7 @@ function anRows(rows,whole,iconFn){
   +'<div class="anRowAmt"><b>'+fmt(r.amount)+'</b><small>'+anPct(r.amount,whole)+'%'+(r.sub?" • "+esc(r.sub):"")+'</small></div></div>'}).join("");
 }
 function anCatIcon(r,col){
- return '<div class="anIc" style="color:'+col+';background:color-mix(in srgb,'+col+' 15%,transparent)">'+catIcon(r.name)+'</div>';
+ return '<div class="anIc" style="color:#fff;background:'+catGrad(col)+'">'+catIcon(r.name)+'</div>';
 }
 function anOverview(d,monName){
  var denom=Math.max(d.income,d.spent+d.saved);
