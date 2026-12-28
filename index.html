@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:69 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:70 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23fffbf0'/%3E%3Crect x='24' y='22' width='54' height='30' rx='8' fill='%23f3d67b'/%3E%3Crect x='16' y='36' width='68' height='42' rx='12' fill='%231b5e3e'/%3E%3Crect x='58' y='50' width='26' height='16' rx='8' fill='%23144a31'/%3E%3Ccircle cx='69' cy='58' r='3.5' fill='%23fff0b3'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -739,7 +739,7 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v69 (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v70 (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
@@ -2029,15 +2029,20 @@ function openBill(id){var c=state.cards.find(function(x){return x.id===id}),r=bi
  +'<table><tr><th>Date</th><th>Description</th><th class="r">Amount</th></tr>'
  +(r.list.length?r.list.map(function(e){return '<tr><td>'+e.date+'</td><td>'+esc(e.desc||e.cat)+'</td><td class="r">'+fmt(e.amount)+'</td></tr>'}).join(""):'<tr><td colspan="3">No transactions in this cycle.</td></tr>')
  +'<tr><td colspan="2"><b>Total</b></td><td class="r"><b>'+fmt(total)+'</b></td></tr></table>'
- +'<p class="muted">Outstanding now: '+fmt(cardOutstanding(c))+'</p>'
+ +'<p class="muted">Remaining due: <b>'+fmt(billRemaining(c,r).remaining)+'</b> • Outstanding now: '+fmt(cardOutstanding(c))+'</p>'
  +'<div class="row noPrint"><button class="btn2" onclick="window.print()">⬇ Download / Print PDF</button><button class="btn" onclick="shareText(window.__billText)">Share</button></div>'
  +'<button class="btn noPrint" style="margin-top:9px" onclick="payBill(\''+c.id+'\')">Pay bill</button>')}
 function payBill(id){var c=state.cards.find(function(x){return x.id===id});
- draft={id:uid(),type:"expense",amount:Math.max(0,cardOutstanding(c))||"",date:today(),cat:"Credit card bill",
-  desc:c.bank+" credit card bill payment",payMethod:"card",accountId:c.accountId||"cash",cardId:id,isBillPay:true};
+ var rem=billRemaining(c).remaining;
+ draft={id:uid(),type:"expense",amount:(rem>0?rem:Math.max(0,cardOutstanding(c)))||"",date:today(),cat:"Credit card bill",
+  desc:c.bank+" credit card bill payment",payMethod:"card",accountId:c.accountId||"cash",cardId:id,isBillPay:true,billFor:billCycle(c).billDate};
  closeModal();drawEntry(false);toast("Check amount & account, then Save")}
 function billPaidFor(c,cy){return state.entries.filter(function(e){return e.cardId===c.id&&e.isBillPay&&(e.billFor?e.billFor===cy.billDate:e.date>=cy.billDate)}).reduce(function(a,e){return a+ +e.amount},0)}
-function billRemaining(c,r){r=r||billEntries(c);var total=r.list.reduce(function(a,e){return a+ +e.amount},0),paid=billPaidFor(c,r.cy);return{total:total,paid:paid,remaining:Math.max(0,total-paid),cy:r.cy}}
+function billRemaining(c,r){r=r||billEntries(c);var total=r.list.reduce(function(a,e){return a+ +e.amount},0),paid=billPaidFor(c,r.cy);
+ var billed=0,pays=0;state.entries.forEach(function(e){if(e.cardId!==c.id)return;
+  if(e.isBillPay)pays+=+e.amount||0;else if(e.type==="expense"&&(!e.date||e.date<=r.cy.billDate))billed+=+e.amount||0});
+ var outstanding=Math.max(0,cardOutstanding(c));
+ return{total:total,paid:paid,outstanding:outstanding,remaining:Math.max(0,Math.min(outstanding,billed-pays)),cy:r.cy}}
 function markBillPaid(id){var c=state.cards.find(function(x){return x.id===id});if(!c)return;var b=billRemaining(c);if(!(b.remaining>0))return toast("Bill already paid ✓");
  var entry={id:uid(),type:"expense",amount:b.remaining,date:today(),cat:"Credit card bill",desc:c.bank+" credit card bill payment",payMethod:"card",accountId:c.accountId||"cash",cardId:id,isBillPay:true,billFor:b.cy.billDate};
  state.entries.push(entry);save();render();openNotifications();
@@ -2053,7 +2058,7 @@ function notifications(){var out=[],td=today();
  state.cards.filter(function(c){return c.kind==="credit"}).forEach(function(c){var r=billEntries(c),b=billRemaining(c,r);
   if(b.remaining>0){var diff=daysTo(r.cy.dueDate);
    if(diff<=5){var pill=duePillFor(diff,r.cy.dueDate);
-   out.push({icon:"💳",title:c.bank+" bill",sub:"Bill "+fmtDateShort(r.cy.billDate)+" • Due "+fmtDateShort(r.cy.dueDate)+(b.paid>0?" • Paid "+fmt(b.paid):""),amount:b.remaining,pill:pill,action:"openBill('"+c.id+"')",diff:diff,tick:c.id})}}});
+   out.push({icon:"💳",title:c.bank+" bill",sub:(b.total>0?"Bill "+fmtDateShort(r.cy.billDate):"Outstanding bill")+" • Due "+fmtDateShort(r.cy.dueDate)+(b.paid>0?" • Paid "+fmt(b.paid):""),amount:b.remaining,pill:pill,action:"openBill('"+c.id+"')",diff:diff,tick:c.id})}}});
  state.subscriptions.forEach(function(x){if(!x.nextDate)return;
   var diff=daysTo(x.nextDate),rem=x.reminderDays==null?3:+x.reminderDays;
   if(diff<0||diff<=Math.max(3,rem))out.push({icon:"📺",title:x.name+" subscription",sub:"Renews "+fmtDateShort(x.nextDate),amount:+x.amount||0,pill:duePillFor(diff,x.nextDate),action:"openMoneySection('subscriptions')",diff:diff})});
