@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:73 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:74 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23fffbf0'/%3E%3Crect x='24' y='22' width='54' height='30' rx='8' fill='%23f3d67b'/%3E%3Crect x='16' y='36' width='68' height='42' rx='12' fill='%231b5e3e'/%3E%3Crect x='58' y='50' width='26' height='16' rx='8' fill='%23144a31'/%3E%3Ccircle cx='69' cy='58' r='3.5' fill='%23fff0b3'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -17,6 +17,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 button,a,[onclick],input,select,textarea,label{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}button:focus,a:focus{outline:none}button:focus-visible,a:focus-visible{outline:2px solid var(--forest);outline-offset:1px}
 html{background:var(--bg);color-scheme:light}
+html,body{max-width:100%;overflow-x:clip}
 body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:13.5px;line-height:1.4}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -506,38 +507,43 @@ button.anDay:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
 .lentPlus{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--forest);color:#fff;font-size:16px;font-weight:800;display:grid;place-items:center;line-height:1}.lentPlus.owe{background:#e11d48}
 .lentEmpty{text-align:center;color:var(--muted);padding:16px 8px}
 /* Saving Challenge (replaces Kudka) */
-.chalTop{display:flex;align-items:center;justify-content:space-between;margin:10px 0 7px;position:sticky;top:52px;z-index:5;background:var(--bg);padding:4px 0}
-.chalAdd{background:var(--forest);color:#fff;font-weight:800;min-height:38px;padding:7px 13px;border-radius:99px}
-.chalSwipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -11px;padding:2px 11px 6px;gap:9px}
+#msec-kudka{padding:0 3px;min-width:0;max-width:100%}
+.chalTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 7px;min-width:0}
+.chalTop>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chalAdd{flex:0 0 auto;background:var(--forest);color:#fff;font-weight:800;font-size:12px;min-height:32px;padding:5px 11px;border-radius:99px;white-space:nowrap}
+.chalSwipe{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -14px;padding:2px 14px 6px;gap:9px;max-width:calc(100% + 28px)}
 .chalSwipe::-webkit-scrollbar{display:none}
-.chalChip{flex:0 0 auto;scroll-snap-align:center;background:var(--card);border:1px solid var(--line2);color:var(--muted);font-weight:800;font-size:12.5px;padding:7px 12px;border-radius:99px;text-align:left}
+.chalChip{flex:0 1 auto;min-width:0;max-width:calc(100vw - 28px);overflow:hidden;scroll-snap-align:center;background:var(--card);border:1px solid var(--line2);color:var(--muted);font-weight:800;font-size:12.5px;padding:7px 12px;border-radius:99px;text-align:left}
 .chalChip small{display:block;font-size:10.5px;font-weight:700;color:var(--muted)}
 .chalChip.on{background:var(--forest);border-color:var(--forest);color:#fff}
 .chalChip.on small{color:#dff0d8}
 .chalDots{display:flex;justify-content:center;gap:6px;padding:4px 0 8px}
 .chalDot{width:8px;height:8px;border-radius:99px;background:var(--pale2)}
 .chalDot.on{width:22px;background:var(--forest)}
-.chalHero{background:linear-gradient(135deg,#14532d,#1b5e3e 55%,#365314);color:#fff;border-radius:16px;padding:13px;box-shadow:var(--shadow)}
-.chalHeroTop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.chalHero{background:linear-gradient(135deg,#14532d,#1b5e3e 55%,#365314);color:#fff;border-radius:16px;padding:13px;box-shadow:var(--shadow);min-width:0;max-width:100%;overflow:hidden}
+.chalHeroTop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
+.chalHeroTop>div:first-child{min-width:0}
 .chalHero h3{margin:0;font-size:16px;color:#fff;overflow-wrap:anywhere}
 .chalHeroSub{font-size:11.5px;color:#cfe8cf;font-weight:700;margin-top:2px}
 .chalHeroBtns{display:flex;gap:6px;flex:0 0 auto}
 .chalHeroBtns button{min-height:30px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:11.5px}
 .chalStillLab{font-size:10.5px;letter-spacing:.12em;font-weight:800;color:#bfe3bf;margin-top:12px}
 .chalStill{font-size:27px;font-weight:900;line-height:1.1}
-.chalStats{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:12px;color:#dff0d8}
+.chalStats{display:flex;justify-content:space-between;gap:10px;min-width:0;margin-top:9px;font-size:12px;color:#dff0d8}
 .chalStats b{display:block;font-size:14px;color:#fff}
 .chalStats .r{text-align:right}
 .chalBar{height:7px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:10px;overflow:hidden}
 .chalBar i{display:block;height:100%;background:#f3d67b;border-radius:99px}
-.chalDays{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:12px;font-weight:800;color:#e7f5e7}
-.chalGridCard{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:10px;margin-top:10px;box-shadow:var(--shadow)}
-.chalGrid{display:grid;gap:5px}
-.chalBox{border:1px solid;border-radius:9px;min-height:34px;padding:3px 1px;text-align:center;font-weight:800;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;line-height:1.15}
-.chalBox small{font-size:9px;font-weight:800}
+.chalDays{display:flex;justify-content:space-between;gap:10px;min-width:0;flex-wrap:wrap;margin-top:9px;font-size:12px;font-weight:800;color:#e7f5e7}
+.chalGridCard{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:8px;margin-top:10px;box-shadow:var(--shadow);min-width:0;max-width:100%;overflow:hidden}
+.chalGrid{display:grid;gap:4px;width:100%;min-width:0;max-width:100%}
+.chalBox{border:1px solid;border-radius:9px;min-height:34px;min-width:0;width:100%;padding:3px 0;text-align:center;font-weight:800;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;line-height:1.15;overflow:hidden}
+.chalAmt{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.02em}
+.chalBox small{font-size:8.5px;font-weight:800;white-space:nowrap;max-width:100%;overflow:hidden}
 .chalBox.done{opacity:.45}
 .chalBox.done .chalAmt{text-decoration:line-through}
-.chalGrid.g10 .chalBox{font-size:9.5px;min-height:31px;border-radius:7px}
+.chalGrid.g10{gap:3px}
+.chalGrid.g10 .chalBox{font-size:clamp(8px,2.55vw,9.5px);min-height:31px;border-radius:7px;padding:2px 0}
 .chalGrid.g6 .chalBox{font-size:12px;min-height:40px}
 .chalGrid.g5 .chalBox{font-size:13px;min-height:46px}
 .chalNote{text-align:center;color:var(--muted);font-size:11.5px;margin:10px 4px 0}
@@ -753,7 +759,7 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v73 (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v74 (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
@@ -1692,7 +1698,7 @@ function renderChallenge(){var el=$("challengeBox");if(!el)return;
   +'<div class="r"><b>'+fmt(saved)+'</b>saved · '+pct+'%</div></div>'
   +'<div class="chalBar"><i style="width:'+pct+'%"></i></div>'
   +'<div class="chalDays"><span>'+daysTxt+'</span><span>ends '+fmtDateShort(end)+'</span></div></div>'
-  +'<div class="chalGridCard"><div class="chalGrid g'+ch.grid+'" style="grid-template-columns:repeat('+ch.grid+',1fr)">'+boxes+'</div></div>'
+  +'<div class="chalGridCard"><div class="chalGrid g'+ch.grid+'" style="grid-template-columns:repeat('+ch.grid+',minmax(0,1fr))">'+boxes+'</div></div>'
   +'<p class="chalNote">Save the amount on a box in real life, then tap it to tick it off. Tap again to untick.</p>';
  var sw=$("chalSwipe");if(sw){var onEl=sw.querySelector(".chalChip.on");
   if(onEl){sw.style.scrollBehavior="auto";sw.scrollLeft=onEl.offsetLeft-(sw.clientWidth-onEl.clientWidth)/2;
