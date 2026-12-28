@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:38 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Expenses Tracker</title><meta name="theme-color" content="#fdf0f2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
+<!-- APP_VERSION:39 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Expenses Tracker</title><meta name="theme-color" content="#05080a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -1434,6 +1434,87 @@ html[data-theme] body nav button{color:#8f5a6d!important;background:transparent!
 html[data-theme] body nav button.on{background:#c2336d!important;color:#ffffff!important;border-color:#c2336d!important}
 html[data-theme] body nav button.on svg,html[data-theme] body nav button.on .nic{color:#ffffff!important}
 html[data-theme] body nav .plus{background:linear-gradient(145deg,#1fae94,#12806c)!important;color:#ffffff!important;border:4px solid #fdf0f2!important;box-shadow:0 10px 22px rgba(18,128,108,.35)!important}
+
+
+/* CLEAN DARK + ROYAL BLACK GOLD NAV v39 — overall near-black, charcoal cards, teal accent, gold dashboard bar */
+html[data-theme="dark"],html[data-theme="light"]{--bg1:#05080a;--bg2:#0a0f12;--bg3:#05080a;--text:#f4f7f8;--muted:#93a3ad;--label:#c3ced4;--surface:#12181d;--surface2:#151d23;--surface3:#1a232a;--inputBg:#0d1318;--border:#232e36;--border2:#2b3942;--border3:#1c262e;--accent:#14b8a6;--accent1:#2dd4bf;--accent2:#0d9488;--accentText:#2dd4bf;--accentSoft:#12312c;--hero1:#171f26;--hero2:#10161c;--heroMuted:#93a3ad;--ringInner:#12181d;--track:#2a363f;--catOn:#12312c;--ccBorder:#232e36;--navBg:#0a0906;--plusBorder:#05080a;--shadow:rgba(0,0,0,.45);--shadow2:rgba(0,0,0,.55);--accentShadow:rgba(20,184,166,.30);--accentShadow2:rgba(20,184,166,.40);--accentShadow3:rgba(20,184,166,.20);--catGlow:rgba(45,212,191,.30);--dangerBg:#2a1215;--dangerText:#fca5a5;--dangerBorder:#5b2126;--warnBg:#2a1f0d;--dueBg:#2a1215;--pos:#4ade80;--neg:#fb7185;--toastBg:#1a232a;--modalBg:rgba(0,0,0,.65);--chev:#7d8d97;--cashText:#86efac;--onAccent:#ffffff;--glass:rgba(255,255,255,.06);--glass2:rgba(45,212,191,.12);color-scheme:dark}
+html[data-theme] body{background:linear-gradient(180deg,#05080a,#0a0f12)!important;color:#f4f7f8!important;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+#splash,#lock{background:linear-gradient(180deg,#05080a,#0a0f12)!important;color:#f4f7f8!important}
+html[data-theme] body .card,html[data-theme] body .shotStats,html[data-theme] body .mmSummary,html[data-theme] body .mmRows,html[data-theme] body .lentList,html[data-theme] body .lentAction,html[data-theme] body .emiCard,html[data-theme] body .dashAcct,html[data-theme] body .moneySec .card,html[data-theme] body #dashTx{background:#12181d!important;border:1px solid #232e36!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important;color:#f4f7f8!important}
+html[data-theme] body .muted,html[data-theme] body .small,html[data-theme] body .avatarSub{color:#93a3ad!important}
+html[data-theme] body .greetLine,html[data-theme] body .avatarName,html[data-theme] body h1,html[data-theme] body h2,html[data-theme] body h3{color:#f4f7f8!important}
+html[data-theme] body .myMoneyPill{background:linear-gradient(145deg,#14b8a6,#0d9488)!important;color:#ffffff!important;border:1px solid #0d9488!important;box-shadow:0 8px 20px rgba(20,184,166,.30)!important}
+html[data-theme] body .myMoneyPill svg{color:#ffffff!important}
+html[data-theme] body #scr-home .shotHero,html[data-theme] body .heroChart{background:radial-gradient(circle at 92% 0,rgba(45,212,191,.16),transparent 46%),linear-gradient(150deg,#171f26,#10161c 62%)!important;border:1px solid #26333c!important;color:#ffffff!important;box-shadow:0 14px 30px rgba(0,0,0,.50)!important}
+html[data-theme] body #scr-home .shotHero .shotHeroTop,html[data-theme] body #scr-home .shotHero #spentLabel{color:#aebcc4!important}
+html[data-theme] body #scr-home .shotHero .shotAmt,html[data-theme] body #scr-home .shotHero #spentMonth{color:#ffffff!important}
+html[data-theme] body #scr-home .shotHero .muted,html[data-theme] body #scr-home .shotHero #incomeMonth{color:#93a3ad!important}
+html[data-theme] body #scr-home .shotHero .shotBottom{border-top:1px solid rgba(255,255,255,.14)!important}
+html[data-theme] body #scr-home .shotHero .shotBottom span+span{border-left:1px solid rgba(255,255,255,.14)!important}
+html[data-theme] body #scr-home .shotHero .shotBottom small{color:#93a3ad!important}
+html[data-theme] body #scr-home .shotHero .shotBottom b,html[data-theme] body #scr-home .shotHero #leftMonth,html[data-theme] body #scr-home .shotHero #perDay{color:#ffffff!important}
+html[data-theme] body #scr-home .shotHero .nearPill,html[data-theme] body .perDayPill{background:rgba(20,184,166,.16)!important;color:#2dd4bf!important;border:1px solid rgba(45,212,191,.45)!important}
+html[data-theme] body #scr-home .shotHero .shotRing>div{background:#12181d!important}
+html[data-theme] body #scr-home .shotHero .shotRing b{color:#ffffff!important}
+html[data-theme] body #scr-home .shotHero .shotRing small{color:#93a3ad!important}
+html[data-theme] body #scr-home .shotHero #heroAddBank{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.35)!important;color:#ffffff!important}
+html[data-theme] body .heroChart .heroChartTop b{color:#ffffff!important}
+html[data-theme] body .heroChart .heroChartTop span{color:#2dd4bf!important}
+html[data-theme] body .heroChart .heroChartFoot{color:#93a3ad!important}
+html[data-theme] body .heroChart svg polyline,html[data-theme] body .heroChart svg path{stroke:#2dd4bf!important}
+html[data-theme] body .heroChart svg circle{fill:#2dd4bf!important;stroke:#0a0f12!important}
+html[data-theme] body .seePill{background:#12181d!important;color:#2dd4bf!important;border:1px solid #232e36!important}
+html[data-theme] body .avatarA,html[data-theme] body .avatar{background:#12312c!important;color:#2dd4bf!important}
+html[data-theme] body .et,html[data-theme] body .bell{background:#12181d!important;border:1px solid #232e36!important;color:#2dd4bf!important;box-shadow:0 4px 14px rgba(0,0,0,.45)!important}
+html[data-theme] body .btn{background:linear-gradient(145deg,#14b8a6,#0d9488)!important;color:#ffffff!important;border:0!important;box-shadow:0 8px 20px rgba(20,184,166,.30)!important}
+html[data-theme] body .btn2{background:#151d23!important;border:1px solid #2b3942!important;color:#e6edf0!important}
+html[data-theme] body .chip,html[data-theme] body .payPill{background:#12312c!important;color:#2dd4bf!important;border:1px solid rgba(45,212,191,.35)!important}
+html[data-theme] body .chip.on{background:#0d9488!important;color:#ffffff!important;border-color:#0d9488!important}
+html[data-theme] body input,html[data-theme] body select,html[data-theme] body textarea{background:#0d1318!important;border:1px solid #2b3942!important;color:#f4f7f8!important}
+html[data-theme] body input::placeholder,html[data-theme] body textarea::placeholder{color:#7d8d97!important}
+html[data-theme] body .sheet,html[data-theme] body .modalCard{background:#10161c!important;border:1px solid #232e36!important;color:#f4f7f8!important}
+html[data-theme] body .grab{background:#2b3942!important}
+html[data-theme] body .subTopBar{background:#12181d!important;border:1px solid #232e36!important;box-shadow:0 6px 18px rgba(0,0,0,.45)!important;color:#f4f7f8!important}
+html[data-theme] body .subBackBtn,html[data-theme] body .subCloseBtn,html[data-theme] body .mmClose,html[data-theme] body .addClose,html[data-theme] body .backBtn{background:#151d23!important;color:#2dd4bf!important;border:1px solid #2b3942!important}
+html[data-theme] body .tx,html[data-theme] body .detRow,html[data-theme] body .acctRow,html[data-theme] body .lentPerson,html[data-theme] body .mmRow,html[data-theme] body .addOpt,html[data-theme] body .moneyRow{border-color:#1c262e!important;color:#f4f7f8!important}
+html[data-theme] body .txIcon,html[data-theme] body .addIc,html[data-theme] body .acctIc,html[data-theme] body .lentActionIc,html[data-theme] body .statIc,html[data-theme] body .mmIc{background:#05080a!important;border:1px solid #232e36!important}
+html[data-theme] body .catPill .ic{background:#22252a!important}
+html[data-theme] body .catPillName{color:#c3ced4!important}
+html[data-theme] body .kudkaBox,html[data-theme] body .emiOut>div{background:#151d23!important;border:1px solid #232e36!important;color:#f4f7f8!important}
+html[data-theme] body .toast{background:#1a232a!important;color:#f4f7f8!important;border:1px solid #2b3942!important}
+html[data-theme] body #scr-home .catBox{background:#12181d!important;border:1px solid #232e36!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important;padding:10px 6px!important}
+html[data-theme] body #scr-home .cc{background:#151d23!important;border:1px solid #232e36!important;box-shadow:none!important}
+html[data-theme] body #scr-home .cc .cring>div{background:#151d23!important}
+html[data-theme] body #scr-home .cc b{color:#c3ced4!important}
+html[data-theme] body #scr-home .cc .catAmt{color:#f4f7f8!important}
+html[data-theme] body .bankCard{color:#fff7e6!important;border-color:rgba(212,175,55,.55)!important;box-shadow:0 12px 26px rgba(0,0,0,.55),0 0 18px rgba(212,175,55,.16)!important}
+html[data-theme] body .bankCard .bal,html[data-theme] body .bankCard .amt,html[data-theme] body .bankCard .cardNum{color:#ffffff!important}
+html[data-theme] body .bankCard .sub,html[data-theme] body .bankCard .small{color:rgba(255,247,230,.86)!important}
+html[data-theme] body .bankCard .bankName,html[data-theme] body .bankCard .cardKind,html[data-theme] body .bankCard .lab,html[data-theme] body .bankCard .defStar{color:#f5d67b!important}
+html[data-theme] body .lentHero{background:radial-gradient(circle at 92% 0,rgba(45,212,191,.20),transparent 48%),linear-gradient(135deg,#0d2b26,#12312c 62%,#0d9488)!important;border:1px solid rgba(45,212,191,.40)!important;color:#ffffff!important}
+html[data-theme] body .lentHero .lentHeroLab{color:#a7f3e6!important}
+html[data-theme] body .lentHero .lentNet{color:#ffffff!important}
+html[data-theme] body .lentHero .lentHeroSplit{background:rgba(255,255,255,.10)!important}
+html[data-theme] body .lentHero .lentHeroSplit span{color:#a7f3e6!important}
+html[data-theme] body .lentHero .lentHeroSplit b{color:#ffffff!important}
+html[data-theme] body .kudkaCard{background:linear-gradient(140deg,#1c1a10,#0d0c07 62%)!important;border:1px solid rgba(212,175,55,.55)!important;color:#fff7e6!important}
+html[data-theme] body .kudkaCard b,html[data-theme] body .kudkaCard .kudkaSaved{color:#ffffff!important}
+html[data-theme] body .kudkaCard .muted,html[data-theme] body .kudkaCard small{color:#e8dcc3!important}
+html[data-theme] body .kudkaCard .kudkaBox{background:rgba(255,255,255,.06)!important;border:1px solid rgba(245,214,123,.35)!important;color:#e8dcc3!important}
+html[data-theme] body .kudkaCard .kudkaBox b{color:#ffffff!important}
+html[data-theme] body .kudkaCard .kudkaCount span{background:rgba(255,255,255,.06)!important;border:1px solid rgba(245,214,123,.35)!important;color:#e8dcc3!important}
+html[data-theme] body .kudkaCard .kudkaCount b{color:#ffffff!important}
+html[data-theme] body #scr-category .card.hero{background:linear-gradient(150deg,#171f26,#10161c 62%)!important;border:1px solid #26333c!important;color:#ffffff!important}
+html[data-theme] body #scr-category .card.hero h2,html[data-theme] body #scr-category .card.hero .big{color:#ffffff!important}
+html[data-theme] body #scr-category .card.hero .muted,html[data-theme] body #scr-category .card.hero .catMeta{color:#93a3ad!important}
+/* ROYAL BLACK GOLD dashboard bar: deep black, gold border/glow, gold active, raised gold + medallion */
+html[data-theme] body nav{background:linear-gradient(180deg,#16130a,#0a0906 55%,#060503)!important;border:1px solid rgba(212,175,55,.65)!important;border-radius:26px!important;padding:8px 8px!important;box-shadow:0 16px 38px rgba(0,0,0,.65),0 0 22px rgba(212,175,55,.20),inset 0 1px 0 rgba(245,214,123,.25)!important;backdrop-filter:none!important}
+html[data-theme] body nav button{color:#b8a888!important;background:transparent!important;border:1px solid transparent!important;border-radius:18px!important;font-size:11px!important;font-weight:700!important;padding:6px 2px!important}
+html[data-theme] body nav button .nic{color:#cbbd97!important}
+html[data-theme] body nav button .nic .ic,html[data-theme] body nav button svg{width:24px!important;height:24px!important}
+html[data-theme] body nav button.on{background:linear-gradient(160deg,rgba(212,175,55,.30),rgba(212,175,55,.12))!important;color:#f5d67b!important;border-color:rgba(212,175,55,.70)!important;box-shadow:inset 0 1px 0 rgba(245,214,123,.35),0 6px 16px rgba(212,175,55,.18)!important}
+html[data-theme] body nav button.on svg,html[data-theme] body nav button.on .nic{color:#f5d67b!important}
+html[data-theme] body nav .plus{width:56px!important;height:56px!important;flex:0 0 56px!important;margin-top:-30px!important;border-radius:50%!important;background:radial-gradient(circle at 35% 28%,#ffe9a8,#f5d67b 42%,#d4af37 72%,#a87f1f)!important;color:#201503!important;font-size:30px!important;font-weight:800!important;line-height:1!important;border:3px solid #0a0906!important;box-shadow:0 12px 26px rgba(212,175,55,.45),0 0 0 1px rgba(212,175,55,.75),inset 0 1px 2px rgba(255,255,255,.65)!important;padding:0!important}
 
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
