@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:59 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:60 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e6b3a'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23fffbf0'/%3E%3Crect x='24' y='22' width='54' height='30' rx='8' fill='%23f3d67b'/%3E%3Crect x='16' y='36' width='68' height='42' rx='12' fill='%231b5e3e'/%3E%3Crect x='58' y='50' width='26' height='16' rx='8' fill='%23144a31'/%3E%3Ccircle cx='69' cy='58' r='3.5' fill='%23fff0b3'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>document.documentElement.dataset.theme="light"</script>
@@ -53,24 +53,26 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .heroSwipe::-webkit-scrollbar{display:none}
 .heroPage{flex:0 0 100%;scroll-snap-align:start;padding-right:2px}
 .hero{background:linear-gradient(150deg,#f2f7e4,var(--pale2));border:1px solid var(--pale2)}
-.shotHero{margin:0;padding:11px;border-radius:16px}
-.shotHeroTop{display:flex;align-items:center;justify-content:space-between;gap:10px;
+.shotHero{margin:0;padding:12px;border-radius:16px}
+.shotHeroTop{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;min-height:22px;
  font-size:11.5px;font-weight:700;color:var(--forest2)}
-.nearPill{background:var(--amberBg);color:var(--amber);font-size:12px;font-weight:800;
- padding:5px 9px;border-radius:99px;white-space:nowrap}
+#spentLabel{min-width:0;line-height:1.25;align-self:center}
+.nearPill{justify-self:end;align-self:center;display:inline-flex;align-items:center;gap:5px;background:var(--amberBg);color:var(--amber);font-size:11px;font-weight:800;line-height:1.2;
+ padding:4px 8px;border-radius:99px;white-space:nowrap}
 .nearPill.ok{background:var(--forest);color:#fff}
-.shotMid{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px}
+.shotMid{display:grid;grid-template-columns:minmax(0,1fr) 64px;align-items:center;column-gap:12px;margin-top:10px;min-height:64px}
+.shotMid>div:first-child{min-width:0;align-self:center}
 .shotAmt{font-size:27px;font-weight:900;letter-spacing:-1px;line-height:1.1}
-.shotMid .muted{font-size:11.5px}
-.shotRing{flex:0 0 64px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+.shotMid .muted{font-size:11.5px;line-height:1.35;margin-top:3px;max-width:30ch}
+.shotRing{justify-self:end;align-self:center;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
  background:conic-gradient(var(--forest) calc(var(--p,0)*1%),#eef3df 0)}
 .shotRing>div{width:50px;height:50px;border-radius:50%;background:#fbfdf4;display:grid;place-items:center;text-align:center}
 .shotRing b{display:block;font-size:14px;line-height:1.1}
-.shotRing small{display:block;font-size:11px;color:var(--muted)}
-.shotBottom{display:flex;margin-top:9px;padding-top:8px;border-top:1px solid rgba(30,107,58,.18)}
-.shotBottom>span{flex:1}.shotBottom>span+span{border-left:1px solid rgba(30,107,58,.18);padding-left:10px}
-.shotBottom small{display:block;font-size:11px;color:var(--muted)}
-.shotBottom b{font-size:14px}
+.shotRing small{display:block;font-size:11px;color:var(--muted);line-height:1.1}
+.shotBottom{display:grid;grid-template-columns:1fr 1fr;margin-top:10px;padding-top:9px;border-top:1px solid rgba(30,107,58,.18)}
+.shotBottom>span{min-width:0}.shotBottom>span+span{border-left:1px solid rgba(30,107,58,.18);padding-left:12px}
+.shotBottom small{display:block;font-size:11px;color:var(--muted);line-height:1.25}
+.shotBottom b{display:block;font-size:14px;line-height:1.3;margin-top:1px}
 .heroChart{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:11px;box-shadow:var(--shadow);height:100%}
 .heroChartTop{display:flex;justify-content:space-between;font-size:14px}
 .heroChartTop span{color:var(--muted);font-size:13px}
@@ -539,8 +541,8 @@ button.anDay:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
  display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
 #lock.on{display:flex}
 .et{width:56px;height:56px;border-radius:16px;margin:auto;display:grid;place-items:center;
- background:linear-gradient(145deg,#2e8b4f,var(--forest2));color:#fff;font-weight:900;font-size:22px;
- box-shadow:0 10px 24px rgba(23,92,49,.3)}
+ background:#fffbf0;border:1px solid #e1d7c3;box-shadow:0 10px 24px rgba(23,92,49,.18)}
+.et svg{width:78%;height:78%;display:block}
 .dots{font-size:21px;letter-spacing:10px;margin:13px 0;color:var(--forest2)}
 .pad{display:grid;grid-template-columns:repeat(3,54px);gap:9px;justify-content:center}
 .pad button{height:54px;border-radius:50%;background:var(--card);border:1px solid var(--line2);
@@ -559,8 +561,8 @@ button.anDay:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
  border:2px solid var(--forest);background:rgba(255,255,255,.55);display:grid;place-items:center;
  margin:14px auto;box-shadow:0 0 0 10px rgba(227,238,214,.65),0 18px 40px rgba(60,80,50,.15)}
 .splashLogo{width:78%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
- background:radial-gradient(circle at 35% 30%,#2e8b4f,var(--forest2));color:#fff;
- font-size:clamp(38px,11vw,48px);font-weight:900;letter-spacing:1px}
+ background:#fffbf0;border:1px solid #e1d7c3;box-shadow:inset 0 2px 10px rgba(120,100,50,.12)}
+.splashLogo svg{width:76%;height:76%;display:block}
 .splashParticle{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--forest);opacity:.5}
 .splashParticle:nth-child(1){top:6%;left:22%}.splashParticle:nth-child(2){top:14%;right:10%}
 .splashParticle:nth-child(3){bottom:10%;left:12%}.splashParticle:nth-child(4){bottom:4%;right:26%}
@@ -605,8 +607,8 @@ td,th{overflow-wrap:anywhere}
 @media print{nav,.modal,.toast,.noPrint,#splash,#lock,#addPop{display:none!important}
  body{background:#fff}.wrap{padding-bottom:20px}}
 </style></head><body>
-<div id="splash" class="on" role="dialog" aria-label="Expenses Tracker opening" title="Tap to skip"><div class="splashGlow" aria-hidden="true"></div><div class="splashInner"><div class="splashBismillah" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="splashTranslit">Bismillah ir-Rahman ir-Rahim</div><div class="splashDivider" aria-hidden="true">◆</div><div class="splashLogoZone"><div class="splashRing"><i class="splashParticle"></i><i class="splashParticle"></i><i class="splashParticle"></i><i class="splashParticle"></i><div class="splashLogo">ET</div></div></div><h1 class="splashTitle">EXPENSES <span>TRACKER</span></h1><p class="splashSub">INCOME • EXPENSES • BALANCE</p><p class="splashTag">Every rupee. Tracked.</p><div class="splashLoad" aria-hidden="true"><i></i></div><div class="splashSkip">TAP TO SKIP</div></div></div><script>setTimeout(function(){var s=document.getElementById("splash"),l=document.getElementById("lock");if(s&&s.classList.contains("on")&&!(l&&l.classList.contains("on"))){s.classList.add("hide");setTimeout(function(){s.classList.remove("on");s.style.display="none"},480)}},4000)</script>
-<div id="lock"><div><div class="et" style="width:56px;height:56px;font-size:22px;margin:auto">ET</div><h2 style="margin-top:11px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
+<div id="splash" class="on" role="dialog" aria-label="Expenses Tracker opening" title="Tap to skip"><div class="splashGlow" aria-hidden="true"></div><div class="splashInner"><div class="splashBismillah" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="splashTranslit">Bismillah ir-Rahman ir-Rahim</div><div class="splashDivider" aria-hidden="true">◆</div><div class="splashLogoZone"><div class="splashRing"><i class="splashParticle"></i><i class="splashParticle"></i><i class="splashParticle"></i><i class="splashParticle"></i><div class="splashLogo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="22" width="54" height="30" rx="8" fill="#f3d67b"/><rect x="24" y="30" width="54" height="6" fill="#d9ae3f"/><rect x="16" y="36" width="68" height="42" rx="12" fill="#1b5e3e"/><rect x="58" y="50" width="26" height="16" rx="8" fill="#144a31"/><circle cx="69" cy="58" r="3.5" fill="#fff0b3"/></svg></div></div></div><h1 class="splashTitle">EXPENSES <span>TRACKER</span></h1><p class="splashSub">INCOME • EXPENSES • BALANCE</p><p class="splashTag">Every rupee. Tracked.</p><div class="splashLoad" aria-hidden="true"><i></i></div><div class="splashSkip">TAP TO SKIP</div></div></div><script>setTimeout(function(){var s=document.getElementById("splash"),l=document.getElementById("lock");if(s&&s.classList.contains("on")&&!(l&&l.classList.contains("on"))){s.classList.add("hide");setTimeout(function(){s.classList.remove("on");s.style.display="none"},480)}},4000)</script>
+<div id="lock"><div><div class="et" style="width:56px;height:56px;margin:auto"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="22" width="54" height="30" rx="8" fill="#f3d67b"/><rect x="24" y="30" width="54" height="6" fill="#d9ae3f"/><rect x="16" y="36" width="68" height="42" rx="12" fill="#1b5e3e"/><rect x="58" y="50" width="26" height="16" rx="8" fill="#144a31"/><circle cx="69" cy="58" r="3.5" fill="#fff0b3"/></svg></div><h2 style="margin-top:11px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
 <div class="wrap"><div id="mmCurtain" class="mmCurtain" role="dialog" aria-label="My Money"></div>
 
 <header class="top"><div class="avatarRow"><div class="avatar">A</div><div><div class="avatarName">Abdul</div><div class="avatarSub">Expenses Tracker</div></div></div>
