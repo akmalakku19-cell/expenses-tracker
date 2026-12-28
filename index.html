@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:66 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:67 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23fffbf0'/%3E%3Crect x='24' y='22' width='54' height='30' rx='8' fill='%23f3d67b'/%3E%3Crect x='16' y='36' width='68' height='42' rx='12' fill='%231b5e3e'/%3E%3Crect x='58' y='50' width='26' height='16' rx='8' fill='%23144a31'/%3E%3Ccircle cx='69' cy='58' r='3.5' fill='%23fff0b3'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -50,9 +50,9 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
  color:var(--forest2);font-weight:800;font-size:12.5px;padding:7px 11px;border-radius:99px;min-height:38px;box-shadow:var(--shadow)}
 .myMoneyPill svg{width:16px;height:16px}
 /* hero */
-.heroSwipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -11px;padding:0 11px}
+.heroSwipe{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 14px;scrollbar-width:none;margin:0 -11px;padding:0 14px}
 .heroSwipe::-webkit-scrollbar{display:none}
-.heroPage{flex:0 0 100%;scroll-snap-align:start;padding-right:2px}
+.heroPage{flex:0 0 calc(100% - 13px);scroll-snap-align:start}
 .hero{background:linear-gradient(150deg,#f2f7e4,var(--pale2));border:1px solid var(--pale2)}
 .shotHero{margin:0;padding:12px;border-radius:16px}
 .shotHeroTop{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;min-height:22px;
@@ -167,12 +167,12 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .txWhen{font-size:11px;color:var(--muted)}
 .txHint{text-align:center;font-size:11px;color:var(--muted);margin:7px 0 2px}
 /* account cards */
-.dashSwipe,.swipe{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;
- scrollbar-width:none;margin:0 -11px;padding:2px 11px 6px}
+.dashSwipe,.swipe{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 14px;
+ scrollbar-width:none;margin:0 -11px;padding:2px 14px 6px}
 .dashSwipe::-webkit-scrollbar,.swipe::-webkit-scrollbar{display:none}
 .bankCard{background:radial-gradient(circle at 94% -10%,rgba(255,255,255,.24),transparent 36%),linear-gradient(150deg,var(--c1,#1e6b3a),var(--c2,#14532d));
  border:1px solid var(--bd,transparent);border-radius:14px;padding:10px;box-shadow:var(--shadow);cursor:pointer;color:#fff}
-.dashSwipe .bankCard,.swipe .bankCard,.swipe>.card{flex:0 0 82%;scroll-snap-align:start}
+.dashSwipe .bankCard,.swipe .bankCard,.swipe>.card{flex:0 0 calc(100% - 13px);scroll-snap-align:start}
 .acctCard{margin:0 0 8px}
 .bankName{font-weight:800;font-size:13px}
 .cardKind{font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:var(--ac,rgba(255,255,255,.85))}
@@ -736,7 +736,7 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v66 (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v67 (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
@@ -991,8 +991,8 @@ function renderDashAccounts(){
 /* Dashboard + render */
 function budgetTotal(b){return (+b.amount||0)+(b.topups||[]).reduce(function(s,t){return s+(+t.amount||0)},0)}
 
-function heroPageFromScroll(left,width){return width>0&&left>width/2?1:0}
-function goHeroPage(i){var el=$("heroSwipe");if(!el)return;el.scrollTo({left:i*el.clientWidth,behavior:"smooth"});updateHeroDots(i)}
+function heroPageFromScroll(left,width){var step=Math.max(1,width-32);return width>0&&left>step/2?1:0}
+function goHeroPage(i){var el=$("heroSwipe");if(!el)return;el.scrollTo({left:i*Math.max(1,el.clientWidth-32),behavior:"smooth"});updateHeroDots(i)}
 function updateHeroDots(i){var d=$("heroDots");if(!d)return;Array.prototype.forEach.call(d.children,function(b,j){b.className=j===i?"on":""})}
 function setupHeroSwipe(){var el=$("heroSwipe");if(!el||el.dataset.ready)return;el.dataset.ready="1";el.addEventListener("scroll",function(){updateHeroDots(heroPageFromScroll(el.scrollLeft,el.clientWidth))},{passive:true})}
 function renderDailyChart(entries,now){
