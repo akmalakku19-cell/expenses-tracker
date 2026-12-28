@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:55 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:56 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e6b3a'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1024,8 +1024,8 @@ function drawEntry(isEdit){
  +'<div class="row"><button class="btn2'+(draft.type==="income"?" on":"")+'" onclick="setType(\'income\')">Income</button><button class="btn2'+(draft.type==="expense"?" on":"")+'" onclick="setType(\'expense\')">Expense</button></div>'
  +'<label>Amount ₹</label><input id="eAmt" type="number" inputmode="decimal" style="font-size:21px;font-weight:900" value="'+esc(draft.amount)+'">'
  +'<div class="catHead"><label>Category</label><span class="catHint">tap + tile to add</span></div><div id="newCatBox"></div>'
- +'<div class="catPills">'+cats.map(function(c){return '<button type="button" class="catPill '+(draft.cat===c?"on":"")+'" onclick="pickCat(\''+esc(c).replace(/'/g,"\\'")+'\')"><span class="ic">'+catIcon(c)+'</span><span class="catPillName'+(c.length>11?" long":"")+'">'+esc(c)+'</span>'+(draft.cat===c?'<span class="catCheck">✓</span>':"")+'</button>'}).join("")
- +'<button type="button" class="catPill catAdd" onclick="newCat()"><span class="ic">+</span><span class="catPillName">Add category</span></button></div>'
+ +'<div class="catPills"><button type="button" class="catPill catAdd" onclick="newCat()"><span class="ic">+</span><span class="catPillName">Add category</span></button>'+cats.map(function(c){return '<button type="button" class="catPill '+(draft.cat===c?"on":"")+'" onclick="pickCat(\''+esc(c).replace(/'/g,"\\'")+'\')"><span class="ic">'+catIcon(c)+'</span><span class="catPillName'+(c.length>11?" long":"")+'">'+esc(c)+'</span>'+(draft.cat===c?'<span class="catCheck">✓</span>':"")+'</button>'}).join("")
+ +'</div>'
  +'<label>Date</label><input id="eDate" type="date" value="'+draft.date+'">'
  +'<label>Description / note</label><input id="eDesc" placeholder="e.g. Dinner, Salary…" value="'+esc(draft.desc||"")+'">'
  +'<label>'+(draft.type==="income"?"Received in":"Paid by")+'</label><div>'

@@ -2,7 +2,7 @@
    Opens instantly from cache; fresh copy fetched in background for
    next open. Sync/API calls (POST, cross-origin) are never touched.
    Data lives in localStorage/Drive, never in this cache. */
-var CACHE = "et-v55";
+var CACHE = "et-v56";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   "./apple-touch-icon.png"];
