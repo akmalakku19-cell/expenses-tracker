@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:39 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:40 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#05080a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
@@ -1516,6 +1516,51 @@ html[data-theme] body nav button.on{background:linear-gradient(160deg,rgba(212,1
 html[data-theme] body nav button.on svg,html[data-theme] body nav button.on .nic{color:#f5d67b!important}
 html[data-theme] body nav .plus{width:56px!important;height:56px!important;flex:0 0 56px!important;margin-top:-30px!important;border-radius:50%!important;background:radial-gradient(circle at 35% 28%,#ffe9a8,#f5d67b 42%,#d4af37 72%,#a87f1f)!important;color:#201503!important;font-size:30px!important;font-weight:800!important;line-height:1!important;border:3px solid #0a0906!important;box-shadow:0 12px 26px rgba(212,175,55,.45),0 0 0 1px rgba(212,175,55,.75),inset 0 1px 2px rgba(255,255,255,.65)!important;padding:0!important}
 
+
+/* COMPACT ROYAL NAV + CLEAN DARK FULL OVERALL v40 — smaller dashboard bar, gold accents every screen, no Sakura left */
+html[data-theme] body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+html[data-theme] body nav{width:min(420px,calc(100% - 20px))!important;height:56px!important;min-height:56px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;padding:4px 6px!important;border-radius:20px!important;border-color:rgba(212,175,55,.50)!important;box-shadow:0 10px 26px rgba(0,0,0,.60),0 0 14px rgba(212,175,55,.14),inset 0 1px 0 rgba(245,214,123,.20)!important}
+html[data-theme] body nav button{font-size:10px!important;padding:3px 2px!important;border-radius:14px!important;line-height:1.15!important}
+html[data-theme] body nav button .nic{margin-bottom:1px!important}
+html[data-theme] body nav button .nic .ic,html[data-theme] body nav button svg{width:21px!important;height:21px!important}
+html[data-theme] body nav .plus{width:46px!important;height:46px!important;flex:0 0 46px!important;margin-top:-24px!important;font-size:24px!important;border-width:3px!important;box-shadow:0 8px 18px rgba(212,175,55,.38),0 0 0 1px rgba(212,175,55,.65),inset 0 1px 2px rgba(255,255,255,.60)!important}
+/* Gold = active/primary accent overall; teal stays chart/progress accent */
+html[data-theme] body .btn{background:linear-gradient(145deg,#f5d67b,#d4af37 58%,#b8912c)!important;color:#201503!important;box-shadow:0 8px 20px rgba(212,175,55,.28)!important}
+html[data-theme] body .myMoneyPill{background:linear-gradient(145deg,#f5d67b,#d4af37 58%,#b8912c)!important;color:#201503!important;border-color:rgba(212,175,55,.70)!important;box-shadow:0 8px 20px rgba(212,175,55,.28)!important}
+html[data-theme] body .myMoneyPill svg{color:#201503!important}
+html[data-theme] body .seePill{color:#f5d67b!important;border-color:rgba(212,175,55,.40)!important}
+html[data-theme] body .chip.on,html[data-theme] body .themeBtn.on,html[data-theme] body .btn2.on{background:linear-gradient(145deg,rgba(212,175,55,.34),rgba(212,175,55,.16))!important;color:#f5d67b!important;border-color:rgba(212,175,55,.70)!important}
+html[data-theme] body .subBackBtn,html[data-theme] body .subCloseBtn,html[data-theme] body .mmClose,html[data-theme] body .addClose,html[data-theme] body .backBtn,html[data-theme] body .modalCloseBtn,html[data-theme] body .emiCalcBack{color:#f5d67b!important;border-color:rgba(212,175,55,.35)!important}
+html[data-theme] body .et{color:#f5d67b!important;border-color:rgba(212,175,55,.45)!important}
+html[data-theme] body .bell{color:#f5d67b!important}
+html[data-theme] body .shotDots button.on{background:#d4af37!important}
+html[data-theme] body .emiRange{accent-color:#d4af37!important}
+html[data-theme] body a{color:#f5d67b!important}
+/* Screens v39 mirror missed: Lent tabs/filters, wow/donut, modal overlay, account cards, lock pad */
+html[data-theme] body .lentTabs{background:#0d1318!important;border:1px solid #232e36!important}
+html[data-theme] body .lentTabs button{color:#93a3ad!important;background:transparent!important}
+html[data-theme] body .lentTabs button.on{background:linear-gradient(160deg,rgba(212,175,55,.30),rgba(212,175,55,.12))!important;color:#f5d67b!important}
+html[data-theme] body .lentFilter{color:#93a3ad!important;border-color:#2b3942!important;background:transparent!important}
+html[data-theme] body .lentFilter.on{background:linear-gradient(145deg,#f5d67b,#d4af37)!important;border-color:#d4af37!important;color:#201503!important}
+html[data-theme] body .wowCard{background:#12181d!important;border:1px solid #232e36!important;color:#f4f7f8!important}
+html[data-theme] body .topDonut{background:#1a232a!important}
+html[data-theme] body .topDonut div{background:#12181d!important;color:#f4f7f8!important}
+html[data-theme] body .donutLab{color:#93a3ad!important}
+html[data-theme] body .modal{background:rgba(0,0,0,.68)!important}
+html[data-theme] body .acctCard{color:#ffffff!important;border:1px solid rgba(212,175,55,.35)!important}
+html[data-theme] body .pad button{background:#12181d!important;border:1px solid rgba(212,175,55,.35)!important;color:#f4f7f8!important}
+html[data-theme] body .dots{color:#f5d67b!important}
+html[data-theme] body .catCheck{background:linear-gradient(145deg,#f5d67b,#d4af37)!important;color:#201503!important;border-color:#05080a!important}
+html[data-theme] body .catNewBtn{background:#151d23!important;border-color:#2b3942!important;color:#f5d67b!important}
+html[data-theme] body .kudkaDots .kDot{background:#2b3942!important}
+html[data-theme] body .kudkaDots .kDot.on{background:#d4af37!important}
+html[data-theme] body .mmProgress{background:#1c262e!important}
+html[data-theme] body .goalRing i{background:#12181d!important;color:#f4f7f8!important}
+html[data-theme] body .emiAmortRow.head{background:#1a232a!important;color:#93a3ad!important}
+html[data-theme] body table th,html[data-theme] body table td{border-color:#232e36!important;color:#f4f7f8!important}
+html[data-theme] body hr{border-color:#232e36!important}
+html[data-theme] body select option{background:#12181d!important;color:#f4f7f8!important}
+html[data-theme] body ::selection{background:rgba(212,175,55,.40);color:#ffffff}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
