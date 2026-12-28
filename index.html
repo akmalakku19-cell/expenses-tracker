@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:71 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:72 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23fffbf0'/%3E%3Crect x='24' y='22' width='54' height='30' rx='8' fill='%23f3d67b'/%3E%3Crect x='16' y='36' width='68' height='42' rx='12' fill='%231b5e3e'/%3E%3Crect x='58' y='50' width='26' height='16' rx='8' fill='%23144a31'/%3E%3Ccircle cx='69' cy='58' r='3.5' fill='%23fff0b3'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -505,38 +505,51 @@ button.anDay:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
  color:var(--forest2);font-weight:700;font-size:13px}
 .lentPlus{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--forest);color:#fff;font-size:16px;font-weight:800;display:grid;place-items:center;line-height:1}.lentPlus.owe{background:#e11d48}
 .lentEmpty{text-align:center;color:var(--muted);padding:16px 8px}
-/* Kudka */
-.kudkaTop{display:flex;align-items:center;justify-content:space-between;margin:10px 0 7px}
-.kudkaAdd{background:var(--forest);color:#fff;font-weight:800;min-height:40px;padding:8px 13px;border-radius:99px}
-.kudkaSwipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -11px;padding:2px 11px 6px;gap:9px}
-.kudkaSwipe::-webkit-scrollbar{display:none}
-.kudkaCard{flex:0 0 100%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line2);
- border-radius:14px;padding:11px;box-shadow:var(--shadow)}
-.kudkaChip{display:inline-block;background:var(--pale);color:var(--forest2);font-weight:800;
- font-size:12.5px;padding:5px 10px;border-radius:99px}
-.kudkaCount{font-size:13px;color:var(--muted);margin:8px 0}
-.kudkaSaved{color:var(--forest);font-weight:800}
-.kSchemePills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.kSchemePill{min-height:38px;padding:7px 13px;border-radius:99px;background:var(--card);
- border:1px solid var(--line);font-weight:700;font-size:13.5px}
-.kSchemePill.on{background:var(--forest);border-color:var(--forest);color:#fff}
-.kudkaGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:8px}
-.kudkaBox{background:#fbfaf3;border:1px solid var(--line2);border-radius:var(--r-sm);
- padding:6px 2px;text-align:center;font-size:10.5px;color:var(--muted);cursor:pointer;min-height:46px;
- display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .3s,transform .3s}
-.kudkaBox b{display:block;font-size:12px;color:var(--ink)}
-.kudkaBox.done{background:var(--forest);border-color:var(--forest);color:#dff0d8}
-.kudkaBox.done b{color:#fff}
-.kudkaBox.today{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
-.kudkaBox.vanish{opacity:0;transform:scale(.55)}
-.kTick{font-size:13px;font-weight:800}
-.kudkaDots{display:flex;justify-content:center;gap:6px;padding:6px 0}
-.kDot{width:8px;height:8px;border-radius:99px;background:var(--pale2)}
-.kDot.on{width:22px;background:var(--forest)}
-.kudkaUndo{margin-top:12px}
-.kudkaOpt{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:var(--card);
- border:1px solid var(--line2);border-radius:var(--r);padding:10px;margin:7px 0;min-height:48px;font-weight:700}
-.kudkaForm label{margin-top:12px}
+/* Saving Challenge (replaces Kudka) */
+.chalTop{display:flex;align-items:center;justify-content:space-between;margin:10px 0 7px;position:sticky;top:52px;z-index:5;background:var(--bg);padding:4px 0}
+.chalAdd{background:var(--forest);color:#fff;font-weight:800;min-height:38px;padding:7px 13px;border-radius:99px}
+.chalSwipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -11px;padding:2px 11px 6px;gap:9px}
+.chalSwipe::-webkit-scrollbar{display:none}
+.chalChip{flex:0 0 auto;scroll-snap-align:center;background:var(--card);border:1px solid var(--line2);color:var(--muted);font-weight:800;font-size:12.5px;padding:7px 12px;border-radius:99px;text-align:left}
+.chalChip small{display:block;font-size:10.5px;font-weight:700;color:var(--muted)}
+.chalChip.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.chalChip.on small{color:#dff0d8}
+.chalDots{display:flex;justify-content:center;gap:6px;padding:4px 0 8px}
+.chalDot{width:8px;height:8px;border-radius:99px;background:var(--pale2)}
+.chalDot.on{width:22px;background:var(--forest)}
+.chalHero{background:linear-gradient(135deg,#14532d,#1b5e3e 55%,#365314);color:#fff;border-radius:16px;padding:13px;box-shadow:var(--shadow)}
+.chalHeroTop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.chalHero h3{margin:0;font-size:16px;color:#fff;overflow-wrap:anywhere}
+.chalHeroSub{font-size:11.5px;color:#cfe8cf;font-weight:700;margin-top:2px}
+.chalHeroBtns{display:flex;gap:6px;flex:0 0 auto}
+.chalHeroBtns button{min-height:30px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:11.5px}
+.chalStillLab{font-size:10.5px;letter-spacing:.12em;font-weight:800;color:#bfe3bf;margin-top:12px}
+.chalStill{font-size:27px;font-weight:900;line-height:1.1}
+.chalStats{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:12px;color:#dff0d8}
+.chalStats b{display:block;font-size:14px;color:#fff}
+.chalStats .r{text-align:right}
+.chalBar{height:7px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:10px;overflow:hidden}
+.chalBar i{display:block;height:100%;background:#f3d67b;border-radius:99px}
+.chalDays{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:12px;font-weight:800;color:#e7f5e7}
+.chalGridCard{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:10px;margin-top:10px;box-shadow:var(--shadow)}
+.chalGrid{display:grid;gap:5px}
+.chalBox{border:1px solid;border-radius:9px;min-height:34px;padding:3px 1px;text-align:center;font-weight:800;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;line-height:1.15}
+.chalBox small{font-size:9px;font-weight:800}
+.chalBox.done{opacity:.45}
+.chalBox.done .chalAmt{text-decoration:line-through}
+.chalGrid.g10 .chalBox{font-size:9.5px;min-height:31px;border-radius:7px}
+.chalGrid.g6 .chalBox{font-size:12px;min-height:40px}
+.chalGrid.g5 .chalBox{font-size:13px;min-height:46px}
+.chalNote{text-align:center;color:var(--muted);font-size:11.5px;margin:10px 4px 0}
+.chalOpt{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:10px;margin:7px 0;min-height:48px;font-weight:700}
+.chalOpt small{display:block;color:var(--muted);font-weight:600}
+.chalForm label{margin-top:12px}
+.chalPills{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 4px}
+.chalPill{min-height:38px;padding:7px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:13px;color:var(--ink)}
+.chalPill small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+.chalPill.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.chalPill.on small{color:#dff0d8}
+.chalLab{font-size:11px;letter-spacing:.08em;font-weight:800;color:var(--muted);margin-top:14px}
 /* EMI + goals + budget */
 .emiCard{margin-top:12px}
 .emiCalcHead{display:flex;align-items:center;justify-content:space-between}
@@ -648,7 +661,7 @@ td.r,th.r{text-align:right}
 .cc b{white-space:normal;overflow-wrap:anywhere;line-height:1.25;font-size:11px}
 .chip{max-width:100%;overflow-wrap:anywhere;text-align:left}
 .bankName,.notifTitle,.notifSub,.mmOpt b,.lentPersonMain b,.lentRecordMain b,
-.lentPersonMain small,.lentRecordMain small,.kudkaCard b,.goalCard b{overflow-wrap:anywhere}
+.lentPersonMain small,.lentRecordMain small,.chalHero h3,.goalCard b{overflow-wrap:anywhere}
 .notifMain,.mmOpt>span{min-width:0}
 .detRow>span,.detRow>b{min-width:0;overflow-wrap:anywhere}
 .detRow>b{text-align:right}
@@ -717,7 +730,7 @@ td,th{overflow-wrap:anywhere}
 <div class="emiOut"><div><small>Monthly EMI</small><b id="emiCalcMonthly">—</b></div><div><small>Payoff time</small><b id="emiPayoff">—</b></div><div><small>Total interest</small><b id="emiCalcInterest">—</b></div><div><small>Interest saved</small><b id="emiSaved" class="amtPos">—</b></div><div class="full"><small>Total payable</small><b id="emiCalcTotal">—</b></div></div>
 <div class="emiAmortHead">Amortization summary</div><div id="emiAmort" class="emiAmort"></div></div><button class="btn2" onclick="editEmi()">+ Add EMI</button></div>
  <div class="moneySec" id="msec-goals"><div id="goalBox"></div><button class="btn2" onclick="editGoal()">+ Add savings goal</button></div>
- <div class="moneySec" id="msec-kudka"><div class="kudkaTop"><span></span><button class="kudkaAdd" onclick="openKudkaAdd()">+ Add Goal</button></div><div id="kudkaBox"></div></div>
+ <div class="moneySec" id="msec-kudka"><div class="chalTop"><span class="muted" style="font-weight:800">Saving Challenge</span><button class="chalAdd" onclick="openChallengeAdd()">+ New challenge</button></div><div id="challengeBox"></div></div>
  <div class="moneySec" id="msec-bills"><div id="billBox"></div><button class="btn2" onclick="editRecBill()">+ Add recurring bill</button></div>
  <div class="moneySec" id="msec-subscriptions"><div class="subAddBar"><button class="subAddBtn" onclick="editSub()">+ Add subscription</button></div><div id="subBox"></div></div>
 </section>
@@ -740,7 +753,7 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v71 (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v72 (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
@@ -817,14 +830,14 @@ function fmtDateShort(iso){var d=new Date(String(iso)+"T00:00:00");return isNaN(
 var DEFAULTS={entries:[],accounts:[{id:"cash",type:"cash",name:"Cash",opening:0}],cards:[],
  cats:{expense:["Food","Groceries","Shopping","Transport","Bills","Entertainment","Healthcare","Fuel","Clothing","EMI","Credit card bill","Subscriptions","Savings","Others"],
  income:["Salary","Business","Rent","Others"]},
- budgets:{overall:{amount:0,topups:[]},cats:{}},lent:[],emis:[],subscriptions:[],goals:[],bills:[],kudka:[],settings:{pinHash:"",faceIdCred:"",theme:"dark",defaultBankId:"",mmOrder:["lent","analytics","kudka","accounts","emi","subscriptions"]}};
+ budgets:{overall:{amount:0,topups:[]},cats:{}},lent:[],emis:[],subscriptions:[],goals:[],bills:[],kudka:[],challenges:[],kudkaBackup:null,challengeMigratedFromKudka:false,settings:{pinHash:"",faceIdCred:"",theme:"dark",defaultBankId:"",mmOrder:["lent","analytics","kudka","accounts","emi","subscriptions"]}};
 var state;try{state=JSON.parse(localStorage.getItem(KEY))||structuredClone(DEFAULTS)}catch(e){state=structuredClone(DEFAULTS)}
 state=Object.assign(structuredClone(DEFAULTS),state);state.settings=Object.assign({},DEFAULTS.settings,state.settings);
 if(!state.accounts.some(function(a){return a.type==="cash"}))state.accounts.unshift({id:"cash",type:"cash",name:"Cash",opening:0});
 function normalizeState(){state.settings=Object.assign({},DEFAULTS.settings,state.settings||{});if(state.settings.theme!=="light"&&state.settings.theme!=="dark")state.settings.theme="dark";
  state.entries=state.entries||[];state.accounts=state.accounts||structuredClone(DEFAULTS.accounts);
  state.cards=state.cards||[];state.lent=state.lent||[];state.emis=state.emis||[];
- state.subscriptions=state.subscriptions||[];state.goals=state.goals||[];state.bills=state.bills||[];state.kudka=Array.isArray(state.kudka)?state.kudka:[];state.kudka.forEach(function(g){g.ticks=g.ticks||{}});migrateKudkaGoals();
+ state.subscriptions=state.subscriptions||[];state.goals=state.goals||[];state.bills=state.bills||[];state.kudka=Array.isArray(state.kudka)?state.kudka:[];state.challenges=Array.isArray(state.challenges)?state.challenges:[];migrateKudkaToChallenges();
  if(!Array.isArray(state.settings.mmOrder))state.settings.mmOrder=structuredClone(DEFAULTS.settings.mmOrder);state.settings.mmOrder=state.settings.mmOrder.filter(function(id){return["income","goals","bills"].indexOf(id)<0});state.cats=state.cats||structuredClone(DEFAULTS.cats);state.budgets=state.budgets||structuredClone(DEFAULTS.budgets);
  if(!state.accounts.some(function(a){return a.type==="cash"}))state.accounts.unshift({id:"cash",type:"cash",name:"Cash",opening:0});
  var _oldUpis=state.upis||[];
@@ -1256,7 +1269,7 @@ function openMonthlyReport(monthVal){
  +'<div class="row noPrint" style="margin-top:10px"><button class="btn2" onclick="window.print()">⬇ Download / Print PDF</button><button class="btn" onclick="shareText(window.__monthlyText)">Share</button></div>')}
 
 /* My Money sheet + section pages */
-var MONEY_SECTIONS={accounts:"Accounts",cash:"Cash",bank:"Bank Account",credit:"Credit Card",lent:"Lent & Borrowed",emi:"EMI",subscriptions:"Subscriptions",goals:"My Savings",kudka:"Kudka",bills:"Recurring Bills"};
+var MONEY_SECTIONS={accounts:"Accounts",cash:"Cash",bank:"Bank Account",credit:"Credit Card",lent:"Lent & Borrowed",emi:"EMI",subscriptions:"Subscriptions",goals:"My Savings",kudka:"Saving Challenge",bills:"Recurring Bills"};
 function openMoneySection(key){
  closeMyMoney();closeModal();show("money");
  document.querySelectorAll(".moneySec").forEach(function(e){e.classList.remove("on")});
@@ -1269,7 +1282,7 @@ function calcNetWorth(){
  var cashA=state.accounts.find(function(a){return a.type==="cash"});
  var cash=cashA?accountBalance(cashA):0;
  var bank=state.accounts.filter(function(a){return a.type==="bank"}).reduce(function(a,x){return a+accountBalance(x)},0);
- var goals=state.goals.reduce(function(a,g){return a+ +g.saved},0)+kudkaSavedTotal();
+ var goals=state.goals.reduce(function(a,g){return a+ +g.saved},0)+challengeSavedTotal();
  var credit=state.cards.filter(function(c){return c.kind==="credit"}).reduce(function(a,c){return a+Math.max(0,cardOutstanding(c))},0);
  var emi=state.emis.reduce(function(a,m){return a+Math.max(0,(+m.months-(m.paid||[]).length))* +m.monthly},0);
  var lent=0,borrow=0;
@@ -1335,7 +1348,7 @@ function renderMmCurtain(){
  var items={
   lent:{icon:stdSvg(STD_PATHS.Swap),color:"#7c3aed",bg:"rgba(139,92,246,.16)",title:"Lent & Borrowed",sub:get>=pay?("Get "+fmtK(get-pay)):("Pay "+fmtK(pay-get)),act:function(){closeMyMoney();openMoneySection("lent")}},
   analytics:{icon:stdSvg(STD_PATHS.Chart),color:"#7c3aed",bg:"rgba(139,92,246,.16)",title:"Analytics",sub:"Reports and trends",act:function(){closeMyMoney();openReport()}},
-  kudka:{icon:stdSvg(STD_PATHS.Pot),color:"#b45309",bg:"rgba(245,158,11,.14)",title:"Kudka",sub:state.kudka.length?(fmt(kudkaSavedTotal())+" saved • "+state.kudka.length+(state.kudka.length===1?" goal":" goals")):"Tap to start",act:function(){closeMyMoney();openMoneySection("kudka")}},
+  kudka:{icon:stdSvg(STD_PATHS.Pot),color:"#b45309",bg:"rgba(245,158,11,.14)",title:"Saving Challenge",sub:state.challenges.length?(fmt(challengeSavedTotal())+" saved • "+state.challenges.length+(state.challenges.length===1?" challenge":" challenges")):"Tap to start",act:function(){closeMyMoney();openMoneySection("kudka")}},
   accounts:{icon:stdSvg(STD_PATHS.Bank),color:"#0284c7",bg:"rgba(56,189,248,.14)",title:"Accounts",sub:"Balance "+fmt((cash?accountBalance(cash):0)+bankTotal)+" • Card "+fmt(outstanding),act:function(){closeMyMoney();openMoneySection("accounts")}},
   emi:{icon:stdSvg(STD_PATHS.EMI),color:"#e11d48",bg:"rgba(244,63,94,.13)",title:"EMI",sub:state.emis.length?("Next "+(nextDue||"—")+" • "+fmt(emiRem)):"No EMI yet",act:function(){closeMyMoney();openMoneySection("emi")}},
   subscriptions:{icon:stdSvg(STD_PATHS.Subscriptions),color:"#9333ea",bg:"rgba(192,132,252,.13)",title:"Subscriptions",sub:state.subscriptions.length?(fmt(subMonthlyTotal())+"/month • "+state.subscriptions.length):"No subscriptions yet",act:function(){closeMyMoney();openMoneySection("subscriptions")}}
@@ -1456,7 +1469,7 @@ function renderMoney(){
    +'<h3>Recent transactions</h3>'+detTx(mm.list)+'</div>'}).join("")
    :'<div class="card"><p class="muted">No credit card yet. Add below.</p></div>';
  })();
- renderAccounts();renderSubs();renderGoals();renderRecBills();renderKudka();
+ renderAccounts();renderSubs();renderGoals();renderRecBills();renderChallenge();
 }
 
 function nextBillLabel(c){var now=new Date(),d=dateOn(now.getFullYear(),now.getMonth(),c.billDay||1);
@@ -1539,140 +1552,209 @@ function saveGoalMoney(id){var g=state.goals.find(function(x){return x.id===id})
   desc:"Goal: "+g.name,payMethod:acct==="cash"?"cash":"bank",accountId:acct,goalId:id});
  g.saved=+g.saved+amt;save();closeModal();render();toast("Added to goal ✓ "+fmt(g.saved)+" saved")}
 
-/* Kudka daily box saving */
-var kudkaSelId="";
-function kudkaPeriod(g){return g&&["day","week","month"].includes(g.period)?g.period:"day"}
-function kudkaLockDays(g){return Math.max(1,Math.round(+(g.lockDays||g.days)||1))}
-function kudkaCountFor(lockDays,period,start){lockDays=Math.max(1,Math.round(lockDays||1));
- if(period==="week")return Math.ceil(lockDays/7);
- if(period==="month"){var base=new Date((start||today())+"T00:00:00"),n=0;
-  while(n<1200){var d=new Date(base);var od=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(od,last));
-   if(Math.round((d-base)/86400000)>=lockDays)break;n++}return Math.max(1,n)}
- return lockDays}
-function kudkaCount(g){return kudkaCountFor(kudkaLockDays(g),kudkaPeriod(g),g.start)}
-function kudkaTarget(g){return +g.target||0}
-function kudkaUnit(g){var p=kudkaPeriod(g);return p==="week"?"Week":p==="month"?"Month":"Day"}
-function kudkaUnits(g){var p=kudkaPeriod(g);return p==="week"?"weeks":p==="month"?"months":"days"}
-function kudkaPerLabel(g){var p=kudkaPeriod(g);return p==="week"?"Weekly":p==="month"?"Monthly":"Per Day"}
-function kudkaOldAmounts(g){var n=g.mode==="scheme"?Math.max(1,Math.round(+g.periods||1)):Math.max(1,Math.round(+g.days||1));
- if(g.mode==="scheme")return Array.from({length:n},function(){return +g.amountPer||0});
- var t=+g.target||0,out=[],prev=0;for(var i=1;i<=n;i++){var cum=Math.round(t*i*(i+1)/(n*(n+1)));out.push(Math.max(0,cum-prev));prev=cum}return out}
-function migrateKudkaGoals(){(state.kudka||[]).forEach(function(g){if(g.lockDays&&g.period&&g.target!=null&&!g.mode)return;
- var old=kudkaOldAmounts(g);g.tickAmounts=g.tickAmounts||{};
- Object.keys(g.ticks||{}).forEach(function(k){if(g.ticks[k]&&old[+k]!=null&&g.tickAmounts[k]==null)g.tickAmounts[k]=old[+k]});
- if(g.mode==="scheme"){var periods=Math.max(1,Math.round(+g.periods||1));g.target=(+g.amountPer||0)*periods;
-  g.lockDays=g.period==="week"?periods*7:g.period==="month"?Math.round(periods*30.4375):periods}
- else{g.period="day";g.lockDays=Math.max(1,Math.round(+g.days||1))}
- g.days=g.lockDays;delete g.mode;delete g.amountPer;delete g.periods})}
-function kudkaAmounts(g){var n=kudkaCount(g),target=kudkaTarget(g),out=new Array(n).fill(0),locked=0,rem=[];
- for(var i=0;i<n;i++){if(g.ticks&&g.ticks[i]&&g.tickAmounts&&g.tickAmounts[i]!=null){out[i]=+g.tickAmounts[i]||0;locked+=out[i]}else rem.push(i)}
- var rest=Math.max(0,target-locked),weights=rem.map(function(i){return i+1}),wsum=weights.reduce(function(a,b){return a+b},0),prev=0,cumw=0;
- rem.forEach(function(idx,j){cumw+=weights[j];var cum=Math.round(rest*cumw/wsum);out[idx]=Math.max(0,cum-prev);prev=cum});return out}
-function kudkaSaved(g){var amts=kudkaAmounts(g),sum=0;Object.keys(g.ticks||{}).forEach(function(k){if(g.ticks[k]&&amts[+k]!=null)sum+=amts[+k]});return sum}
-function kudkaSavedTotal(){return (state.kudka||[]).reduce(function(a,g){return a+kudkaSaved(g)},0)}
-function kudkaGoal(){return state.kudka.find(function(g){return g.id===kudkaSelId})||state.kudka[0]||null}
-function kudkaDate(g,i){var d=new Date((g.start||today())+"T00:00:00"),p=kudkaPeriod(g);
- if(p==="month"){var od=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+i);var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(od,last))}else d.setDate(d.getDate()+i*(p==="week"?7:1));
- return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function renderKudka(){var el=$("kudkaBox");if(!el)return;
- if(!state.kudka.length){el.innerHTML='<div class="card" style="margin-top:10px"><p class="muted">No Kudka goal yet. Tap <b>+ Add Goal</b> — enter amount, locking period and Per Day / Weekly / Monthly — boxes will be created. Save cheyyumbo box tap cheythal tick aavum ✓</p></div>';return}
- var g=kudkaGoal();kudkaSelId=g.id;
- var amts=kudkaAmounts(g),saved=kudkaSaved(g),done=Object.keys(g.ticks||{}).filter(function(k){return g.ticks[k]}).length;
- var target=kudkaTarget(g),count=kudkaCount(g),unit=kudkaUnit(g),units=kudkaUnits(g),pct=target?Math.min(100,Math.round(saved/target*100)):0,td=today();
- var chips=state.kudka.map(function(x){
-  return '<div class="kudkaChip'+(x.id===g.id?" on":"")+'" data-kid="'+x.id+'" onclick="selectKudka(\''+x.id+'\')"><b>'+esc(x.name)+'</b><small>'+fmt(kudkaTarget(x))+' · '+kudkaLockDays(x)+' days · '+kudkaPerLabel(x)+'</small></div>'}).join("");
- var dots=state.kudka.map(function(x){return '<span class="kDot'+(x.id===g.id?" on":"")+'"></span>'}).join("");
- var boxes=amts.map(function(a,i){if(g.ticks&&g.ticks[i])return "";var dt=kudkaDate(g,i);
-  var dl=new Date(dt+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
-  return '<div class="kudkaBox'+(dt===td?" today":"")+'" onclick="event.stopPropagation();toggleKudkaTick(\''+g.id+'\','+i+',this)">'+unit+' '+(i+1)+'<b>'+fmt(a)+'</b><span class="kTick">'+(dt===td?"Tap":"☐")+'</span><br>'+dl+'</div>'}).join("");
- if(!boxes)boxes='<div class="muted" style="grid-column:1/-1;text-align:center;padding:18px">🎉 All periods completed!</div>';
- el.innerHTML='<div class="kudkaSwipe" id="kudkaSwipe" onscroll="kudkaSwipeScroll()">'+chips+'</div>'
-  +'<div class="kudkaDots">'+dots+'</div>'
-  +'<div class="kudkaCard" onclick="openKudkaOptions(\''+g.id+'\')" title="Tap for options"><div class="between"><b>🏺 '+esc(g.name)+'</b><span class="muted">'+kudkaPerLabel(g)+' · '+kudkaLockDays(g)+' days lock'+'</span></div>'
-  +'<div class="kudkaSaved">'+fmt(saved)+' <small style="font-size:12px;color:#9ca3af;font-weight:600">saved of '+fmt(target)+' • '+pct+'%</small></div>'
-  +'<div class="bar" style="margin:12px 0 8px"><i style="width:'+pct+'%"></i></div>'
-  +'<div class="kudkaCount"><span><b>'+done+' / '+count+'</b>'+units+' completed ✓</span><span><b>'+(count-done)+'</b>'+units+' remaining</span><span><b>'+fmt(Math.max(0,target-saved))+'</b>amount remaining</span></div>'
-  +'<div class="between" style="margin-top:10px"><span class="muted">'+unit+' 1 '+fmt(amts[0])+' → '+unit+' '+count+' '+fmt(amts[amts.length-1])+' · Total '+fmt(target)+'</span>'+(kudkaLast&&kudkaLast.id===g.id?'<button class="kudkaUndo" onclick="event.stopPropagation();undoKudka()">↩ Undo '+unit+' '+(kudkaLast.i+1)+'</button>':"")+'</div>'
-  +'<div class="kudkaGrid">'+boxes+'</div>'
-  +'<p class="muted" style="text-align:center;margin:13px 0 0;font-size:11px">Tap card for Edit / Reset / Delete options</p></div>';
- var sw=$("kudkaSwipe");if(sw){var on=sw.querySelector(".kudkaChip.on");
-  if(on){sw.style.scrollBehavior="auto";sw.scrollLeft=on.offsetLeft-(sw.clientWidth-on.clientWidth)/2;
-   requestAnimationFrame(function(){sw.style.scrollBehavior=""})}}}
-var kudkaScrollT=null;
-function kudkaSwipeScroll(){clearTimeout(kudkaScrollT);kudkaScrollT=setTimeout(function(){
- var sw=$("kudkaSwipe");if(!sw)return;var mid=sw.scrollLeft+sw.clientWidth/2,best=null,bd=1e18;
- sw.querySelectorAll(".kudkaChip").forEach(function(c){var d=Math.abs(c.offsetLeft+c.clientWidth/2-mid);if(d<bd){bd=d;best=c}});
- if(best&&best.dataset.kid&&best.dataset.kid!==kudkaSelId){kudkaSelId=best.dataset.kid;renderKudka()}},140)}
-function selectKudka(id){if(id===kudkaSelId)return;var sw=$("kudkaSwipe");
- var chip=sw?sw.querySelector('.kudkaChip[data-kid="'+id+'"]'):null;
- if(!chip){kudkaSelId=id;renderKudka();return}
- sw.querySelectorAll(".kudkaChip").forEach(function(c){c.classList.toggle("on",c===chip)});
- var idx=Array.prototype.indexOf.call(sw.children,chip);
- document.querySelectorAll(".kudkaDots .kDot").forEach(function(d,i){d.classList.toggle("on",i===idx)});
- chip.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
- kudkaSelId=id;setTimeout(renderKudka,300)}
-var kudkaLast=null;
-function toggleKudkaTick(id,i,el){var g=state.kudka.find(function(x){return x.id===id});if(!g||(g.ticks&&g.ticks[i]))return;
- if(el){el.classList.add("vanish");el.querySelector(".kTick").textContent="✓"}
- setTimeout(function(){g.ticks=g.ticks||{};g.tickAmounts=g.tickAmounts||{};g.tickAmounts[i]=kudkaAmounts(g)[i];g.ticks[i]=true;kudkaLast={id:id,i:i};save();renderKudka();
-  var amts=kudkaAmounts(g),done=Object.keys(g.ticks).filter(function(k){return g.ticks[k]}).length;
-  toast("✓ "+kudkaUnit(g)+" "+(i+1)+" "+fmt(amts[i])+" saved • "+done+"/"+kudkaCount(g)+" "+kudkaUnits(g)+" completed")},360)}
-function undoKudka(){if(!kudkaLast)return;var g=state.kudka.find(function(x){return x.id===kudkaLast.id});if(!g)return;
- delete g.ticks[kudkaLast.i];if(g.tickAmounts)delete g.tickAmounts[kudkaLast.i];var d=kudkaLast.i+1;kudkaLast=null;save();renderKudka();toast("↩ "+kudkaUnit(g)+" "+d+" back")}
-function openKudkaOptions(id){var g=state.kudka.find(function(x){return x.id===id});if(!g)return;var done=Object.keys(g.ticks||{}).filter(function(k){return g.ticks[k]}).length;
- openModal('<div class="grab"></div><div class="between"><h2 style="font-size:15px;margin:0">🏺 '+esc(g.name)+'</h2>'
- +'</div>'
- +'<p class="muted" style="margin:8px 0 4px">'+fmt(kudkaSaved(g))+' saved of '+fmt(kudkaTarget(g))+' • '+done+'/'+kudkaCount(g)+' '+kudkaUnits(g)+' completed</p>'
- +'<button class="kudkaOpt" onclick="openKudkaAdd(\''+g.id+'\')"><span>✎ Edit Goal<small>Name, amount, locking period, frequency</small></span><span>›</span></button>'
- +'<button class="kudkaOpt" onclick="resetKudkaTicks(\''+g.id+'\')"><span>↩ Reset ticks<small>All boxes come back, saved becomes ₹0</small></span><span>›</span></button>'
- +'<button class="kudkaOpt danger" onclick="deleteKudka(\''+g.id+'\')"><span>🗑 Delete Goal<small>Goal and ticks removed</small></span><span>›</span></button>'
- +'<button class="btn2" style="margin-top:8px" onclick="closeModal()">Cancel</button>')}
-function resetKudkaTicks(id){var g=state.kudka.find(function(x){return x.id===id});if(!g)return;
- if(!confirm("Reset all ticks for '"+g.name+"'? All boxes will come back."))return;
- g.ticks={};g.tickAmounts={};if(kudkaLast&&kudkaLast.id===id)kudkaLast=null;save();closeModal();render();toast("↩ Kudka ticks reset")}
-var kudkaDraftPeriod="day";
-function kudkaSetPeriod(p){kudkaDraftPeriod=p;document.querySelectorAll(".kSchemePill").forEach(function(e){e.classList.toggle("on",e.dataset.period===p)});kudkaPreview()}
-function openKudkaAdd(id){var g=id?state.kudka.find(function(x){return x.id===id}):null;
- kudkaDraftPeriod=g?kudkaPeriod(g):"day";
- openModal('<div class="grab"></div><div class="between"><h2 style="font-size:15px;margin:0">'+(g?"Edit":"Add")+' Kudka Goal</h2>'
- +'</div>'
- +'<div class="kudkaForm" style="margin-top:10px">'
- +'<label class="full">Target goal name<input id="kName" placeholder="e.g. Car" value="'+esc(g?g.name:"")+'"></label>'
- +'<label>Amount ₹ *<input id="kTarget" type="number" inputmode="decimal" min="1" placeholder="200000" value="'+esc(g?kudkaTarget(g):"")+'" oninput="kudkaPreview()"></label>'
- +'<label>Locking period (number of days) *<input id="kLockDays" type="number" inputmode="numeric" min="1" max="3650" placeholder="365" value="'+esc(g?kudkaLockDays(g):"")+'" oninput="kudkaPreview()"></label></div>'
- +'<div class="kSchemePills"><span class="kSchemePill'+(kudkaDraftPeriod==="day"?" on":"")+'" data-period="day" onclick="kudkaSetPeriod(\'day\')">Per Day</span><span class="kSchemePill'+(kudkaDraftPeriod==="week"?" on":"")+'" data-period="week" onclick="kudkaSetPeriod(\'week\')">Weekly</span><span class="kSchemePill'+(kudkaDraftPeriod==="month"?" on":"")+'" data-period="month" onclick="kudkaSetPeriod(\'month\')">Monthly</span></div>'
- +'<div id="kPreview" style="margin-top:14px;background:var(--surface2);border:1px solid var(--border2);border-radius:16px;padding:13px"></div>'
- +'<button class="btn" style="margin-top:10px" onclick="saveKudka(\''+(g?g.id:"")+'\')">'+(g?"Save goal":"Submit")+'</button>'
+/* Saving Challenge (replaces Kudka; old Kudka data kept in state.kudkaBackup) */
+var CHAL_GRIDS=[5,6,10],CHAL_FINISH=[7,15,30,60,90,180,365];
+var chalSelId="",chalDraftGrid=10,chalDraftFinish=180;
+function challengeBoxAmounts(target,n){
+ target=Math.round(+target||0);n=Math.max(1,Math.round(n||1));
+ if(target<n)return null;
+ var unit=target>=50000?250:target>=10000?50:target>=1000?10:1;
+ while(unit>1&&Math.floor(target/unit)<n)unit=unit===250?50:unit===50?10:1;
+ var totalUnits=Math.max(n,Math.round(target/unit));
+ var weights=[],wsum=0;
+ for(var i=0;i<n;i++){var w=0.25+Math.random()*2;weights.push(w);wsum+=w}
+ var raw=weights.map(function(w){return totalUnits*w/wsum});
+ var units=raw.map(function(v){return Math.max(1,Math.floor(v))});
+ var diff=totalUnits-units.reduce(function(a,b){return a+b},0);
+ var order=raw.map(function(v,i){return{i:i,f:v-Math.floor(v)}}).sort(function(a,b){return b.f-a.f});
+ var k=0;
+ while(diff>0){units[order[k%n].i]++;diff--;k++}
+ while(diff<0){var idx=units.indexOf(Math.max.apply(null,units));if(units[idx]<=1)break;units[idx]--;diff++}
+ var out=units.map(function(u){return u*unit});
+ var sum=out.reduce(function(a,b){return a+b},0),adj=target-sum;
+ if(adj!==0){var mi=out.indexOf(Math.max.apply(null,out));out[mi]+=adj;if(out[mi]<=0)out[mi]=1}
+ /* shuffle so amounts look random in the grid */
+ for(var j=out.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1)),tmp=out[j];out[j]=out[r];out[r]=tmp}
+ return out;
+}
+function challengeApplySaved(ch,saved){
+ saved=Math.round(+saved||0);ch.ticks={};
+ if(!(saved>0)||!ch.boxes||!ch.boxes.length)return ch;
+ if(saved>=ch.target){ch.boxes.forEach(function(a,i){ch.ticks[i]=true});return ch}
+ var idx=ch.boxes.map(function(a,i){return i}).sort(function(a,b){return ch.boxes[b]-ch.boxes[a]});
+ var rem=saved;
+ idx.forEach(function(i){if(ch.boxes[i]<=rem){ch.ticks[i]=true;rem-=ch.boxes[i]}});
+ if(rem>0){
+  var cand=idx.filter(function(i){return !ch.ticks[i]});
+  var done=false;
+  if(cand.length){
+   var pick=cand[cand.length-1],oldAmt=ch.boxes[pick],delta=oldAmt-rem;
+   var donor=cand.filter(function(i){return i!==pick&&ch.boxes[i]+delta>0})
+     .sort(function(a,b){return ch.boxes[b]-ch.boxes[a]})[0];
+   if(delta===0||donor!=null){
+    ch.boxes[pick]=rem;ch.ticks[pick]=true;
+    if(delta!==0)ch.boxes[donor]+=delta;
+    done=true;
+   }
+  }
+  if(!done){
+   /* Fallback (saved very close to target etc): rebuild ticked/unticked amounts exact */
+   var n=ch.boxes.length,still=ch.target-saved;
+   var m=Math.max(Math.min(n-1,saved),n-still);
+   var ticked=challengeBoxAmounts(saved,m)||[saved];
+   var unticked=challengeBoxAmounts(still,n-m)||[still];
+   var pairs=ticked.map(function(a){return{a:a,on:true}}).concat(unticked.map(function(a){return{a:a,on:false}}));
+   for(var j=pairs.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1)),tmp=pairs[j];pairs[j]=pairs[r];pairs[r]=tmp}
+   ch.boxes=pairs.map(function(x){return x.a});ch.ticks={};
+   pairs.forEach(function(x,i){if(x.on)ch.ticks[i]=true});
+  }
+ }
+ return ch;
+}
+function legacyKudkaSaved(g){
+ var sum=0,ticks=g.ticks||{},ta=g.tickAmounts||{},has=false;
+ Object.keys(ticks).forEach(function(k){if(ticks[k]&&ta[k]!=null){sum+=+ta[k]||0;has=true}});
+ if(has)return Math.round(sum);
+ var n=g.mode==="scheme"?Math.max(1,Math.round(+g.periods||1)):Math.max(1,Math.round(+(g.lockDays||g.days)||1));
+ if(g.mode==="scheme"){var c=Object.keys(ticks).filter(function(k){return ticks[k]}).length;return Math.round(c*(+g.amountPer||0))}
+ var target=+g.target||0,prev=0;
+ for(var i=1;i<=n;i++){var cum=Math.round(target*i*(i+1)/(n*(n+1)));if(ticks[i-1])sum+=Math.max(0,cum-prev);prev=cum}
+ return Math.round(sum);
+}
+function migrateKudkaToChallenges(){
+ if(!Array.isArray(state.challenges))state.challenges=[];
+ if(state.challengeMigratedFromKudka)return;
+ var old=Array.isArray(state.kudka)?state.kudka:[];
+ if(!old.length){if(state.challenges.length)state.challengeMigratedFromKudka=true;return}
+ if(!state.kudkaBackup){
+  try{state.kudkaBackup={migratedAt:new Date().toISOString(),goals:structuredClone(old)}}
+  catch(e){state.kudkaBackup={migratedAt:new Date().toISOString(),goals:JSON.parse(JSON.stringify(old))}}
+ }
+ if(!state.challenges.length){
+  old.forEach(function(g){
+   var target=Math.round(+g.target||0);if(!(target>0))return;
+   var grid=target>=50000?10:target>=10000?6:5;
+   var lock=Math.max(1,Math.round(+(g.lockDays||g.days)||180));
+   var finish=CHAL_FINISH.filter(function(d){return d>=lock})[0]||365;
+   var boxes=challengeBoxAmounts(target,grid*grid)||[target];
+   var ch={id:g.id||uid(),name:g.name||"Saving Challenge",target:target,grid:grid,finishDays:finish,
+    start:g.start||today(),boxes:boxes,ticks:{},createdAt:g.createdAt||new Date().toISOString(),migratedFromKudka:true};
+   challengeApplySaved(ch,Math.min(target,legacyKudkaSaved(g)));
+   state.challenges.push(ch);
+  });
+ }
+ state.challengeMigratedFromKudka=true;
+}
+function challengeSaved(ch){if(!ch||!ch.boxes)return 0;var s=0;ch.boxes.forEach(function(a,i){if(ch.ticks&&ch.ticks[i])s+=+a||0});return s}
+function challengeSavedTotal(){return (state.challenges||[]).reduce(function(a,c){return a+challengeSaved(c)},0)}
+function challengeSel(){return (state.challenges||[]).find(function(c){return c.id===chalSelId})||state.challenges[0]||null}
+function challengeEnd(ch){var d=new Date((ch.start||today())+"T00:00:00");d.setDate(d.getDate()+Math.max(1,+ch.finishDays||180));return localISO(d)}
+function challengeDaysLeft(ch){return Math.round((new Date(challengeEnd(ch)+"T00:00:00")-new Date(today()+"T00:00:00"))/86400000)}
+function chalBoxStyle(a,target,n){
+ var ratio=n?((+a||0)/(target/n)):1;
+ var pal=ratio<0.45?["#e0f2fe","#0369a1","#bae6fd"]:ratio<0.8?["#dcfce7","#15803d","#bbf7d0"]:
+  ratio<1.2?["#fef9c3","#a16207","#fde68a"]:ratio<1.7?["#ffedd5","#c2410c","#fed7aa"]:
+  ratio<2.2?["#fae8ff","#a21caf","#f5d0fe"]:["#ede9fe","#6d28d9","#ddd6fe"];
+ return "background:"+pal[0]+";color:"+pal[1]+";border-color:"+pal[2];
+}
+function renderChallenge(){var el=$("challengeBox");if(!el)return;
+ if(!state.challenges.length){
+  el.innerHTML='<div class="card" style="margin-top:10px"><p class="muted">No Saving Challenge yet. Tap <b>+ New challenge</b> — amount, box grid (5×5 / 6×6 / 10×10) and finish time (7–365 days, 180 and 365 separate) select cheyyu. Save cheyyumbo aa amount-inte box tap cheythal tick aavum ✓</p></div>';return}
+ var ch=challengeSel();chalSelId=ch.id;
+ var saved=challengeSaved(ch),still=Math.max(0,ch.target-saved);
+ var done=ch.boxes.filter(function(a,i){return ch.ticks&&ch.ticks[i]}).length;
+ var left=ch.boxes.length-done,pct=ch.target?Math.min(100,Math.round(saved/ch.target*100)):0;
+ var dl=challengeDaysLeft(ch),end=challengeEnd(ch);
+ var daysTxt=left===0?"🎉 Challenge complete!":dl>0?("⏱ "+dl+" days left"):dl===0?"⏱ Last day today!":("⏱ "+Math.abs(dl)+" days over");
+ var chips=state.challenges.map(function(x){
+  return '<button class="chalChip'+(x.id===ch.id?" on":"")+'" data-cid="'+x.id+'" onclick="selectChallenge(\''+x.id+'\')"><b>'+esc(x.name)+'</b><small>'+x.grid+'×'+x.grid+' · '+fmt(x.target)+' · '+x.finishDays+' days</small></button>'}).join("");
+ var dots=state.challenges.map(function(x){return '<span class="chalDot'+(x.id===ch.id?" on":"")+'"></span>'}).join("");
+ var boxes=ch.boxes.map(function(a,i){var on=!!(ch.ticks&&ch.ticks[i]);
+  return '<button class="chalBox'+(on?" done":"")+'" style="'+chalBoxStyle(a,ch.target,ch.boxes.length)+'" onclick="toggleChallengeTick(\''+ch.id+'\','+i+')" aria-label="Box '+(i+1)+' '+fmt(a)+(on?" saved, tap to untick":" tap to tick")+'"><span class="chalAmt">'+(+a).toLocaleString("en-IN")+'</span>'+(on?'<small>✓ saved</small>':"")+'</button>'}).join("");
+ el.innerHTML='<div class="chalSwipe" id="chalSwipe" onscroll="challengeSwipeScroll()">'+chips+'</div>'
+  +'<div class="chalDots">'+dots+'</div>'
+  +'<div class="chalHero"><div class="chalHeroTop"><div><h3>'+esc(ch.name)+'</h3>'
+  +'<div class="chalHeroSub">'+ch.grid+'×'+ch.grid+' · goal '+fmt(ch.target)+' · '+ch.finishDays+' days</div></div>'
+  +'<div class="chalHeroBtns"><button onclick="openChallengeAdd(\''+ch.id+'\')">✎ Edit</button>'
+  +'<button onclick="deleteChallenge(\''+ch.id+'\')" aria-label="Delete challenge">🗑</button></div></div>'
+  +'<div class="chalStillLab">STILL TO SAVE</div><div class="chalStill">'+fmt(still)+'</div>'
+  +'<div class="chalStats"><div><b>'+left+'/'+ch.boxes.length+'</b>boxes left</div>'
+  +'<div class="r"><b>'+fmt(saved)+'</b>saved · '+pct+'%</div></div>'
+  +'<div class="chalBar"><i style="width:'+pct+'%"></i></div>'
+  +'<div class="chalDays"><span>'+daysTxt+'</span><span>ends '+fmtDateShort(end)+'</span></div></div>'
+  +'<div class="chalGridCard"><div class="chalGrid g'+ch.grid+'" style="grid-template-columns:repeat('+ch.grid+',1fr)">'+boxes+'</div></div>'
+  +'<p class="chalNote">Save the amount on a box in real life, then tap it to tick it off. Tap again to untick.</p>';
+ var sw=$("chalSwipe");if(sw){var onEl=sw.querySelector(".chalChip.on");
+  if(onEl){sw.style.scrollBehavior="auto";sw.scrollLeft=onEl.offsetLeft-(sw.clientWidth-onEl.clientWidth)/2;
+   requestAnimationFrame(function(){sw.style.scrollBehavior=""})}}
+}
+var chalScrollT=null;
+function challengeSwipeScroll(){clearTimeout(chalScrollT);chalScrollT=setTimeout(function(){
+ var sw=$("chalSwipe");if(!sw)return;var mid=sw.scrollLeft+sw.clientWidth/2,best=null,bd=1e18;
+ sw.querySelectorAll(".chalChip").forEach(function(c){var d=Math.abs(c.offsetLeft+c.clientWidth/2-mid);if(d<bd){bd=d;best=c}});
+ if(best&&best.dataset.cid&&best.dataset.cid!==chalSelId){chalSelId=best.dataset.cid;renderChallenge()}},140)}
+function selectChallenge(id){if(id===chalSelId)return;chalSelId=id;renderChallenge()}
+function toggleChallengeTick(id,i){var ch=state.challenges.find(function(x){return x.id===id});if(!ch||!ch.boxes||ch.boxes[i]==null)return;
+ ch.ticks=ch.ticks||{};
+ if(ch.ticks[i]){delete ch.ticks[i];save();renderChallenge();toast("↩ "+fmt(ch.boxes[i])+" box unticked")}
+ else{ch.ticks[i]=true;save();renderChallenge();
+  var done=ch.boxes.filter(function(a,j){return ch.ticks[j]}).length;
+  toast(done===ch.boxes.length?"🎉 Challenge complete! "+fmt(ch.target)+" saved":"✓ "+fmt(ch.boxes[i])+" saved • "+fmt(challengeSaved(ch))+" / "+fmt(ch.target))}}
+function challengeSetGrid(g){chalDraftGrid=g;document.querySelectorAll(".chalPill[data-grid]").forEach(function(e){e.classList.toggle("on",+e.dataset.grid===g)});challengePreview()}
+function challengeSetFinish(d){chalDraftFinish=d;document.querySelectorAll(".chalPill[data-finish]").forEach(function(e){e.classList.toggle("on",+e.dataset.finish===d)});challengePreview()}
+function openChallengeAdd(id){var ch=id?state.challenges.find(function(x){return x.id===id}):null;
+ chalDraftGrid=ch?ch.grid:10;chalDraftFinish=ch?ch.finishDays:180;
+ openModal('<div class="grab"></div><div class="between"><h2 style="font-size:15px;margin:0">'+(ch?"Edit challenge":"New challenge")+'</h2></div>'
+ +'<div class="chalForm">'
+ +'<label class="full">Challenge name<input id="chName" placeholder="e.g. Car" value="'+esc(ch?ch.name:"")+'"></label>'
+ +'<label class="full">How much do you want to save? ₹ *<input id="chTarget" type="number" inputmode="numeric" min="1" placeholder="100000" value="'+esc(ch?ch.target:"")+'" oninput="challengePreview()"></label></div>'
+ +'<div class="chalLab">BOX GRID</div><div class="chalPills">'
+ +CHAL_GRIDS.map(function(g){return '<button class="chalPill'+(chalDraftGrid===g?" on":"")+'" data-grid="'+g+'" onclick="challengeSetGrid('+g+')">'+g+'×'+g+'<small>'+(g*g)+' boxes</small></button>'}).join("")+'</div>'
+ +'<div class="chalLab">FINISH WITHIN</div><div class="chalPills">'
+ +CHAL_FINISH.map(function(d){return '<button class="chalPill'+(chalDraftFinish===d?" on":"")+'" data-finish="'+d+'" onclick="challengeSetFinish('+d+')">'+d+' days</button>'}).join("")+'</div>'
+ +'<div id="chPreview" style="margin-top:12px;background:var(--surface2,#f2f7e4);border:1px solid var(--line2);border-radius:14px;padding:11px"></div>'
+ +(ch?'<button class="chalOpt" onclick="resetChallengeTicks(\''+ch.id+'\')"><span>↩ Reset ticks<small>All boxes come back, saved becomes ₹0</small></span><span>›</span></button>':"")
+ +'<button class="btn" style="margin-top:10px" onclick="saveChallenge(\''+(ch?ch.id:"")+'\')">'+(ch?"Save challenge":"✨ Create my grid")+'</button>'
  +'<button class="btn2" style="margin-top:9px" onclick="closeModal()">Cancel</button>');
- kudkaPreview()}
-function kudkaPreview(){var el=$("kPreview");if(!el)return;
- var t=+$("kTarget").value,lock=Math.round(+$("kLockDays").value);
- if(!(t>0)||!(lock>0)){el.innerHTML='<b>Breakdown</b><p class="muted" style="margin:6px 0 0">Amount and locking period are compulsory. Boxes auto calculate aavum.</p>';return}
- var n=kudkaCountFor(lock,kudkaDraftPeriod,today()),amts=kudkaAmounts({target:t,lockDays:lock,period:kudkaDraftPeriod,start:today(),ticks:{}});
- var unit=kudkaDraftPeriod==="week"?"Week":kudkaDraftPeriod==="month"?"Month":"Day";
- el.innerHTML='<b>Breakdown</b><div class="between" style="margin-top:9px"><span class="muted">Total amount</span><b>'+fmt(t)+'</b></div>'
- +'<div class="between" style="margin-top:6px"><span class="muted">Locking period</span><b>'+lock+' days</b></div>'
- +'<div class="between" style="margin-top:6px"><span class="muted">Boxes</span><b>'+n+' '+unit.toLowerCase()+' boxes</b></div>'
- +'<div class="between" style="margin-top:6px"><span class="muted">Increasing amount</span><b>'+unit+' 1 '+fmt(amts[0])+' → '+unit+' '+n+' '+fmt(amts[amts.length-1])+'</b></div>'
- +'<div class="between" style="margin-top:6px"><span class="muted">Average</span><b>'+fmt(Math.round(t/n))+' / '+unit.toLowerCase()+'</b></div>'}
-function saveKudka(id){var name=$("kName").value.trim();
- if(!name)return toast("Enter target goal name");
- var target=+$("kTarget").value,lock=Math.round(+$("kLockDays").value);
+ challengePreview()}
+function challengePreview(){var el=$("chPreview");if(!el)return;
+ var t=Math.round(+$("chTarget").value),n=chalDraftGrid*chalDraftGrid;
+ if(!(t>0)){el.innerHTML='<b>Preview</b><p class="muted" style="margin:6px 0 0">Amount enter cheyyu — random box amounts total exact aayi create aavum.</p>';return}
+ if(t<n){el.innerHTML='<b>Preview</b><p class="muted" style="margin:6px 0 0">Amount at least '+fmt(n)+' venam ('+n+' boxes).</p>';return}
+ var end=new Date();end.setDate(end.getDate()+chalDraftFinish);
+ el.innerHTML='<b>Preview</b>'
+ +'<div class="between" style="margin-top:8px"><span class="muted">Goal</span><b>'+fmt(t)+'</b></div>'
+ +'<div class="between" style="margin-top:5px"><span class="muted">Boxes</span><b>'+chalDraftGrid+'×'+chalDraftGrid+' = '+n+' boxes</b></div>'
+ +'<div class="between" style="margin-top:5px"><span class="muted">Average per box</span><b>'+fmt(Math.round(t/n))+'</b></div>'
+ +'<div class="between" style="margin-top:5px"><span class="muted">Finish within</span><b>'+chalDraftFinish+' days · ends '+fmtDateShort(localISO(end))+'</b></div>'
+ +'<p class="muted" style="margin:7px 0 0;font-size:11.5px">Box amounts random aayirikkum, total exact '+fmt(t)+' thanne.</p>'}
+function saveChallenge(id){var name=$("chName").value.trim()||"Saving Challenge";
+ var target=Math.round(+$("chTarget").value),n=chalDraftGrid*chalDraftGrid;
  if(!(target>0))return toast("Amount is compulsory");
- if(!(lock>0))return toast("Locking period is compulsory");
- if(lock>3650)return toast("Maximum 3650 days");
- var g=id?state.kudka.find(function(x){return x.id===id}):null;
- if(g){var lockedSaved=Object.keys(g.ticks||{}).reduce(function(a,k){return a+(g.ticks[k]&&g.tickAmounts&&g.tickAmounts[k]!=null?+g.tickAmounts[k]:0)},0);
-  if(target<lockedSaved)return toast("Amount cannot be less than already saved "+fmt(lockedSaved))}
- if(!g){g={id:uid(),ticks:{},tickAmounts:{},start:today()};state.kudka.push(g)}
- g.name=name;g.target=target;g.lockDays=lock;g.days=lock;g.period=kudkaDraftPeriod;g.ticks=g.ticks||{};g.tickAmounts=g.tickAmounts||{};
- delete g.mode;delete g.amountPer;delete g.periods;
- Object.keys(g.ticks).forEach(function(k){if(+k>=kudkaCount(g)){delete g.ticks[k];delete g.tickAmounts[k]}});
- kudkaSelId=g.id;save();closeModal();openMoneySection("kudka");render();toast("🏺 Kudka goal ready ✓")}
-function deleteKudka(id){var g=state.kudka.find(function(x){return x.id===id});if(!g)return;
- if(!confirm("Delete Kudka goal '"+g.name+"'? Ticks will be removed."))return;
- state.kudka=state.kudka.filter(function(x){return x.id!==id});kudkaSelId="";if(kudkaLast&&kudkaLast.id===id)kudkaLast=null;
- save();closeModal();render();toast("Kudka goal deleted")}
+ if(target<n)return toast("Amount at least "+fmt(n)+" venam");
+ var ch=id?state.challenges.find(function(x){return x.id===id}):null;
+ if(ch){
+  var saved=challengeSaved(ch);
+  if(target<saved)return toast("Amount cannot be less than already saved "+fmt(saved));
+  var regen=ch.target!==target||ch.grid!==chalDraftGrid||!ch.boxes||ch.boxes.length!==n;
+  ch.name=name;ch.target=target;ch.grid=chalDraftGrid;ch.finishDays=chalDraftFinish;
+  if(regen){ch.boxes=challengeBoxAmounts(target,n);challengeApplySaved(ch,saved)}
+ }else{
+  ch={id:uid(),name:name,target:target,grid:chalDraftGrid,finishDays:chalDraftFinish,
+   start:today(),boxes:challengeBoxAmounts(target,n),ticks:{},createdAt:new Date().toISOString()};
+  state.challenges.push(ch);
+ }
+ state.challengeMigratedFromKudka=true;
+ chalSelId=ch.id;save();closeModal();openMoneySection("kudka");render();
+ toast("🎯 Saving Challenge ready ✓")}
+function resetChallengeTicks(id){var ch=state.challenges.find(function(x){return x.id===id});if(!ch)return;
+ if(!confirm("Reset all ticks for '"+ch.name+"'? All boxes will come back."))return;
+ ch.ticks={};save();closeModal();render();toast("↩ Challenge ticks reset")}
+function deleteChallenge(id){var ch=state.challenges.find(function(x){return x.id===id});if(!ch)return;
+ if(!confirm("Delete Saving Challenge '"+ch.name+"'? Boxes and ticks will be removed."))return;
+ state.challenges=state.challenges.filter(function(x){return x.id!==id});
+ if(chalSelId===id)chalSelId="";
+ save();closeModal();render();toast("Saving Challenge deleted")}
 
 /* Recurring bills */
 function recBillPayLabel(x){return payLabel({payMethod:x.payMethod,accountId:x.accountId,cardId:x.cardId})}
