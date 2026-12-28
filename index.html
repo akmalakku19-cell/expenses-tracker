@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:51 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:53 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e6b3a'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -81,13 +81,8 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .shotDots button::after{content:"";width:8px;height:8px;border-radius:99px;background:var(--pale2)}
 .shotDots button.on::after{width:22px;background:var(--forest)}
 /* stats */
-.shotStats{display:grid;grid-template-columns:1fr 1fr 1fr;padding:8px 4px;margin-top:4px;cursor:pointer}
-.shotStats>div{text-align:center;padding:2px 6px}
-.shotStats>div+div{border-left:1px solid var(--line2)}
 .statIc{width:30px;height:30px;margin:0 auto 4px;border-radius:9px;background:var(--pale);display:grid;place-items:center}
 .statIc svg{width:17px;height:17px}
-.shotStats b{display:block;font-size:13.5px}
-.shotStats small{font-size:11px;color:var(--muted)}
 /* sections + categories */
 .shotSec,.secHead{margin:12px 0 3px}
 .shotSec small{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--muted)}
@@ -110,7 +105,6 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .txChip{min-height:32px;padding:5px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line2);
  color:var(--ink);font-weight:700;font-size:12px}
 .txChip.on{background:var(--forest);border-color:var(--forest);color:#fff}
-.txMonthLab{margin-left:auto;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
 .txDayHead{display:flex;justify-content:space-between;align-items:baseline;gap:9px;margin:11px 2px 5px;
  font-size:12px;font-weight:800;color:var(--forest2)}
 .txDayHead:first-child{margin-top:4px}
@@ -332,6 +326,20 @@ nav>button.plus{flex:0 0 44px;width:44px;height:44px;border-radius:50%;
 .anDay small{display:block;font-size:9px;font-weight:700;line-height:1.15;white-space:nowrap}
 .anDay.empty{background:transparent}
 .anDay.today{outline:2px solid var(--amber);outline-offset:-2px}
+button.anDay{font:inherit;color:inherit;border:0;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+button.anDay:active{transform:scale(.94)}
+button.anDay:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
+.anDay .anDayInc{color:var(--forest2)}
+.anDateTop{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.anDateTop .subBackBtn{flex:0 0 auto}
+.anDateTop h2{flex:1;text-align:right;font-size:13.5px;font-weight:800;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anDateHero{background:linear-gradient(150deg,#f2f7e4,var(--pale2));border:1px solid var(--pale2);border-radius:15px;padding:11px;margin:8px 0}
+.anDateGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.anDateGrid small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.anDateGrid b{font-size:14px}
+.anDateNet{margin-top:9px;padding-top:8px;border-top:1px solid rgba(30,107,58,.18);display:flex;justify-content:space-between;font-size:12.5px}
+.anDateNet b{font-size:13.5px}
+.anDateEmpty{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:18px 12px;text-align:center;color:var(--muted);font-size:12.5px;box-shadow:var(--shadow)}
 .anRow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line2)}
 .anRow:last-child{border-bottom:0}
 .anIc{flex:0 0 30px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
@@ -609,13 +617,9 @@ td,th{overflow-wrap:anywhere}
   </div></div>
  </div>
  <div class="shotDots" id="heroDots"><button class="on" aria-label="Spent summary" onclick="goHeroPage(0)"></button><button aria-label="Daily expense chart" onclick="goHeroPage(1)"></button></div>
- <div class="card shotStats" onclick="show('budget')" title="Open Budget"><div><span class="statIc" style="color:#1e6b3a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7a2 2 0 0 1 2-2h13v3M4 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2Z"/></svg></span><b id="dashBudget">₹0</b><small>budget</small></div><div><span class="statIc" style="color:#b45309"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 5 13h6l-1 9 8-11h-6l1-9Z"/></svg></span><b id="dashToday">₹0</b><small>today</small></div><div><span class="statIc" style="color:#1e6b3a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16 5-5 4 3 6-7M15 7h4v4"/></svg></span><b id="dashAvg" >₹0</b><small>avg/day</small></div></div>
  <div class="between shotSec"><div><small>WHERE IT WENT</small><h2>Categories</h2></div><button class="seePill" onclick="show('history')">See all →</button></div>
  <div class="card catBox"><div class="catCircles" id="dashCats"></div></div>
  <p class="catNote" id="catNote"></p>
- <div class="between shotSec"><div><small>LATEST ACTIVITY</small><h2>Transactions</h2></div><button class="seePill" onclick="show('history')">See all →</button></div>
- <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
- <div id="dashTx"></div>
  <div class="between secHead"><h2>Accounts</h2></div>
  <div class="dashSwipe" id="dashAccounts"></div>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
@@ -766,7 +770,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(state));localStorage
 function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},2600)}
 function show(s){if(typeof closeMyMoney==="function")closeMyMoney();document.querySelectorAll(".screen").forEach(function(e){e.classList.remove("on")});$("scr-"+s).classList.add("on");
  document.querySelectorAll("[data-nav]").forEach(function(b){b.classList.toggle("on",b.dataset.nav===s)});window.scrollTo(0,0);render()}
-function openModal(html){$("sheet").innerHTML='<div class="modalCloseBar noPrint"><button class="modalCloseBtn" onclick="closeModal()" aria-label="Close">✕</button></div>'+html;$("sheet").scrollTop=0;$("modal").classList.add("on")}function closeModal(){$("modal").classList.remove("on")}
+function openModal(html){$("sheet").innerHTML='<div class="modalCloseBar noPrint"><button class="modalCloseBtn" onclick="closeModal()" aria-label="Close">✕</button></div>'+html;$("sheet").scrollTop=0;$("modal").classList.add("on")}function closeModal(){$("modal").classList.remove("on");if(typeof anDateOpen!=="undefined")anDateOpen=""}
 $("modal").addEventListener("click",function(e){if(e.target.id==="modal")closeModal()});
 function inPeriod(d,p){var t=new Date(),x=new Date(d+"T00:00:00");if(p==="all")return true;
  if(p==="month")return x.getFullYear()===t.getFullYear()&&x.getMonth()===t.getMonth();
@@ -825,7 +829,8 @@ function txRowTap(row,id){if(Date.now()-txSwipedAt<350)return;
  openEntry(id)}
 function deleteTx(id){var e=state.entries.find(function(x){return x.id===id});if(!e)return;
  if(!confirm("Delete this entry?\n"+(e.desc||e.cat)+" \u2022 "+fmt(e.amount)))return;
- state.entries=state.entries.filter(function(x){return x.id!==id});save();render();toast("Deleted")}
+ state.entries=state.entries.filter(function(x){return x.id!==id});save();render();toast("Deleted");
+ if(typeof anDateOpen!=="undefined"&&anDateOpen)anOpenDate(anDateOpen)}
 function txDayLabel(d){var x=new Date(d+"T00:00:00");if(isNaN(x))return d;
  var t=new Date();t.setHours(0,0,0,0);var diff=Math.round((t-x)/86400000);
  var base=x.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:x.getFullYear()!==t.getFullYear()?"numeric":undefined});
@@ -939,9 +944,6 @@ function render(){
  $("spentRing").style.setProperty("--p",Math.min(100,pct));$("spentPct").textContent=pct+"%";var np=$("nearPill");np.textContent=pct>=70?"● Near limit":"● On track";np.className="nearPill"+(pct>=70?"":" ok");
  var daysLeft=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate()+1;
  $("leftMonth").textContent=fmt(left);$("perDay").textContent=fmt(daysLeft?left/daysLeft:0);
- $("dashBudget").textContent=ob>0?fmt(Math.max(0,ob-t.expense)):"Set budget";
- $("dashToday").textContent=fmt(totals(state.entries.filter(function(e){return e.date===today()})).expense);
- $("dashAvg").textContent=fmt(t.expense/now.getDate());
  renderDailyChart(db?m.filter(function(e){return e.accountId===db.id}):m,now);
  var byCat={};m.filter(function(e){return e.type==="expense"}).forEach(function(e){byCat[e.cat]=(byCat[e.cat]||0)+ +e.amount});
  var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
@@ -954,13 +956,6 @@ function render(){
   return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="cring" style="background:conic-gradient('+catCols[i%catCols.length]+' '+pp+'%,#dfe6cf 0)"><div style="color:'+catCols[i%catCols.length]+'">'+catIcon(c)+'</div></div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div><div class="catPct" style="color:'+catCols[i%catCols.length]+'">'+pp+'%</div></div>'}).join("")
   :'<p class="muted">No expenses this month yet. Tap + to add your first entry.</p>';
  $("catNote").textContent=cats.length?("Categories = all payments, total "+fmt(t.expense)+" this month. Hero above shows "+(db?db.name+" only":"your default bank only")+"."):"";
- $("txMonthLab").textContent=now.toLocaleDateString("en-IN",{month:"short",year:"numeric"});
- var recentAll=state.entries.filter(function(e){return txFilter==="all"||e.type===txFilter})
-  .slice().sort(function(a,b){return b.date.localeCompare(a.date)});
- var recent=recentAll.slice(0,8);
- if(recent.length&&recentAll.length>recent.length){var lastD=recent[recent.length-1].date;
-  for(var ri=recent.length;ri<recentAll.length&&recentAll[ri].date===lastD;ri++)recent.push(recentAll[ri])}
- $("dashTx").innerHTML=recent.length?txGrouped(recent):'<p class="muted">No transactions yet.</p>';
  renderDashAccounts();renderMoney();renderBudget();renderHistory();renderSettings();renderBell();
 }
 var catReturn='home';
@@ -1069,8 +1064,9 @@ function saveEntry(){syncDraft();if(!( +draft.amount>0))return toast("Enter amou
  var err=resolveEntry(draft);if(err)return toast(err);
  var i=state.entries.findIndex(function(e){return e.id===draft.id});
  if(i>=0)state.entries[i]=Object.assign({},draft);else state.entries.push(Object.assign({},draft));
- save();closeModal();render();checkBudgetWarn(draft);toast("Saved ✓")}
-function deleteEntry(){if(!confirm("Delete this entry?"))return;state.entries=state.entries.filter(function(e){return e.id!==draft.id});save();closeModal();render();toast("Deleted")}
+ var rd=(typeof anDateOpen!=="undefined")?anDateOpen:"";save();closeModal();render();checkBudgetWarn(draft);toast("Saved ✓");
+ if(rd&&draft.date===rd)anOpenDate(rd)}
+function deleteEntry(){if(!confirm("Delete this entry?"))return;var rd=(typeof anDateOpen!=="undefined")?anDateOpen:"";state.entries=state.entries.filter(function(e){return e.id!==draft.id});save();closeModal();render();toast("Deleted");if(rd)anOpenDate(rd)}
 function checkBudgetWarn(e){if(e.type!=="expense")return;var t=totals(periodEntries("month"));
  var ob=budgetTotal(state.budgets.overall);
  if(ob&&t.expense>ob)setTimeout(function(){if(confirm("Monthly budget exceeded by "+fmt(t.expense-ob)+". Add extra budget?"))editBudget("overall")},350)}
@@ -1996,16 +1992,24 @@ function anOverview(d,monName){
  var lastDay=new Date(anYear,anMonth+1,0).getDate();
  var offset=(new Date(anYear,anMonth,1).getDay()+6)%7;
  var dmax=Math.max.apply(null,Object.keys(d.daily).map(function(k){return d.daily[k]}).concat([1]));
- var now=new Date(),cells="";
+ var now=new Date(),cells="",dayTx={},dayInc={};
+ state.entries.forEach(function(e){
+  var x=new Date(String(e.date||"")+"T00:00:00");
+  if(isNaN(x)||x.getFullYear()!==anYear||x.getMonth()!==anMonth)return;
+  if(e.type!=="income"&&e.type!=="expense")return;
+  var dd=x.getDate();dayTx[dd]=(dayTx[dd]||0)+1;
+  if(e.type==="income")dayInc[dd]=(dayInc[dd]||0)+(+e.amount||0)});
  for(var i=0;i<offset;i++)cells+='<div class="anDay empty"></div>';
  for(var day=1;day<=lastDay;day++){
-  var amt=d.daily[day]||0,ratio=amt/dmax;
-  var bg=amt?"background:rgba(30,107,58,"+(0.14+ratio*0.78).toFixed(2)+");color:"+(ratio>0.55?"#fff":"#1d2b1f"):"";
+  var amt=d.daily[day]||0,ratio=amt/dmax,inc=dayInc[day]||0,has=!!dayTx[day];
+  var bg=amt?"background:rgba(30,107,58,"+(0.14+ratio*0.78).toFixed(2)+");color:"+(ratio>0.55?"#fff":"#1d2b1f"):(inc?"background:var(--pale)":"");
   var isToday=now.getFullYear()===anYear&&now.getMonth()===anMonth&&now.getDate()===day;
-  cells+='<div class="anDay'+(isToday?" today":"")+'" style="'+bg+'"><b>'+day+'</b>'
-   +(amt?'<small>'+fmtK(amt)+'</small>':"")+'</div>';
+  var iso=anYear+"-"+String(anMonth+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+  var inner='<b>'+day+'</b>'+(amt?'<small>'+fmtK(amt)+'</small>':(inc?'<small class="anDayInc">+'+fmtK(inc)+'</small>':""));
+  cells+=has?'<button type="button" class="anDay'+(isToday?" today":"")+'" style="'+bg+'" onclick="anOpenDate(\''+iso+'\')" aria-label="See transactions on '+esc(txDateLabel(iso))+'">'+inner+'</button>'
+   :'<div class="anDay'+(isToday?" today":"")+'" style="'+bg+'">'+inner+'</div>';
  }
- html+='<div class="anCard"><h3>Spending calendar</h3><div class="anHint">Total spent on each date • month total '+fmt(d.spent)+'</div>'
+ html+='<div class="anCard"><h3>Spending calendar</h3><div class="anHint">Tap a date to see its transactions • month total '+fmt(d.spent)+'</div>'
   +'<div class="anCalHead"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>'
   +'<div class="anCal">'+cells+'</div></div>';
  return html;
@@ -2089,7 +2093,33 @@ function anAccount(d,monName){
   +anRows(where,det.spent,anCatIcon)+'</div>';
  return html;
 }
+var anDateOpen="";
+function anBackToAnalytics(){anDateOpen="";renderAnalytics()}
+function anOpenDate(iso){
+ var list=state.entries.filter(function(e){return e.date===iso&&(e.type==="income"||e.type==="expense")});
+ var income=0,spent=0,saved=0;
+ list.forEach(function(e){var a=+e.amount||0;
+  if(e.type==="income")income+=a;else if(anIsSaved(e))saved+=a;else spent+=a});
+ var net=income-spent-saved;
+ var title=new Date(iso+"T00:00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"long",year:"numeric"});
+ var html='<div class="anDateTop"><button class="subBackBtn" onclick="anBackToAnalytics()" aria-label="Back to Analytics">\u2039 Analytics</button>'
+  +'<h2>'+esc(title)+'</h2></div>'
+  +'<div class="anDateHero"><div class="anDateGrid">'
+  +'<span><small>Income</small><b style="color:var(--forest2)">'+fmt(income)+'</b></span>'
+  +'<span><small>Spent</small><b style="color:var(--danger)">'+fmt(spent)+'</b></span>'
+  +'<span><small>Saved</small><b>'+fmt(saved)+'</b></span></div>'
+  +'<div class="anDateNet"><span>Net this date</span><b style="color:'+(net>=0?"var(--forest2)":"var(--danger)")+'">'+(net>0?"+":"")+fmt(net)+'</b></div></div>';
+ html+=list.length?'<div class="txCard">'+list.map(function(e){return txHtml(e,true,true)}).join("")+'</div>'
+   +'<div class="txHint">swipe a row for Edit / Delete</div>'
+  :'<div class="anDateEmpty">No transactions on this date.</div>';
+ anDateOpen=iso;
+ openModal(html);
+ /* X on this page also goes back to Analytics (back pill does the same) */
+ var xb=document.querySelector(".modalCloseBtn");
+ if(xb){xb.setAttribute("onclick","anBackToAnalytics()");xb.setAttribute("aria-label","Back to Analytics")}
+}
 function renderAnalytics(){
+ anDateOpen="";
  var d=anCalc(anYear,anMonth);
  var monDate=new Date(anYear,anMonth,1);
  var monName=monDate.toLocaleDateString("en-IN",{month:"long",year:"numeric"});
