@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:49 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:50 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e6b3a'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>document.documentElement.dataset.theme="light"</script>
 <style>
-/* Expenses Tracker v48 — ONE clean compact 70-75% Forest Cream system. No stacked themes. */
+/* Expenses Tracker v50 — ONE clean compact 70-75% Forest Cream system. No stacked themes. */
 :root{
  --bg:#f6f1e3;--bg2:#efe7d2;--card:#ffffff;--ink:#1d2b1f;--muted:#5f7163;
  --forest:#1e6b3a;--forest2:#175c31;--pale:#e3eed6;--pale2:#d3e4ba;
@@ -124,19 +124,34 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .dashSwipe,.swipe{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;
  scrollbar-width:none;margin:0 -11px;padding:2px 11px 6px}
 .dashSwipe::-webkit-scrollbar,.swipe::-webkit-scrollbar{display:none}
-.bankCard{background:linear-gradient(150deg,var(--c1,#f4f8e8),var(--c2,#dcebc6));
- border:1px solid var(--pale2);border-radius:14px;padding:10px;box-shadow:var(--shadow);cursor:pointer}
+.bankCard{background:radial-gradient(circle at 94% -10%,rgba(255,255,255,.24),transparent 36%),linear-gradient(150deg,var(--c1,#1e6b3a),var(--c2,#14532d));
+ border:1px solid var(--bd,transparent);border-radius:14px;padding:10px;box-shadow:var(--shadow);cursor:pointer;color:#fff}
 .dashSwipe .bankCard,.swipe .bankCard,.swipe>.card{flex:0 0 82%;scroll-snap-align:start}
 .acctCard{margin:0 0 8px}
 .bankName{font-weight:800;font-size:13px}
-.cardKind{font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:var(--forest2)}
+.cardKind{font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:var(--ac,rgba(255,255,255,.85))}
 .bankCard .bal{font-size:19px;font-weight:900;letter-spacing:-.5px;margin:5px 0 1px}
-.bankCard .sub{font-size:11.5px;color:var(--muted)}
+.bankCard .sub{font-size:11.5px;color:rgba(255,255,255,.88)}
+.bankCard .small{color:rgba(255,255,255,.85)}
 .cardBottom{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
-.chipGold{width:26px;height:18px;border:1.5px solid var(--forest);border-radius:6px;opacity:.55}
-.cardNum{font-size:12px;letter-spacing:2px;color:var(--muted);font-weight:700}
+.chipGold{width:26px;height:18px;border:1.5px solid var(--ac,rgba(255,255,255,.8));border-radius:6px;opacity:.9}
+.cardNum{font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.88);font-weight:700}
 .acctHead{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--muted);margin:12px 0 6px}
 .defStar{background:var(--pale);color:var(--forest2);font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px}
+.acctPills{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.acctPill{width:auto;min-height:34px;background:#fff;border:1px solid rgba(255,255,255,.7);color:#24352a;
+ font-weight:800;font-size:12px;border-radius:99px;padding:6px 14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.acctPill:active{transform:scale(.97)}
+.notifCard{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line2);
+ border-radius:14px;padding:10px;margin:8px 0;box-shadow:var(--shadow);cursor:pointer;text-align:left;width:100%}
+.notifIc{flex:0 0 38px;width:38px;height:38px;border-radius:11px;background:var(--pale);display:grid;place-items:center;font-size:18px}
+.notifMain{flex:1;min-width:0}.notifTitle{font-weight:800;font-size:13px}
+.notifSub{font-size:11.5px;color:var(--muted)}
+.notifAmt{font-weight:900;font-size:14px;text-align:right}
+.duePill{display:inline-block;margin-top:3px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.duePill.amber{background:var(--amberBg);color:var(--amber)}
+.duePill.red{background:var(--dangerBg);color:var(--danger)}
+.duePill.green{background:var(--pale);color:var(--forest2)}
 .detRow{display:flex;justify-content:space-between;gap:9px;padding:7px 0;border-bottom:1px solid var(--line2);font-size:13px}
 .detRow:last-child{border-bottom:0}
 /* buttons + forms */
@@ -668,7 +683,10 @@ Swap:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>'
 STD_PATHS.Other=STD_PATHS.Others;STD_PATHS.Borrow=STD_PATHS.Lent;
 function catIcon(c){return stdSvg(STD_PATHS[c]||STD_PATHS.Tag)}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
-function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function localISO(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function today(){return localISO(new Date())}
+function dateOn(y,m,day){var last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(Math.max(1,+day||1),last))}
+function fmtDateShort(iso){var d=new Date(String(iso)+"T00:00:00");return isNaN(d)?String(iso||""):d.toLocaleDateString("en-IN",{day:"numeric",month:"short"})}
 var DEFAULTS={entries:[],accounts:[{id:"cash",type:"cash",name:"Cash",opening:0}],cards:[],
  cats:{expense:["Food","Groceries","Shopping","Transport","Bills","Entertainment","Healthcare","Fuel","Clothing","EMI","Credit card bill","Subscriptions","Savings","Others"],
  income:["Salary","Business","Rent","Others"]},
@@ -723,7 +741,7 @@ function accountBalance(a){var b=+a.opening||0;state.entries.forEach(function(e)
 function bankAccounts(){return state.accounts.filter(function(a){return a.type==="bank"})}
 function defaultBank(){var b=bankAccounts();return b.find(function(a){return a.id===state.settings.defaultBankId})||b[0]||null}
 function setDefaultBank(id){var a=bankAccounts().find(function(x){return x.id===id});if(!a)return;state.settings.defaultBankId=id;save();render();toast("Default bank: "+a.name)}
-function defBtn(a){var isDef=defaultBank()&&defaultBank().id===a.id;return '<button class="btn2" style="width:auto;padding:6px 11px" onclick="event.stopPropagation();setDefaultBank(\''+a.id+'\')">'+(isDef?"Default":"Set as default")+"</button>"}
+function defBtn(a){var isDef=defaultBank()&&defaultBank().id===a.id;return '<button class="acctPill" onclick="event.stopPropagation();setDefaultBank(\''+a.id+'\')">'+(isDef?"Default":"Set as default")+"</button>"}
 function cardOutstanding(c){var b=0;state.entries.forEach(function(e){if(e.cardId!==c.id)return;
  if(e.isBillPay)b-=+e.amount;else if(e.type==="expense")b+=+e.amount});return b}
 function payLabel(e){if(e.payMethod==="cash")return"Cash";if(e.payMethod==="card"){var c=state.cards.find(function(x){return x.id===e.cardId});return c?("Credit Card • "+c.bank+(c.last4?" ••••"+c.last4:"")):"Credit Card"}
@@ -764,17 +782,27 @@ function cardMonth(c){var list=periodEntries("month").filter(function(e){return 
  return{spent:spent,paid:paid,count:list.length,list:list.slice().sort(function(x,y){return y.date.localeCompare(x.date)})}}
 function detTx(list){return list.length?list.slice(0,5).map(function(e){return txHtml(e,true)}).join(""):'<p class="muted">No transactions this month.</p>'}
 
-/* Real-bank card themes (by bank name) */
-function bankTheme(name){var n=String(name||"").toLowerCase();
- if(/\byes\b/.test(n))return{c1:"#001f5c",c2:"#0057b8",ac:"#0ea5e9"};
- if(/canara/.test(n))return{c1:"#003a70",c2:"#0072bc",ac:"#1e6b3a"};
- if(/\bsbi\b|state bank/.test(n))return{c1:"#0b2a6b",c2:"#0077c8",ac:"#00a9e0"};
- if(/hdfc/.test(n))return{c1:"#003366",c2:"#0066b3",ac:"#ed232a"};
- if(/icici/.test(n))return{c1:"#7a2e0e",c2:"#e85d04",ac:"#f58220"};
- if(/axis/.test(n))return{c1:"#4a0a26",c2:"#97144d",ac:"#e11d48"};
- return{c1:"#0f3d3a",c2:"#15917b",ac:"#d8b978"}}
-function bankStyle(name){var t=bankTheme(name);return"--c1:#f4f8e8;--c2:#dcebc6;--ac:#1e6b3a;--glow:"+t.ac}
-function creditStyle(name){var t=bankTheme(name);return"--c1:#f4f8e8;--c2:#dcebc6;--ac:#1e6b3a;--glow:"+t.ac}
+/* Account card colours — Cash green kept; each bank/card its own colour (v50) */
+var ACCT_PALETTE=[
+ {c1:"#0f766e",c2:"#115e59",ac:"#99f6e4"},{c1:"#7c2d12",c2:"#c2410c",ac:"#fed7aa"},
+ {c1:"#365314",c2:"#65a30d",ac:"#d9f99d"},{c1:"#831843",c2:"#be185d",ac:"#fbcfe8"},
+ {c1:"#164e63",c2:"#0891b2",ac:"#a5f3fc"},{c1:"#713f12",c2:"#b45309",ac:"#fde68a"},
+ {c1:"#312e81",c2:"#6d28d9",ac:"#ddd6fe"},{c1:"#500724",c2:"#9f1239",ac:"#fecdd3"}];
+function bankTheme(name,kind,seed){var n=String(name||"").toLowerCase();
+ if(/\byes\b/.test(n))return kind==="credit"?{c1:"#241047",c2:"#5b21b6",ac:"#f3d27a",bd:"#c9a227"}:{c1:"#003a8c",c2:"#1677ff",ac:"#bcd8ff"};
+ if(/axis/.test(n))return{c1:"#5f0f14",c2:"#c2410c",ac:"#fecaca"};
+ if(/canara/.test(n))return{c1:"#004d40",c2:"#00897b",ac:"#b2dfdb"};
+ if(/\bsbi\b|state bank/.test(n))return{c1:"#0b2a6b",c2:"#0077c8",ac:"#bae6fd"};
+ if(/hdfc/.test(n))return{c1:"#7f1d1d",c2:"#b91c1c",ac:"#fecaca"};
+ if(/icici/.test(n))return{c1:"#7a2e0e",c2:"#ea580c",ac:"#fed7aa"};
+ if(/kotak/.test(n))return{c1:"#7f1d2d",c2:"#dc2626",ac:"#fecaca"};
+ if(/federal/.test(n))return{c1:"#713f12",c2:"#ca8a04",ac:"#fde68a"};
+ var h=0,str=n+"|"+(seed||"");for(var i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;
+ return ACCT_PALETTE[h%ACCT_PALETTE.length]}
+function themeStyle(t){return"--c1:"+t.c1+";--c2:"+t.c2+";--ac:"+t.ac+(t.bd?";--bd:"+t.bd:"")}
+function bankStyle(name,seed){return themeStyle(bankTheme(name,"bank",seed))}
+function creditStyle(name,seed){return themeStyle(bankTheme(name,"credit",seed))}
+function cashStyle(){return"--c1:#1e7a3c;--c2:#14532d;--ac:#cdeac0"}
 function maskedNum(v){return "•••• "+(v?esc(v):"••••")}
 function ordinalDay(n){n=+n||0;var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
 function renderDashAccounts(){
@@ -783,16 +811,16 @@ function renderDashAccounts(){
  var cash=state.accounts.find(function(a){return a.type==="cash"});
  var cashBal=cash?accountBalance(cash):0,cashUsed=cash?acctMonth(cash).out:0;
  var html=banks.length?banks.map(function(a){var isDef=defaultBank()&&defaultBank().id===a.id;
-  return '<div class="bankCard" style="'+bankStyle(a.name)+'" onclick="openMoneySection(\'bank\')"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?"DEFAULT BANK":"BANK")+'</div></div>'
+  return '<div class="bankCard" style="'+bankStyle(a.name,a.id)+'" onclick="openMoneySection(\'bank\')"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?"DEFAULT BANK":"BANK")+'</div></div>'
   +'<div class="bal">'+fmt(accountBalance(a))+'</div><div class="sub">Balance • Used '+fmt(acctMonth(a).out)+' this month</div>'
   +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(a.last4)+'</div></div></div>'}).join("")
   :'<div class="bankCard" style="'+bankStyle("")+'" onclick="openMoneySection(\'bank\')"><div class="between"><div class="bankName">Bank Accounts</div><div class="cardKind">BLACK</div></div><div class="bal">'+fmt(0)+'</div><div class="sub">No bank account yet • Tap to add</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum("")+'</div></div></div>';
  html+=credits.length?credits.map(function(c){var out=Math.max(0,cardOutstanding(c));
-  return '<div class="bankCard" style="'+creditStyle(c.bank)+'" onclick="openMoneySection(\'credit\')"><div class="between"><div class="bankName">'+esc(c.bank)+'</div><div class="cardKind">BLACK</div></div>'
+  return '<div class="bankCard" style="'+creditStyle(c.bank,c.id)+'" onclick="openMoneySection(\'credit\')"><div class="between"><div class="bankName">'+esc(c.bank)+'</div><div class="cardKind">BLACK</div></div>'
   +'<div class="bal">'+fmt(out)+'</div><div class="sub">Outstanding • Due '+ordinalDay(c.dueDay)+' • Spent '+fmt(cardMonth(c).spent)+' this month</div>'
   +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(c.last4)+'</div></div></div>'}).join("")
   :'<div class="bankCard" style="'+creditStyle("")+'" onclick="openMoneySection(\'credit\')"><div class="between"><div class="bankName">Credit Cards</div><div class="cardKind">BLACK</div></div><div class="bal">'+fmt(0)+'</div><div class="sub">Outstanding • Tap to add card</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum("")+'</div></div></div>';
- html+='<div class="bankCard" style="--glow:#1e6b3a" onclick="openMoneySection(\'cash\')"><div class="between"><div class="bankName">Cash</div><div class="cardKind">WALLET</div></div>'
+ html+='<div class="bankCard" style="'+cashStyle()+'" onclick="openMoneySection(\'cash\')"><div class="between"><div class="bankName">Cash</div><div class="cardKind">WALLET</div></div>'
  +'<div class="bal">'+fmt(cashBal)+'</div><div class="sub">Balance • Used '+fmt(cashUsed)+' this month</div>'
  +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">₹ INR</div></div></div>';
  $("dashAccounts").innerHTML=html;
@@ -1142,14 +1170,14 @@ function mmDragStart(e,row){
 /* My Money */
 function renderMoney(){
  var cash=state.accounts.find(function(a){return a.type==="cash"});
- $("cashBox").innerHTML='<div class="acct cashCard bankCard" style="--glow:#1e6b3a"><div class="between"><div class="bankName">Cash</div><div class="cardKind">WALLET</div></div><div class="bal">'+fmt(accountBalance(cash))+'</div><div class="sub">Balance • Used '+fmt(acctMonth(cash).out)+' this month • Opening '+fmt(cash.opening)+'</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">₹ INR</div></div><button class="btn2" style="margin-top:10px" onclick="editAccount(\'cash\')">Edit cash opening</button></div>';
+ $("cashBox").innerHTML='<div class="acct cashCard bankCard" style="'+cashStyle()+'"><div class="between"><div class="bankName">Cash</div><div class="cardKind">WALLET</div></div><div class="bal">'+fmt(accountBalance(cash))+'</div><div class="sub">Balance • Used '+fmt(acctMonth(cash).out)+' this month • Opening '+fmt(cash.opening)+'</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">₹ INR</div></div><div class="acctPills" style="margin-top:9px"><button class="acctPill" onclick="editAccount(\'cash\')">Edit</button></div></div>';
  var banks=state.accounts.filter(function(a){return a.type==="bank"});
- $("bankSwipe").innerHTML=banks.length?banks.map(function(a){var isDef=defaultBank()&&defaultBank().id===a.id;return '<div class="acct bankCard" style="'+bankStyle(a.name)+'"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?"DEFAULT BANK":"BANK")+'</div></div><div class="bal">'+fmt(accountBalance(a))+'</div><div class="sub">Balance • Used '+fmt(acctMonth(a).out)+' this month</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(a.last4)+'</div></div><div class="row" style="margin-top:10px"><button class="btn2" onclick="editAccount(\''+a.id+'\')">Edit</button>'+defBtn(a)+'</div></div>'}).join("")
+ $("bankSwipe").innerHTML=banks.length?banks.map(function(a){var isDef=defaultBank()&&defaultBank().id===a.id;return '<div class="acct bankCard" style="'+bankStyle(a.name,a.id)+'"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?"DEFAULT BANK":"BANK")+'</div></div><div class="bal">'+fmt(accountBalance(a))+'</div><div class="sub">Balance • Used '+fmt(acctMonth(a).out)+' this month</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(a.last4)+'</div></div><div class="acctPills" style="margin-top:9px"><button class="acctPill" onclick="editAccount(\''+a.id+'\')">Edit</button>'+defBtn(a)+'</div></div>'}).join("")
   :'<div class="card" style="min-width:82%"><p class="muted">No bank account yet. Add below — balance will tally automatically.</p></div>';
  $("cardSwipe").innerHTML=state.cards.length?state.cards.map(function(c){
   var out=c.kind==="credit"?cardOutstanding(c):0;
-  return '<div class="acct bankCard" style="'+(c.kind==="credit"?creditStyle(c.bank):bankStyle(c.bank))+'"><div class="between"><div class="bankName">'+esc(c.bank)+'</div><div class="cardKind">BLACK</div></div><div class="bal">'+(c.kind==="credit"?fmt(out):"—")+'</div><div class="sub">'+(c.kind==="credit"?'Outstanding • Due '+ordinalDay(c.dueDay)+' • Spent '+fmt(cardMonth(c).spent)+' this month • Bill day '+c.billDay+(c.limit?" • Limit "+fmt(c.limit):""):'Debit card')+'</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(c.last4)+'</div></div>'
-  +'<div class="row" style="margin-top:8px"><button class="btn2" onclick="editCard(\''+c.id+'\')">Edit</button>'+(c.kind==="credit"?'<button class="btn2" onclick="openBill(\''+c.id+'\')">Bill report</button><button class="btn2" onclick="payBill(\''+c.id+'\')">Pay bill</button>':"")+'</div></div>'}).join("")
+  return '<div class="acct bankCard" style="'+(c.kind==="credit"?creditStyle(c.bank,c.id):bankStyle(c.bank,c.id))+'"><div class="between"><div class="bankName">'+esc(c.bank)+'</div><div class="cardKind">BLACK</div></div><div class="bal">'+(c.kind==="credit"?fmt(out):"—")+'</div><div class="sub">'+(c.kind==="credit"?'Outstanding • Due '+ordinalDay(c.dueDay)+' • Spent '+fmt(cardMonth(c).spent)+' this month • Bill day '+c.billDay+(c.limit?" • Limit "+fmt(c.limit):""):'Debit card')+'</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(c.last4)+'</div></div>'
+  +'<div class="acctPills" style="margin-top:9px"><button class="acctPill" onclick="editCard(\''+c.id+'\')">Edit</button>'+(c.kind==="credit"?'<button class="acctPill" onclick="openBill(\''+c.id+'\')">Bill</button><button class="acctPill" onclick="payBill(\''+c.id+'\')">Pay bill</button>':"")+'</div></div>'}).join("")
   :'<div class="card" style="min-width:82%"><p class="muted">No cards yet. Add debit / credit card below.</p></div>';
  renderLent();
  $("emiBox").innerHTML=state.emis.length?state.emis.map(function(m){
@@ -1196,8 +1224,8 @@ function renderMoney(){
  renderAccounts();renderSubs();renderGoals();renderRecBills();renderKudka();
 }
 
-function nextBillLabel(c){var now=new Date(),d=new Date(now.getFullYear(),now.getMonth(),Math.min(c.billDay||1,28));
- if(d<now)d=new Date(now.getFullYear(),now.getMonth()+1,Math.min(c.billDay||1,28));
+function nextBillLabel(c){var now=new Date(),d=dateOn(now.getFullYear(),now.getMonth(),c.billDay||1);
+ if(d<=new Date(now.getFullYear(),now.getMonth(),now.getDate()))d=dateOn(now.getFullYear(),now.getMonth()+1,c.billDay||1);
  return d.toLocaleDateString("en-IN",{day:"numeric",month:"short"})}
 function renderAccounts(){var el=$("accountsBox");if(!el)return;
  var cash=state.accounts.find(function(a){return a.type==="cash"});
@@ -1205,24 +1233,24 @@ function renderAccounts(){var el=$("accountsBox");if(!el)return;
  var credits=state.cards.filter(function(c){return c.kind==="credit"});
  var debits=state.cards.filter(function(c){return c.kind!=="credit"});
  el.innerHTML='<div class="acctHead">CASH</div>'
- +'<div class="acctCard bankCard" style="--glow:#1e6b3a" onclick="openMoneySection(\'cash\')"><div class="between"><div class="bankName">Cash</div><div class="cardKind">WALLET</div></div>'
+ +'<div class="acctCard bankCard" style="'+cashStyle()+'" onclick="openMoneySection(\'cash\')"><div class="between"><div class="bankName">Cash</div><div class="cardKind">WALLET</div></div>'
  +'<div class="bal">'+fmt(cash?accountBalance(cash):0)+'</div><div class="sub">Balance • Used '+fmt(cash?acctMonth(cash).out:0)+' this month</div>'
  +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">₹ INR</div></div>'
- +'<div class="between" style="margin-top:10px"><span class="small">Tap for details</span><button class="btn2" style="width:auto;padding:7px 12px" onclick="event.stopPropagation();editAccount(\'cash\')">Edit</button></div></div>'
+ +'<div class="between" style="margin-top:10px"><span class="small">Tap for details</span><button class="acctPill" onclick="event.stopPropagation();editAccount(\'cash\')">Edit</button></div></div>'
  +'<div class="acctHead">BANK ACCOUNTS</div>'
- +(banks.length?banks.map(function(a){var isDef=defaultBank()&&defaultBank().id===a.id;return '<div class="acctCard bankCard" style="'+bankStyle(a.name)+'" onclick="openMoneySection(\'bank\')"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?"DEFAULT BANK":"BANK")+'</div></div>'
+ +(banks.length?banks.map(function(a){var isDef=defaultBank()&&defaultBank().id===a.id;return '<div class="acctCard bankCard" style="'+bankStyle(a.name,a.id)+'" onclick="openMoneySection(\'bank\')"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?"DEFAULT BANK":"BANK")+'</div></div>'
   +'<div class="bal">'+fmt(accountBalance(a))+'</div><div class="sub">Balance • Used '+fmt(acctMonth(a).out)+' this month</div>'
   +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(a.last4)+'</div></div>'
-  +'<div class="between" style="margin-top:10px"><span class="small">Tap for details</span><span style="display:flex;gap:8px">'+defBtn(a)+'<button class="btn2" style="width:auto;padding:6px 11px" onclick="event.stopPropagation();editAccount(\''+a.id+'\')">Edit</button></span></div></div>'}).join("")
+  +'<div class="between" style="margin-top:10px"><span class="small">Tap for details</span><span class="acctPills">'+defBtn(a)+'<button class="acctPill" onclick="event.stopPropagation();editAccount(\''+a.id+'\')">Edit</button></span></div></div>'}).join("")
   :'<div class="card"><p class="muted">No bank account yet.</p></div>')
  +'<button class="btn2" onclick="editAccount()">+ Add bank account</button>'
  +'<div class="acctHead">CREDIT CARDS</div>'
- +(credits.length?credits.map(function(c){var out=cardOutstanding(c);return '<div class="acctCard bankCard" style="'+creditStyle(c.bank)+'" onclick="openMoneySection(\'credit\')"><div class="between"><div class="bankName">'+esc(c.bank)+'</div><div class="cardKind">BLACK</div></div>'
+ +(credits.length?credits.map(function(c){var out=cardOutstanding(c);return '<div class="acctCard bankCard" style="'+creditStyle(c.bank,c.id)+'" onclick="openMoneySection(\'credit\')"><div class="between"><div class="bankName">'+esc(c.bank)+'</div><div class="cardKind">BLACK</div></div>'
   +'<div class="bal">'+fmt(out)+'</div><div class="sub">Outstanding • Due '+ordinalDay(c.dueDay)+' • Spent '+fmt(cardMonth(c).spent)+' this month'+(c.limit?' • Limit '+fmt(c.limit)+' • Available '+fmt(Math.max(0,+c.limit-out)):"")+'</div>'
   +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(c.last4)+'</div></div>'
-  +'<div class="between" style="margin-top:10px"><span class="small">Next bill: '+nextBillLabel(c)+' • Due day '+c.dueDay+'</span><span><button class="btn2" style="width:auto;padding:7px 12px" onclick="event.stopPropagation();editCard(\''+c.id+'\')">Edit</button> <button class="btn2" style="width:auto;padding:7px 12px" onclick="event.stopPropagation();openBill(\''+c.id+'\')">Bill</button></span></div></div>'}).join("")
+  +'<div class="between" style="margin-top:10px"><span class="small">Next bill: '+nextBillLabel(c)+' • Due day '+c.dueDay+'</span><span class="acctPills"><button class="acctPill" onclick="event.stopPropagation();editCard(\''+c.id+'\')">Edit</button><button class="acctPill" onclick="event.stopPropagation();openBill(\''+c.id+'\')">Bill</button></span></div></div>'}).join("")
   :'<div class="card"><p class="muted">No credit card yet.</p></div>')
- +(debits.length?debits.map(function(c){return '<div class="acctCard bankCard" style="'+bankStyle(c.bank)+'" onclick="openMoneySection(\'credit\')"><div class="between"><div class="bankName">'+esc(c.bank)+'</div><div class="cardKind">BLACK • DEBIT</div></div><div class="bal">—</div><div class="sub">Debit card</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(c.last4)+'</div></div><div class="between" style="margin-top:10px"><span class="small">Tap for details</span><button class="btn2" style="width:auto;padding:7px 12px" onclick="event.stopPropagation();editCard(\''+c.id+'\')">Edit</button></div></div>'}).join(""):"")
+ +(debits.length?debits.map(function(c){return '<div class="acctCard bankCard" style="'+bankStyle(c.bank,c.id)+'" onclick="openMoneySection(\'credit\')"><div class="between"><div class="bankName">'+esc(c.bank)+'</div><div class="cardKind">BLACK • DEBIT</div></div><div class="bal">—</div><div class="sub">Debit card</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(c.last4)+'</div></div><div class="between" style="margin-top:10px"><span class="small">Tap for details</span><button class="acctPill" onclick="event.stopPropagation();editCard(\''+c.id+'\')">Edit</button></div></div>'}).join(""):"")
  +'<button class="btn2" onclick="editCard()">+ Add card</button>'}
 
 /* Savings goals */
@@ -1671,9 +1699,9 @@ function saveEmi(id){var m=state.emis.find(function(x){return x.id===id});if(!m)
  save();closeModal();render();toast("EMI saved ✓")}
 function deleteEmi(id){if(!confirm("Delete EMI tracker?"))return;state.emis=state.emis.filter(function(m){return m.id!==id});save();closeModal();render()}
 function nextEmiDue(m){if((m.paid||[]).length>=+m.months)return null;var now=new Date();
- var d=new Date(now.getFullYear(),now.getMonth(),Math.min(m.dueDay,28));
- if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))d=new Date(now.getFullYear(),now.getMonth()+1,Math.min(m.dueDay,28));
- return d.toISOString().slice(0,10)}
+ var d=dateOn(now.getFullYear(),now.getMonth(),m.dueDay);
+ if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))d=dateOn(now.getFullYear(),now.getMonth()+1,m.dueDay);
+ return localISO(d)}
 function toggleEmiTick(id,index){var m=state.emis.find(function(x){return x.id===id});m.paid=m.paid||[];
  var i=m.paid.findIndex(function(p){return p.index===index});
  if(i>=0){m.paid.splice(i,1);state.entries=state.entries.filter(function(e){return !(e.emiId===id&&e.emiIndex===index)});toast("Tick removed")}
@@ -1706,11 +1734,12 @@ function saveBudget(key){var b=key==="overall"?state.budgets.overall:(state.budg
  if(top>0)b.topups.push({amount:top,reason:$("bReason").value.trim(),date:today()});
  save();closeModal();render();toast("Budget saved ✓")}
 /* Credit card bill + notifications */
-function billCycle(c,ref){ref=ref||new Date();var bill=new Date(ref.getFullYear(),ref.getMonth(),Math.min(c.billDay,28));
- if(ref<bill)bill=new Date(ref.getFullYear(),ref.getMonth()-1,Math.min(c.billDay,28));
- var prev=new Date(bill.getFullYear(),bill.getMonth()-1,Math.min(c.billDay,28));
- var due=new Date(bill.getFullYear(),bill.getMonth()+(c.dueDay>c.billDay?0:1),Math.min(c.dueDay,28));
- return{from:prev.toISOString().slice(0,10),billDate:bill.toISOString().slice(0,10),dueDate:due.toISOString().slice(0,10)}}
+function billCycle(c,ref){ref=ref||new Date();var refDay=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate());
+ var bill=dateOn(ref.getFullYear(),ref.getMonth(),c.billDay);
+ if(refDay<bill)bill=dateOn(ref.getFullYear(),ref.getMonth()-1,c.billDay);
+ var prev=dateOn(bill.getFullYear(),bill.getMonth()-1,c.billDay);
+ var due=dateOn(bill.getFullYear(),bill.getMonth()+(+c.dueDay>+c.billDay?0:1),c.dueDay);
+ return{from:localISO(prev),billDate:localISO(bill),dueDate:localISO(due)}}
 function billEntries(c){var cy=billCycle(c);return{cy:cy,list:state.entries.filter(function(e){return e.cardId===c.id&&!e.isBillPay&&e.type==="expense"&&e.date>cy.from&&e.date<=cy.billDate})
  .sort(function(a,b){return a.date.localeCompare(b.date)})}}
 function openBill(id){var c=state.cards.find(function(x){return x.id===id}),r=billEntries(c);
@@ -1729,31 +1758,37 @@ function payBill(id){var c=state.cards.find(function(x){return x.id===id});
  draft={id:uid(),type:"expense",amount:Math.max(0,cardOutstanding(c))||"",date:today(),cat:"Credit card bill",
   desc:c.bank+" credit card bill payment",payMethod:"card",accountId:c.accountId||"cash",cardId:id,isBillPay:true};
  closeModal();drawEntry(false);toast("Check amount & account, then Save")}
-function notifications(){var out=[],now=new Date(),td=today();
+function duePillFor(diff,iso){
+ if(diff<0)return{cls:"red",label:"Overdue • "+fmtDateShort(iso)};
+ if(diff===0)return{cls:"red",label:"Due today"};
+ if(diff===1)return{cls:"amber",label:"Due tomorrow"};
+ if(diff<=3)return{cls:"amber",label:"Due in "+diff+" days"};
+ return{cls:"green",label:"Due "+fmtDateShort(iso)}}
+function notifications(){var out=[],td=today();
+ function daysTo(iso){return Math.round((new Date(iso+"T00:00:00")-new Date(td+"T00:00:00"))/86400000)}
  state.cards.filter(function(c){return c.kind==="credit"}).forEach(function(c){var r=billEntries(c),total=r.list.reduce(function(s,e){return s+ +e.amount},0);
-  var dueIn=Math.round((new Date(r.cy.dueDate)-new Date(td))/86400000);
-  if(total>0)out.push({icon:"💳",text:c.bank+" bill generated "+fmt(total)+" • Due "+r.cy.dueDate,action:"openBill('"+c.id+"')"});
-  if(total>0&&dueIn<=3&&dueIn>=0)out.push({icon:"⏰",text:c.bank+" bill due in "+dueIn+" day(s) • "+fmt(total),action:"openBill('"+c.id+"')"});
-  if(total>0&&dueIn<0)out.push({icon:"🔴",text:c.bank+" bill overdue since "+r.cy.dueDate+" • "+fmt(total),action:"openBill('"+c.id+"')"})});
+  if(total>0){var diff=daysTo(r.cy.dueDate),pill=duePillFor(diff,r.cy.dueDate);
+   out.push({icon:"💳",title:c.bank+" bill",sub:"Bill "+fmtDateShort(r.cy.billDate)+" • Due "+fmtDateShort(r.cy.dueDate),amount:total,pill:pill,action:"openBill('"+c.id+"')",diff:diff})}});
  state.subscriptions.forEach(function(x){if(!x.nextDate)return;
-  var diff=Math.round((new Date(x.nextDate)-new Date(td))/86400000),rem=x.reminderDays==null?3:+x.reminderDays;
-  if(diff<0)out.push({icon:"🔴",text:x.name+" subscription overdue since "+x.nextDate+" • "+fmt(x.amount),action:"openMoneySection('subscriptions')"});
-  else if(diff<=Math.max(3,rem))out.push({icon:"📺",text:x.name+" subscription "+fmt(x.amount)+" renews "+x.nextDate+(diff===0?" (today)":" in "+diff+" day(s)"),action:"openMoneySection('subscriptions')"})});
+  var diff=daysTo(x.nextDate),rem=x.reminderDays==null?3:+x.reminderDays;
+  if(diff<0||diff<=Math.max(3,rem))out.push({icon:"📺",title:x.name+" subscription",sub:"Renews "+fmtDateShort(x.nextDate),amount:+x.amount||0,pill:duePillFor(diff,x.nextDate),action:"openMoneySection('subscriptions')",diff:diff})});
  state.bills.forEach(function(x){if(!x.nextDate)return;
-  var diff=Math.round((new Date(x.nextDate)-new Date(td))/86400000);
-  if(diff<0)out.push({icon:"🔴",text:x.name+" bill overdue since "+x.nextDate+" • "+fmt(x.amount),action:"openMoneySection('bills')"});
-  else if(diff<=3)out.push({icon:"🧾",text:x.name+" bill "+fmt(x.amount)+" due "+x.nextDate+(diff===0?" (today)":" in "+diff+" day(s)"),action:"openMoneySection('bills')"})});
+  var diff=daysTo(x.nextDate);
+  if(diff<0||diff<=3)out.push({icon:"🧾",title:x.name+" bill",sub:"Due "+fmtDateShort(x.nextDate),amount:+x.amount||0,pill:duePillFor(diff,x.nextDate),action:"openMoneySection('bills')",diff:diff})});
  state.goals.forEach(function(g){if(!g.deadline||+g.saved>=+g.target)return;
-  var diff=Math.round((new Date(g.deadline)-new Date(td))/86400000);
-  if(diff>=0&&diff<=7)out.push({icon:"🎯",text:g.name+" goal deadline "+g.deadline+" • Left "+fmt(+g.target- +g.saved),action:"openMoneySection('goals')"})});
+  var diff=daysTo(g.deadline);
+  if(diff>=0&&diff<=7)out.push({icon:"🎯",title:g.name+" goal",sub:"Deadline "+fmtDateShort(g.deadline)+" • Left to save",amount:Math.max(0,+g.target- +g.saved),pill:duePillFor(diff,g.deadline),action:"openMoneySection('goals')",diff:diff})});
  state.emis.forEach(function(m){var due=nextEmiDue(m);if(!due)return;
-  var inDays=Math.round((new Date(due)-new Date(td))/86400000);
-  if(inDays<=3)out.push({icon:"📆",text:m.name+" EMI "+fmt(m.monthly)+" due "+due,action:"openMoneySection('emi')"})});
- return out}
+  var diff=daysTo(due);
+  if(diff<=3)out.push({icon:"📆",title:m.name+" EMI",sub:"Due "+fmtDateShort(due),amount:+m.monthly||0,pill:duePillFor(diff,due),action:"openMoneySection('emi')",diff:diff})});
+ return out.sort(function(a,b){return a.diff-b.diff})}
 function renderBell(){var n=notifications().length,b=$("bellBadge");b.style.display=n?"grid":"none";b.textContent=n}
 function openNotifications(){var list=notifications();
  openModal('<div class="between"><h2>🔔 Notifications</h2></div>'
- +(list.length?list.map(function(n){return '<div class="tx" style="cursor:pointer" onclick="'+n.action+'"><div>'+n.icon+" "+esc(n.text)+'</div><div>›</div></div>'}).join("")
+ +(list.length?list.map(function(n){return '<button class="notifCard" onclick="'+n.action+'"><span class="notifIc">'+n.icon+'</span>'
+  +'<span class="notifMain"><span class="notifTitle">'+esc(n.title)+'</span><br><span class="notifSub">'+esc(n.sub)+'</span><br>'
+  +'<span class="duePill '+n.pill.cls+'">'+esc(n.pill.label)+'</span></span>'
+  +'<span class="notifAmt">'+fmt(n.amount)+'</span></button>'}).join("")
  :'<p class="muted">No bill, EMI, subscription, recurring bill or goal alerts right now.</p>'))}
 function shareText(text){if(navigator.share)navigator.share({title:"Expenses Tracker",text:text}).catch(function(){});
  else if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){toast("Copied ✓")});else toast("Share not available")}
