@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:67 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:68 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23fffbf0'/%3E%3Crect x='24' y='22' width='54' height='30' rx='8' fill='%23f3d67b'/%3E%3Crect x='16' y='36' width='68' height='42' rx='12' fill='%231b5e3e'/%3E%3Crect x='58' y='50' width='26' height='16' rx='8' fill='%23144a31'/%3E%3Ccircle cx='69' cy='58' r='3.5' fill='%23fff0b3'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -193,6 +193,8 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .notifMain{flex:1;min-width:0}.notifTitle{font-weight:800;font-size:13px}
 .notifSub{font-size:11.5px;color:var(--muted)}
 .notifAmt{font-weight:900;font-size:14px;text-align:right}
+.notifTick{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#2e9e57,#1e6b3a);color:#fff;font-size:19px;font-weight:900;display:grid;place-items:center;border:0;box-shadow:0 3px 9px rgba(30,107,58,.35);cursor:pointer}
+.toastUndo{margin-left:10px;background:#2e9e57;color:#fff;border:0;border-radius:99px;padding:3px 11px;font-weight:800;font-size:13px;cursor:pointer}
 .duePill{display:inline-block;margin-top:3px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}
 .duePill.amber{background:var(--amberBg);color:var(--amber)}
 .duePill.red{background:var(--dangerBg);color:var(--danger)}
@@ -736,7 +738,7 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v67 (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v68 (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
@@ -847,7 +849,9 @@ function $(id){return document.getElementById(id)}function esc(s){return String(
 function fmt(n){n=Math.round(+n||0);return (n<0?"-₹":"₹")+Math.abs(n).toLocaleString("en-IN")}
 function fmtK(n){n=+n||0;var a=Math.abs(n);if(a>=100000)return (n<0?"-₹":"₹")+(a/100000).toFixed(a%100000?1:0).replace(/\.0$/,"")+"L";if(a>=1000)return (n<0?"-₹":"₹")+(a/1000).toFixed(a%1000?1:0).replace(/\.0$/,"")+"K";return fmt(n)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(KEY+".updatedAt",String(Date.now()))}catch(e){toast("⚠ Save failed — phone storage full. Export backup in Settings.");return}if(window.__driveScheduleSync)window.__driveScheduleSync()}
-function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},2600)}
+var _toastTimer=null;function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(_toastTimer);_toastTimer=setTimeout(function(){e.style.display="none"},2600)}
+var _undoFn=null;function toastUndo(t,fn){var e=$("toast");_undoFn=fn;e.innerHTML=esc(t)+'<button class="toastUndo" onclick="doUndoToast()">Undo</button>';e.style.display="block";clearTimeout(_toastTimer);_toastTimer=setTimeout(function(){e.style.display="none";_undoFn=null},6000)}
+function doUndoToast(){var f=_undoFn;_undoFn=null;$("toast").style.display="none";if(f)f()}
 function show(s){if(typeof closeAddPop==="function")closeAddPop();if(typeof closeMyMoney==="function")closeMyMoney();document.querySelectorAll(".screen").forEach(function(e){e.classList.remove("on")});$("scr-"+s).classList.add("on");
  document.querySelectorAll("[data-nav]").forEach(function(b){b.classList.toggle("on",b.dataset.nav===s)});window.scrollTo(0,0);render()}
 function openModal(html){$("sheet").innerHTML='<div class="modalCloseBar noPrint"><button class="modalCloseBtn" onclick="closeModal()" aria-label="Close">✕</button></div>'+html;$("sheet").scrollTop=0;$("modal").classList.add("on")}function closeModal(){$("modal").classList.remove("on");if(typeof anDateOpen!=="undefined")anDateOpen=""}
@@ -2028,17 +2032,24 @@ function payBill(id){var c=state.cards.find(function(x){return x.id===id});
  draft={id:uid(),type:"expense",amount:Math.max(0,cardOutstanding(c))||"",date:today(),cat:"Credit card bill",
   desc:c.bank+" credit card bill payment",payMethod:"card",accountId:c.accountId||"cash",cardId:id,isBillPay:true};
  closeModal();drawEntry(false);toast("Check amount & account, then Save")}
+function billPaidFor(c,cy){return state.entries.filter(function(e){return e.cardId===c.id&&e.isBillPay&&(e.billFor?e.billFor===cy.billDate:e.date>=cy.billDate)}).reduce(function(a,e){return a+ +e.amount},0)}
+function billRemaining(c,r){r=r||billEntries(c);var total=r.list.reduce(function(a,e){return a+ +e.amount},0),paid=billPaidFor(c,r.cy);return{total:total,paid:paid,remaining:Math.max(0,total-paid),cy:r.cy}}
+function markBillPaid(id){var c=state.cards.find(function(x){return x.id===id});if(!c)return;var b=billRemaining(c);if(!(b.remaining>0))return toast("Bill already paid ✓");
+ var entry={id:uid(),type:"expense",amount:b.remaining,date:today(),cat:"Credit card bill",desc:c.bank+" credit card bill payment",payMethod:"card",accountId:c.accountId||"cash",cardId:id,isBillPay:true,billFor:b.cy.billDate};
+ state.entries.push(entry);save();render();openNotifications();
+ toastUndo(c.bank+" bill paid ✓ "+fmt(b.remaining),function(){state.entries=state.entries.filter(function(e){return e.id!==entry.id});save();render();openNotifications();toast("Undone — bill back in notifications")})}
 function duePillFor(diff,iso){
- if(diff<0)return{cls:"red",label:"Overdue • "+fmtDateShort(iso)};
+ if(diff<0)return{cls:"red",label:"Overdue "+(-diff)+((-diff)===1?" day":" days")+" • "+fmtDateShort(iso)};
  if(diff===0)return{cls:"red",label:"Due today"};
  if(diff===1)return{cls:"amber",label:"Due tomorrow"};
- if(diff<=3)return{cls:"amber",label:"Due in "+diff+" days"};
+ if(diff<=5)return{cls:"amber",label:"Due in "+diff+" days"};
  return{cls:"green",label:"Due "+fmtDateShort(iso)}}
 function notifications(){var out=[],td=today();
  function daysTo(iso){return Math.round((new Date(iso+"T00:00:00")-new Date(td+"T00:00:00"))/86400000)}
- state.cards.filter(function(c){return c.kind==="credit"}).forEach(function(c){var r=billEntries(c),total=r.list.reduce(function(s,e){return s+ +e.amount},0);
-  if(total>0){var diff=daysTo(r.cy.dueDate),pill=duePillFor(diff,r.cy.dueDate);
-   out.push({icon:"💳",title:c.bank+" bill",sub:"Bill "+fmtDateShort(r.cy.billDate)+" • Due "+fmtDateShort(r.cy.dueDate),amount:total,pill:pill,action:"openBill('"+c.id+"')",diff:diff})}});
+ state.cards.filter(function(c){return c.kind==="credit"}).forEach(function(c){var r=billEntries(c),b=billRemaining(c,r);
+  if(b.remaining>0){var diff=daysTo(r.cy.dueDate);
+   if(diff<=5){var pill=duePillFor(diff,r.cy.dueDate);
+   out.push({icon:"💳",title:c.bank+" bill",sub:"Bill "+fmtDateShort(r.cy.billDate)+" • Due "+fmtDateShort(r.cy.dueDate)+(b.paid>0?" • Paid "+fmt(b.paid):""),amount:b.remaining,pill:pill,action:"openBill('"+c.id+"')",diff:diff,tick:c.id})}}});
  state.subscriptions.forEach(function(x){if(!x.nextDate)return;
   var diff=daysTo(x.nextDate),rem=x.reminderDays==null?3:+x.reminderDays;
   if(diff<0||diff<=Math.max(3,rem))out.push({icon:"📺",title:x.name+" subscription",sub:"Renews "+fmtDateShort(x.nextDate),amount:+x.amount||0,pill:duePillFor(diff,x.nextDate),action:"openMoneySection('subscriptions')",diff:diff})});
@@ -2055,10 +2066,12 @@ function notifications(){var out=[],td=today();
 function renderBell(){var n=notifications().length,b=$("bellBadge");b.style.display=n?"grid":"none";b.textContent=n}
 function openNotifications(){var list=notifications();
  openModal('<div class="between"><h2>🔔 Notifications</h2></div>'
- +(list.length?list.map(function(n){return '<button class="notifCard" onclick="'+n.action+'"><span class="notifIc">'+n.icon+'</span>'
+ +(list.length?list.map(function(n){return '<div class="notifCard" onclick="'+n.action+'"><span class="notifIc">'+n.icon+'</span>'
   +'<span class="notifMain"><span class="notifTitle">'+esc(n.title)+'</span><br><span class="notifSub">'+esc(n.sub)+'</span><br>'
   +'<span class="duePill '+n.pill.cls+'">'+esc(n.pill.label)+'</span></span>'
-  +'<span class="notifAmt">'+fmt(n.amount)+'</span></button>'}).join("")
+  +'<span class="notifAmt">'+fmt(n.amount)+'</span>'
+  +(n.tick?'<button class="notifTick" aria-label="Mark bill paid" title="Mark paid" onclick="event.stopPropagation();markBillPaid(\''+n.tick+'\')">✓</button>':"")
+  +'</div>'}).join("")
  :'<p class="muted">No bill, EMI, subscription, recurring bill or goal alerts right now.</p>'))}
 function shareText(text){if(navigator.share)navigator.share({title:"Expenses Tracker",text:text}).catch(function(){});
  else if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){toast("Copied ✓")});else toast("Share not available")}
