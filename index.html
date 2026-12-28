@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:70 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:71 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23fffbf0'/%3E%3Crect x='24' y='22' width='54' height='30' rx='8' fill='%23f3d67b'/%3E%3Crect x='16' y='36' width='68' height='42' rx='12' fill='%231b5e3e'/%3E%3Crect x='58' y='50' width='26' height='16' rx='8' fill='%23144a31'/%3E%3Ccircle cx='69' cy='58' r='3.5' fill='%23fff0b3'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -183,6 +183,7 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .chipGold{position:relative;flex:0 0 auto;width:30px;height:21px;border-radius:5px;overflow:hidden;background:linear-gradient(135deg,#fff0b3 0%,#f3d67b 28%,#d9ae3f 52%,#b8860b 78%,#e8c766 100%);border:1px solid rgba(122,90,10,.65);box-shadow:inset 0 1px 1px rgba(255,255,255,.85),inset 0 -1px 2px rgba(122,90,10,.45),0 1px 3px rgba(0,0,0,.25)}.chipGold::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(122,90,10,.55),rgba(122,90,10,.55)) 0 33%/100% 1px no-repeat,linear-gradient(rgba(122,90,10,.55),rgba(122,90,10,.55)) 0 67%/100% 1px no-repeat,linear-gradient(rgba(122,90,10,.55),rgba(122,90,10,.55)) 33% 0/1px 33% no-repeat,linear-gradient(rgba(122,90,10,.55),rgba(122,90,10,.55)) 67% 0/1px 33% no-repeat,linear-gradient(rgba(122,90,10,.55),rgba(122,90,10,.55)) 33% 100%/1px 33% no-repeat,linear-gradient(rgba(122,90,10,.55),rgba(122,90,10,.55)) 67% 100%/1px 33% no-repeat}.chipGold::after{content:"";position:absolute;left:9px;right:9px;top:6px;bottom:6px;border:1px solid rgba(122,90,10,.6);border-radius:3px;background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(184,134,11,.18))}
 .cardNum{font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.88);font-weight:700}
 .acctTop{display:flex;gap:8px;margin:2px 3px 10px}.acctTop button{flex:1;min-height:38px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font-weight:800;font-size:12.5px}.acctDots{display:flex;justify-content:center;gap:5px;margin:8px 0 2px}.acctDots i{width:6px;height:6px;border-radius:99px;background:#c9d4c6}.acctDots i.on{width:18px;background:var(--forest,#14532d)}
+.acctSecHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 3px 7px}.acctSecHead h3{margin:0;font-size:13px;font-weight:900}.acctSecHead button{width:auto;min-height:30px;padding:4px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--forest2);font-weight:800;font-size:11.5px}.cashWrap{margin:0 3px}.cashWrap .bankCard{margin:0}
 .acctHead{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--muted);margin:12px 0 6px}
 .defStar{background:var(--pale);color:var(--forest2);font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px}
 .acctPills{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
@@ -739,7 +740,7 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v70 (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v71 (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
@@ -1466,27 +1467,34 @@ function renderAccounts(){var el=$("accountsBox");if(!el)return;
  var banks=state.accounts.filter(function(a){return a.type==="bank"});
  var credits=state.cards.filter(function(c){return c.kind==="credit"});
  var debits=state.cards.filter(function(c){return c.kind!=="credit"});
- var cards=[];
- cards.push('<div class="acctCard bankCard" style="'+cashStyle()+'" onclick="openMoneySection(\'cash\')"><div class="between"><div class="bankName">Cash</div><div class="cardKind">WALLET</div></div>'
+ var cashCard='',bankCards=[],creditCards=[],debitCards=[];
+ cashCard=('<div class="acctCard bankCard" style="'+cashStyle()+'" onclick="openMoneySection(\'cash\')"><div class="between"><div class="bankName">Cash</div><div class="cardKind">WALLET</div></div>'
  +'<div class="bal">'+fmt(cash?accountBalance(cash):0)+'</div><div class="sub">Balance \u2022 Used '+fmt(cash?acctMonth(cash).out:0)+' this month</div>'
  +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">\u20b9 INR</div></div>'
  +'<div class="between" style="margin-top:10px"><span class="small">Tap for details</span><button class="acctPill" onclick="event.stopPropagation();editAccount(\'cash\')">Edit</button></div></div>');
  banks.forEach(function(a){var isDef=defaultBank()&&defaultBank().id===a.id;
-  cards.push('<div class="acctCard bankCard" style="'+bankStyle(a.name,a.id)+'" onclick="openMoneySection(\'bank\')"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?"DEFAULT BANK":"BANK")+'</div></div>'
+  bankCards.push('<div class="acctCard bankCard" style="'+bankStyle(a.name,a.id)+'" onclick="openMoneySection(\'bank\')"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?"DEFAULT BANK":"BANK")+'</div></div>'
   +'<div class="bal">'+fmt(accountBalance(a))+'</div><div class="sub">Balance \u2022 Used '+fmt(acctMonth(a).out)+' this month</div>'
   +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(a.last4)+'</div></div>'
   +'<div class="between" style="margin-top:10px"><span class="small">Tap for details</span><span class="acctPills">'+defBtn(a)+'<button class="acctPill" onclick="event.stopPropagation();editAccount(\''+a.id+'\')">Edit</button></span></div></div>')});
  credits.forEach(function(c){var out=cardOutstanding(c);
-  cards.push('<div class="acctCard bankCard" style="'+creditStyle(c.bank,c.id)+'" onclick="openMoneySection(\'credit\')"><div class="between"><div class="bankName">'+esc(c.bank)+'</div><div class="cardKind">CREDIT CARD</div></div>'
+  creditCards.push('<div class="acctCard bankCard" style="'+creditStyle(c.bank,c.id)+'" onclick="openMoneySection(\'credit\')"><div class="between"><div class="bankName">'+esc(c.bank)+'</div><div class="cardKind">CREDIT CARD</div></div>'
   +'<div class="bal">'+fmt(out)+'</div><div class="sub">Outstanding \u2022 Due '+ordinalDay(c.dueDay)+' \u2022 Spent '+fmt(cardMonth(c).spent)+' this month'+(c.limit?' \u2022 Limit '+fmt(c.limit)+' \u2022 Available '+fmt(Math.max(0,+c.limit-out)):"")+'</div>'
   +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(c.last4)+'</div></div>'
   +'<div class="between" style="margin-top:10px"><span class="small">Next bill: '+nextBillLabel(c)+' \u2022 Due day '+c.dueDay+'</span><span class="acctPills"><button class="acctPill" onclick="event.stopPropagation();editCard(\''+c.id+'\')">Edit</button><button class="acctPill" onclick="event.stopPropagation();openBill(\''+c.id+'\')">Bill</button></span></div></div>')});
  debits.forEach(function(c){
-  cards.push('<div class="acctCard bankCard" style="'+bankStyle(c.bank,c.id)+'" onclick="openMoneySection(\'credit\')"><div class="between"><div class="bankName">'+esc(c.bank)+'</div><div class="cardKind">DEBIT CARD</div></div><div class="bal">\u2014</div><div class="sub">Debit card</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(c.last4)+'</div></div><div class="between" style="margin-top:10px"><span class="small">Tap for details</span><button class="acctPill" onclick="event.stopPropagation();editCard(\''+c.id+'\')">Edit</button></div></div>')});
- el.innerHTML='<div class="acctTop"><button onclick="editAccount()">+ Add bank account</button><button onclick="editCard()">+ Add card</button></div>'
- +'<div class="swipe" id="acctSwipe" onscroll="acctDots()">'+cards.join("")+'</div>'
- +'<div class="acctDots" id="acctDots">'+cards.map(function(_,i){return '<i class="'+(i===0?"on":"")+'"></i>'}).join("")+'</div>'}
-function acctDots(){var sw=$("acctSwipe"),d=$("acctDots");if(!sw||!d)return;
+  debitCards.push('<div class="acctCard bankCard" style="'+bankStyle(c.bank,c.id)+'" onclick="openMoneySection(\'credit\')"><div class="between"><div class="bankName">'+esc(c.bank)+'</div><div class="cardKind">DEBIT CARD</div></div><div class="bal">\u2014</div><div class="sub">Debit card</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(c.last4)+'</div></div><div class="between" style="margin-top:10px"><span class="small">Tap for details</span><button class="acctPill" onclick="event.stopPropagation();editCard(\''+c.id+'\')">Edit</button></div></div>')});
+ function sec(title,addFn,addLab,list,empty){return '<div class="acctSecHead"><h3>'+title+'</h3><button onclick="'+addFn+'">'+addLab+'</button></div>'
+  +'<div class="swipe" onscroll="acctDots(this)">'+(list.length?list.join(""):empty)+'</div>'
+  +(list.length>1?'<div class="acctDots">'+list.map(function(_,i){return '<i class="'+(i===0?"on":"")+'"></i>'}).join("")+'</div>':"")}
+ var emptyBank='<div class="acctCard bankCard" style="'+bankStyle("")+'" onclick="editAccount()"><div class="between"><div class="bankName">Bank Accounts</div><div class="cardKind">BANK</div></div><div class="bal">'+fmt(0)+'</div><div class="sub">No bank account yet \u2022 Tap to add</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum("")+'</div></div></div>';
+ var emptyCredit='<div class="acctCard bankCard" style="'+creditStyle("")+'" onclick="editCard()"><div class="between"><div class="bankName">Credit Cards</div><div class="cardKind">CREDIT CARD</div></div><div class="bal">'+fmt(0)+'</div><div class="sub">Outstanding \u2022 Tap to add card</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum("")+'</div></div></div>';
+ el.innerHTML='<div class="acctSecHead"><h3>Cash</h3></div><div class="cashWrap">'+cashCard+'</div>'
+  +sec("Bank Accounts","editAccount()","+ Add bank account",bankCards,emptyBank)
+  +sec("Credit Cards","editCard()","+ Add card",creditCards,emptyCredit)
+  +(debitCards.length?sec("Debit Cards","editCard()","+ Add card",debitCards,""):"")}
+function acctDots(sw){if(!sw)return;var d=sw.nextElementSibling;
+ if(!d||!d.classList.contains("acctDots"))return;
  var step=sw.clientWidth-32,idx=step>0?Math.round(sw.scrollLeft/step):0;
  Array.prototype.forEach.call(d.children,function(dot,i){dot.className=i===idx?"on":""})}
 
