@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:54 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:55 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e6b3a'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -105,6 +105,7 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .txChip{min-height:32px;padding:5px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line2);
  color:var(--ink);font-weight:700;font-size:12px}
 .txChip.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.txMonthLab{margin-left:auto;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
 .txDayHead{display:flex;justify-content:space-between;align-items:baseline;gap:9px;margin:11px 2px 5px;
  font-size:12px;font-weight:800;color:var(--forest2)}
 .txDayHead:first-child{margin-top:4px}
@@ -622,6 +623,9 @@ td,th{overflow-wrap:anywhere}
  <p class="catNote" id="catNote"></p>
  <div class="between secHead"><h2>Accounts</h2></div>
  <div class="dashSwipe" id="dashAccounts"></div>
+ <div class="between shotSec"><div><small>LATEST ACTIVITY</small><h2>Transactions</h2></div><button class="seePill" onclick="show('history')">See all →</button></div>
+ <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
+ <div id="dashTx"></div>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
 </section>
 
@@ -956,6 +960,13 @@ function render(){
   return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="cring" style="background:conic-gradient('+catCols[i%catCols.length]+' '+pp+'%,#dfe6cf 0)"><div style="color:'+catCols[i%catCols.length]+'">'+catIcon(c)+'</div></div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div><div class="catPct" style="color:'+catCols[i%catCols.length]+'">'+pp+'%</div></div>'}).join("")
   :'<p class="muted">No expenses this month yet. Tap + to add your first entry.</p>';
  $("catNote").textContent=cats.length?("Categories = all payments, total "+fmt(t.expense)+" this month. Hero above shows "+(db?db.name+" only":"your default bank only")+"."):"";
+ $("txMonthLab").textContent=now.toLocaleDateString("en-IN",{month:"short",year:"numeric"});
+ var recentAll=state.entries.filter(function(e){return txFilter==="all"||e.type===txFilter})
+  .slice().sort(function(a,b){return b.date.localeCompare(a.date)});
+ var recent=recentAll.slice(0,8);
+ if(recent.length&&recentAll.length>recent.length){var lastD=recent[recent.length-1].date;
+  for(var ri=recent.length;ri<recentAll.length&&recentAll[ri].date===lastD;ri++)recent.push(recentAll[ri])}
+ $("dashTx").innerHTML=recent.length?txGrouped(recent):'<p class="muted">No transactions yet.</p>';
  renderDashAccounts();renderMoney();renderBudget();renderHistory();renderSettings();renderBell();
 }
 var catReturn='home';
