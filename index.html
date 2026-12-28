@@ -1,10 +1,26 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:41 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:42 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e6b3a'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e6b3a'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>try{var _t=(JSON.parse(localStorage.getItem("expensesTracker.v1")||"{}").settings||{}).theme;document.documentElement.dataset.theme=(_t==="light"?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<style id="critical-opening">
+html{background:#f6f1e3}
+body{background:#f6f1e3;margin:0}
+html body #splash{position:fixed;inset:0;z-index:120;display:grid;place-items:center;text-align:center;
+background:linear-gradient(180deg,#f6f1e3,#efe7d2);color:#1d2b1f;opacity:1;visibility:visible;
+transition:opacity .35s ease,visibility .35s ease;padding:24px;box-sizing:border-box}
+html body #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splashInner{display:flex;flex-direction:column;align-items:center;animation:splashIn .45s ease both}
+@keyframes splashIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.splashBismillah{font-size:25px;line-height:1.5;color:#175c31;font-weight:700}
+html body #splash .splashLogo{width:88px;height:88px;margin:24px auto 18px;border-radius:26px;display:grid;place-items:center;
+background:linear-gradient(145deg,#2e8b4f,#1e6b3a 58%,#14532d)!important;color:#fff!important;border:none!important;
+font-size:34px;font-weight:900;letter-spacing:1px;box-shadow:0 16px 34px rgba(30,107,58,.32),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.splashTitle{margin:0;font-size:19px;font-weight:900;letter-spacing:3px;color:#1d2b1f}
+.splashSub{margin:8px 0 0;font-size:12px;color:#6f7a63;letter-spacing:.4px}
+</style>
 <style>
 :root{--bg1:#eaf4ff;--bg2:#f7fbff;--bg3:#fff;--text:#12304f;--muted:#6b87a3;--label:#46617f;--surface:#fff;--surface2:#f7fbff;--surface3:#eef6ff;--inputBg:#fbfdff;--border:#d7e9fb;--border2:#e0eefb;--border3:#edf4fc;--accent:#2f8cff;--accent1:#54b6ff;--accent2:#2478e8;--accentText:#1769c9;--accentSoft:#cfe7ff;--hero1:#63b8ff;--hero2:#2f8cff;--heroMuted:#e3f2ff;--ringInner:#3d9bf5;--track:#e6f1fd;--catOn:#dff0ff;--ccBorder:#bfe1ff;--navBg:#ffffffee;--plusBorder:#eaf4ff;--shadow:#7db8ef1f;--shadow2:#5ea7e833;--accentShadow:#2f8cff44;--accentShadow2:#2f8cff66;--accentShadow3:#2f8cff33;--catGlow:#54b6ff55;--dangerBg:#fff0f2;--dangerText:#d92d42;--dangerBorder:#ffd3da;--warnBg:#fffaf0;--dueBg:#fff5f6;--pos:#15945c;--neg:#e0445a;--toastBg:#12304f;--modalBg:#12304f66;--chev:#9db8d2;--cash1:#d9f2df;--cash2:#bfe6d8;--cash3:#cfe9ff;--cashText:#175c43;--cashBorder:#9fd3b6;--onAccent:#fff;--glass:rgba(255,255,255,.55);--glass2:rgba(47,140,255,.12)}
 html[data-theme="dark"]{--bg1:#0a100e;--bg2:#0d1512;--bg3:#0b1210;--text:#eef6f3;--muted:#93a89f;--label:#b9cec5;--surface:#16211d;--surface2:#1a2924;--surface3:#1e332b;--inputBg:#101b17;--border:#2a4038;--border2:#243a33;--border3:#22352e;--accent:#14b8a6;--accent1:#2dd4bf;--accent2:#0d9488;--accentText:#5eead4;--accentSoft:#2a4a40;--hero1:#14532d;--hero2:#0f3d36;--heroMuted:#a7d8cc;--ringInner:#115e4b;--track:#243a33;--catOn:#134e4a;--ccBorder:#2a4a40;--navBg:#121e1ae8;--plusBorder:#0b1210;--shadow:#00000055;--shadow2:#00000066;--accentShadow:#14b8a644;--accentShadow2:#14b8a666;--accentShadow3:#14b8a633;--catGlow:#2dd4bf55;--dangerBg:#3a1d22;--dangerText:#ff8a9b;--dangerBorder:#5b2a32;--warnBg:#332a14;--dueBg:#3a1d22;--pos:#34d399;--neg:#fb7185;--toastBg:#0f766e;--modalBg:#000000aa;--chev:#7d968c;--cash1:#14532d;--cash2:#166534;--cash3:#134e4a;--cashText:#dcfce7;--cashBorder:#22c55e66;--onAccent:#04241f;--glass:rgba(45,212,191,.07);--glass2:rgba(45,212,191,.16);color-scheme:dark}
@@ -1709,8 +1725,35 @@ html[data-theme] body nav button .nic .ic,html[data-theme] body nav button svg{w
 html[data-theme] body nav button.on{background:#e3eed6!important;color:#175c31!important;border-color:#ccd6b4!important;box-shadow:none!important}
 html[data-theme] body nav button.on svg,html[data-theme] body nav button.on .nic{color:#175c31!important}
 html[data-theme] body nav .plus{width:46px!important;height:46px!important;flex:0 0 46px!important;margin-top:-24px!important;border-radius:50%!important;background:radial-gradient(circle at 35% 28%,#3da564,#1e6b3a 62%,#14532d)!important;color:#ffffff!important;font-size:24px!important;font-weight:800!important;line-height:1!important;border:3px solid #f6f1e3!important;box-shadow:0 8px 18px rgba(30,107,58,.40),0 0 0 1px rgba(30,107,58,.45)!important;padding:0!important}
+
+/* v42 clean dashboard bar + opening */
+html[data-theme] body{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))!important}
+html[data-theme] body nav{width:min(420px,calc(100% - 20px))!important;height:60px!important;min-height:60px!important;
+bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:6px 8px!important;border-radius:22px!important;
+background:rgba(255,255,255,.98)!important;border:1px solid #d5ddbd!important;
+box-shadow:0 10px 28px rgba(30,80,45,.16),0 2px 8px rgba(30,80,45,.08)!important;backdrop-filter:none!important;
+display:flex!important;align-items:center!important;justify-content:space-between!important;gap:2px!important;overflow:visible!important}
+html[data-theme] body nav button{flex:1 1 0!important;min-width:0!important;height:48px!important;display:flex!important;
+flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;
+color:#6b7560!important;background:transparent!important;border:1px solid transparent!important;border-radius:16px!important;
+font-size:10.5px!important;font-weight:700!important;line-height:1.1!important;padding:4px 2px!important;margin:0!important;
+-webkit-font-smoothing:antialiased}
+html[data-theme] body nav button .nic{display:flex!important;align-items:center!important;justify-content:center!important;
+color:#6b7560!important;margin:0!important;line-height:0!important}
+html[data-theme] body nav button .nic .ic,html[data-theme] body nav button svg{width:22px!important;height:22px!important;
+stroke-width:2.1!important;display:block!important;flex:none!important}
+html[data-theme] body nav button.on{background:#e3eed6!important;color:#175c31!important;border-color:#c9d8ae!important;
+font-weight:800!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)!important}
+html[data-theme] body nav button.on svg,html[data-theme] body nav button.on .nic{color:#175c31!important}
+html[data-theme] body nav .plus{flex:0 0 48px!important;width:48px!important;height:48px!important;margin:0 2px!important;
+transform:translateY(-14px)!important;border-radius:50%!important;
+background:radial-gradient(circle at 35% 28%,#3da564,#1e6b3a 62%,#14532d)!important;color:#fff!important;
+font-size:26px!important;font-weight:800!important;line-height:1!important;padding:0 0 2px!important;
+border:4px solid #f6f1e3!important;box-shadow:0 10px 20px rgba(30,107,58,.38),0 0 0 1px rgba(30,107,58,.35)!important;
+display:grid!important;place-items:center!important}
+html[data-theme] body #lock{z-index:130!important}
 </style></head><body>
-<div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
+<div id="splash" class="on"><div class="splashInner"><div class="splashBismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et splashLogo">ET</div><h1 class="splashTitle">EXPENSES TRACKER</h1><p class="splashSub">Income • Expenses • Balance</p></div></div><script>setTimeout(function(){var s=document.getElementById("splash"),l=document.getElementById("lock");if(s&&s.classList.contains("on")&&!(l&&l.classList.contains("on"))){s.classList.add("hide");setTimeout(function(){s.classList.remove("on")},380)}},4000)</script>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
 <div class="wrap">
 <header class="top"><div class="avatarRow"><div class="avatar">A</div><div><div class="avatarName">Abdul</div><div class="avatarSub">Expenses Tracker</div></div></div>
@@ -2888,12 +2931,18 @@ async function pinKey(n){if(n==="⌫")pinEntry=pinEntry.slice(0,-1);else if(pinE
  else{pinEntry="";pinDots();toast("Wrong PIN")}}}
 function hubSessionUnlocked(){try{var q=new URLSearchParams(location.search);if(q.get("from")==="hub"){sessionStorage.setItem("abdulAppsUnlocked","1");q.delete("from");try{history.replaceState(null,"",location.pathname+(q.toString()?"?"+q.toString():"")+location.hash)}catch(e){}return true}return sessionStorage.getItem("abdulAppsUnlocked")==="1"}catch(e){return /[?&]from=hub(?:&|$)/.test(location.search)}}
 function markHubSessionUnlocked(){try{sessionStorage.setItem("abdulAppsUnlocked","1")}catch(e){}}
-function lockApp(){if(!state.settings.pinHash||hubSessionUnlocked()){$("lock").classList.remove("on");return;}$("lock").classList.add("on");pinEntry="";pinDots();
+function lockApp(){hideSplash(true);if(!state.settings.pinHash||hubSessionUnlocked()){$("lock").classList.remove("on");return;}$("lock").classList.add("on");pinEntry="";pinDots();
  $("faceUnlock").style.display=state.settings.faceIdCred?"block":"none";
  if(state.settings.faceIdCred)setTimeout(function(){if($("lock").classList.contains("on")&&document.visibilityState==="visible")faceUnlock(false)},450)}
 function unlockApp(){markHubSessionUnlocked();$("lock").classList.remove("on");showSplash()}
-function showSplash(){var s=$("splash");s.classList.add("on");
- var hide=function(){s.classList.remove("on")};s.onclick=hide;setTimeout(hide,1800)}
+var splashTimer=0;
+function hideSplash(instant){var s=$("splash");if(!s)return;clearTimeout(splashTimer);
+ if(instant){s.classList.add("hide");s.classList.remove("on");return}
+ s.classList.add("hide");setTimeout(function(){s.classList.remove("on")},380)}
+function showSplash(){var s=$("splash");if(!s)return;s.classList.remove("hide");s.classList.add("on");
+ s.onclick=function(){hideSplash(false)};
+ clearTimeout(splashTimer);splashTimer=setTimeout(function(){hideSplash(false)},s.dataset.shown?500:950);
+ s.dataset.shown="1"}
 async function setPin(){var p=prompt("Set 4-digit PIN");if(!p)return;
  if(!/^\d{4}$/.test(p))return toast("PIN must be 4 digits");
  if(prompt("Enter PIN again")!==p)return toast("PIN did not match");
