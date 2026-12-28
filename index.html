@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:58 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:59 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e6b3a'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -222,6 +222,23 @@ nav>button.on{background:var(--pale);color:var(--forest2);font-weight:800}
 nav>button.plus{flex:0 0 44px;width:44px;height:44px;border-radius:50%;
  background:radial-gradient(circle at 35% 30%,#2e8b4f,var(--forest2));color:#fff;font-size:24px;font-weight:600;
  transform:translateY(-13px);border:3px solid var(--bg);box-shadow:0 8px 18px rgba(23,92,49,.35)}
+nav>button.plus .plusGlyph{display:block;line-height:1;transition:transform .28s cubic-bezier(.2,1.2,.4,1)}
+nav>button.plus.open .plusGlyph{transform:rotate(45deg)}
+/* centre + pop — frame 3: Income left, Expense centre-top, Bank right */
+#addPop{position:fixed;inset:0;z-index:60;background:rgba(29,43,31,.28);opacity:0;pointer-events:none;transition:opacity .22s}
+#addPop.on{opacity:1;pointer-events:auto}
+.addPopBox{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));width:min(356px,calc(100% - 22px));height:122px}
+.addPopPill{position:absolute;width:112px;min-height:44px;display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:6px 11px 6px 7px;box-shadow:0 12px 28px rgba(40,60,35,.22);font-size:12.5px;font-weight:800;color:var(--ink);opacity:0;transform:translateY(16px) scale(.55);transform-origin:50% 100%;pointer-events:none;transition:opacity .2s,transform .34s cubic-bezier(.2,1.45,.4,1)}
+.addPopPill:active{scale:.96}
+.addPopPill .apIc{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.addPopPill .apIc svg{width:16px;height:16px}
+.addPopPill.income{left:0;bottom:0}.addPopPill.income .apIc{background:linear-gradient(145deg,#2e8b57,var(--forest2))}
+.addPopPill.expense{left:calc(50% - 56px);bottom:52px;transition-delay:0s}.addPopPill.expense .apIc{background:linear-gradient(145deg,#f59e0b,#d97706)}
+.addPopPill.bank{right:0;bottom:0}.addPopPill.bank .apIc{background:linear-gradient(145deg,#38bdf8,#0284c7)}
+#addPop.on .addPopPill{opacity:1;transform:none;pointer-events:auto}
+#addPop.on .addPopPill.income{transition-delay:.02s}
+#addPop.on .addPopPill.expense{transition-delay:.09s}
+#addPop.on .addPopPill.bank{transition-delay:.16s}
 /* modal sheet — one sticky X */
 .modal{position:fixed;inset:0;background:rgba(29,43,31,.45);display:none;z-index:80}
 .modal.on{display:flex;align-items:flex-end;justify-content:center}
@@ -232,17 +249,6 @@ nav>button.plus{flex:0 0 44px;width:44px;height:44px;border-radius:50%;
 .modalCloseBtn{width:34px;height:34px;border-radius:50%;background:var(--pale);border:1px solid var(--pale2);color:var(--forest2);
  font-weight:800;font-size:15px;display:grid;place-items:center;padding:0}
 .grab{width:36px;height:4px;border-radius:99px;background:var(--line);margin:2px auto 8px}
-.addHead{display:flex;justify-content:space-between;align-items:center}
-.addHead p{color:var(--muted);font-size:13px;margin:0}
-.addPills{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0 4px}
-.addOpt{display:flex;align-items:center;gap:9px;width:min(76%,272px);text-align:left;background:var(--card);
- border:1px solid var(--line2);border-radius:99px;padding:7px 14px 7px 8px;margin:0;min-height:48px;box-shadow:var(--shadow)}
-.addIc{flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:var(--pale);color:var(--forest2);display:grid;place-items:center}
-.addIc.orange{background:var(--amberBg);color:var(--amber)}
-.addIc svg{width:18px;height:18px}
-.addOpt b{display:block;font-size:13.5px}
-.addOpt small{display:block;color:var(--muted);font-size:11.5px}
-.addChev{margin-left:auto;color:var(--muted);font-size:22px}
 .entryHead{margin-bottom:6px}
 /* sub pages */
 .subTopBar,.catTopBar{position:sticky;top:0;z-index:30;background:var(--bg);
@@ -586,9 +592,9 @@ td.r,th.r{text-align:right}
 /* overflow audit (v51): long labels wrap/ellipsis inside their box, never spill */
 .cc b{white-space:normal;overflow-wrap:anywhere;line-height:1.25;font-size:11px}
 .chip{max-width:100%;overflow-wrap:anywhere;text-align:left}
-.bankName,.notifTitle,.notifSub,.mmOpt b,.addOpt b,.addOpt small,.lentPersonMain b,.lentRecordMain b,
+.bankName,.notifTitle,.notifSub,.mmOpt b,.lentPersonMain b,.lentRecordMain b,
 .lentPersonMain small,.lentRecordMain small,.kudkaCard b,.goalCard b{overflow-wrap:anywhere}
-.notifMain,.mmOpt>span,.addOpt>span{min-width:0}
+.notifMain,.mmOpt>span{min-width:0}
 .detRow>span,.detRow>b{min-width:0;overflow-wrap:anywhere}
 .detRow>b{text-align:right}
 .subTopBar h2,.catTopBar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -596,7 +602,7 @@ td.r,th.r{text-align:right}
 .catMeta span{max-width:100%;overflow-wrap:anywhere}
 td,th{overflow-wrap:anywhere}
 .anLegRow span,.mmCurRow b{min-width:0;overflow:hidden;text-overflow:ellipsis}
-@media print{nav,.modal,.toast,.noPrint,#splash,#lock{display:none!important}
+@media print{nav,.modal,.toast,.noPrint,#splash,#lock,#addPop{display:none!important}
  body{background:#fff}.wrap{padding-bottom:20px}}
 </style></head><body>
 <div id="splash" class="on" role="dialog" aria-label="Expenses Tracker opening" title="Tap to skip"><div class="splashGlow" aria-hidden="true"></div><div class="splashInner"><div class="splashBismillah" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="splashTranslit">Bismillah ir-Rahman ir-Rahim</div><div class="splashDivider" aria-hidden="true">◆</div><div class="splashLogoZone"><div class="splashRing"><i class="splashParticle"></i><i class="splashParticle"></i><i class="splashParticle"></i><i class="splashParticle"></i><div class="splashLogo">ET</div></div></div><h1 class="splashTitle">EXPENSES <span>TRACKER</span></h1><p class="splashSub">INCOME • EXPENSES • BALANCE</p><p class="splashTag">Every rupee. Tracked.</p><div class="splashLoad" aria-hidden="true"><i></i></div><div class="splashSkip">TAP TO SKIP</div></div></div><script>setTimeout(function(){var s=document.getElementById("splash"),l=document.getElementById("lock");if(s&&s.classList.contains("on")&&!(l&&l.classList.contains("on"))){s.classList.add("hide");setTimeout(function(){s.classList.remove("on");s.style.display="none"},480)}},4000)</script>
@@ -675,7 +681,7 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v54 (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v59 (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
@@ -685,9 +691,17 @@ td,th{overflow-wrap:anywhere}
 
 <nav><button data-nav="home" class="on" onclick="show('home')"><span class="nic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path style="fill:currentColor;fill-opacity:.18" d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>Home</button>
 <button data-nav="budget" onclick="show('budget')"><span class="nic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle style="fill:currentColor;fill-opacity:.18" cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg></span>Budget</button>
-<button class="plus" onclick="openPlus()" aria-label="Add">+</button>
+<button class="plus" id="plusBtn" onclick="openPlus(event)" aria-label="Add" aria-expanded="false"><span class="plusGlyph">+</span></button>
 <button data-nav="history" onclick="show('history')"><span class="nic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path style="fill:currentColor;fill-opacity:.18" d="M4 5h16v15H4z"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span>History</button>
 <button data-nav="settings" onclick="show('settings')"><span class="nic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path style="fill:currentColor;fill-opacity:.18" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Settings</button></nav>
+
+<div id="addPop" onclick="addPopBackdrop(event)" role="dialog" aria-label="Add">
+ <div class="addPopBox">
+  <button class="addPopPill income" onclick="addPopGo('income')"><span class="apIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13M6 12l6 6 6-6"/></svg></span>Income</button>
+  <button class="addPopPill expense" onclick="addPopGo('expense')"><span class="apIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V7M6 12l6-6 6 6"/></svg></span>Expense</button>
+  <button class="addPopPill bank" onclick="addPopGo('bank')"><span class="apIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h13v3M4 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2Z"/><circle cx="17" cy="14" r="1"/></svg></span>Bank</button>
+ </div>
+</div>
 
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
@@ -779,7 +793,7 @@ function fmt(n){n=Math.round(+n||0);return (n<0?"-₹":"₹")+Math.abs(n).toLoca
 function fmtK(n){n=+n||0;var a=Math.abs(n);if(a>=100000)return (n<0?"-₹":"₹")+(a/100000).toFixed(a%100000?1:0).replace(/\.0$/,"")+"L";if(a>=1000)return (n<0?"-₹":"₹")+(a/1000).toFixed(a%1000?1:0).replace(/\.0$/,"")+"K";return fmt(n)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(KEY+".updatedAt",String(Date.now()))}catch(e){toast("⚠ Save failed — phone storage full. Export backup in Settings.");return}if(window.__driveScheduleSync)window.__driveScheduleSync()}
 function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},2600)}
-function show(s){if(typeof closeMyMoney==="function")closeMyMoney();document.querySelectorAll(".screen").forEach(function(e){e.classList.remove("on")});$("scr-"+s).classList.add("on");
+function show(s){if(typeof closeAddPop==="function")closeAddPop();if(typeof closeMyMoney==="function")closeMyMoney();document.querySelectorAll(".screen").forEach(function(e){e.classList.remove("on")});$("scr-"+s).classList.add("on");
  document.querySelectorAll("[data-nav]").forEach(function(b){b.classList.toggle("on",b.dataset.nav===s)});window.scrollTo(0,0);render()}
 function openModal(html){$("sheet").innerHTML='<div class="modalCloseBar noPrint"><button class="modalCloseBtn" onclick="closeModal()" aria-label="Close">✕</button></div>'+html;$("sheet").scrollTop=0;$("modal").classList.add("on")}function closeModal(){$("modal").classList.remove("on");if(typeof anDateOpen!=="undefined")anDateOpen=""}
 $("modal").addEventListener("click",function(e){if(e.target.id==="modal")closeModal()});
@@ -1012,14 +1026,28 @@ function renderSettings(){applyTheme();
 }
 /* Entry */
 var draft=null;
-function openPlus(){
- openModal('<div class="grab"></div><div class="addHead"><div><h2>Add</h2><p>Choose what to add</p></div></div>'
- +'<div class="addPills">'
- +'<button class="addOpt" onclick="openEntry(null,\'income\')"><span class="addIc teal">'+stdSvg(STD_PATHS.Down)+'</span><span><b>Income</b><small>Money in</small></span><span class="addChev">›</span></button>'
- +'<button class="addOpt" onclick="openEntry(null,\'expense\')"><span class="addIc orange">'+stdSvg(STD_PATHS.Up)+'</span><span><b>Expense</b><small>Money out</small></span><span class="addChev">›</span></button>'
- +'<button class="addOpt" onclick="openMyMoney()"><span class="addIc teal">'+stdSvg(STD_PATHS.Wallet)+'</span><span><b>Bank Accounts</b><small>Cash, bank, cards</small></span><span class="addChev">›</span></button>'
- +'</div>');
+var addPopOpen=false;
+function openPlus(ev){
+ if(ev)ev.stopPropagation();
+ if(addPopOpen){closeAddPop();return}
+ closeMyMoney();closeModal();
+ addPopOpen=true;
+ $("addPop").classList.add("on");
+ var b=$("plusBtn");if(b){b.classList.add("open");b.setAttribute("aria-expanded","true");b.setAttribute("aria-label","Close add menu")}
 }
+function closeAddPop(){
+ if(!addPopOpen)return;
+ addPopOpen=false;
+ var p=$("addPop");if(p)p.classList.remove("on");
+ var b=$("plusBtn");if(b){b.classList.remove("open");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Add")}
+}
+function addPopBackdrop(ev){if(ev.target===$("addPop"))closeAddPop()}
+function addPopGo(kind){
+ closeAddPop();
+ if(kind==="bank")openMyMoney();
+ else openEntry(null,kind);
+}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAddPop()});
 function openEntry(id,type){
  var e=id?state.entries.find(function(x){return x.id===id}):null;
  draft=e?Object.assign({},e):{id:uid(),type:type||"expense",amount:"",date:today(),cat:(state.cats[type||"expense"][0]||"Others"),desc:"",payMethod:"cash",accountId:"cash",cardId:""};
