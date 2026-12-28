@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:50 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:51 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e6b3a'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -105,21 +105,41 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .catAmt{font-size:12px;font-weight:800}
 .catPct{font-size:11.5px;font-weight:700}
 .catNote{font-size:12px;color:var(--muted);margin:-4px 2px 0}
-/* transactions */
-.tx{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line2)}
-.tx:last-child{border-bottom:0}
+/* transactions — grouped by date, compact one-line meta (v51) */
+.txChips{display:flex;align-items:center;gap:6px;margin:2px 0 4px}
+.txChip{min-height:32px;padding:5px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line2);
+ color:var(--ink);font-weight:700;font-size:12px}
+.txChip.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.txMonthLab{margin-left:auto;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+.txDayHead{display:flex;justify-content:space-between;align-items:baseline;gap:9px;margin:11px 2px 5px;
+ font-size:12px;font-weight:800;color:var(--forest2)}
+.txDayHead:first-child{margin-top:4px}
+.txDayTotal{font-weight:800;color:var(--muted);white-space:nowrap}
+.txDayTotal.pos{color:var(--forest)}
+.txCard{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);
+ box-shadow:var(--shadow);padding:1px 10px;overflow:hidden}
+.txWrap{position:relative;overflow:hidden}
+.txWrap+.txWrap{border-top:1px solid var(--line2)}
+.txActions{position:absolute;top:0;right:0;bottom:0;display:flex;gap:5px;align-items:stretch;padding:5px 0 5px 5px}
+.txAct{min-width:52px;border-radius:10px;font-weight:800;font-size:12px;padding:0 9px}
+.txAct.edit{background:var(--amberBg);color:var(--amber)}
+.txAct.del{background:var(--dangerBg);color:var(--danger)}
+.tx{position:relative;display:flex;align-items:center;gap:9px;padding:7px 0;background:var(--card);
+ transition:transform .18s ease;touch-action:pan-y}
+.txWrap.open .tx{transform:translateX(-118px)}
 .txIcon,.thumb{flex:0 0 34px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;object-fit:cover}
 .txIcon svg{width:18px;height:18px}
 .txDetails{flex:1;min-width:0}
 .txTitle{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.txMeta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--muted);align-items:center}
-.txMeta>span{display:inline-flex;align-items:center;gap:4px}
-.txDot{width:7px;height:7px;border-radius:50%;display:inline-block}
-.payPill,.txAcct{font-weight:700}
-.payPill svg,.txAcct svg{width:13px;height:13px}
+.txMeta{display:flex;flex-wrap:nowrap;gap:5px;font-size:11.5px;color:var(--muted);align-items:center;min-width:0;margin-top:2px}
+.txCatLab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.txSep{flex:0 0 auto;color:var(--line)}
+.txAcct{flex:0 1 auto;min-width:0;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ font-weight:700;font-size:11px;padding:2px 8px;border-radius:99px}
 .txAmtWrap{text-align:right;flex:0 0 auto}
 .txAmtWrap>span{display:block}
-.txWhen{font-size:11.5px;color:var(--muted)}
+.txWhen{font-size:11px;color:var(--muted)}
+.txHint{text-align:center;font-size:11px;color:var(--muted);margin:7px 0 2px}
 /* account cards */
 .dashSwipe,.swipe{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;
  scrollbar-width:none;margin:0 -11px;padding:2px 11px 6px}
@@ -172,14 +192,19 @@ input[type=file]{padding:10px;font-size:14px}
  background:var(--card);border:1px solid var(--line);border-radius:99px;font-size:12.5px;font-weight:600;cursor:pointer}
 .chip svg{width:16px;height:16px}
 .chip.on{background:var(--forest);border-color:var(--forest);color:#fff}
-.catHead{display:flex;align-items:flex-end;justify-content:space-between}
-.catNewBtn{color:var(--forest2);font-weight:800;min-height:38px;padding:6px 4px}
-.catPills{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:7px}
-.catPill{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;
- padding:8px 3px 7px;background:var(--card);border:1.5px solid var(--line2);border-radius:var(--r);min-height:68px}
+.catHead{display:flex;align-items:flex-end;justify-content:space-between;gap:9px}
+.catHint{font-size:11.5px;color:var(--muted);padding-bottom:5px;white-space:nowrap}
+.catPills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.catPill{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;
+ padding:8px 2px 7px;background:var(--card);border:1.5px solid var(--line2);border-radius:var(--r);min-height:68px}
 .catPill .ic{width:34px;height:34px;border-radius:50%;background:var(--pale);color:var(--forest2);display:grid;place-items:center}
 .catPill .ic svg{width:18px;height:18px}
-.catPillName{font-size:11.5px;font-weight:600;text-align:center;line-height:1.25}
+.catPillName{font-size:10.5px;font-weight:600;text-align:center;line-height:1.25;max-width:100%;
+ overflow-wrap:break-word;word-break:break-word}
+.catPillName.long{font-size:8.8px;letter-spacing:-.2px}
+.catPill.catAdd{border-style:dashed;border-color:var(--forest);background:transparent;color:var(--forest2)}
+.catPill.catAdd .ic{background:var(--forest);color:#fff;font-size:19px;font-weight:800}
+.catPill.catAdd .catPillName{font-weight:800;color:var(--forest2)}
 .catPill.on{border-color:var(--forest);background:#f2f7e4}
 .catCheck{position:absolute;top:6px;right:6px;width:19px;height:19px;border-radius:50%;
  background:var(--forest);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
@@ -542,6 +567,19 @@ th,td{padding:6px 5px;border-bottom:1px solid var(--line2);text-align:left}
 th{font-size:12px;letter-spacing:1px;color:var(--muted)}
 td.r,th.r{text-align:right}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* overflow audit (v51): long labels wrap/ellipsis inside their box, never spill */
+.cc b{white-space:normal;overflow-wrap:anywhere;line-height:1.25;font-size:11px}
+.chip{max-width:100%;overflow-wrap:anywhere;text-align:left}
+.bankName,.notifTitle,.notifSub,.mmOpt b,.addOpt b,.addOpt small,.lentPersonMain b,.lentRecordMain b,
+.lentPersonMain small,.lentRecordMain small,.kudkaCard b,.goalCard b{overflow-wrap:anywhere}
+.notifMain,.mmOpt>span,.addOpt>span{min-width:0}
+.detRow>span,.detRow>b{min-width:0;overflow-wrap:anywhere}
+.detRow>b{text-align:right}
+.subTopBar h2,.catTopBar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.avatarName,.greetLine{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catMeta span{max-width:100%;overflow-wrap:anywhere}
+td,th{overflow-wrap:anywhere}
+.anLegRow span,.mmCurRow b{min-width:0;overflow:hidden;text-overflow:ellipsis}
 @media print{nav,.modal,.toast,.noPrint,#splash,#lock{display:none!important}
  body{background:#fff}.wrap{padding-bottom:20px}}
 </style></head><body>
@@ -576,7 +614,8 @@ td.r,th.r{text-align:right}
  <div class="card catBox"><div class="catCircles" id="dashCats"></div></div>
  <p class="catNote" id="catNote"></p>
  <div class="between shotSec"><div><small>LATEST ACTIVITY</small><h2>Transactions</h2></div><button class="seePill" onclick="show('history')">See all →</button></div>
- <div class="card" id="dashTx"></div>
+ <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
+ <div id="dashTx"></div>
  <div class="between secHead"><h2>Accounts</h2></div>
  <div class="dashSwipe" id="dashAccounts"></div>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
@@ -609,7 +648,7 @@ td.r,th.r{text-align:right}
 
 <section id="scr-category" class="screen"><div class="catTopBar"><button class="backBtn" onclick="goCatBack()" aria-label="Back">‹ Back</button><span>Category details</span></div>
  <div class="card hero"><div class="muted" id="catPageSub">Category</div><h2 id="catPageTitle" style="font-size:20px">Category</h2><div class="big" id="catPageTotal">₹0</div><div class="muted" id="catPageCount"></div><div class="catMeta" id="catPageMeta"></div></div>
- <div class="card" id="catPageTx"></div></section>
+ <div id="catPageTx"></div></section>
 
 <section id="scr-budget" class="screen"><h2 style="margin-top:11px">Budget</h2><div id="budgetBox"></div></section>
 
@@ -617,11 +656,11 @@ td.r,th.r{text-align:right}
  <div class="row"><select id="periodSel" onchange="render()"><option value="month">This month</option><option value="last">Last month</option><option value="year">This year</option><option value="all">All time</option><option value="custom">Custom</option></select>
  <input id="searchBox" placeholder="Search…" oninput="render()"></div>
  <div class="row" id="customRow" style="display:none"><input type="date" id="fromDate" onchange="render()"><input type="date" id="toDate" onchange="render()"></div>
- <div class="card" id="historyTotals"></div><div class="card" id="historyTx"></div>
+ <div class="card" id="historyTotals"></div><div id="historyTx"></div>
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v46 (compact). One clean look on every screen.</p></div></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v51 (compact). One clean look on every screen.</p></div></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
@@ -752,23 +791,60 @@ function catCol(c){if(CAT_COLS[c])return CAT_COLS[c];var pal=["#1e6b3a","#3b82f6
 function txWhen(d){var x=new Date(d+"T00:00:00");if(isNaN(x))return d;var t=new Date();t.setHours(0,0,0,0);var diff=Math.round((t-x)/86400000);
  if(diff===0)return"Today";if(diff===1)return"Yesterday";if(diff>1&&diff<7)return diff+" days ago";
  return x.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:x.getFullYear()!==t.getFullYear()?"numeric":undefined})}
-function txHtml(e,clickable){var sign=e.type==="income"?"+":e.type==="expense"?"-":"";
- var col=catCol(e.cat),title=e.desc||e.cat||"Others";
+function txAcctInfo(e){
+ if(e.payMethod==="cash")return{name:"Cash",fg:"#15803d",bg:"#dcfce7"};
+ if(e.payMethod==="card"){var c=state.cards.find(function(x){return x.id===e.cardId});
+  if(c){var th=bankTheme(c.bank,"credit",c.id);return{name:c.bank+(c.last4?" \u22ef"+c.last4:""),fg:th.c1,bg:"color-mix(in srgb,"+th.c2+" 14%,transparent)"}}
+  return{name:"Credit Card",fg:"#5b21b6",bg:"#ede9fe"}}
+ var a=state.accounts.find(function(x){return x.id===e.accountId});
+ if(a){var th2=bankTheme(a.name,"bank",a.id);return{name:a.name,fg:th2.c1,bg:"color-mix(in srgb,"+th2.c2+" 13%,transparent)"}}
+ return{name:"Bank",fg:"#003a8c",bg:"#dbeafe"}}
+function txHtml(e,clickable,grouped){
+ var sign=e.type==="income"||e.type==="transfer-in"?"+":e.type==="expense"||e.type==="transfer-out"?"-":"";
+ var col=catCol(e.cat),title=e.desc||e.cat||"Others",acct=txAcctInfo(e);
  var thumb=e.receipt?'<img class="thumb" src="'+e.receipt+'" alt="Receipt" onclick="event.stopPropagation();viewReceipt(\''+e.id+'\')">':"";
- var pay,acct,acctCol;
- if(e.payMethod==="cash"){pay=["Cash","#15803d","Cash"];acct="Wallet";acctCol="#15803d"}
- else if(e.payMethod==="card"){var c=state.cards.find(function(x){return x.id===e.cardId});
-  pay=["Credit Card","#7c3aed","Card"];acct=c?(c.bank+(c.last4?" ••••"+c.last4:"")):"Credit Card";acctCol=c?bankTheme(c.bank).ac:"#7c3aed"}
- else{var a=state.accounts.find(function(x){return x.id===e.accountId});
-  pay=["Bank","#0284c7","Bank"];acct=a?a.name:"Bank";acctCol=a?bankTheme(a.name).ac:"#0284c7"}
- return '<div class="tx" '+(clickable?'onclick="openEntry(\''+e.id+'\')" style="cursor:pointer"':"")+'>'
+ var row='<div class="tx" '+(clickable?'onclick="txRowTap(this,\''+e.id+'\')" style="cursor:pointer"':"")+'>'
  +(thumb||'<div class="txIcon" style="color:'+col+';background:color-mix(in srgb,'+col+' 16%,transparent)">'+catIcon(e.cat)+'</div>')
  +'<div class="txDetails"><div class="txTitle">'+esc(title)+'</div>'
- +'<div class="txMeta"><span><span class="txDot" style="background:'+col+'"></span>'+esc(e.cat||"Others")+'</span>'
- +'<span class="payPill" style="color:'+pay[1]+'">'+stdSvg(STD_PATHS[pay[2]])+pay[0]+'</span>'
- +'<span class="txAcct" style="color:'+acctCol+'">'+stdSvg(STD_PATHS.Bank)+esc(acct)+'</span></div></div>'
- +'<div class="txAmtWrap"><span class="'+(e.type==="income"?"amtPos":"amtNeg")+'">'+sign+fmt(e.amount)+'</span>'
- +'<span class="txWhen" title="'+esc(txDateLabel(e.date))+'">'+esc(txWhen(e.date))+'</span></div></div>'}
+ +'<div class="txMeta"><span class="txCatLab">'+esc(e.cat||"Others")+'</span><span class="txSep">\u2022</span>'
+ +'<span class="txAcct" style="color:'+acct.fg+';background:'+acct.bg+'">'+esc(acct.name)+'</span></div></div>'
+ +'<div class="txAmtWrap"><span class="'+(sign==="+"?"amtPos":"amtNeg")+'">'+sign+fmt(e.amount)+'</span>'
+ +(grouped?"":'<span class="txWhen" title="'+esc(txDateLabel(e.date))+'">'+esc(txWhen(e.date))+'</span>')+'</div></div>';
+ if(!clickable)return row;
+ return '<div class="txWrap" ontouchstart="txSwipeStart(event,this)" ontouchmove="txSwipeMove(event,this)" ontouchend="txSwipeEnd(event,this)">'
+ +'<div class="txActions"><button class="txAct edit" onclick="event.stopPropagation();openEntry(\''+e.id+'\')">Edit</button>'
+ +'<button class="txAct del" onclick="event.stopPropagation();deleteTx(\''+e.id+'\')">Delete</button></div>'+row+'</div>'}
+var txSwipeX=null,txSwipeY=null,txSwipedAt=0;
+function txSwipeStart(ev,wrap){var t=ev.touches[0];txSwipeX=t.clientX;txSwipeY=t.clientY}
+function txSwipeMove(ev,wrap){if(txSwipeX===null)return;var t=ev.touches[0],dx=t.clientX-txSwipeX,dy=t.clientY-txSwipeY;
+ if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy)*1.4){wrap.classList.toggle("open",dx<0);txSwipedAt=Date.now()}}
+function txSwipeEnd(ev,wrap){txSwipeX=null;txSwipeY=null}
+function txRowTap(row,id){if(Date.now()-txSwipedAt<350)return;
+ var wrap=row.parentNode;
+ if(wrap&&wrap.classList.contains("txWrap")&&wrap.classList.contains("open")){wrap.classList.remove("open");return}
+ openEntry(id)}
+function deleteTx(id){var e=state.entries.find(function(x){return x.id===id});if(!e)return;
+ if(!confirm("Delete this entry?\n"+(e.desc||e.cat)+" \u2022 "+fmt(e.amount)))return;
+ state.entries=state.entries.filter(function(x){return x.id!==id});save();render();toast("Deleted")}
+function txDayLabel(d){var x=new Date(d+"T00:00:00");if(isNaN(x))return d;
+ var t=new Date();t.setHours(0,0,0,0);var diff=Math.round((t-x)/86400000);
+ var base=x.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:x.getFullYear()!==t.getFullYear()?"numeric":undefined});
+ if(diff===0)return"Today \u00b7 "+base;if(diff===1)return"Yesterday \u00b7 "+base;return base}
+function txGrouped(list){
+ var sorted=list.slice().sort(function(a,b){return b.date.localeCompare(a.date)});
+ var groups=[],byDate={};
+ sorted.forEach(function(e){if(!byDate[e.date]){byDate[e.date]={date:e.date,items:[],net:0};groups.push(byDate[e.date])}
+  byDate[e.date].items.push(e);
+  byDate[e.date].net+=(e.type==="income"||e.type==="transfer-in"?1:-1)*(+e.amount||0)});
+ return groups.map(function(g){
+  var tot=(g.net>0?"+":"")+fmt(g.net);
+  return '<div class="txDayHead"><span>'+esc(txDayLabel(g.date))+'</span><span class="txDayTotal'+(g.net>0?" pos":"")+'">'+tot+'</span></div>'
+  +'<div class="txCard">'+g.items.map(function(e){return txHtml(e,true,true)}).join("")+'</div>'}).join("")
+ +'<div class="txHint">swipe a row for Edit / Delete</div>'}
+var txFilter="all";
+function setTxFilter(f){txFilter=f;
+ document.querySelectorAll("[data-txf]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-txf")===f)});
+ render()}
 function viewReceipt(id){var e=state.entries.find(function(x){return x.id===id});if(!e||!e.receipt)return;
  openModal('<div class="between"><h2>Receipt</h2></div><p class="muted">'+esc(e.date)+' • '+esc(e.desc||e.cat)+' • '+fmt(e.amount)+'</p><img src="'+e.receipt+'" style="width:100%;border-radius:16px" alt="Receipt photo">')}
 
@@ -878,8 +954,13 @@ function render(){
   return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="cring" style="background:conic-gradient('+catCols[i%catCols.length]+' '+pp+'%,#dfe6cf 0)"><div style="color:'+catCols[i%catCols.length]+'">'+catIcon(c)+'</div></div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div><div class="catPct" style="color:'+catCols[i%catCols.length]+'">'+pp+'%</div></div>'}).join("")
   :'<p class="muted">No expenses this month yet. Tap + to add your first entry.</p>';
  $("catNote").textContent=cats.length?("Categories = all payments, total "+fmt(t.expense)+" this month. Hero above shows "+(db?db.name+" only":"your default bank only")+"."):"";
- var recent=state.entries.slice().sort(function(a,b){return b.date.localeCompare(a.date)}).slice(0,6);
- $("dashTx").innerHTML=recent.length?recent.map(function(e){return txHtml(e,true)}).join(""):'<p class="muted">No transactions yet.</p>';
+ $("txMonthLab").textContent=now.toLocaleDateString("en-IN",{month:"short",year:"numeric"});
+ var recentAll=state.entries.filter(function(e){return txFilter==="all"||e.type===txFilter})
+  .slice().sort(function(a,b){return b.date.localeCompare(a.date)});
+ var recent=recentAll.slice(0,8);
+ if(recent.length&&recentAll.length>recent.length){var lastD=recent[recent.length-1].date;
+  for(var ri=recent.length;ri<recentAll.length&&recentAll[ri].date===lastD;ri++)recent.push(recentAll[ri])}
+ $("dashTx").innerHTML=recent.length?txGrouped(recent):'<p class="muted">No transactions yet.</p>';
  renderDashAccounts();renderMoney();renderBudget();renderHistory();renderSettings();renderBell();
 }
 var catReturn='home';
@@ -894,7 +975,7 @@ function openCategory(cat,type,ret){catReturn=ret||'home';
  $("catPageSub").textContent=(type==="income"?"Income":"Expense")+" • This month";
  $("catPageTotal").textContent=fmt(total);$("catPageCount").textContent=list.length+" entries";
  $("catPageMeta").innerHTML='<span>'+pct+'% of '+(type==="income"?"income":"expenses")+'</span><span>Average '+fmt(list.length?total/list.length:0)+'</span><span>'+list.length+' transactions</span>';
- $("catPageTx").innerHTML=list.length?list.map(function(e){return txHtml(e,true)}).join(""):'<p class="muted">No entries this month.</p>';
+ $("catPageTx").innerHTML=list.length?txGrouped(list):'<p class="muted">No entries this month.</p>';
  show("category");
 }
 function renderHistory(){
@@ -904,7 +985,7 @@ function renderHistory(){
   .sort(function(a,b){return b.date.localeCompare(a.date)});
  var t=totals(list);
  $("historyTotals").innerHTML='<div class="row" style="text-align:center"><div><div class="small">Income</div><b class="amtPos">'+fmt(t.income)+'</b></div><div><div class="small">Expense</div><b class="amtNeg">'+fmt(t.expense)+'</b></div><div><div class="small">Net</div><b>'+fmt(t.net)+'</b></div></div>';
- $("historyTx").innerHTML=list.length?list.map(function(e){return txHtml(e,true)}).join(""):'<p class="muted">No entries. Tap + to add.</p>';
+ $("historyTx").innerHTML=list.length?txGrouped(list):'<p class="muted">No entries. Tap + to add.</p>';
 }
 function renderSettings(){applyTheme();
  $("pinStatus").textContent=state.settings.pinHash?("PIN is set."+(state.settings.faceIdCred?" Face ID enabled.":" Face ID not enabled.")):"No PIN set yet.";
@@ -936,8 +1017,9 @@ function drawEntry(isEdit){
  openModal('<div class="between entryHead"><h2>'+(isEdit?"Edit":"Add")+" "+draft.type+'</h2></div>'
  +'<div class="row"><button class="btn2'+(draft.type==="income"?" on":"")+'" onclick="setType(\'income\')">Income</button><button class="btn2'+(draft.type==="expense"?" on":"")+'" onclick="setType(\'expense\')">Expense</button></div>'
  +'<label>Amount ₹</label><input id="eAmt" type="number" inputmode="decimal" style="font-size:21px;font-weight:900" value="'+esc(draft.amount)+'">'
- +'<div class="catHead"><label>Category</label><button class="catNewBtn" onclick="newCat()">+ New</button></div><div id="newCatBox"></div>'
- +'<div class="catPills">'+cats.map(function(c){return '<button type="button" class="catPill '+(draft.cat===c?"on":"")+'" onclick="pickCat(\''+esc(c).replace(/'/g,"\\'")+'\')"><span class="ic">'+catIcon(c)+'</span><span class="catPillName">'+esc(c)+'</span>'+(draft.cat===c?'<span class="catCheck">✓</span>':"")+'</button>'}).join("")+'</div>'
+ +'<div class="catHead"><label>Category</label><span class="catHint">tap + tile to add</span></div><div id="newCatBox"></div>'
+ +'<div class="catPills">'+cats.map(function(c){return '<button type="button" class="catPill '+(draft.cat===c?"on":"")+'" onclick="pickCat(\''+esc(c).replace(/'/g,"\\'")+'\')"><span class="ic">'+catIcon(c)+'</span><span class="catPillName'+(c.length>11?" long":"")+'">'+esc(c)+'</span>'+(draft.cat===c?'<span class="catCheck">✓</span>':"")+'</button>'}).join("")
+ +'<button type="button" class="catPill catAdd" onclick="newCat()"><span class="ic">+</span><span class="catPillName">Add category</span></button></div>'
  +'<label>Date</label><input id="eDate" type="date" value="'+draft.date+'">'
  +'<label>Description / note</label><input id="eDesc" placeholder="e.g. Dinner, Salary…" value="'+esc(draft.desc||"")+'">'
  +'<label>'+(draft.type==="income"?"Received in":"Paid by")+'</label><div>'
