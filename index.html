@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:48 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:49 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e6b3a'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -193,15 +193,15 @@ nav>button.plus{flex:0 0 44px;width:44px;height:44px;border-radius:50%;
 .grab{width:36px;height:4px;border-radius:99px;background:var(--line);margin:2px auto 8px}
 .addHead{display:flex;justify-content:space-between;align-items:center}
 .addHead p{color:var(--muted);font-size:13px;margin:0}
-.addOpt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);
- border:1px solid var(--line2);border-radius:var(--r);padding:10px;margin:7px 0;min-height:46px;box-shadow:var(--shadow)}
+.addPills{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0 4px}
+.addOpt{display:flex;align-items:center;gap:9px;width:min(76%,272px);text-align:left;background:var(--card);
+ border:1px solid var(--line2);border-radius:99px;padding:7px 14px 7px 8px;margin:0;min-height:48px;box-shadow:var(--shadow)}
 .addIc{flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:var(--pale);color:var(--forest2);display:grid;place-items:center}
 .addIc.orange{background:var(--amberBg);color:var(--amber)}
 .addIc svg{width:18px;height:18px}
 .addOpt b{display:block;font-size:13.5px}
 .addOpt small{display:block;color:var(--muted);font-size:11.5px}
 .addChev{margin-left:auto;color:var(--muted);font-size:22px}
-.addCancel{width:100%;min-height:42px;color:var(--muted);font-weight:700;font-size:15px}
 .entryHead{margin-bottom:6px}
 /* sub pages */
 .subTopBar,.catTopBar{position:sticky;top:0;z-index:30;background:var(--bg);
@@ -347,10 +347,7 @@ nav>button.plus{flex:0 0 44px;width:44px;height:44px;border-radius:50%;
  -webkit-overflow-scrolling:touch;padding-right:2px}
 .mmCurFade{position:absolute;left:0;right:0;bottom:0;height:26px;pointer-events:none;
  background:linear-gradient(180deg,rgba(255,255,255,0),var(--card));transition:opacity .2s}
-.mmCurHint{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);background:var(--forest);
- color:#fff;font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:99px;pointer-events:none;
- white-space:nowrap;transition:opacity .2s}
-.mmCurListWrap.atBottom .mmCurFade,.mmCurListWrap.atBottom .mmCurHint{opacity:0}
+.mmCurListWrap.atBottom .mmCurFade{opacity:0}
 .mmCurRow{display:flex;align-items:center;gap:7px;height:36px;padding:0 2px;cursor:pointer;
  border-bottom:1px solid var(--line2);background:var(--card);user-select:none;-webkit-user-select:none}
 .mmCurRow:last-child{border-bottom:0}
@@ -375,19 +372,25 @@ nav>button.plus{flex:0 0 44px;width:44px;height:44px;border-radius:50%;
 .lentBar{height:7px;border-radius:99px;background:rgba(255,255,255,.75);overflow:hidden;display:flex;margin:7px 0}
 .lentBar i{display:block;height:100%;background:var(--forest)}
 .lentBar em{display:block;height:100%;background:#e11d48}
-.lentHeroSplit{display:flex;gap:10px}
-.lentHeroSplit>div{flex:1;background:rgba(255,255,255,.65);border-radius:var(--r-sm);padding:7px;text-align:center}
+.lentHeroSplit{display:flex;gap:14px;flex-wrap:wrap;margin-top:2px}
+.lentHeroSplit>span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.lentHeroSplit b{color:var(--ink);font-size:13px}
 .lentHeroLab{font-size:11.5px;color:var(--muted);font-weight:700;display:block}
 .lentOwedPill{background:var(--amberBg);color:var(--amber);font-size:12px;font-weight:800;padding:6px 11px;border-radius:99px}
 .lentActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
-.lentAction{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);
- padding:10px;text-align:left;min-height:52px;box-shadow:var(--shadow)}
-.lentActionIc{width:30px;height:30px;border-radius:9px;background:var(--pale);color:var(--forest2);
- display:grid;place-items:center;margin-bottom:5px}
+.lentAction{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line2);border-radius:99px;
+ padding:7px 12px 7px 8px;text-align:left;min-height:48px;box-shadow:var(--shadow)}
+.lentActionTxt{flex:1;min-width:0}.lentActionTxt b{display:block;font-size:13px;line-height:1.2}
+.lentActionTxt small{display:block;color:var(--muted);font-size:10.5px;line-height:1.25;margin-top:1px}
+.lentActionIc{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--pale);color:var(--forest2);
+ display:grid;place-items:center}
 .lentActionIc svg{width:17px;height:17px}
 .lentTabs,.lentFilters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.lentTabs button,.lentFilter{min-height:38px;padding:7px 13px;border-radius:99px;background:var(--card);
- border:1px solid var(--line);font-weight:700;font-size:13.5px}
+.lentTabs button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:99px;background:var(--card);
+ border:1px solid var(--line);font-weight:700;font-size:12.5px}
+.lentTabs button svg{width:15px;height:15px;flex:0 0 15px}
+.lentFilter{min-height:34px;padding:5px 12px;border-radius:99px;background:var(--card);
+ border:1px solid var(--line);font-weight:700;font-size:12px}
 .lentTabs button.on,.lentFilter.on{background:var(--forest);border-color:var(--forest);color:#fff}
 .lentList{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:2px 10px;box-shadow:var(--shadow)}
 .lentPerson,.lentRecord{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line2);cursor:pointer;min-height:50px}
@@ -395,13 +398,20 @@ nav>button.plus{flex:0 0 44px;width:44px;height:44px;border-radius:50%;
 .lentAvatar{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--pale);
  color:var(--forest2);font-weight:800;display:grid;place-items:center}
 .lentPersonMain,.lentRecordMain{flex:1;min-width:0}
+.lentPersonMain b,.lentRecordMain b{display:block;font-size:13.5px;line-height:1.25}
+.lentPersonMain small,.lentRecordMain small{display:block;color:var(--muted);font-size:11px;margin-top:2px;line-height:1.3}
+.lentPersonAmt b,.lentRecordSide>b{display:block;font-size:13.5px;line-height:1.25}
+.lentPersonAmt small{display:block;font-size:10.5px;margin-top:2px;font-weight:700}
+.lentSummary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.lentSummary>div{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:8px 6px;text-align:center;box-shadow:var(--shadow)}
+.lentSummary b{display:block;font-size:13px}.lentSummary small{display:block;color:var(--muted);font-size:10px;margin-top:2px;line-height:1.25}
 .lentPersonAmt,.lentRecordSide{text-align:right;font-weight:800}
 .lentSettled{color:var(--muted);font-size:12px;font-weight:700}
-.lentDot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.lentDot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;display:inline-block}
 .lentMiniBtns{display:flex;gap:8px;margin-top:8px}
 .lentMiniBtns button{min-height:38px;padding:6px 11px;border-radius:99px;background:var(--pale);
  color:var(--forest2);font-weight:700;font-size:13px}
-.lentPlus{width:40px;height:40px;border-radius:50%;background:var(--forest);color:#fff;font-size:24px}
+.lentPlus{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--forest);color:#fff;font-size:16px;font-weight:800;display:grid;place-items:center;line-height:1}.lentPlus.owe{background:#e11d48}
 .lentEmpty{text-align:center;color:var(--muted);padding:16px 8px}
 /* Kudka */
 .kudkaTop{display:flex;align-items:center;justify-content:space-between;margin:10px 0 7px}
@@ -507,7 +517,7 @@ nav>button.plus{flex:0 0 44px;width:44px;height:44px;border-radius:50%;
  box-shadow:0 10px 26px rgba(0,0,0,.25)}
 
 .teal{color:var(--forest2)}.orange{color:var(--amber)}
-.lentActionTop{display:block}.lentActionIc.get{background:var(--pale);color:var(--forest2)}
+.lentActionTop{display:contents}.lentActionIc.get{background:var(--pale);color:var(--forest2)}
 .lentActionIc.owe{background:var(--dangerBg);color:var(--danger)}
 .splashGlow{display:none}.splashLogoZone{display:grid;place-items:center}
 .mmClose{display:none}.head{font-weight:800}
@@ -662,7 +672,7 @@ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 var DEFAULTS={entries:[],accounts:[{id:"cash",type:"cash",name:"Cash",opening:0}],cards:[],
  cats:{expense:["Food","Groceries","Shopping","Transport","Bills","Entertainment","Healthcare","Fuel","Clothing","EMI","Credit card bill","Subscriptions","Savings","Others"],
  income:["Salary","Business","Rent","Others"]},
- budgets:{overall:{amount:0,topups:[]},cats:{}},lent:[],emis:[],subscriptions:[],goals:[],bills:[],kudka:[],settings:{pinHash:"",faceIdCred:"",theme:"dark",defaultBankId:"",mmOrder:["income","goals","lent","analytics","kudka","accounts","emi","bills","subscriptions"]}};
+ budgets:{overall:{amount:0,topups:[]},cats:{}},lent:[],emis:[],subscriptions:[],goals:[],bills:[],kudka:[],settings:{pinHash:"",faceIdCred:"",theme:"dark",defaultBankId:"",mmOrder:["lent","analytics","kudka","accounts","emi","subscriptions"]}};
 var state;try{state=JSON.parse(localStorage.getItem(KEY))||structuredClone(DEFAULTS)}catch(e){state=structuredClone(DEFAULTS)}
 state=Object.assign(structuredClone(DEFAULTS),state);state.settings=Object.assign({},DEFAULTS.settings,state.settings);
 if(!state.accounts.some(function(a){return a.type==="cash"}))state.accounts.unshift({id:"cash",type:"cash",name:"Cash",opening:0});
@@ -670,7 +680,7 @@ function normalizeState(){state.settings=Object.assign({},DEFAULTS.settings,stat
  state.entries=state.entries||[];state.accounts=state.accounts||structuredClone(DEFAULTS.accounts);
  state.cards=state.cards||[];state.lent=state.lent||[];state.emis=state.emis||[];
  state.subscriptions=state.subscriptions||[];state.goals=state.goals||[];state.bills=state.bills||[];state.kudka=Array.isArray(state.kudka)?state.kudka:[];state.kudka.forEach(function(g){g.ticks=g.ticks||{}});migrateKudkaGoals();
- if(!Array.isArray(state.settings.mmOrder))state.settings.mmOrder=structuredClone(DEFAULTS.settings.mmOrder);state.cats=state.cats||structuredClone(DEFAULTS.cats);state.budgets=state.budgets||structuredClone(DEFAULTS.budgets);
+ if(!Array.isArray(state.settings.mmOrder))state.settings.mmOrder=structuredClone(DEFAULTS.settings.mmOrder);state.settings.mmOrder=state.settings.mmOrder.filter(function(id){return["income","goals","bills"].indexOf(id)<0});state.cats=state.cats||structuredClone(DEFAULTS.cats);state.budgets=state.budgets||structuredClone(DEFAULTS.budgets);
  if(!state.accounts.some(function(a){return a.type==="cash"}))state.accounts.unshift({id:"cash",type:"cash",name:"Cash",opening:0});
  var _oldUpis=state.upis||[];
  function _toAcct(x,acct){var a=state.accounts.find(function(v){return v.id===acct});
@@ -879,10 +889,11 @@ function renderSettings(){applyTheme();
 var draft=null;
 function openPlus(){
  openModal('<div class="grab"></div><div class="addHead"><div><h2>Add</h2><p>Choose what to add</p></div></div>'
- +'<button class="addOpt" onclick="openEntry(null,\'income\')"><span class="addIc teal">'+stdSvg(STD_PATHS.Down)+'</span><span><b>Income</b><small>Salary, business or other money in</small></span><span class="addChev">›</span></button>'
- +'<button class="addOpt" onclick="openEntry(null,\'expense\')"><span class="addIc orange">'+stdSvg(STD_PATHS.Up)+'</span><span><b>Expense</b><small>Food, bills, shopping or other money out</small></span><span class="addChev">›</span></button>'
- +'<button class="addOpt" onclick="openMyMoney()"><span class="addIc teal">'+stdSvg(STD_PATHS.Wallet)+'</span><span><b>Bank Accounts / My Money</b><small>Cash, bank, cards, EMI and more</small></span><span class="addChev">›</span></button>'
- +'<button class="addCancel" onclick="closeModal()">Cancel</button>');
+ +'<div class="addPills">'
+ +'<button class="addOpt" onclick="openEntry(null,\'income\')"><span class="addIc teal">'+stdSvg(STD_PATHS.Down)+'</span><span><b>Income</b><small>Money in</small></span><span class="addChev">›</span></button>'
+ +'<button class="addOpt" onclick="openEntry(null,\'expense\')"><span class="addIc orange">'+stdSvg(STD_PATHS.Up)+'</span><span><b>Expense</b><small>Money out</small></span><span class="addChev">›</span></button>'
+ +'<button class="addOpt" onclick="openMyMoney()"><span class="addIc teal">'+stdSvg(STD_PATHS.Wallet)+'</span><span><b>Bank Accounts</b><small>Cash, bank, cards</small></span><span class="addChev">›</span></button>'
+ +'</div>');
 }
 function openEntry(id,type){
  var e=id?state.entries.find(function(x){return x.id===id}):null;
@@ -1059,14 +1070,11 @@ function renderMmCurtain(){
  state.emis.forEach(function(mm){var paid=(mm.paid||[]).length;emiRem+=Math.max(0,(+mm.months-paid))* +mm.monthly;
   var d=nextEmiDue(mm);if(d&&(!nextDue||d<nextDue))nextDue=d});
  var items={
-  income:{icon:stdSvg(STD_PATHS.Wallet),color:"#0f766e",bg:"rgba(20,184,166,.14)",title:"Income",sub:fmtK(t.income)+" this month",act:function(){closeMyMoney();openEntry(null,"income")}},
-  goals:{icon:stdSvg(STD_PATHS.Shield),color:"#0f766e",bg:"rgba(20,184,166,.14)",title:"My Savings",sub:fmtK(saved+goalsSaved+kudkaSavedTotal())+" saved",act:function(){closeMyMoney();openMoneySection("goals")}},
   lent:{icon:stdSvg(STD_PATHS.Swap),color:"#7c3aed",bg:"rgba(139,92,246,.16)",title:"Lent & Borrowed",sub:get>=pay?("Get "+fmtK(get-pay)):("Pay "+fmtK(pay-get)),act:function(){closeMyMoney();openMoneySection("lent")}},
   analytics:{icon:stdSvg(STD_PATHS.Chart),color:"#7c3aed",bg:"rgba(139,92,246,.16)",title:"Analytics",sub:"Reports and trends",act:function(){closeMyMoney();openReport()}},
   kudka:{icon:stdSvg(STD_PATHS.Pot),color:"#b45309",bg:"rgba(245,158,11,.14)",title:"Kudka",sub:state.kudka.length?(fmt(kudkaSavedTotal())+" saved • "+state.kudka.length+(state.kudka.length===1?" goal":" goals")):"Tap to start",act:function(){closeMyMoney();openMoneySection("kudka")}},
   accounts:{icon:stdSvg(STD_PATHS.Bank),color:"#0284c7",bg:"rgba(56,189,248,.14)",title:"Accounts",sub:"Balance "+fmt((cash?accountBalance(cash):0)+bankTotal)+" • Card "+fmt(outstanding),act:function(){closeMyMoney();openMoneySection("accounts")}},
   emi:{icon:stdSvg(STD_PATHS.EMI),color:"#e11d48",bg:"rgba(244,63,94,.13)",title:"EMI",sub:state.emis.length?("Next "+(nextDue||"—")+" • "+fmt(emiRem)):"No EMI yet",act:function(){closeMyMoney();openMoneySection("emi")}},
-  bills:{icon:stdSvg(STD_PATHS.Receipt),color:"#ca8a04",bg:"rgba(250,204,21,.12)",title:"Recurring Bills",sub:state.bills.length?(state.bills.length+(state.bills.length===1?" bill":" bills")):"No bills yet",act:function(){closeMyMoney();openMoneySection("bills")}},
   subscriptions:{icon:stdSvg(STD_PATHS.Subscriptions),color:"#9333ea",bg:"rgba(192,132,252,.13)",title:"Subscriptions",sub:state.subscriptions.length?(fmt(subMonthlyTotal())+"/month • "+state.subscriptions.length):"No subscriptions yet",act:function(){closeMyMoney();openMoneySection("subscriptions")}}
  };
  var ids=mmOrderIds(Object.keys(items));
@@ -1083,7 +1091,7 @@ function renderMmCurtain(){
     return '<div class="mmCurRow" data-mmid="'+id+'"><div class="mmCurIc" style="color:'+it.color+';background:'+it.bg+'">'+it.icon+'</div>'
     +'<div class="mmCurTxt"><b>'+it.title+'</b> <span class="muted">'+it.sub+'</span></div>'
     +'<span class="mmCurChev">›</span><span class="mmCurHandle" aria-label="Drag to rearrange">⠿</span></div>'}).join("")
-  +'</div><div class="mmCurFade"></div><div class="mmCurHint">scroll ↓ kooduthal</div></div>';
+  +'</div><div class="mmCurFade"></div></div>';
  c.querySelectorAll(".mmCurRow").forEach(function(row){
   var id=row.dataset.mmid;
   row.addEventListener("click",function(){if(!mmEditing)items[id].act()});
@@ -1605,12 +1613,15 @@ function renderLent(){
   +'<div class="lentHeroSplit"><span><span class="lentDot" style="background:#0891b2"></span>You\'ll get<b>'+fmt(get)+'</b></span>'
   +'<span><span class="lentDot" style="background:#e11d48"></span>You owe<b>'+fmt(owe)+'</b></span></div></div>'
   +'<div class="lentActions">'
-  +'<button class="lentAction" onclick="editLent(null,\'lent\')"><span class="lentActionTop"><span class="lentActionIc get">'+stdSvg('<path d="M12 19V5M6 11l6-6 6 6"/>')+'</span><span class="lentPlus get">+</span></span><b>I lent</b><small>They pay you back</small></button>'
-  +'<button class="lentAction" onclick="editLent(null,\'borrow\')"><span class="lentActionTop"><span class="lentActionIc owe">'+stdSvg('<path d="M12 5v14M6 13l6 6 6-6"/>')+'</span><span class="lentPlus owe">+</span></span><b>I borrowed</b><small>You pay them back</small></button>'
+  +'<button class="lentAction" onclick="editLent(null,\'lent\')"><span class="lentActionTop"><span class="lentActionIc get">'+stdSvg('<path d="M12 19V5M6 11l6-6 6 6"/>')+'</span></span><span class="lentActionTxt"><b>I lent</b><small>They pay you back</small></span><span class="lentPlus get">+</span></button>'
+  +'<button class="lentAction" onclick="editLent(null,\'borrow\')"><span class="lentActionTop"><span class="lentActionIc owe">'+stdSvg('<path d="M12 5v14M6 13l6 6 6-6"/>')+'</span></span><span class="lentActionTxt"><b>I borrowed</b><small>You pay them back</small></span><span class="lentPlus owe">+</span></button>'
   +'</div>'
   +'<div class="lentTabs"><button class="'+(lentTab==="people"?"on":"")+'" onclick="setLentTab(\'people\')">'+stdSvg(STD_PATHS.People)+'People</button>'
   +'<button class="'+(lentTab==="records"?"on":"")+'" onclick="setLentTab(\'records\')">'+stdSvg(STD_PATHS.List)+'Records</button></div>'
   +'<div class="lentFilters">'+filterBtn("all","All")+filterBtn("get","You\'ll get")+filterBtn("owe","You owe")+filterBtn("settled","Settled")+'</div>'
+  +'<div class="lentSummary"><div><b>'+people.filter(function(p){return p.open>0}).length+'</b><small>people open</small></div>'
+  +'<div><b>'+fmt(get)+'</b><small>to receive</small></div>'
+  +'<div><b>'+fmt(owe)+'</b><small>to pay</small></div></div>'
   +'<div class="lentList">'+listHtml+'</div>';
 }
 /* Lent & EMI */
