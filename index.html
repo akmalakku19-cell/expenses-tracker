@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:64 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:65 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23fffbf0'/%3E%3Crect x='24' y='22' width='54' height='30' rx='8' fill='%23f3d67b'/%3E%3Crect x='16' y='36' width='68' height='42' rx='12' fill='%231b5e3e'/%3E%3Crect x='58' y='50' width='26' height='16' rx='8' fill='%23144a31'/%3E%3Ccircle cx='69' cy='58' r='3.5' fill='%23fff0b3'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,6 +15,7 @@
  --shadow:0 2px 10px rgba(60,80,50,.07);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button,a,[onclick],input,select,textarea,label{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}button:focus,a:focus{outline:none}button:focus-visible,a:focus-visible{outline:2px solid var(--forest);outline-offset:1px}
 html{background:var(--bg);color-scheme:light}
 body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:13.5px;line-height:1.4}
@@ -94,7 +95,6 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .catBox{padding:9px 6px}
 .catCircles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .cc{text-align:center;cursor:pointer;padding:4px 2px;border-radius:var(--r-sm)}
-.cc:active{background:var(--pale)}
 .cring{width:40px;height:40px;margin:0 auto 5px;border-radius:13px;display:grid;place-items:center;color:#fff;
  box-shadow:0 4px 10px rgba(20,60,35,.18),inset 0 1px 0 rgba(255,255,255,.35)}
 .cring svg{width:19px;height:19px}
@@ -176,7 +176,6 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .acctPills{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 .acctPill{width:auto;min-height:34px;background:#fff;border:1px solid rgba(255,255,255,.7);color:#24352a;
  font-weight:800;font-size:12px;border-radius:99px;padding:6px 14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.14)}
-.acctPill:active{transform:scale(.97)}
 .notifCard{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line2);
  border-radius:14px;padding:10px;margin:8px 0;box-shadow:var(--shadow);cursor:pointer;text-align:left;width:100%}
 .notifIc{flex:0 0 38px;width:38px;height:38px;border-radius:11px;background:var(--pale);display:grid;place-items:center;font-size:18px}
@@ -247,7 +246,6 @@ nav>button.plus.open .plusGlyph{transform:rotate(45deg)}
 #addPop.on{opacity:1;pointer-events:auto}
 .addPopBox{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));width:min(356px,calc(100% - 22px));height:122px}
 .addPopPill{position:absolute;width:112px;min-height:44px;display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:6px 11px 6px 7px;box-shadow:0 12px 28px rgba(40,60,35,.22);font-size:12.5px;font-weight:800;color:var(--ink);opacity:0;transform:translateY(16px) scale(.55);transform-origin:50% 100%;pointer-events:none;transition:opacity .2s,transform .34s cubic-bezier(.2,1.45,.4,1)}
-.addPopPill:active{scale:.96}
 .addPopPill .apIc{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff}
 .addPopPill .apIc svg{width:16px;height:16px}
 .addPopPill.income{left:0;bottom:0}.addPopPill.income .apIc{background:linear-gradient(145deg,#2e8b57,var(--forest2))}
@@ -357,8 +355,7 @@ nav>button.plus.open .plusGlyph{transform:rotate(45deg)}
 .anDay small{display:block;font-size:9px;font-weight:700;line-height:1.15;white-space:nowrap}
 .anDay.empty{background:transparent}
 .anDay.today{outline:2px solid var(--amber);outline-offset:-2px}
-button.anDay{font:inherit;color:inherit;border:0;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
-button.anDay:active{transform:scale(.94)}
+button.anDay{font:inherit;color:inherit;border:0;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button.anDay:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
 .anDay .anDayInc{color:var(--forest2)}
 .anDateTop{display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -563,7 +560,6 @@ button.anDay:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
 .pad{display:grid;grid-template-columns:repeat(3,54px);gap:9px;justify-content:center}
 .pad button{height:54px;border-radius:50%;background:var(--card);border:1px solid var(--line2);
  font-size:19px;font-weight:700;box-shadow:var(--shadow)}
-.pad button:active{background:var(--pale)}
 #splash{position:fixed;inset:0;z-index:140;display:none;
  background:radial-gradient(circle at 50% 38%,#eef5df,var(--bg) 68%)}
 #splash.on{display:block}
@@ -729,7 +725,7 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v64 (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v65 (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
