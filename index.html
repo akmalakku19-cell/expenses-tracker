@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
-<!-- APP_VERSION:40 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Expenses Tracker</title><meta name="theme-color" content="#05080a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f8cff'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
+<!-- APP_VERSION:41 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e6b3a'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e6b3a'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>try{var _t=(JSON.parse(localStorage.getItem("expensesTracker.v1")||"{}").settings||{}).theme;document.documentElement.dataset.theme=(_t==="light"?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <style>
@@ -1561,6 +1561,154 @@ html[data-theme] body table th,html[data-theme] body table td{border-color:#232e
 html[data-theme] body hr{border-color:#232e36!important}
 html[data-theme] body select option{background:#12181d!important;color:#f4f7f8!important}
 html[data-theme] body ::selection{background:rgba(212,175,55,.40);color:#ffffff}
+/* FOREST CREAM LIGHT v41 — design 10 overall: warm cream, white cards, forest green, pale-green hero, compact icons */
+html[data-theme="dark"],html[data-theme="light"]{--bg1:#f6f1e3;--bg2:#efe7d2;--bg3:#f6f1e3;--text:#1d2b1f;--muted:#6f7a63;--label:#4c5a43;--surface:#ffffff;--surface2:#fffdf6;--surface3:#eef3e2;--inputBg:#ffffff;--border:#d9dfc6;--border2:#ccd6b4;--border3:#e6ead6;--accent:#1e6b3a;--accent1:#2e8b4f;--accent2:#14532d;--accentText:#175c31;--accentSoft:#e3eed6;--hero1:#eef5df;--hero2:#d9e8c3;--heroMuted:#5d6d57;--ringInner:#eef5df;--track:#dfe6cf;--catOn:#e3eed6;--ccBorder:#d9dfc6;--navBg:#ffffff;--plusBorder:#f6f1e3;--shadow:rgba(30,80,45,.09);--shadow2:rgba(30,80,45,.15);--accentShadow:rgba(30,107,58,.28);--accentShadow2:rgba(30,107,58,.38);--accentShadow3:rgba(30,107,58,.18);--catGlow:rgba(46,139,79,.30);--dangerBg:#fef2f2;--dangerText:#b91c1c;--dangerBorder:#fecaca;--warnBg:#fffbeb;--dueBg:#fef2f2;--pos:#15803d;--neg:#c2410c;--toastBg:#1d2b1f;--modalBg:rgba(29,43,31,.45);--chev:#93a184;--cashText:#14532d;--onAccent:#ffffff;--glass:rgba(255,255,255,.68);--glass2:rgba(46,139,79,.13);--std-teal:#14b8a6;--std-orange:#f59e0b;--cash1:#f4f8e8;--cash2:#e3eed6;--cash3:#d9e8c3;--cashBorder:#7fa36a;color-scheme:light}
+html[data-theme] body{background:linear-gradient(180deg,#f6f1e3,#efe7d2)!important;color:#1d2b1f!important;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+#splash,#lock{background:linear-gradient(180deg,#f6f1e3,#efe7d2)!important;color:#1d2b1f!important}
+html[data-theme] body .card,html[data-theme] body .shotStats,html[data-theme] body .mmSummary,html[data-theme] body .mmRows,html[data-theme] body .lentList,html[data-theme] body .lentAction,html[data-theme] body .emiCard,html[data-theme] body .dashAcct,html[data-theme] body .moneySec .card,html[data-theme] body #dashTx,html[data-theme] body .wowCard{background:#ffffff!important;border:1px solid #e0e6cc!important;box-shadow:0 8px 24px rgba(30,80,45,.08)!important;color:#1d2b1f!important}
+html[data-theme] body .muted,html[data-theme] body .small,html[data-theme] body .avatarSub,html[data-theme] body .donutLab,html[data-theme] body .wowCard .small{color:#6f7a63!important}
+html[data-theme] body .greetLine,html[data-theme] body .avatarName,html[data-theme] body h1,html[data-theme] body h2,html[data-theme] body h3,html[data-theme] body .acctHead,html[data-theme] body .secHead{color:#1d2b1f!important}
+html[data-theme] body .myMoneyPill{background:#ffffff!important;color:#175c31!important;border:1px solid #7fa36a!important;box-shadow:0 4px 14px rgba(30,80,45,.10)!important}
+html[data-theme] body .myMoneyPill svg{color:#175c31!important}
+/* Pale-green hero, dark text (preview 10) */
+html[data-theme] body #scr-home .shotHero,html[data-theme] body .heroChart{background:radial-gradient(circle at 92% 0,rgba(46,139,79,.20),transparent 46%),linear-gradient(150deg,#f2f7e4,#e3eed6 55%,#d3e4ba)!important;border:1px solid #7fa36a!important;color:#16281a!important;box-shadow:0 12px 28px rgba(30,80,45,.14)!important}
+html[data-theme] body #scr-home .shotHero .shotHeroTop,html[data-theme] body #scr-home .shotHero #spentLabel{color:#3d5a3a!important}
+html[data-theme] body #scr-home .shotHero .shotAmt,html[data-theme] body #scr-home .shotHero #spentMonth{color:#12240f!important}
+html[data-theme] body #scr-home .shotHero .muted,html[data-theme] body #scr-home .shotHero #incomeMonth{color:#5d6d57!important}
+html[data-theme] body #scr-home .shotHero .shotBottom{border-top:1px solid rgba(30,107,58,.22)!important}
+html[data-theme] body #scr-home .shotHero .shotBottom span+span{border-left:1px solid rgba(30,107,58,.22)!important}
+html[data-theme] body #scr-home .shotHero .shotBottom small{color:#5d6d57!important}
+html[data-theme] body #scr-home .shotHero .shotBottom b,html[data-theme] body #scr-home .shotHero #leftMonth,html[data-theme] body #scr-home .shotHero #perDay{color:#16281a!important}
+html[data-theme] body #scr-home .shotHero .nearPill,html[data-theme] body .perDayPill{background:#1e6b3a!important;color:#ffffff!important;border:1px solid #1e6b3a!important}
+html[data-theme] body #scr-home .shotHero .shotRing{background:conic-gradient(#1e6b3a calc(var(--p,0)*1%),#c9d4b8 0)!important}
+html[data-theme] body #scr-home .shotHero .shotRing>div{background:#eef5df!important}
+html[data-theme] body #scr-home .shotHero .shotRing b{color:#16281a!important}
+html[data-theme] body #scr-home .shotHero .shotRing small{color:#5d6d57!important}
+html[data-theme] body #scr-home .shotHero #heroAddBank{background:rgba(255,255,255,.55)!important;border:1px solid #7fa36a!important;color:#175c31!important}
+html[data-theme] body .heroChart .heroChartTop b{color:#16281a!important}
+html[data-theme] body .heroChart .heroChartTop span{color:#175c31!important}
+html[data-theme] body .heroChart .heroChartFoot{color:#5d6d57!important}
+html[data-theme] body .heroChart svg polyline,html[data-theme] body .heroChart svg path{stroke:#1e6b3a!important}
+html[data-theme] body .heroChart svg circle{fill:#1e6b3a!important;stroke:#f6f1e3!important}
+html[data-theme] body .shotDots button,html[data-theme] body .shotDots i{background:#ccd6b4!important}
+html[data-theme] body .shotDots button.on,html[data-theme] body .shotDots i.on{background:#1e6b3a!important}
+html[data-theme] body .seePill{background:#ffffff!important;color:#175c31!important;border:1px solid #d9dfc6!important}
+html[data-theme] body .avatarA,html[data-theme] body .avatar{background:#e3eed6!important;color:#175c31!important}
+html[data-theme] body .et,html[data-theme] body .bell{background:#ffffff!important;border:1px solid #d9dfc6!important;color:#175c31!important;box-shadow:0 4px 14px rgba(30,80,45,.10)!important}
+html[data-theme] body .badge{background:#c2410c!important;color:#ffffff!important}
+html[data-theme] body .btn{background:linear-gradient(145deg,#2e8b4f,#1e6b3a 58%,#14532d)!important;color:#ffffff!important;border:0!important;box-shadow:0 8px 20px rgba(30,107,58,.28)!important}
+html[data-theme] body .btn2{background:#eef3e2!important;border:1px solid #ccd6b4!important;color:#175c31!important}
+html[data-theme] body .btnDanger{background:#fef2f2!important;border:1px solid #fecaca!important;color:#b91c1c!important}
+html[data-theme] body .chip,html[data-theme] body .payPill{background:#eef3e2!important;border:1px solid #d9dfc6!important}
+html[data-theme] body .chip{color:#175c31!important}
+html[data-theme] body .chip.on,html[data-theme] body .themeBtn.on,html[data-theme] body .btn2.on{background:#1e6b3a!important;color:#ffffff!important;border-color:#1e6b3a!important}
+html[data-theme] body .themeBtn{background:#ffffff!important;border:1px solid #d9dfc6!important;color:#4c5a43!important}
+html[data-theme] body input,html[data-theme] body select,html[data-theme] body textarea{background:#ffffff!important;border:1px solid #ccd6b4!important;color:#1d2b1f!important}
+html[data-theme] body input::placeholder,html[data-theme] body textarea::placeholder{color:#93a184!important}
+html[data-theme] body .sheet,html[data-theme] body .modalCard{background:#fffdf6!important;border:1px solid #d9dfc6!important;color:#1d2b1f!important}
+html[data-theme] body .grab{background:#ccd6b4!important}
+html[data-theme] body .subTopBar{background:#ffffff!important;border:1px solid #d9dfc6!important;box-shadow:0 6px 18px rgba(30,80,45,.09)!important;color:#1d2b1f!important}
+html[data-theme] body .subBackBtn,html[data-theme] body .subCloseBtn,html[data-theme] body .mmClose,html[data-theme] body .addClose,html[data-theme] body .backBtn,html[data-theme] body .modalCloseBtn,html[data-theme] body .emiCalcBack{background:#eef3e2!important;color:#175c31!important;border:1px solid #ccd6b4!important}
+html[data-theme] body .tx,html[data-theme] body .detRow,html[data-theme] body .acctRow,html[data-theme] body .lentPerson,html[data-theme] body .lentRecord,html[data-theme] body .mmRow,html[data-theme] body .mmOpt,html[data-theme] body .addOpt,html[data-theme] body .moneyRow{border-color:#e6ead6!important;color:#1d2b1f!important}
+html[data-theme] body .txTitle,html[data-theme] body .lentPersonAmt,html[data-theme] body .mmOpt b{color:#1d2b1f!important}
+html[data-theme] body .txMeta,html[data-theme] body .txWhen,html[data-theme] body .mmChev,html[data-theme] body .addChev{color:#6f7a63!important}
+html[data-theme] body .amtPos,html[data-theme] body .txAmtWrap .amtPos{color:#15803d!important}
+html[data-theme] body .amtNeg,html[data-theme] body .txAmtWrap .amtNeg{color:#1d2b1f!important}
+/* Black icon tiles, colour icons (preview) */
+html[data-theme] body .txIcon,html[data-theme] body .addIc,html[data-theme] body .acctIc,html[data-theme] body .lentActionIc,html[data-theme] body .statIc,html[data-theme] body .mmIc,html[data-theme] body .mmRows .mmIc{background:#141a14!important;border:1px solid #141a14!important}
+html[data-theme] body .catPill .ic{background:#141a14!important}
+html[data-theme] body .catPillName{color:#4c5a43!important}
+html[data-theme] body .catCheck{background:#1e6b3a!important;color:#ffffff!important;border-color:#f6f1e3!important}
+html[data-theme] body .catNewBtn{background:#ffffff!important;border-color:#ccd6b4!important;color:#175c31!important}
+html[data-theme] body .kudkaBox,html[data-theme] body .emiOut>div{background:#eef3e2!important;border:1px solid #d9dfc6!important;color:#1d2b1f!important}
+html[data-theme] body .kudkaBox.done,html[data-theme] body .kudkaBox.vanish{background:#1e6b3a!important;border-color:#1e6b3a!important;color:#ffffff!important}
+html[data-theme] body .kudkaBox.done b{color:#ffffff!important}
+html[data-theme] body .kudkaBox.today{border-color:#d97706!important;color:#92400e!important;box-shadow:0 0 0 1px #d97706 inset!important}
+html[data-theme] body .toast{background:#1d2b1f!important;color:#f6f1e3!important;border:1px solid #1d2b1f!important}
+/* Category rings: white tiles, black centre, coloured ring */
+html[data-theme] body #scr-home .catBox{background:#ffffff!important;border:1px solid #e0e6cc!important;box-shadow:0 8px 24px rgba(30,80,45,.08)!important;padding:10px 6px!important}
+html[data-theme] body #scr-home .cc{background:#fffdf6!important;border:1px solid #e6ead6!important;box-shadow:none!important;color:#1d2b1f!important}
+html[data-theme] body #scr-home .cc .cring>div{background:#141a14!important}
+html[data-theme] body #scr-home .cc b{color:#4c5a43!important}
+html[data-theme] body #scr-home .cc .catAmt{color:#1d2b1f!important}
+/* Account cards: pale-green cream, dark text, forest border (preview) */
+html[data-theme] body .bankCard,html[data-theme] body .acctCard,html[data-theme] body .cashCard{background:linear-gradient(150deg,#fbfdf4,#eef5df 55%,#dcebc6)!important;color:#16281a!important;border:1px solid #7fa36a!important;box-shadow:0 10px 24px rgba(30,80,45,.13)!important}
+html[data-theme] body .bankCard:after{background:rgba(46,139,79,.20)!important}
+html[data-theme] body .bankCard .bal,html[data-theme] body .bankCard .amt,html[data-theme] body .bankCard .cardNum,html[data-theme] body .acctCard .amt{color:#12240f!important}
+html[data-theme] body .bankCard .sub,html[data-theme] body .bankCard .small,html[data-theme] body .acctCard .lab{color:#5d6d57!important}
+html[data-theme] body .bankCard .bankName,html[data-theme] body .bankCard .cardKind,html[data-theme] body .bankCard .lab,html[data-theme] body .bankCard .defStar{color:#175c31!important}
+html[data-theme] body .bankCard .chipGold{background:transparent!important;border:1.5px solid #7fa36a!important}
+html[data-theme] body .bankCard .chipGold:after{border-top-color:#7fa36a!important;border-bottom-color:#7fa36a!important}
+html[data-theme] body .bankCard .btn2{background:rgba(255,255,255,.65)!important;border-color:#7fa36a!important;color:#175c31!important}
+/* Lent: pale-green hero, dark text */
+html[data-theme] body .lentHero{background:radial-gradient(circle at 92% 0,rgba(46,139,79,.22),transparent 48%),linear-gradient(135deg,#eef5df,#d9e8c3 62%,#c4dcab)!important;border:1px solid #7fa36a!important;color:#16281a!important}
+html[data-theme] body .lentHero .lentHeroLab{color:#3d5a3a!important}
+html[data-theme] body .lentHero .lentNet{color:#12240f!important}
+html[data-theme] body .lentHero .lentHeroSplit{background:rgba(255,255,255,.55)!important}
+html[data-theme] body .lentHero .lentHeroSplit span{color:#5d6d57!important}
+html[data-theme] body .lentHero .lentHeroSplit b{color:#16281a!important}
+html[data-theme] body .lentBar{background:rgba(30,107,58,.18)!important}
+html[data-theme] body .lentBar i{background:#1e6b3a!important}
+html[data-theme] body .lentBar em{background:#e11d48!important}
+html[data-theme] body .lentTabs{background:#eef3e2!important;border:1px solid #d9dfc6!important}
+html[data-theme] body .lentTabs button{color:#6f7a63!important;background:transparent!important}
+html[data-theme] body .lentTabs button.on{background:#ffffff!important;color:#175c31!important;box-shadow:0 3px 10px rgba(30,80,45,.12)!important}
+html[data-theme] body .lentFilter{color:#6f7a63!important;border-color:#ccd6b4!important;background:#ffffff!important}
+html[data-theme] body .lentFilter.on{background:#1e6b3a!important;border-color:#1e6b3a!important;color:#ffffff!important}
+html[data-theme] body .lentActionIc.get{color:#4ade80!important}
+html[data-theme] body .lentActionIc.owe{color:#fb7185!important}
+html[data-theme] body .lentPlus.get{background:#e3eed6!important;color:#175c31!important}
+html[data-theme] body .lentPlus.owe{background:#ffe4e6!important;color:#be123c!important}
+html[data-theme] body .lentOwedPill{background:#eef3e2!important;color:#175c31!important;border:1px solid #d9dfc6!important}
+/* Kudka: cream card, forest pill/boxes */
+html[data-theme] body .kudkaCard{background:linear-gradient(140deg,#fbfdf4,#eef5df 62%)!important;border:1px solid #7fa36a!important;color:#16281a!important}
+html[data-theme] body .kudkaCard b,html[data-theme] body .kudkaCard .kudkaSaved{color:#12240f!important}
+html[data-theme] body .kudkaCard .muted,html[data-theme] body .kudkaCard small{color:#5d6d57!important}
+html[data-theme] body .kudkaCard .kudkaBox{background:#ffffff!important;border:1px solid #ccd6b4!important;color:#4c5a43!important}
+html[data-theme] body .kudkaCard .kudkaBox b{color:#16281a!important}
+html[data-theme] body .kudkaCard .kudkaBox.done{background:#1e6b3a!important;border-color:#1e6b3a!important;color:#ffffff!important}
+html[data-theme] body .kudkaCard .kudkaBox.done b{color:#ffffff!important}
+html[data-theme] body .kudkaCard .kudkaCount span{background:#ffffff!important;border:1px solid #ccd6b4!important;color:#5d6d57!important}
+html[data-theme] body .kudkaCard .kudkaCount b{color:#16281a!important}
+html[data-theme] body .kudkaChip{background:#ffffff!important;border-color:#d9dfc6!important;color:#4c5a43!important}
+html[data-theme] body .kudkaChip.on,html[data-theme] body .kSchemePill.on,html[data-theme] body .kModePill.on{background:linear-gradient(90deg,#2e8b4f,#1e6b3a)!important;color:#ffffff!important;border-color:#1e6b3a!important;box-shadow:0 10px 24px rgba(30,107,58,.30)!important}
+html[data-theme] body .kudkaChip.on small{color:rgba(255,255,255,.85)!important}
+html[data-theme] body .kSchemePill,html[data-theme] body .kModePill{background:#ffffff!important;border-color:#d9dfc6!important;color:#6f7a63!important}
+html[data-theme] body .kudkaDots .kDot{background:#ccd6b4!important}
+html[data-theme] body .kudkaDots .kDot.on{background:#1e6b3a!important}
+html[data-theme] body .kudkaUndo{background:#1d2b1f!important;color:#f6f1e3!important}
+/* Category detail + My Money + EMI + misc screens */
+html[data-theme] body #scr-category .card.hero{background:linear-gradient(150deg,#f2f7e4,#d9e8c3 62%)!important;border:1px solid #7fa36a!important;color:#16281a!important}
+html[data-theme] body #scr-category .card.hero h2,html[data-theme] body #scr-category .card.hero .big{color:#12240f!important}
+html[data-theme] body #scr-category .card.hero .muted,html[data-theme] body #scr-category .card.hero .catMeta{color:#5d6d57!important}
+html[data-theme] body .mmProgress{background:#e6ead6!important}
+html[data-theme] body .mmProgress i,html[data-theme] body .bar i{background:linear-gradient(90deg,#2e8b4f,#1e6b3a)!important}
+html[data-theme] body .bar{background:#e6ead6!important}
+html[data-theme] body .goalRing{background:conic-gradient(#1e6b3a calc(var(--p,0)*1%),#dfe6cf 0)!important}
+html[data-theme] body .goalRing i{background:#ffffff!important;color:#16281a!important}
+html[data-theme] body .topDonut{background:#dfe6cf!important}
+html[data-theme] body .topDonut div{background:#ffffff!important;color:#16281a!important}
+html[data-theme] body .emiTag{color:#175c31!important;background:#e3eed6!important;border-color:#ccd6b4!important}
+html[data-theme] body .emiRange{accent-color:#1e6b3a!important}
+html[data-theme] body .emiAmortRow.head{background:#eef3e2!important;color:#6f7a63!important}
+html[data-theme] body table th,html[data-theme] body table td{border-color:#e6ead6!important;color:#1d2b1f!important}
+html[data-theme] body hr{border-color:#e6ead6!important}
+html[data-theme] body select option{background:#ffffff!important;color:#1d2b1f!important}
+html[data-theme] body a{color:#175c31!important}
+html[data-theme] body .tick{background:#ffffff!important;border:1px solid #ccd6b4!important;color:#175c31!important}
+html[data-theme] body .tick.on{background:#1e6b3a!important;border-color:#1e6b3a!important;color:#ffffff!important}
+html[data-theme] body .modal{background:rgba(29,43,31,.48)!important}
+html[data-theme] body .pad button{background:#ffffff!important;border:1px solid #ccd6b4!important;color:#1d2b1f!important;box-shadow:0 4px 14px rgba(30,80,45,.08)!important}
+html[data-theme] body .dots{color:#1e6b3a!important}
+html[data-theme] body ::selection{background:rgba(46,139,79,.30);color:#12240f}
+/* Compact white bottom nav, pale-green active, forest raised + (preview) */
+html[data-theme] body nav{width:min(420px,calc(100% - 20px))!important;height:56px!important;min-height:56px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;padding:4px 6px!important;border-radius:20px!important;background:#ffffff!important;border:1px solid #d9dfc6!important;box-shadow:0 12px 30px rgba(30,80,45,.18)!important;backdrop-filter:none!important}
+html[data-theme] body nav button{color:#66715c!important;background:transparent!important;border:1px solid transparent!important;border-radius:14px!important;font-size:10px!important;font-weight:700!important;padding:3px 2px!important;line-height:1.15!important}
+html[data-theme] body nav button .nic{color:#66715c!important;margin-bottom:1px!important}
+html[data-theme] body nav button .nic .ic,html[data-theme] body nav button svg{width:21px!important;height:21px!important}
+html[data-theme] body nav button.on{background:#e3eed6!important;color:#175c31!important;border-color:#ccd6b4!important;box-shadow:none!important}
+html[data-theme] body nav button.on svg,html[data-theme] body nav button.on .nic{color:#175c31!important}
+html[data-theme] body nav .plus{width:46px!important;height:46px!important;flex:0 0 46px!important;margin-top:-24px!important;border-radius:50%!important;background:radial-gradient(circle at 35% 28%,#3da564,#1e6b3a 62%,#14532d)!important;color:#ffffff!important;font-size:24px!important;font-weight:800!important;line-height:1!important;border:3px solid #f6f1e3!important;box-shadow:0 8px 18px rgba(30,107,58,.40),0 0 0 1px rgba(30,107,58,.45)!important;padding:0!important}
 </style></head><body>
 <div id="splash"><div><div style="font-size:26px;color:var(--accentText);font-weight:700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="et" style="width:84px;height:84px;font-size:34px;margin:22px auto;border-radius:24px">ET</div><h1>EXPENSES TRACKER</h1><p class="muted">Income • Expenses • Balance</p><p class="small">Tap to continue</p></div></div>
 <div id="lock"><div><div class="et" style="width:72px;height:72px;font-size:28px;margin:auto">ET</div><h2 style="margin-top:16px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
@@ -1730,7 +1878,7 @@ function normalizeState(){state.settings=Object.assign({},DEFAULTS.settings,stat
  if(!_banks.some(function(a){return a.id===state.settings.defaultBankId}))state.settings.defaultBankId=_banks.length?_banks[0].id:"";
  ["Subscriptions","Savings"].forEach(function(c){if(state.cats.expense&&!state.cats.expense.includes(c))state.cats.expense.splice(Math.max(0,state.cats.expense.length-1),0,c)});}
 normalizeState();
-function applyTheme(){var t=state.settings.theme==="light"?"light":"dark";document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#05080f":"#eaf4ff";var a=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(a)a.content=t==="dark"?"black-translucent":"default";var d=$("themeDark"),l=$("themeLight");if(d)d.classList.toggle("on",t==="dark");if(l)l.classList.toggle("on",t==="light")}
+function applyTheme(){var t=state.settings.theme==="light"?"light":"dark";document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#f6f1e3";var a=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(a)a.content="default";var d=$("themeDark"),l=$("themeLight");if(d)d.classList.toggle("on",t==="dark");if(l)l.classList.toggle("on",t==="light")}
 function setTheme(t){state.settings.theme=t==="light"?"light":"dark";applyTheme();save();toast(state.settings.theme==="dark"?"Dark theme":"Light theme")}
 function $(id){return document.getElementById(id)}function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmt(n){n=Math.round(+n||0);return (n<0?"-₹":"₹")+Math.abs(n).toLocaleString("en-IN")}
@@ -1768,11 +1916,11 @@ function txHtml(e,clickable){var sign=e.type==="income"?"+":e.type==="expense"?"
  var col=catCol(e.cat),title=e.desc||e.cat||"Others";
  var thumb=e.receipt?'<img class="thumb" src="'+e.receipt+'" alt="Receipt" onclick="event.stopPropagation();viewReceipt(\''+e.id+'\')">':"";
  var pay,acct,acctCol;
- if(e.payMethod==="cash"){pay=["Cash","#4ade80","Cash"];acct="Wallet";acctCol="#4ade80"}
+ if(e.payMethod==="cash"){pay=["Cash","#15803d","Cash"];acct="Wallet";acctCol="#15803d"}
  else if(e.payMethod==="card"){var c=state.cards.find(function(x){return x.id===e.cardId});
-  pay=["Credit Card","#a78bfa","Card"];acct=c?(c.bank+(c.last4?" ••••"+c.last4:"")):"Credit Card";acctCol=c?bankTheme(c.bank).ac:"#a78bfa"}
+  pay=["Credit Card","#7c3aed","Card"];acct=c?(c.bank+(c.last4?" ••••"+c.last4:"")):"Credit Card";acctCol=c?bankTheme(c.bank).ac:"#7c3aed"}
  else{var a=state.accounts.find(function(x){return x.id===e.accountId});
-  pay=["Bank","#38bdf8","Bank"];acct=a?a.name:"Bank";acctCol=a?bankTheme(a.name).ac:"#38bdf8"}
+  pay=["Bank","#0284c7","Bank"];acct=a?a.name:"Bank";acctCol=a?bankTheme(a.name).ac:"#0284c7"}
  return '<div class="tx" '+(clickable?'onclick="openEntry(\''+e.id+'\')" style="cursor:pointer"':"")+'>'
  +(thumb||'<div class="txIcon" style="color:'+col+';background:color-mix(in srgb,'+col+' 16%,transparent)">'+catIcon(e.cat)+'</div>')
  +'<div class="txDetails"><div class="txTitle">'+esc(title)+'</div>'
@@ -1803,8 +1951,8 @@ function bankTheme(name){var n=String(name||"").toLowerCase();
  if(/icici/.test(n))return{c1:"#7a2e0e",c2:"#e85d04",ac:"#f58220"};
  if(/axis/.test(n))return{c1:"#4a0a26",c2:"#97144d",ac:"#e11d48"};
  return{c1:"#0f3d3a",c2:"#15917b",ac:"#d8b978"}}
-function bankStyle(name){var t=bankTheme(name);return"--c1:#262626;--c2:#050505;--ac:#d4af37;--glow:"+t.ac}
-function creditStyle(name){var t=bankTheme(name);return"--c1:#262626;--c2:#050505;--ac:#d4af37;--glow:"+t.ac}
+function bankStyle(name){var t=bankTheme(name);return"--c1:#f4f8e8;--c2:#dcebc6;--ac:#1e6b3a;--glow:"+t.ac}
+function creditStyle(name){var t=bankTheme(name);return"--c1:#f4f8e8;--c2:#dcebc6;--ac:#1e6b3a;--glow:"+t.ac}
 function maskedNum(v){return "•••• "+(v?esc(v):"••••")}
 function ordinalDay(n){n=+n||0;var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
 function renderDashAccounts(){
@@ -1841,7 +1989,7 @@ function renderDailyChart(entries,now){
  var line=pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ");
  var area=pts.length?("M"+pts[0][0].toFixed(1)+","+H+" L"+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" L")+" L"+pts[pts.length-1][0].toFixed(1)+","+H+" Z"):"";
  var last=pts[pts.length-1]||[P,H-8];
- $("dailyChart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Daily expenses line chart"><path d="'+area+'" fill="rgba(245,158,11,.18)"/><polyline points="'+line+'" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="4" fill="#f59e0b" stroke="#08090c" stroke-width="2"/></svg>';
+ $("dailyChart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Daily expenses line chart"><path d="'+area+'" fill="rgba(46,139,79,.18)"/><polyline points="'+line+'" fill="none" stroke="#1e6b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="4" fill="#1e6b3a" stroke="#f6f1e3" stroke-width="2"/></svg>';
  $("dailyChartMax").textContent="Max "+fmt(max);
  $("dailyChartStart").textContent="1 "+now.toLocaleDateString("en-IN",{month:"short"});
  $("dailyChartEnd").textContent=days+" "+now.toLocaleDateString("en-IN",{month:"short"});
@@ -1871,13 +2019,13 @@ function render(){
  renderDailyChart(db?m.filter(function(e){return e.accountId===db.id}):m,now);
  var byCat={};m.filter(function(e){return e.type==="expense"}).forEach(function(e){byCat[e.cat]=(byCat[e.cat]||0)+ +e.amount});
  var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
- var catGrads={Others:"linear-gradient(145deg,#14532d,#0b1712)",Other:"linear-gradient(145deg,#14532d,#0b1712)",Fuel:"linear-gradient(145deg,#1e3a8a,#0b1224)",Bills:"linear-gradient(145deg,#713f12,#171006)",Food:"linear-gradient(145deg,#7f1d1d,#1c0a0a)",Groceries:"linear-gradient(145deg,#134e4a,#071816)",Shopping:"linear-gradient(145deg,#581c87,#170a24)",Transport:"linear-gradient(145deg,#312e81,#0d0b24)",Entertainment:"linear-gradient(145deg,#6d28d9,#1b0b33)",Healthcare:"linear-gradient(145deg,#155e75,#071a21)",Clothing:"linear-gradient(145deg,#831843,#210713)",EMI:"linear-gradient(145deg,#7c2d12,#1d0d05)","Credit card bill":"linear-gradient(145deg,#334155,#0b1120)",Subscriptions:"linear-gradient(145deg,#4c1d95,#140826)",Savings:"linear-gradient(145deg,#166534,#07170d)"};
- var catGradFallback=["linear-gradient(145deg,#14532d,#0b1712)","linear-gradient(145deg,#1e3a8a,#0b1224)","linear-gradient(145deg,#713f12,#171006)","linear-gradient(145deg,#581c87,#170a24)","linear-gradient(145deg,#134e4a,#071816)","linear-gradient(145deg,#7f1d1d,#1c0a0a)"];
+ var catGrads={Others:"linear-gradient(145deg,#e3eed6,#cfe3b8)",Other:"linear-gradient(145deg,#e3eed6,#cfe3b8)",Fuel:"linear-gradient(145deg,#dbeafe,#bfdbfe)",Bills:"linear-gradient(145deg,#fef3c7,#fde68a)",Food:"linear-gradient(145deg,#ffe4e6,#fecdd3)",Groceries:"linear-gradient(145deg,#ccfbf1,#99f6e4)",Shopping:"linear-gradient(145deg,#ede9fe,#ddd6fe)",Transport:"linear-gradient(145deg,#e0e7ff,#c7d2fe)",Entertainment:"linear-gradient(145deg,#ede9fe,#ddd6fe)",Healthcare:"linear-gradient(145deg,#cffafe,#a5f3fc)",Clothing:"linear-gradient(145deg,#fce7f3,#fbcfe8)",EMI:"linear-gradient(145deg,#ffedd5,#fed7aa)","Credit card bill":"linear-gradient(145deg,#e2e8f0,#cbd5e1)",Subscriptions:"linear-gradient(145deg,#ede9fe,#ddd6fe)",Savings:"linear-gradient(145deg,#dcfce7,#bbf7d0)"};
+ var catGradFallback=["linear-gradient(145deg,#e3eed6,#cfe3b8)","linear-gradient(145deg,#dbeafe,#bfdbfe)","linear-gradient(145deg,#fef3c7,#fde68a)","linear-gradient(145deg,#ede9fe,#ddd6fe)","linear-gradient(145deg,#ccfbf1,#99f6e4)","linear-gradient(145deg,#ffe4e6,#fecdd3)"];
  function catGradient(c){if(catGrads[c])return catGrads[c];var h=0;for(var i=0;i<c.length;i++)h=(h*31+c.charCodeAt(i))>>>0;return catGradFallback[h%catGradFallback.length]}
- var catCols=["#cbd5e1","#ef4444","#14b8a6","#3b82f6","#f59e0b","#a78bfa"];
+ var catCols=["#d97706","#0284c7","#7c3aed","#e11d48","#0f766e","#65a30d"];
  $("dashCats").innerHTML=cats.length?cats.slice(0,4).map(function(c,i){
   var pp=t.expense?Math.round(byCat[c]/t.expense*100):0;
-  return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="cring" style="background:conic-gradient('+catCols[i%catCols.length]+' '+pp+'%,#222a35 0)"><div style="color:'+catCols[i%catCols.length]+'">'+catIcon(c)+'</div></div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div><div class="catPct" style="color:'+catCols[i%catCols.length]+'">'+pp+'%</div></div>'}).join("")
+  return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="cring" style="background:conic-gradient('+catCols[i%catCols.length]+' '+pp+'%,#dfe6cf 0)"><div style="color:'+catCols[i%catCols.length]+'">'+catIcon(c)+'</div></div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div><div class="catPct" style="color:'+catCols[i%catCols.length]+'">'+pp+'%</div></div>'}).join("")
   :'<p class="muted">No expenses this month yet. Tap + to add your first entry.</p>';
  var recent=state.entries.slice().sort(function(a,b){return b.date.localeCompare(a.date)}).slice(0,6);
  $("dashTx").innerHTML=recent.length?recent.map(function(e){return txHtml(e,true)}).join(""):'<p class="muted">No transactions yet.</p>';
