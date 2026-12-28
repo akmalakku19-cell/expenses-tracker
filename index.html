@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:72 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:73 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23fffbf0'/%3E%3Crect x='24' y='22' width='54' height='30' rx='8' fill='%23f3d67b'/%3E%3Crect x='16' y='36' width='68' height='42' rx='12' fill='%231b5e3e'/%3E%3Crect x='58' y='50' width='26' height='16' rx='8' fill='%23144a31'/%3E%3Ccircle cx='69' cy='58' r='3.5' fill='%23fff0b3'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -753,7 +753,7 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v72 (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v73 (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
@@ -831,13 +831,21 @@ var DEFAULTS={entries:[],accounts:[{id:"cash",type:"cash",name:"Cash",opening:0}
  cats:{expense:["Food","Groceries","Shopping","Transport","Bills","Entertainment","Healthcare","Fuel","Clothing","EMI","Credit card bill","Subscriptions","Savings","Others"],
  income:["Salary","Business","Rent","Others"]},
  budgets:{overall:{amount:0,topups:[]},cats:{}},lent:[],emis:[],subscriptions:[],goals:[],bills:[],kudka:[],challenges:[],kudkaBackup:null,challengeMigratedFromKudka:false,settings:{pinHash:"",faceIdCred:"",theme:"dark",defaultBankId:"",mmOrder:["lent","analytics","kudka","accounts","emi","subscriptions"]}};
-var state;try{state=JSON.parse(localStorage.getItem(KEY))||structuredClone(DEFAULTS)}catch(e){state=structuredClone(DEFAULTS)}
+var CHAL_GRIDS=[5,6,10],CHAL_FINISH=[7,15,30,60,90,180,365];
+function _richness(x){if(!x)return 0;return (x.entries||[]).length*3+Math.max(0,(x.accounts||[]).length-1)*3+(x.cards||[]).length*3+(x.lent||[]).length+(x.subscriptions||[]).length+(x.kudka||[]).length+(x.challenges||[]).length+(x.goals||[]).length+(x.emis||[]).length+(x.bills||[]).length}
+var state;try{var _raw=localStorage.getItem(KEY);state=_raw?JSON.parse(_raw):null;
+ if(!state||typeof state!=="object")state=null;
+ if(state&&_richness(state)===0){var _lg=null;try{_lg=JSON.parse(localStorage.getItem(KEY+".lastGood")||"null")}catch(e){}
+  if(_lg&&_richness(_lg)>0)state=_lg}
+ if(!state)state=structuredClone(DEFAULTS);
+}catch(e){try{var _bad=localStorage.getItem(KEY);if(_bad)localStorage.setItem(KEY+".corruptBackup",_bad);
+  state=JSON.parse(localStorage.getItem(KEY+".lastGood")||"null")||structuredClone(DEFAULTS)}catch(e2){state=structuredClone(DEFAULTS)}}
 state=Object.assign(structuredClone(DEFAULTS),state);state.settings=Object.assign({},DEFAULTS.settings,state.settings);
 if(!state.accounts.some(function(a){return a.type==="cash"}))state.accounts.unshift({id:"cash",type:"cash",name:"Cash",opening:0});
 function normalizeState(){state.settings=Object.assign({},DEFAULTS.settings,state.settings||{});if(state.settings.theme!=="light"&&state.settings.theme!=="dark")state.settings.theme="dark";
  state.entries=state.entries||[];state.accounts=state.accounts||structuredClone(DEFAULTS.accounts);
  state.cards=state.cards||[];state.lent=state.lent||[];state.emis=state.emis||[];
- state.subscriptions=state.subscriptions||[];state.goals=state.goals||[];state.bills=state.bills||[];state.kudka=Array.isArray(state.kudka)?state.kudka:[];state.challenges=Array.isArray(state.challenges)?state.challenges:[];migrateKudkaToChallenges();
+ state.subscriptions=state.subscriptions||[];state.goals=state.goals||[];state.bills=state.bills||[];state.kudka=Array.isArray(state.kudka)?state.kudka:[];state.challenges=Array.isArray(state.challenges)?state.challenges:[];try{migrateKudkaToChallenges()}catch(e){console.warn("challenge migration skipped",e)}
  if(!Array.isArray(state.settings.mmOrder))state.settings.mmOrder=structuredClone(DEFAULTS.settings.mmOrder);state.settings.mmOrder=state.settings.mmOrder.filter(function(id){return["income","goals","bills"].indexOf(id)<0});state.cats=state.cats||structuredClone(DEFAULTS.cats);state.budgets=state.budgets||structuredClone(DEFAULTS.budgets);
  if(!state.accounts.some(function(a){return a.type==="cash"}))state.accounts.unshift({id:"cash",type:"cash",name:"Cash",opening:0});
  var _oldUpis=state.upis||[];
@@ -863,7 +871,10 @@ function setTheme(t){state.settings.theme="light";applyTheme();toast("Forest Cre
 function $(id){return document.getElementById(id)}function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmt(n){n=Math.round(+n||0);return (n<0?"-₹":"₹")+Math.abs(n).toLocaleString("en-IN")}
 function fmtK(n){n=+n||0;var a=Math.abs(n);if(a>=100000)return (n<0?"-₹":"₹")+(a/100000).toFixed(a%100000?1:0).replace(/\.0$/,"")+"L";if(a>=1000)return (n<0?"-₹":"₹")+(a/1000).toFixed(a%1000?1:0).replace(/\.0$/,"")+"K";return fmt(n)}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(KEY+".updatedAt",String(Date.now()))}catch(e){toast("⚠ Save failed — phone storage full. Export backup in Settings.");return}if(window.__driveScheduleSync)window.__driveScheduleSync()}
+function save(){try{var _old=null;try{_old=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(_old&&_richness(_old)>0&&_richness(state)===0){toast("⚠ Empty save blocked — your data is protected. Reopen the app.");return}
+  if(_richness(state)>0)localStorage.setItem(KEY+".lastGood",JSON.stringify(state));
+  localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(KEY+".updatedAt",String(Date.now()))}catch(e){toast("⚠ Save failed — phone storage full. Export backup in Settings.");return}if(window.__driveScheduleSync)window.__driveScheduleSync()}
 var _toastTimer=null;function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(_toastTimer);_toastTimer=setTimeout(function(){e.style.display="none"},2600)}
 var _undoFn=null;function toastUndo(t,fn){var e=$("toast");_undoFn=fn;e.innerHTML=esc(t)+'<button class="toastUndo" onclick="doUndoToast()">Undo</button>';e.style.display="block";clearTimeout(_toastTimer);_toastTimer=setTimeout(function(){e.style.display="none";_undoFn=null},6000)}
 function doUndoToast(){var f=_undoFn;_undoFn=null;$("toast").style.display="none";if(f)f()}
@@ -1553,7 +1564,6 @@ function saveGoalMoney(id){var g=state.goals.find(function(x){return x.id===id})
  g.saved=+g.saved+amt;save();closeModal();render();toast("Added to goal ✓ "+fmt(g.saved)+" saved")}
 
 /* Saving Challenge (replaces Kudka; old Kudka data kept in state.kudkaBackup) */
-var CHAL_GRIDS=[5,6,10],CHAL_FINISH=[7,15,30,60,90,180,365];
 var chalSelId="",chalDraftGrid=10,chalDraftFinish=180;
 function challengeBoxAmounts(target,n){
  target=Math.round(+target||0);n=Math.max(1,Math.round(n||1));
@@ -2539,7 +2549,7 @@ function driveEmail(){return localStorage.getItem(KEY+".driveEmail")||(state.set
 function driveWasConnected(){var f=localStorage.getItem(KEY+".driveConnected");return f==="1"||(f===null&&!!driveFileId)||!!(state.settings&&state.settings.driveConnected)}
 function drivePersist(email){try{state.settings=state.settings||{};state.settings.driveConnected=true;if(email)state.settings.driveEmail=email;
  localStorage.setItem(KEY+".driveConnected","1");if(email)localStorage.setItem(KEY+".driveEmail",email);
- localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} driveBtnLabel();}
+ if(_richness(state)>0)localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} driveBtnLabel();}
 /* iOS blocks silent GIS popups on load: if prompt:"none" fails, reconnect on first tap (user gesture) */
 var driveGestureArmed=false,driveGestureBusy=false,driveGestureFailed=false;
 function driveClearStoredToken(){try{localStorage.removeItem(KEY+".driveToken");localStorage.removeItem(KEY+".driveTokenExp");sessionStorage.removeItem("expDriveToken");sessionStorage.removeItem("expDriveTokenExp");}catch(e){}}
@@ -2589,7 +2599,8 @@ async function driveUploadOnce(payload,useId){var meta=useId?{name:DRIVE_FILE}:{
   :"https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart";
  return fetch(url,{method:useId?"PATCH":"POST",headers:driveHeaders(),body:form})}
 async function driveUpload(){if(driveBusy)return;if(!driveTokenFresh()&&!(await driveEnsureToken())){driveArmGesture();driveStatus(driveGestureFailed?"Google sign-in was cancelled — tap Reconnect Google Drive in Settings to try again. Data safe on this device.":"Auto reconnect on first tap — Google Drive backup will resume automatically. Data safe on this device.");driveBtnLabel();return}driveBusy=true;driveStatus("Syncing to Google Drive…");
- try{var payload=JSON.stringify({updatedAt:driveLocalUpdated()||Date.now(),state:state});
+ try{if(_richness(state)===0){driveStatus("⚠ Empty data — Drive upload blocked to protect your backup.");driveBusy=false;return}
+  var payload=JSON.stringify({updatedAt:driveLocalUpdated()||Date.now(),state:state});
   var r=await driveUploadOnce(payload,driveFileId);
   if(!r.ok&&(r.status===403||r.status===404)&&driveFileId){driveFileId="";localStorage.removeItem(KEY+".driveFileId");
    var f=await driveFind().catch(function(){return null});
@@ -2605,8 +2616,9 @@ window.__driveScheduleSync=function(){if(!driveToken&&!driveWasConnected())retur
 async function drivePull(){var f=await driveFind();if(!f)return driveUpload();
  driveFileId=f.id;localStorage.setItem(KEY+".driveFileId",f.id);
  var j=await driveDownload(f.id);
+ if(j&&j.state&&_richness(j.state)===0&&_richness(state)>0){driveStatus("⚠ Drive copy is empty — keeping this phone's data and re-uploading.");return driveUpload()}
  if(j&&j.state&&(j.updatedAt||0)>driveLocalUpdated()){
-  if(!state.entries.length||confirm("Newer Expenses Tracker data found in Google Drive. Load it?")){
+  if(_richness(state)===0||confirm("Newer Expenses Tracker data found in Google Drive. Load it?")){
    state=Object.assign(structuredClone(DEFAULTS),j.state);normalizeState();
    localStorage.setItem(KEY,JSON.stringify(state));
    localStorage.setItem(KEY+".updatedAt",String(j.updatedAt));render();
@@ -2615,7 +2627,7 @@ async function drivePull(){var f=await driveFind();if(!f)return driveUpload();
 function driveConnect(){grace();
  if(!window.google||!google.accounts)return toast("Google sign-in still loading — try again in a moment");
  driveDisarmGesture();driveRequestToken(false).then(function(ok){if(ok){driveGestureFailed=false;drivePull().catch(function(e){driveStatus("Drive failed — "+e.message)})}else{driveGestureFailed=driveWasConnected();driveBtnLabel();driveStatus(driveWasConnected()?"Google sign-in was cancelled — tap Reconnect Google Drive to try again.":"Google sign-in was cancelled — tap Connect Google Drive to try again.");}});}function driveSyncNow(){if(driveTokenFresh())return drivePull().catch(function(e){driveStatus("Drive failed — "+e.message)});if(driveWasConnected())return driveReconnectNow();driveConnect()}
-function driveDisconnect(){driveToken="";driveTokenExp=0;driveGestureBusy=false;driveGestureFailed=false;driveDisarmGesture();driveClearStoredToken();localStorage.setItem(KEY+".driveConnected","0");localStorage.removeItem(KEY+".driveEmail");try{state.settings.driveConnected=false;state.settings.driveEmail="";localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}driveStatus("Disconnected. Drive copy stays in your Google account.");driveBtnLabel();toast("Drive disconnected")}
+function driveDisconnect(){driveToken="";driveTokenExp=0;driveGestureBusy=false;driveGestureFailed=false;driveDisarmGesture();driveClearStoredToken();localStorage.setItem(KEY+".driveConnected","0");localStorage.removeItem(KEY+".driveEmail");try{state.settings.driveConnected=false;state.settings.driveEmail="";if(_richness(state)>0)localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}driveStatus("Disconnected. Drive copy stays in your Google account.");driveBtnLabel();toast("Drive disconnected")}
 render();driveBtnLabel();if(driveWasConnected()){driveArmGesture();driveSilentReconnect();}
 applyTheme();if(state.settings.pinHash&&!hubSessionUnlocked())lockApp();else showSplash();
 </script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=47").catch(function(){})})}</script></body></html>
