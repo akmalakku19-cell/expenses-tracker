@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:63 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:64 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23fffbf0'/%3E%3Crect x='24' y='22' width='54' height='30' rx='8' fill='%23f3d67b'/%3E%3Crect x='16' y='36' width='68' height='42' rx='12' fill='%231b5e3e'/%3E%3Crect x='58' y='50' width='26' height='16' rx='8' fill='%23144a31'/%3E%3Ccircle cx='69' cy='58' r='3.5' fill='%23fff0b3'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -22,7 +22,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input,select,textarea{font:inherit}
 h2{font-size:15px;margin:0 0 6px}h3{font-size:13.5px;margin:12px 0 6px}
 p{margin:6px 0}a{color:var(--forest2);font-weight:600}
-.wrap{max-width:520px;margin:0 auto;padding:10px 11px calc(84px + env(safe-area-inset-bottom))}
+.wrap{max-width:520px;margin:0 auto;padding:10px 11px calc(118px + env(safe-area-inset-bottom))}
 .screen{display:none!important}.screen.on{display:block!important}.screen.on{display:block}
 .muted{color:var(--muted)}.small{font-size:11px;color:var(--muted)}
 .between{display:flex;align-items:center;justify-content:space-between;gap:9px}
@@ -60,11 +60,11 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .nearPill{justify-self:end;align-self:center;display:inline-flex;align-items:center;gap:5px;background:var(--amberBg);color:var(--amber);font-size:11px;font-weight:800;line-height:1.2;
  padding:4px 8px;border-radius:99px;white-space:nowrap}
 .nearPill.ok{background:var(--forest);color:#fff}
-.shotMid{display:grid;grid-template-columns:minmax(0,1fr) 64px;align-items:center;column-gap:12px;margin-top:10px;min-height:64px}
+.shotMid{display:grid;grid-template-columns:minmax(0,1fr) 64px;align-items:center;column-gap:16px;margin-top:13px;min-height:64px}
 .shotMid>div:first-child{min-width:0;align-self:center}
 .shotAmt{font-size:27px;font-weight:900;letter-spacing:-1px;line-height:1.1}
-.shotMid .muted{font-size:11.5px;line-height:1.35;margin-top:3px;max-width:30ch}
-.shotRing{justify-self:end;align-self:center;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+.shotMid .muted{font-size:11px;line-height:1.3;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shotRing{justify-self:end;align-self:center;margin-top:3px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
  background:conic-gradient(var(--forest) calc(var(--p,0)*1%),#eef3df 0)}
 .shotRing>div{width:50px;height:50px;border-radius:50%;background:#fbfdf4;display:grid;place-items:center;text-align:center}
 .shotRing b{display:block;font-size:14px;line-height:1.1}
@@ -614,22 +614,22 @@ td.r,th.r{text-align:right}
 .subSummary b{font-size:13px}.subSummary small{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-top:1px}
 .subSummary .subMo{text-align:right}.subSummary .subMo b{font-size:15px}
 .subList{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--shadow);padding:2px 10px}
-.subRow{position:relative;display:flex;align-items:center;gap:9px;padding:9px 0 9px 8px;border-bottom:1px solid var(--line2)}
+.subRow{position:relative;display:flex;align-items:flex-start;gap:9px;padding:9px 0 9px 8px;border-bottom:1px solid var(--line2)}
 .subRow:last-child{border-bottom:0}
 .subRow::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:99px;background:var(--subc,var(--forest))}
-.subLogo{flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:#fff;border:1px solid var(--line2);display:grid;place-items:center;overflow:hidden;box-shadow:var(--shadow)}
+.subLogo{margin-top:1px;flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:#fff;border:1px solid var(--line2);display:grid;place-items:center;overflow:hidden;box-shadow:var(--shadow)}
 .subLogo img{width:24px;height:24px;object-fit:contain;display:block}
 .subLogo .subInit{font-weight:900;font-size:15px;color:var(--subc,var(--forest2))}
 .subMain{flex:1;min-width:0}
 .subNameRow{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .subName{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .subAmt{font-weight:900;font-size:13px;white-space:nowrap}.subAmt small{color:var(--muted);font-weight:700;font-size:11px}
-.subMeta{color:var(--muted);font-size:11.5px;line-height:1.35;margin-top:1px;overflow-wrap:anywhere}
-.subFoot{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
-.subCount{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--pale);color:var(--forest2);white-space:nowrap}
+.subMeta{color:var(--muted);font-size:11.5px;line-height:1.4;margin-top:2px;overflow-wrap:anywhere}.subMeta span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subFoot{display:flex;align-items:center;gap:5px;margin-top:6px;flex-wrap:wrap}
+.subCount{display:inline-flex;align-items:center;min-height:26px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--pale);color:var(--forest2);white-space:nowrap}
 .subCount.soon{background:var(--amberBg);color:var(--amber)}
 .subCount.due{background:var(--dangerBg);color:var(--danger)}
-.subPillBtn{min-height:30px;padding:4px 12px;border-radius:99px;font-weight:800;font-size:11.5px}
+.subPillBtn{min-height:26px;padding:3px 10px;border-radius:99px;font-weight:800;font-size:11px;line-height:1.2}
 .subPaidBtn{background:var(--forest);color:#fff}
 .subEditBtn{background:var(--card);border:1px solid var(--pale2);color:var(--forest2)}
 .subEmpty{text-align:center;padding:18px 12px;color:var(--muted);font-size:12.5px}
@@ -729,7 +729,7 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v63 (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v64 (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
@@ -1014,7 +1014,7 @@ function render(){
  $("balLab").textContent="Spent this month";$("heroSub").textContent=db?db.name:"";
  $("spentLabel").textContent=db?("Spent this month • "+db.name):"Spent this month";$("routIncome").textContent=fmt(t.income);$("routExpense").textContent=fmt(t.expense);
  $("spentMonth").textContent=fmt(ht.expense);
- $("incomeMonth").textContent=db?(ht.income>0?("of "+fmt(ht.income)+" income • ring = % of income"):(ob>0?("Budget "+fmt(ob)+" • ring = % of budget"):("Balance basis • ring = spent ÷ (balance + spent)"))):"Add a bank account to see bank spending here";
+ $("incomeMonth").textContent=db?(ht.income>0?("of "+fmt(ht.income)+" income • ring = income %"):(ob>0?("Budget "+fmt(ob)+" • ring = budget %"):("Balance basis • ring = spent share"))):"Add a bank account to see bank spending here";
  $("heroAddBank").style.display=db?"none":"block";
  $("spentRing").style.setProperty("--p",Math.min(100,pct));$("spentPct").textContent=pct+"%";var np=$("nearPill");np.textContent=pct>=70?"● Near limit":"● On track";np.className="nearPill"+(pct>=70?"":" ok");
  var daysLeft=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate()+1;
@@ -1735,8 +1735,8 @@ function renderSubs(){var el=$("subBox");if(!el)return;var list=subSorted(),td=t
  +'<div class="subList">'+list.map(function(x){
   var diff=Math.round((new Date(x.nextDate+"T00:00:00")-new Date(td+"T00:00:00"))/86400000);
   var cd=subCountdown(diff,x.nextDate),b=subBrand(x.name);
-  var meta=esc(subPayLabel(x))+(x.autoRenew?" • Auto-pay ON":" • Auto-pay OFF")+" • Reminder "+(x.reminderDays==null?3:x.reminderDays)+"d before"
-   +(x.cycle!=="monthly"?" • "+fmt(subMonthly(x))+"/mo":"");
+  var meta="<span>"+esc(subPayLabel(x))+(x.autoRenew?" • Auto-pay ON":" • Auto-pay OFF")+"</span>"
+   +"<span>Reminder "+(x.reminderDays==null?3:x.reminderDays)+"d before"+(x.cycle!=="monthly"?" • "+fmt(subMonthly(x))+"/mo":"")+"</span>";
   return '<div class="subRow" style="--subc:'+(b?b.c:"#1e6b3a")+'">'+subLogoHtml(x)
   +'<div class="subMain"><div class="subNameRow"><span class="subName">'+esc(x.name)+'</span>'
   +'<span class="subAmt">'+fmt(x.amount)+'<small>/'+esc(x.cycle==="yearly"?"year":x.cycle==="weekly"?"week":"month")+'</small></span></div>'
