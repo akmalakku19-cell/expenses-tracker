@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:82 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:83 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -250,6 +250,11 @@ input[type=file]{padding:10px;font-size:14px}
 .paySubAmt small{display:block;color:var(--muted);font-weight:600;font-size:10.5px}
 .paySubCheck{width:20px;height:20px;border-radius:99px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;flex:0 0 20px}
 .paySubRow.on .paySubCheck{background:var(--forest);border-color:var(--forest)}
+.subcatRow{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 6px;margin-top:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.subcatRow::-webkit-scrollbar{display:none}
+.subcatPill{flex:0 0 auto;min-height:34px;padding:7px 13px;border-radius:99px;background:var(--card);border:1.5px solid var(--line2);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.subcatPill.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.subcatPill.add{border-style:dashed;border-color:var(--forest);color:var(--forest2);background:transparent}
 .catHead{display:flex;align-items:flex-end;justify-content:space-between;gap:9px}
 .catHint{font-size:11.5px;color:var(--muted);padding-bottom:5px;white-space:nowrap}
 .catPills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
@@ -790,7 +795,7 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v82 Categories One Line (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v83 Subcategory Pills (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
@@ -868,7 +873,7 @@ function fmtDateShort(iso){var d=new Date(String(iso)+"T00:00:00");return isNaN(
 var DEFAULTS={entries:[],accounts:[{id:"cash",type:"cash",name:"Cash",opening:0}],cards:[],
  cats:{expense:["Food","Groceries","Shopping","Transport","Bills","Entertainment","Healthcare","Fuel","Clothing","EMI","Credit card bill","Subscriptions","Savings","Others"],
  income:["Salary","Business","Rent","Others"]},
- budgets:{overall:{amount:0,topups:[]},cats:{}},lent:[],emis:[],subscriptions:[],goals:[],bills:[],kudka:[],challenges:[],kudkaBackup:null,challengeMigratedFromKudka:false,settings:{pinHash:"",faceIdCred:"",theme:"dark",defaultBankId:"",mmOrder:["lent","analytics","kudka","accounts","emi","subscriptions"]}};
+ budgets:{overall:{amount:0,topups:[]},cats:{}},subcats:{},lent:[],emis:[],subscriptions:[],goals:[],bills:[],kudka:[],challenges:[],kudkaBackup:null,challengeMigratedFromKudka:false,settings:{pinHash:"",faceIdCred:"",theme:"dark",defaultBankId:"",mmOrder:["lent","analytics","kudka","accounts","emi","subscriptions"]}};
 var CHAL_GRIDS=[5,6,10],CHAL_FINISH=[7,15,30,60,90,180,365];
 function _richness(x){if(!x)return 0;return (x.entries||[]).length*3+Math.max(0,(x.accounts||[]).length-1)*3+(x.cards||[]).length*3+(x.lent||[]).length+(x.subscriptions||[]).length+(x.kudka||[]).length+(x.challenges||[]).length+(x.goals||[]).length+(x.emis||[]).length+(x.bills||[]).length}
 var state;try{var _raw=localStorage.getItem(KEY);state=_raw?JSON.parse(_raw):null;
@@ -884,7 +889,7 @@ function normalizeState(){state.settings=Object.assign({},DEFAULTS.settings,stat
  state.entries=state.entries||[];state.accounts=state.accounts||structuredClone(DEFAULTS.accounts);
  state.cards=state.cards||[];state.lent=state.lent||[];state.emis=state.emis||[];
  state.subscriptions=state.subscriptions||[];state.goals=state.goals||[];state.bills=state.bills||[];state.kudka=Array.isArray(state.kudka)?state.kudka:[];state.challenges=Array.isArray(state.challenges)?state.challenges:[];try{migrateKudkaToChallenges()}catch(e){console.warn("challenge migration skipped",e)}
- if(!Array.isArray(state.settings.mmOrder))state.settings.mmOrder=structuredClone(DEFAULTS.settings.mmOrder);state.settings.mmOrder=state.settings.mmOrder.filter(function(id){return["income","goals","bills"].indexOf(id)<0});state.cats=state.cats||structuredClone(DEFAULTS.cats);state.budgets=state.budgets||structuredClone(DEFAULTS.budgets);
+ if(!Array.isArray(state.settings.mmOrder))state.settings.mmOrder=structuredClone(DEFAULTS.settings.mmOrder);state.settings.mmOrder=state.settings.mmOrder.filter(function(id){return["income","goals","bills"].indexOf(id)<0});state.cats=state.cats||structuredClone(DEFAULTS.cats);if(!state.subcats||typeof state.subcats!=="object"||Array.isArray(state.subcats))state.subcats={};state.budgets=state.budgets||structuredClone(DEFAULTS.budgets);
  if(!state.accounts.some(function(a){return a.type==="cash"}))state.accounts.unshift({id:"cash",type:"cash",name:"Cash",opening:0});
  var _oldUpis=state.upis||[];
  function _toAcct(x,acct){var a=state.accounts.find(function(v){return v.id===acct});
@@ -924,7 +929,7 @@ var _undoFn=null;function toastUndo(t,fn){var e=$("toast");_undoFn=fn;e.innerHTM
 function doUndoToast(){var f=_undoFn;_undoFn=null;$("toast").style.display="none";if(f)f()}
 function show(s){if(typeof closeAddPop==="function")closeAddPop();if(typeof closeMyMoney==="function")closeMyMoney();document.querySelectorAll(".screen").forEach(function(e){e.classList.remove("on")});$("scr-"+s).classList.add("on");
  document.querySelectorAll("[data-nav]").forEach(function(b){b.classList.toggle("on",b.dataset.nav===s)});window.scrollTo(0,0);render()}
-function openModal(html){$("sheet").innerHTML='<div class="modalCloseBar noPrint"><button class="modalCloseBtn" onclick="closeModal()" aria-label="Close">✕</button></div>'+html;$("sheet").scrollTop=0;$("modal").classList.add("on")}function closeModal(){$("modal").classList.remove("on");if(typeof anDateOpen!=="undefined")anDateOpen=""}
+function openModal(html,keepScroll){var _sh=$("sheet"),_st=(keepScroll&&$("modal").classList.contains("on"))?_sh.scrollTop:0;_sh.innerHTML='<div class="modalCloseBar noPrint"><button class="modalCloseBtn" onclick="closeModal()" aria-label="Close">✕</button></div>'+html;$("modal").classList.add("on");_sh.scrollTop=_st;if(_st)requestAnimationFrame(function(){_sh.scrollTop=_st})}function closeModal(){$("modal").classList.remove("on");if(typeof anDateOpen!=="undefined")anDateOpen=""}
 $("modal").addEventListener("click",function(e){if(e.target.id==="modal")closeModal()});
 function inPeriod(d,p){var t=new Date(),x=new Date(d+"T00:00:00");if(p==="all")return true;
  if(p==="month")return x.getFullYear()===t.getFullYear()&&x.getMonth()===t.getMonth();
@@ -988,7 +993,7 @@ function txHtml(e,clickable,grouped){
  var row='<div class="tx" style="--txc:'+col+(clickable?';cursor:pointer':"")+'" '+(clickable?'onclick="txRowTap(this,\''+e.id+'\')"':"")+'>'
  +(thumb||'<div class="txIcon" style="background:'+catGrad(col)+'">'+catIcon(e.cat)+'</div>')
  +'<div class="txDetails"><div class="txTitle">'+esc(title)+'</div>'
- +'<div class="txMeta"><span class="txCatLab">'+esc(e.cat||"Others")+'</span><span class="txSep">\u2022</span>'
+ +'<div class="txMeta"><span class="txCatLab">'+esc((e.cat||"Others")+(e.subcat?" \u2022 "+e.subcat:""))+'</span><span class="txSep">\u2022</span>'
  +'<span class="txAcct" style="color:'+acct.fg+';background:'+acct.bg+'">'+esc(acct.name)+'</span></div></div>'
  +'<div class="txAmtWrap"><span class="'+(sign==="+"?"amtPos":"amtNeg")+'">'+sign+fmt(e.amount)+'</span>'
  +(grouped?"":'<span class="txWhen" title="'+esc(txDateLabel(e.date))+'">'+esc(txWhen(e.date))+'</span>')+'</div></div>';
@@ -1235,7 +1240,7 @@ function renderHistory(){
    if(histType!=="all"&&e.type!==histType)return false;
    if(histCat&&e.cat!==histCat)return false;
    if(!histAcctMatch(e))return false;
-   if(q&&((e.desc||"")+" "+(e.cat||"")+" "+payLabel(e)+" "+e.amount).toLowerCase().indexOf(q)<0)return false;
+   if(q&&((e.desc||"")+" "+(e.cat||"")+" "+(e.subcat||"")+" "+payLabel(e)+" "+e.amount).toLowerCase().indexOf(q)<0)return false;
    return true})
   .sort(function(a,b){return b.date.localeCompare(a.date)});
  var t=totals(list);
@@ -1306,10 +1311,57 @@ function addPopGo(kind){
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAddPop()});
 function openEntry(id,type){
  var e=id?state.entries.find(function(x){return x.id===id}):null;
- draft=e?Object.assign({},e):{id:uid(),type:type||"expense",amount:"",date:today(),cat:(state.cats[type||"expense"][0]||"Others"),desc:"",payMethod:"cash",accountId:"cash",cardId:""};
+ draft=e?Object.assign({},e):{id:uid(),type:type||"expense",amount:"",date:today(),cat:(state.cats[type||"expense"][0]||"Others"),desc:"",subcat:"",payMethod:"cash",accountId:"cash",cardId:""};
  drawEntry(!!e);
 }
-function drawEntry(isEdit){
+
+/* Subcategory pills (v83): per-category options under the category grid.
+   Defaults below + custom ones Abdul adds (state.subcats, key "type:Cat").
+   Optional: tap a pill to select, tap again to remove. Entry stores
+   draft.subcat; list shows "Cat • Sub". Totals stay by main category. */
+var SUBCAT_DEFAULTS={
+ expense:{
+  Food:["Restaurant","Cafe","Biryani","Snacks","Tea & Coffee","Takeaway"],
+  Groceries:["Vegetables","Fruits","Milk & Dairy","Supermarket","Rice & Grains","Meat & Fish"],
+  Shopping:["Clothes","Electronics","Home","Online","Gifts"],
+  Transport:["Bus","Train","Auto / Taxi","Toll","Parking"],
+  Bills:["Electricity","Water","Recharge","Wi-Fi","DTH","Gas"],
+  Entertainment:["Movies","Games","OTT","Outing"],
+  Healthcare:["Medicine","Doctor","Hospital","Lab Test"],
+  Fuel:["Petrol","Diesel","Service","Repair"],
+  Clothing:["Shirts","Pants","Shoes","Kids"],
+  EMI:["Loan","Card EMI","Vehicle","Home"],
+  "Credit card bill":["Full Payment","Minimum Due","Part Payment"],
+  Subscriptions:["Netflix","Prime","Hotstar","Tata Play","YouTube"],
+  Savings:["Bank","Gold","SIP","Cash"],
+  Others:[]},
+ income:{
+  Salary:["Monthly","Bonus","Advance"],
+  Business:["Sales","Service","Profit"],
+  Rent:["House","Shop","Land"],
+  Others:[]}};
+function subcatKey(type,cat){return type+":"+cat}
+function subcatOptions(type,cat){
+ var base=(SUBCAT_DEFAULTS[type]&&SUBCAT_DEFAULTS[type][cat])||[];
+ var custom=(state.subcats&&state.subcats[subcatKey(type,cat)])||[];
+ var out=base.slice();
+ custom.forEach(function(x){if(out.indexOf(x)<0)out.push(x)});
+ return out}
+function subcatHtml(){
+ var opts=subcatOptions(draft.type,draft.cat);
+ if(draft.subcat&&opts.indexOf(draft.subcat)<0)opts.unshift(draft.subcat);
+ return '<div class="catHead"><label>Subcategory</label><span class="catHint">optional • tap again to remove</span></div>'
+ +'<div id="newSubcatBox"></div><div class="subcatRow">'
+ +opts.map(function(x){return '<button type="button" class="subcatPill'+(draft.subcat===x?" on":"")+'" onclick="pickSubcat(\''+esc(x).replace(/'/g,"\\'")+'\')">'+esc(x)+'</button>'}).join("")
+ +'<button type="button" class="subcatPill add" onclick="newSubcat()">+ Add</button></div>'}
+function pickSubcat(x){syncDraft();draft.subcat=(draft.subcat===x?"":x);drawEntry(state.entries.some(function(e){return e.id===draft.id}),true)}
+function newSubcat(){syncDraft();$("newSubcatBox").innerHTML='<div class="row"><input id="newSubcatName" placeholder="New subcategory for '+esc(draft.cat)+'"><button class="btn" style="flex:0 0 90px" onclick="addSubcat()">Add</button></div>';var i=$("newSubcatName");if(i)i.focus({preventScroll:true})}
+function addSubcat(){var n=$("newSubcatName").value.trim().replace(/\s+/g," ");if(!n)return toast("Type subcategory name");
+ var opts=subcatOptions(draft.type,draft.cat);
+ var existing=opts.find(function(x){return x.toLowerCase()===n.toLowerCase()});
+ if(!existing){var k=subcatKey(draft.type,draft.cat);if(!Array.isArray(state.subcats[k]))state.subcats[k]=[];state.subcats[k].push(n);save()}
+ draft.subcat=existing||n;drawEntry(state.entries.some(function(e){return e.id===draft.id}),true);toast("Subcategory added ✓")}
+function drawEntry(isEdit,keepScroll){
  var cats=state.cats[draft.type];
  var sub=paySubHtml(draft.payMethod,draft.payMethod==="card"?draft.cardId:draft.accountId,"pickSub");
  openModal('<div class="between entryHead"><h2>'+(isEdit?"Edit":"Add")+" "+draft.type+'</h2></div>'
@@ -1318,6 +1370,7 @@ function drawEntry(isEdit){
  +'<div class="catHead"><label>Category</label><span class="catHint">tap + tile to add</span></div><div id="newCatBox"></div>'
  +'<div class="catPills"><button type="button" class="catPill catAdd" onclick="newCat()"><span class="ic">+</span><span class="catPillName">Add category</span></button>'+cats.map(function(c){return '<button type="button" class="catPill '+(draft.cat===c?"on":"")+'" onclick="pickCat(\''+esc(c).replace(/'/g,"\\'")+'\')"><span class="ic" style="background:'+catGrad(c)+'">'+catIcon(c)+'</span><span class="catPillName'+(c.length>11?" long":"")+'">'+esc(c)+'</span>'+(draft.cat===c?'<span class="catCheck">✓</span>':"")+'</button>'}).join("")
  +'</div>'
+ +subcatHtml()
  +'<label>Date</label><input id="eDate" type="date" value="'+draft.date+'">'
  +'<label>Description / note</label><input id="eDesc" placeholder="e.g. Dinner, Salary…" value="'+esc(draft.desc||"")+'">'
  +'<label>'+(draft.type==="income"?"Received in":"Paid by")+'</label><div>'
@@ -1327,11 +1380,11 @@ function drawEntry(isEdit){
  +(draft.receipt?'<div class="row" style="align-items:center"><img class="thumb" style="width:50px;height:50px;flex-basis:50px" src="'+draft.receipt+'"><button class="btn2" onclick="removeReceipt()">Remove receipt</button></div>':"")
  +'<input type="file" accept="image/*" onchange="attachReceipt(this)"><p class="small">Receipt is stored in app data, backup &amp; Drive sync. Large photos are compressed; very large files may slow sync.</p>'
  +'<button class="btn" style="margin-top:10px" onclick="saveEntry()">Save</button>'
- +(isEdit?'<button class="btnDanger" style="margin-top:9px" onclick="deleteEntry()">Delete entry</button>':""));
+ +(isEdit?'<button class="btnDanger" style="margin-top:9px" onclick="deleteEntry()">Delete entry</button>':""),keepScroll);
 }
 function syncDraft(){if(!$("eAmt"))return;draft.amount=$("eAmt").value;draft.date=$("eDate").value;draft.desc=$("eDesc").value;
  var b=$("eBillPay");draft.isBillPay=b?b.checked:false;}
-function removeReceipt(){syncDraft();draft.receipt="";drawEntry(state.entries.some(function(e){return e.id===draft.id}))}
+function removeReceipt(){syncDraft();draft.receipt="";drawEntry(state.entries.some(function(e){return e.id===draft.id}),true)}
 function attachReceipt(input){syncDraft();var f=input.files&&input.files[0];if(!f)return;
  if(f.size>12*1024*1024){toast("Photo too large (max 12MB)");return}
  var img=new Image(),url=URL.createObjectURL(f);
@@ -1342,22 +1395,22 @@ function attachReceipt(input){syncDraft();var f=input.files&&input.files[0];if(!
   var q=.78,data=cv.toDataURL("image/jpeg",q);
   while(data.length>400000&&q>.32){q-=.12;data=cv.toDataURL("image/jpeg",q)}
   if(data.length>400000){toast("Receipt still over ~300KB — try a closer crop");return}
-  draft.receipt=data;drawEntry(state.entries.some(function(e){return e.id===draft.id}));
+  draft.receipt=data;drawEntry(state.entries.some(function(e){return e.id===draft.id}),true);
   toast("Receipt attached ✓ ~"+Math.round(data.length*3/4/1024)+"KB")};
  img.onerror=function(){URL.revokeObjectURL(url);toast("Could not read photo")};
  img.src=url}
-function setType(t){syncDraft();draft.type=t;if(t==="income"&&draft.payMethod==="card"){var _db=defaultBank();draft.payMethod=_db?"bank":"cash";draft.accountId=_db?_db.id:"cash";draft.cardId=""}if(!state.cats[t].includes(draft.cat))draft.cat=state.cats[t][0];drawEntry(state.entries.some(function(e){return e.id===draft.id}))}
-function pickCat(c){syncDraft();draft.cat=c;drawEntry(state.entries.some(function(e){return e.id===draft.id}))}
+function setType(t){syncDraft();draft.type=t;if(t==="income"&&draft.payMethod==="card"){var _db=defaultBank();draft.payMethod=_db?"bank":"cash";draft.accountId=_db?_db.id:"cash";draft.cardId=""}if(!state.cats[t].includes(draft.cat))draft.cat=state.cats[t][0];if(subcatOptions(t,draft.cat).indexOf(draft.subcat)<0)draft.subcat="";drawEntry(state.entries.some(function(e){return e.id===draft.id}),true)}
+function pickCat(c){syncDraft();if(draft.cat!==c)draft.subcat="";draft.cat=c;drawEntry(state.entries.some(function(e){return e.id===draft.id}),true)}
 function pickPay(m){syncDraft();draft.payMethod=m;
  if(m==="cash"){draft.accountId="cash";draft.cardId=""}
  else if(m==="bank"){draft.cardId="";if(!state.accounts.some(function(a){return a.id===draft.accountId&&a.type==="bank"})){var _db=defaultBank();draft.accountId=_db?_db.id:""}}
  else if(m==="card"){var _cards=state.cards.filter(function(c){return c.kind==="credit"});if(!_cards.some(function(c){return c.id===draft.cardId}))draft.cardId=_cards.length?_cards[0].id:""}
- drawEntry(state.entries.some(function(e){return e.id===draft.id}))}
-function pickSub(kind,id){syncDraft();if(kind==="card")draft.cardId=id;if(kind==="bank")draft.accountId=id;drawEntry(state.entries.some(function(e){return e.id===draft.id}))}
-function newCat(){syncDraft();$("newCatBox").innerHTML='<div class="row"><input id="newCatName" placeholder="New category name"><button class="btn" style="flex:0 0 90px" onclick="addCat()">Add</button></div>';$("newCatName").focus()}
+ drawEntry(state.entries.some(function(e){return e.id===draft.id}),true)}
+function pickSub(kind,id){syncDraft();if(kind==="card")draft.cardId=id;if(kind==="bank")draft.accountId=id;drawEntry(state.entries.some(function(e){return e.id===draft.id}),true)}
+function newCat(){syncDraft();$("newCatBox").innerHTML='<div class="row"><input id="newCatName" placeholder="New category name"><button class="btn" style="flex:0 0 90px" onclick="addCat()">Add</button></div>';$("newCatName").focus({preventScroll:true})}
 function addCat(){var n=$("newCatName").value.trim().replace(/\s+/g," ");if(!n)return toast("Type category name");
  if(state.cats[draft.type].some(function(c){return c.toLowerCase()===n.toLowerCase()}))return toast("Category already exists");
- state.cats[draft.type].push(n);draft.cat=n;save();drawEntry(state.entries.some(function(e){return e.id===draft.id}));toast("Category added ✓")}
+ state.cats[draft.type].push(n);draft.cat=n;draft.subcat="";save();drawEntry(state.entries.some(function(e){return e.id===draft.id}),true);toast("Category added ✓")}
 function resolveEntry(e){
  e.amount=+e.amount;
  if(e.payMethod==="cash"){e.accountId="cash";e.cardId=""}
@@ -1914,9 +1967,9 @@ function pickRecBillPay(m){syncRecBill();billDraft.payMethod=m;
  if(m==="cash"){billDraft.accountId="cash";billDraft.cardId=""}
  else if(m==="bank"){billDraft.cardId="";if(!state.accounts.some(function(a){return a.id===billDraft.accountId&&a.type==="bank"})){var _db=defaultBank();billDraft.accountId=_db?_db.id:""}}
  else if(m==="card"){var _cards=state.cards.filter(function(c){return c.kind==="credit"});if(!_cards.some(function(c){return c.id===billDraft.cardId}))billDraft.cardId=_cards.length?_cards[0].id:""}
- drawRecBill(state.bills.some(function(v){return v.id===billDraft.id}))}
-function pickRecBillSub(kind,id){syncRecBill();if(kind==="card")billDraft.cardId=id;if(kind==="bank")billDraft.accountId=id;drawRecBill(state.bills.some(function(v){return v.id===billDraft.id}))}
-function drawRecBill(isEdit){var x=billDraft,sub="";
+ drawRecBill(state.bills.some(function(v){return v.id===billDraft.id}),true)}
+function pickRecBillSub(kind,id){syncRecBill();if(kind==="card")billDraft.cardId=id;if(kind==="bank")billDraft.accountId=id;drawRecBill(state.bills.some(function(v){return v.id===billDraft.id}),true)}
+function drawRecBill(isEdit,keepScroll){var x=billDraft,sub="";
  sub=paySubHtml(x.payMethod,x.payMethod==="card"?x.cardId:x.accountId,"pickRecBillSub");
  openModal('<h2>'+(isEdit?"Edit":"Add")+' recurring bill</h2><label>Bill name</label><input id="rbName" placeholder="e.g. Electricity, Jio recharge, Rent" value="'+esc(x.name)+'">'
  +'<label>Amount ₹</label><input id="rbAmt" type="number" inputmode="decimal" value="'+esc(x.amount)+'">'
@@ -1926,7 +1979,7 @@ function drawRecBill(isEdit){var x=billDraft,sub="";
  +'<label>Paid by</label><div>'+[["cash","Cash"],["bank","Bank"],["card","Credit Card"]].map(function(m){return '<span class="chip '+(x.payMethod===m[0]?"on":"")+'" onclick="pickRecBillPay(\''+m[0]+'\')">'+m[1]+'</span>'}).join("")+'</div><div>'+sub+'</div>'
  +'<button class="btn" onclick="saveRecBill()">Save</button>'
  +(isEdit?'<button class="btnDanger" style="margin-top:9px" onclick="deleteRecBill(\''+x.id+'\')">Delete bill</button>':"")
- +'<button class="btn2" style="margin-top:9px" onclick="closeModal()">Cancel</button>')}
+ +'<button class="btn2" style="margin-top:9px" onclick="closeModal()">Cancel</button>',keepScroll)}
 function saveRecBill(){syncRecBill();var x=billDraft;x.name=x.name.trim();if(!x.name)return toast("Enter bill name");
  x.amount=+x.amount;if(!(x.amount>0))return toast("Enter amount");if(!x.nextDate)return toast("Select due date");
  var err=validateSubPay(x);if(err)return toast(err);
@@ -2016,9 +2069,9 @@ function pickSubPay(m){syncSub();subDraft.payMethod=m;
  if(m==="cash"){subDraft.accountId="cash";subDraft.cardId=""}
  else if(m==="bank"){subDraft.cardId="";if(!state.accounts.some(function(a){return a.id===subDraft.accountId&&a.type==="bank"})){var _db=defaultBank();subDraft.accountId=_db?_db.id:""}}
  else if(m==="card"){var _cards=state.cards.filter(function(c){return c.kind==="credit"});if(!_cards.some(function(c){return c.id===subDraft.cardId}))subDraft.cardId=_cards.length?_cards[0].id:""}
- drawSub(state.subscriptions.some(function(v){return v.id===subDraft.id}))}
-function pickSubSub(kind,id){syncSub();if(kind==="card")subDraft.cardId=id;if(kind==="bank")subDraft.accountId=id;drawSub(state.subscriptions.some(function(v){return v.id===subDraft.id}))}
-function drawSub(isEdit){var x=subDraft,sub="";
+ drawSub(state.subscriptions.some(function(v){return v.id===subDraft.id}),true)}
+function pickSubSub(kind,id){syncSub();if(kind==="card")subDraft.cardId=id;if(kind==="bank")subDraft.accountId=id;drawSub(state.subscriptions.some(function(v){return v.id===subDraft.id}),true)}
+function drawSub(isEdit,keepScroll){var x=subDraft,sub="";
  sub=paySubHtml(x.payMethod,x.payMethod==="card"?x.cardId:x.accountId,"pickSubSub");
  openModal('<h2>'+(isEdit?"Edit":"Add")+' subscription</h2><label>Name</label><input id="sName" placeholder="e.g. Netflix, Prime, Jio" value="'+esc(x.name)+'">'
  +'<label>Amount ₹</label><input id="sAmt" type="number" inputmode="decimal" value="'+esc(x.amount)+'">'
@@ -2029,7 +2082,7 @@ function drawSub(isEdit){var x=subDraft,sub="";
  +'<label>Reminder days before</label><input id="sRemind" type="number" min="0" max="30" value="'+(x.reminderDays==null?3:x.reminderDays)+'">'
  +'<button class="btn" onclick="saveSub()">Save</button>'
  +(isEdit?'<button class="btnDanger" style="margin-top:9px" onclick="deleteSub(\''+x.id+'\')">Delete subscription</button>':"")
- +'<button class="btn2" style="margin-top:9px" onclick="closeModal()">Cancel</button>')}
+ +'<button class="btn2" style="margin-top:9px" onclick="closeModal()">Cancel</button>',keepScroll)}
 function validateSubPay(x){
  if(x.payMethod==="bank"&&(!x.accountId||x.accountId==="cash"))return"Select bank account";
  if(x.payMethod==="card"&&!state.cards.some(function(c){return c.id===x.cardId&&c.kind==="credit"}))return"Select credit card";
