@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:84 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:85 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -239,17 +239,15 @@ input[type=file]{padding:10px;font-size:14px}
  box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .chip .chipIc svg{width:14px;height:14px}
 .chip.on{background:var(--forest);border-color:var(--forest);color:#fff}
-.paySub{display:grid;gap:7px;margin-top:8px}
-.paySubRow{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 11px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);cursor:pointer;font:inherit;color:var(--ink)}
-.paySubRow.on{border-color:var(--forest);background:color-mix(in srgb,var(--forest) 8%,var(--card))}
-.paySubIc{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:12px;flex:0 0 30px}
-.paySubMain{flex:1;min-width:0}
-.paySubName{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.paySubMeta{font-size:11.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.paySubAmt{font-weight:800;font-size:12.5px;text-align:right;flex:0 0 auto}
-.paySubAmt small{display:block;color:var(--muted);font-weight:600;font-size:10.5px}
-.paySubCheck{width:20px;height:20px;border-radius:99px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;flex:0 0 20px}
-.paySubRow.on .paySubCheck{background:var(--forest);border-color:var(--forest)}
+.paySelLab{font-size:11px;font-weight:800;color:var(--muted);margin:9px 0 2px;text-transform:uppercase;letter-spacing:.4px}
+.payPills{display:flex;flex-wrap:wrap;gap:7px;margin-top:5px}
+.payPill{display:inline-flex;align-items:center;gap:7px;min-height:38px;max-width:100%;padding:6px 12px 6px 7px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink)}
+.payPill.on{border-color:var(--forest);background:color-mix(in srgb,var(--forest) 10%,var(--card));color:var(--forest2)}
+.payPillIc{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:11px;flex:0 0 23px}
+.payPillName{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.payPillCheck{color:var(--forest);font-weight:900;font-size:12px;flex:0 0 auto}
+.payDetail{margin-top:8px;padding:8px 11px;background:var(--pale);border:1px solid var(--pale2);border-radius:var(--r-sm);font-size:12px;font-weight:700;color:var(--forest2);line-height:1.35}
+.payDetail b{font-weight:900}
 .subcatRow{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 6px;margin-top:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .subcatRow::-webkit-scrollbar{display:none}
 .subcatPill{flex:0 0 auto;min-height:34px;padding:7px 13px;border-radius:99px;background:var(--card);border:1.5px solid var(--line2);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
@@ -795,7 +793,7 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v84 UPI Paid by (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v85 Account Pills (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
@@ -950,28 +948,41 @@ function cardOutstanding(c){var b=0;state.entries.forEach(function(e){if(e.cardI
 function acctLast4(name,last4){return last4&&String(name||"").indexOf(last4)<0?" \u2022\u2022\u2022\u2022"+last4:""}
 function payLabel(e){if(e.payMethod==="cash")return"Cash";if(e.payMethod==="card"){var c=state.cards.find(function(x){return x.id===e.cardId});return c?("Credit Card \u2022 "+c.bank+acctLast4(c.bank,c.last4)):"Credit Card"}
  var a=state.accounts.find(function(x){return x.id===e.accountId}),_pfx=e.payMethod==="upi"?"UPI":"Bank";return a?(_pfx+" \u2022 "+a.name+acctLast4(a.name,a.last4)):_pfx}
-/* Paid-by sub account details (v80, UPI v84): as per saved data.
-   UPI shows the same bank rows + Balance; amount deducts from that bank. */
-function paySubRow(on,fn,kind,id,ic,icBg,name,meta,amt,amtLab){
- return '<button type="button" class="paySubRow'+(on?" on":"")+'" onclick="'+fn+"('"+kind+"','"+id+"')\">"
- +'<span class="paySubIc" style="background:'+icBg+'">'+esc(ic)+'</span>'
- +'<span class="paySubMain"><span class="paySubName">'+esc(name)+'</span><span class="paySubMeta" style="display:block">'+esc(meta)+'</span></span>'
- +(amtLab?'<span class="paySubAmt">'+esc(amt)+'<small>'+esc(amtLab)+'</small></span>':"")
- +'<span class="paySubCheck">'+(on?"\u2713":"")+'</span></button>'}
+/* Paid-by account pills (v80 sub details, UPI v84, pills v85): list rows pakaram
+   wrap pills + selected detail strip. Card: bill/due + outstanding.
+   Bank/UPI/Cash: balance. Amount logic unchanged. */
+function payPill(on,fn,kind,id,ic,icBg,name){
+ return '<button type="button" class="payPill'+(on?" on":"")+'" onclick="'+fn+"('"+kind+"','"+id+"')\">"
+ +'<span class="payPillIc" style="background:'+icBg+'">'+esc(ic)+'</span>'
+ +'<span class="payPillName">'+esc(name)+'</span>'
+ +(on?'<span class="payPillCheck">\u2713</span>':"")+'</button>'}
+function payDetail(txt){return txt?'<div class="payDetail">'+txt+'</div>':""}
 function paySubHtml(method,selId,fn){
  if(method==="cash"){var cash=state.accounts.find(function(a){return a.type==="cash"})||{name:"Cash",opening:0};
-  return '<div class="paySub">'+paySubRow(true,fn,"cash","cash","\u20b9","#15803d","Cash","Wallet \u2022 cash in hand",fmt(accountBalance(cash)),"Balance")+'</div>'}
+  return '<div class="paySelLab">Select account</div><div class="payPills">'
+   +payPill(true,fn,"cash","cash","\u20b9","#15803d","Cash")+'</div>'
+   +payDetail('Cash \u2022 Balance <b>'+esc(fmt(accountBalance(cash)))+'</b>')}
  if(method==="card"){var cards=state.cards.filter(function(c){return c.kind==="credit"});
   if(!cards.length)return '<p class="muted">No credit cards yet. <a href="#" onclick="openMoneySection(\'credit\');return false">Add credit card in My Money</a></p>';
-  return '<div class="paySub">'+cards.map(function(c){var th=bankTheme(c.bank,"credit",c.id);
-   var meta="Credit Card"+(c.dueDay?" \u2022 Due "+ordinalDay(c.dueDay):"")+(c.limit?" \u2022 Limit "+fmt(c.limit):"");
-   return paySubRow(selId===c.id,fn,"card",c.id,String(c.bank||"C").slice(0,1).toUpperCase(),th.c2,c.bank+acctLast4(c.bank,c.last4),meta,fmt(cardOutstanding(c)),"Outstanding")}).join("")+'</div>'}
+  var sel=cards.find(function(c){return c.id===selId}),det="";
+  if(sel){var cy=null;try{cy=billCycle(sel)}catch(e){}
+   det=esc(sel.bank+acctLast4(sel.bank,sel.last4))
+    +(cy?' \u2022 Bill '+esc(fmtDateShort(cy.billDate))+' \u2022 Due <b>'+esc(fmtDateShort(cy.dueDate))+'</b>'
+        :(sel.dueDay?' \u2022 Due <b>'+esc(ordinalDay(sel.dueDay))+'</b>':""))
+    +' \u2022 Outstanding <b>'+esc(fmt(cardOutstanding(sel)))+'</b>'
+    +(sel.limit?' \u2022 Limit '+esc(fmt(sel.limit)):"")}
+  return '<div class="paySelLab">Select card</div><div class="payPills">'+cards.map(function(c){var th=bankTheme(c.bank,"credit",c.id);
+   return payPill(selId===c.id,fn,"card",c.id,String(c.bank||"C").slice(0,1).toUpperCase(),th.c2,c.bank+acctLast4(c.bank,c.last4))}).join("")+'</div>'
+   +payDetail(det)}
  var banks=state.accounts.filter(function(a){return a.type==="bank"});
  if(!banks.length)return '<p class="muted">No bank account yet'+(method==="upi"?" for UPI":"")+'. Add in My Money.</p>';
- var db=defaultBank();
- return '<div class="paySub">'+banks.map(function(a){var th=bankTheme(a.name,"bank",a.id);
-  var meta=(method==="upi"?"UPI \u2022 Bank account":"Bank account")+(db&&db.id===a.id?" \u2022 Default bank":"");
-  return paySubRow(selId===a.id,fn,"bank",a.id,String(a.name||"B").slice(0,1).toUpperCase(),th.c2,a.name+acctLast4(a.name,a.last4),meta,fmt(accountBalance(a)),"Balance")}).join("")+'</div>'}
+ var db=defaultBank(),selB=banks.find(function(a){return a.id===selId}),detB="";
+ if(selB)detB=esc(selB.name+acctLast4(selB.name,selB.last4))
+  +(method==="upi"?' \u2022 UPI':"")+(db&&db.id===selB.id?' \u2022 Default bank':"")
+  +' \u2022 Balance <b>'+esc(fmt(accountBalance(selB)))+'</b>';
+ return '<div class="paySelLab">Select bank</div><div class="payPills">'+banks.map(function(a){var th=bankTheme(a.name,"bank",a.id);
+  return payPill(selId===a.id,fn,"bank",a.id,String(a.name||"B").slice(0,1).toUpperCase(),th.c2,a.name+acctLast4(a.name,a.last4))}).join("")+'</div>'
+  +payDetail(detB)}
 function txDateLabel(d){var x=new Date(d+"T00:00:00");return isNaN(x)?d:x.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
 var CAT_COLS={Others:"#64748b",Other:"#64748b","Credit card bill":"#ef4444",Food:"#1e6b3a",Shopping:"#3b82f6",Fuel:"#fb923c",Bills:"#ca8a04",Groceries:"#16a34a",Transport:"#6366f1",Entertainment:"#9333ea",Healthcare:"#0891b2",Clothing:"#db2777",EMI:"#f87171",Subscriptions:"#7c3aed",Savings:"#059669",Salary:"#0f766e",Business:"#0284c7",Rent:"#b45309",Transfer:"#64748b",Lent:"#b45309",Borrow:"#b45309"};
 function catCol(c){if(CAT_COLS[c])return CAT_COLS[c];var pal=["#1e6b3a","#3b82f6","#b45309","#7c3aed","#e11d48","#16a34a"],h=0,st=String(c||"");for(var i=0;i<st.length;i++)h=(h*31+st.charCodeAt(i))>>>0;return pal[h%pal.length]}
