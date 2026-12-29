@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:80 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:81 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -661,31 +661,33 @@ th,td{padding:6px 5px;border-bottom:1px solid var(--line2);text-align:left}
 th{font-size:12px;letter-spacing:1px;color:var(--muted)}
 td.r,th.r{text-align:right}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* subscriptions clean small (v63): Add top sticky, OG brand logo, compact rows */
-.subAddBar{position:sticky;top:52px;z-index:25;background:var(--bg);padding:6px 0 8px}
+/* subscriptions clean neat (v81): summary separate, one-line meta, small chips, text Paid/Edit */
+.subAddBar{position:sticky;top:44px;z-index:25;background:var(--bg);padding:6px 0 8px}
 .subAddBtn{display:block;width:100%;min-height:40px;background:linear-gradient(145deg,var(--forest),var(--forest2));color:#fff;font-weight:800;font-size:13px;border-radius:12px;box-shadow:var(--shadow)}
-.subSummary{display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(150deg,#f2f7e4,var(--pale2));border:1px solid var(--pale2);border-radius:var(--r);padding:9px 11px;margin:2px 0 8px}
+.subSummary{display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(150deg,#f2f7e4,var(--pale2));border:1px solid var(--pale2);border-radius:var(--r);padding:9px 11px;margin:0 0 8px}
 .subSummary b{font-size:13px}.subSummary small{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-top:1px}
-.subSummary .subMo{text-align:right}.subSummary .subMo b{font-size:15px}
-.subList{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--shadow);padding:2px 10px}
-.subRow{position:relative;display:flex;align-items:flex-start;gap:9px;padding:9px 0 9px 8px;border-bottom:1px solid var(--line2)}
+.subSummary .subMo{text-align:right;flex:0 0 auto}.subSummary .subMo b{font-size:15px}
+.subList{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--shadow);padding:2px 11px}
+.subRow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2);cursor:pointer}
 .subRow:last-child{border-bottom:0}
-.subRow::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:99px;background:var(--subc,var(--forest))}
-.subLogo{margin-top:1px;flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:#fff;border:1px solid var(--line2);display:grid;place-items:center;overflow:hidden;box-shadow:var(--shadow)}
+.subLogo{flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:#fff;border:1px solid var(--line2);display:grid;place-items:center;overflow:hidden;box-shadow:var(--shadow)}
 .subLogo img{width:24px;height:24px;object-fit:contain;display:block}
 .subLogo .subInit{font-weight:900;font-size:15px;color:var(--subc,var(--forest2))}
 .subMain{flex:1;min-width:0}
-.subNameRow{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .subName{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.subAmt{font-weight:900;font-size:13px;white-space:nowrap}.subAmt small{color:var(--muted);font-weight:700;font-size:11px}
-.subMeta{color:var(--muted);font-size:11.5px;line-height:1.4;margin-top:2px;overflow-wrap:anywhere}.subMeta span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.subFoot{display:flex;align-items:center;gap:5px;margin-top:6px;flex-wrap:wrap}
-.subCount{display:inline-flex;align-items:center;min-height:26px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--pale);color:var(--forest2);white-space:nowrap}
-.subCount.soon{background:var(--amberBg);color:var(--amber)}
-.subCount.due{background:var(--dangerBg);color:var(--danger)}
-.subPillBtn{min-height:26px;padding:3px 10px;border-radius:99px;font-weight:800;font-size:11px;line-height:1.2}
-.subPaidBtn{background:var(--forest);color:#fff}
-.subEditBtn{background:var(--card);border:1px solid var(--pale2);color:var(--forest2)}
+.subMeta{color:var(--muted);font-size:11.5px;line-height:1.35;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subChips{display:flex;align-items:center;gap:5px;margin-top:6px;flex-wrap:wrap}
+.subChip{display:inline-flex;align-items:center;min-height:22px;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--pale);color:var(--forest2);white-space:nowrap}
+.subChip.soon{background:var(--amberBg);color:var(--amber)}
+.subChip.due{background:var(--dangerBg);color:var(--danger)}
+.subChip.auto{background:#eef4e6;color:var(--muted)}
+.subRight{flex:0 0 auto;text-align:right}
+.subAmt{font-weight:900;font-size:13px;white-space:nowrap;line-height:1.15}
+.subAmt small{display:block;color:var(--muted);font-weight:700;font-size:10.5px;margin-top:1px}
+.subActions{display:flex;justify-content:flex-end;gap:10px;margin-top:7px}
+.subTextBtn{background:none;border:0;padding:2px 0;font:inherit;font-size:11.5px;font-weight:800;color:var(--forest2);cursor:pointer;white-space:nowrap}
+.subTextBtn.paid{color:var(--forest)}
+.subNote{text-align:center;color:var(--muted);font-size:11px;font-weight:600;margin:9px 4px 2px}
 .subEmpty{text-align:center;padding:18px 12px;color:var(--muted);font-size:12.5px}
 /* overflow audit (v51): long labels wrap/ellipsis inside their box, never spill */
 .cc b{white-space:normal;overflow-wrap:anywhere;line-height:1.25;font-size:11px}
@@ -787,7 +789,7 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v80 Paid-by Details (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v81 Subscriptions Clean (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
@@ -1979,23 +1981,29 @@ function subCountdown(diff,iso){if(diff<0)return{cls:"due",label:"Overdue • "+
  if(diff<=7)return{cls:"soon",label:"in "+diff+" days • "+fmtDateShort(iso)};
  if(diff<=31)return{cls:"",label:"in "+diff+" days • "+fmtDateShort(iso)};
  return{cls:"",label:fmtDateShort(iso)+" "+String(iso).slice(0,4)}}
+function subAcctShort(x){if(x.payMethod==="cash")return"Cash";
+ if(x.payMethod==="card"){var c=state.cards.find(function(v){return v.id===x.cardId});return c?(c.bank+acctLast4(c.bank,c.last4)):"Credit Card"}
+ var a=state.accounts.find(function(v){return v.id===x.accountId});return a?(a.name+acctLast4(a.name,a.last4)):"Bank"}
 function renderSubs(){var el=$("subBox");if(!el)return;var list=subSorted(),td=today();
  if(!list.length){el.innerHTML='<div class="subList"><div class="subEmpty">No subscriptions yet.<br>Tap <b>+ Add subscription</b> above — Netflix, Prime, recharge, apps etc.</div></div>';return}
- var next=list[0];
- el.innerHTML='<div class="subSummary"><div><b>'+list.length+' active</b><small>Next '+esc(next.name)+' • '+fmtDateShort(next.nextDate)+'</small></div>'
+ var next=list[0],ndiff=Math.round((new Date(next.nextDate+"T00:00:00")-new Date(td+"T00:00:00"))/86400000);
+ var nlab=ndiff<0?"overdue":ndiff===0?"today":ndiff===1?"tomorrow":"in "+ndiff+" days";
+ el.innerHTML='<div class="subSummary"><div><b>'+list.length+' active</b><small>Next '+esc(next.name)+' • '+fmtDateShort(next.nextDate)+' • '+nlab+'</small></div>'
  +'<div class="subMo"><b>'+fmt(subMonthlyTotal())+'<small style="display:inline">/mo</small></b><small>monthly equivalent</small></div></div>'
  +'<div class="subList">'+list.map(function(x){
   var diff=Math.round((new Date(x.nextDate+"T00:00:00")-new Date(td+"T00:00:00"))/86400000);
   var cd=subCountdown(diff,x.nextDate),b=subBrand(x.name);
-  var meta="<span>"+esc(subPayLabel(x))+(x.autoRenew?" • Auto-pay ON":" • Auto-pay OFF")+"</span>"
-   +"<span>Reminder "+(x.reminderDays==null?3:x.reminderDays)+"d before"+(x.cycle!=="monthly"?" • "+fmt(subMonthly(x))+"/mo":"")+"</span>";
-  return '<div class="subRow" style="--subc:'+(b?b.c:"#1e6b3a")+'">'+subLogoHtml(x)
-  +'<div class="subMain"><div class="subNameRow"><span class="subName">'+esc(x.name)+'</span>'
-  +'<span class="subAmt">'+fmt(x.amount)+'<small>/'+esc(x.cycle==="yearly"?"year":x.cycle==="weekly"?"week":"month")+'</small></span></div>'
+  var dueChip=diff<=31?cd.label:(x.cycle!=="monthly"?fmt(subMonthly(x))+"/mo":cd.label);
+  var meta=fmtDateShort(x.nextDate)+(diff>31?" "+String(x.nextDate).slice(0,4):"")+" • "+esc(subAcctShort(x));
+  return '<div class="subRow" style="--subc:'+(b?b.c:"#1e6b3a")+'" onclick="editSub(\''+x.id+'\')">'+subLogoHtml(x)
+  +'<div class="subMain"><div class="subName">'+esc(x.name)+'</div>'
   +'<div class="subMeta">'+meta+'</div>'
-  +'<div class="subFoot"><span class="subCount '+cd.cls+'">'+cd.label+'</span>'
-  +'<button class="subPillBtn subPaidBtn" onclick="markSubPaid(\''+x.id+'\')">✓ Paid</button>'
-  +'<button class="subPillBtn subEditBtn" onclick="editSub(\''+x.id+'\')">Edit</button></div></div></div>'}).join("")+'</div>';
+  +'<div class="subChips"><span class="subChip '+cd.cls+'">'+dueChip+'</span>'
+  +'<span class="subChip auto">Auto-pay '+(x.autoRenew?"ON":"OFF")+'</span></div></div>'
+  +'<div class="subRight"><div class="subAmt">'+fmt(x.amount)+'<small>/'+esc(x.cycle==="yearly"?"year":x.cycle==="weekly"?"week":"month")+'</small></div>'
+  +'<div class="subActions"><button class="subTextBtn paid" onclick="event.stopPropagation();markSubPaid(\''+x.id+'\')">✓ Paid</button>'
+  +'<button class="subTextBtn" onclick="event.stopPropagation();editSub(\''+x.id+'\')">Edit</button></div></div></div>'}).join("")+'</div>'
+ +'<div class="subNote">Tap a row to edit • Reminder '+(list.every(function(v){return (v.reminderDays==null?3:v.reminderDays)===3})?"3 days":"days set")+' before renewal</div>';
 }
 var subDraft=null;
 function editSub(id){var x=id?state.subscriptions.find(function(v){return v.id===id}):null;
