@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:74 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:75 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23fffbf0'/%3E%3Crect x='24' y='22' width='54' height='30' rx='8' fill='%23f3d67b'/%3E%3Crect x='16' y='36' width='68' height='42' rx='12' fill='%231b5e3e'/%3E%3Crect x='58' y='50' width='26' height='16' rx='8' fill='%23144a31'/%3E%3Ccircle cx='69' cy='58' r='3.5' fill='%23fff0b3'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -759,11 +759,11 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v74 (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v75 (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
- <div class="card"><h2>Backup &amp; report</h2><button class="btn" onclick="openReport()">View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected.</p></div>
+ <div class="card"><h2>Backup &amp; report</h2><button class="btn" onclick="openReport()">View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0">Merge import<input type="file" accept=".json,application/json" style="display:none" onchange="mergeImportBackup(this)"></label></div><label class="btn2" style="display:block;text-align:center;margin-top:9px">Replace import (old)<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label><p class="muted"><b>Merge import</b> adds only new entries — duplicates are skipped, your accounts, cards &amp; settings stay as they are, and a backup is saved first. You will see a preview count before anything changes. Replace import overwrites current data.</p><p class="muted">Data saved on this device + Drive when connected.</p></div>
 </section>
 </div>
 
@@ -2536,12 +2536,127 @@ window.addEventListener("pageshow",function(e){if(e.persisted)lockApp()});
 function exportBackup(){grace();var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="expenses-tracker-backup-"+today()+".json";a.click();toast("Backup exported ✓")}
-function importBackup(input){grace();var f=input.files[0];if(!f)return;
+function importBackup(input){grace();var f=input.files[0];input.value="";if(!f)return;
  f.text().then(function(t){var j=JSON.parse(t);var s=j.state||j;
   if(!s||!Array.isArray(s.entries))return toast("Invalid backup file");
   if(!confirm("Import backup with "+s.entries.length+" entries? This replaces current data."))return;
+  _savePreImportBackup("replace");
   state=Object.assign(structuredClone(DEFAULTS),s);normalizeState();save();render();toast("Backup imported ✓")})
  .catch(function(){toast("Could not read backup")})}
+/* Merge import: add only new entries by id (exact-duplicate guard too),
+   add missing categories, keep current accounts/cards/settings untouched.
+   Preview count first; backup of current data saved before applying. */
+var _pendingMerge=null;
+function _normKey(s){return String(s==null?"":s).trim().toLowerCase().replace(/\s+/g," ")}
+function _entryFingerprint(e){return [e.date,e.type,Math.round((+e.amount||0)*100),_normKey(e.cat),_normKey(e.desc)].join("|")}
+function _downloadStateBackup(prefix){try{var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="expenses-tracker-"+prefix+"-"+today()+".json";a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},4000);return true}catch(e){return false}}
+function _savePreImportBackup(kind){var ok=false;
+ try{localStorage.setItem(KEY+".preImportBackup",JSON.stringify({at:new Date().toISOString(),kind:kind,state:state}));ok=true}catch(e){}
+ var dl=_downloadStateBackup("before-"+kind+"-import");
+ return ok||dl}
+function _planMerge(s){
+ var curIds={},curFp={};
+ state.entries.forEach(function(e){if(e&&e.id)curIds[String(e.id)]=1;if(e)curFp[_entryFingerprint(e)]=1});
+ var impAccts={};(Array.isArray(s.accounts)?s.accounts:[]).forEach(function(a){if(a&&a.id)impAccts[String(a.id)]=a});
+ var impCards={};(Array.isArray(s.cards)?s.cards:[]).forEach(function(c){if(c&&c.id)impCards[String(c.id)]=c});
+ function matchAccount(impId){
+  var cur=state.accounts.find(function(a){return String(a.id)===String(impId)});if(cur)return cur;
+  var ia=impAccts[String(impId)];if(!ia)return null;
+  return state.accounts.find(function(a){return a.type===ia.type&&_normKey(a.name)===_normKey(ia.name)})||null}
+ function matchCard(impId){
+  var cur=state.cards.find(function(c){return String(c.id)===String(impId)});if(cur)return cur;
+  var ic=impCards[String(impId)];if(!ic)return null;
+  return state.cards.find(function(c){return (c.kind||"credit")===(ic.kind||"credit")&&_normKey(c.bank)===_normKey(ic.bank)&&String(c.last4||"")===String(ic.last4||"")})||null}
+ var catPlan={expense:[],income:[]},catCanon={expense:{},income:{}};
+ ["expense","income"].forEach(function(ty){
+  (state.cats[ty]||[]).forEach(function(c){catCanon[ty][_normKey(c)]=c});
+  var fromFile=(s.cats&&Array.isArray(s.cats[ty]))?s.cats[ty]:[];
+  fromFile.forEach(function(c){c=String(c||"").trim();if(c&&!catCanon[ty][_normKey(c)]){catCanon[ty][_normKey(c)]=c;catPlan[ty].push(c)}})});
+ var seenIds={},seenFp={},add=[],dupId=0,dupExact=0,invalid=0,toCash=0;
+ (s.entries||[]).forEach(function(raw){
+  if(!raw||typeof raw!=="object"){invalid++;return}
+  var type=["income","expense","transfer-in","transfer-out"].indexOf(raw.type)>=0?raw.type:"";
+  var amount=+raw.amount,date=String(raw.date||"").slice(0,10);
+  var dOk=/^\d{4}-\d{2}-\d{2}$/.test(date)&&!isNaN(new Date(date+"T00:00:00"));
+  if(!type||!(amount>0)||!isFinite(amount)||!dOk){invalid++;return}
+  var id=raw.id?String(raw.id):"";
+  if(id&&(curIds[id]||seenIds[id])){dupId++;return}
+  var e=Object.assign({},raw);
+  e.id=id||uid();e.type=type;e.amount=Math.round(amount*100)/100;e.date=date;
+  e.desc=String(raw.desc||"").trim();
+  var catTy=type==="income"?"income":"expense";
+  var cat=String(raw.cat||"").trim()||(type==="income"?"Others":"Others");
+  if(catCanon[catTy][_normKey(cat)])cat=catCanon[catTy][_normKey(cat)];
+  else{catCanon[catTy][_normKey(cat)]=cat;catPlan[catTy].push(cat)}
+  e.cat=cat;
+  var fp=_entryFingerprint(e);
+  if(curFp[fp]||seenFp[fp]){dupExact++;return}
+  /* Keep current accounts/cards: remap by id, then by name/bank+last4;
+     anything unmatched lands in Cash instead of creating accounts. */
+  var pm=["cash","bank","card"].indexOf(raw.payMethod)>=0?raw.payMethod:"cash";
+  if(type==="income"&&pm==="card")pm="bank";
+  if(pm==="card"){
+   var card=matchCard(raw.cardId);
+   if(card&&card.kind==="credit"){e.payMethod="card";e.cardId=card.id;e.accountId=card.accountId||"cash"}
+   else{e.payMethod="cash";e.accountId="cash";e.cardId="";toCash++}}
+  else if(pm==="bank"){
+   var acct=matchAccount(raw.accountId);
+   if(acct&&acct.type==="bank"){e.payMethod="bank";e.accountId=acct.id;e.cardId=""}
+   else if(acct&&acct.type==="cash"){e.payMethod="cash";e.accountId="cash";e.cardId=""}
+   else{var db=state.accounts.find(function(a){return a.id===state.settings.defaultBankId&&a.type==="bank"});
+    if(db){e.payMethod="bank";e.accountId=db.id;e.cardId=""}
+    else{e.payMethod="cash";e.accountId="cash";e.cardId="";toCash++}}}
+  else{e.payMethod="cash";e.accountId="cash";e.cardId=""}
+  seenIds[e.id]=1;seenFp[fp]=1;add.push(e)});
+ var inc=0,exp=0;add.forEach(function(e){if(e.type==="income")inc+=e.amount;else if(e.type==="expense")exp+=e.amount});
+ var dates=add.map(function(e){return e.date}).sort();
+ return{add:add,catPlan:catPlan,fileCount:(s.entries||[]).length,dupId:dupId,dupExact:dupExact,
+  invalid:invalid,toCash:toCash,inc:inc,exp:exp,
+  from:dates[0]||"",to:dates[dates.length-1]||""}}
+function mergeImportBackup(input){grace();var f=input.files[0];input.value="";if(!f)return;
+ f.text().then(function(t){var j=JSON.parse(t);var s=j.state||j;
+  if(!s||!Array.isArray(s.entries))return toast("Invalid backup file");
+  var plan=_planMerge(s);_pendingMerge=plan;
+  var newCats=plan.catPlan.expense.length+plan.catPlan.income.length;
+  var rows=[
+   ["Entries in file",plan.fileCount],
+   ["New entries to add",plan.add.length],
+   ["Duplicates skipped (same id)",plan.dupId],
+   ["Duplicates skipped (same date/amount/category/description)",plan.dupExact],
+   ["Invalid entries skipped",plan.invalid],
+   ["New categories to add",newCats],
+   ["Entries after merge",state.entries.length+plan.add.length]];
+  var html='<h2>Merge import preview</h2>'
+   +'<p class="muted">Nothing is changed yet. Your accounts ('+state.accounts.length+'), cards ('+state.cards.length+') and settings stay exactly as they are.</p>'
+   +rows.map(function(r){return '<div class="row" style="justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--pale2)"><span style="flex:1;min-width:0">'+esc(r[0])+'</span><b style="flex:0 0 auto;text-align:right">'+r[1]+'</b></div>'}).join("")
+   +(plan.add.length?'<p class="muted" style="margin-top:9px">New total: income '+fmt(plan.inc)+' • expense '+fmt(plan.exp)
+     +(plan.from?' • '+esc(plan.from)+(plan.to!==plan.from?' → '+esc(plan.to):''):'')+'</p>':'')
+   +(plan.toCash?'<p class="muted">⚠ '+plan.toCash+' new entr'+(plan.toCash===1?'y':'ies')+' had an account/card not found here, so '+(plan.toCash===1?'it':'they')+' will go to Cash.</p>':'')
+   +(newCats?'<p class="muted">New categories: '+esc(plan.catPlan.expense.concat(plan.catPlan.income).join(", "))+'</p>':'')
+   +'<p class="muted">A backup of your current data is saved (download + on this phone) before merging.</p>'
+   +(plan.add.length||newCats
+     ?'<button class="btn" onclick="confirmMergeImport()">Merge '+plan.add.length+' new entr'+(plan.add.length===1?'y':'ies')+'</button>'
+     :'<p class="muted"><b>Nothing new to add</b> — everything in this file is already here.</p>')
+   +'<button class="btn2" style="margin-top:9px" onclick="cancelMergeImport()">Cancel</button>';
+  openModal(html)})
+ .catch(function(){toast("Could not read backup")})}
+function cancelMergeImport(){_pendingMerge=null;closeModal()}
+function confirmMergeImport(){grace();var plan=_pendingMerge;if(!plan)return;
+ if(!_savePreImportBackup("merge"))return toast("⚠ Backup failed — merge stopped. Export backup first.");
+ var addedIds=plan.add.map(function(e){return e.id});
+ var addedCats={expense:plan.catPlan.expense.slice(),income:plan.catPlan.income.slice()};
+ ["expense","income"].forEach(function(ty){plan.catPlan[ty].forEach(function(c){
+  if(!(state.cats[ty]||[]).some(function(x){return _normKey(x)===_normKey(c)}))state.cats[ty].push(c)})});
+ plan.add.forEach(function(e){state.entries.push(e)});
+ _pendingMerge=null;closeModal();save();render();
+ toastUndo("Merged "+addedIds.length+" new entr"+(addedIds.length===1?"y":"ies")+" ✓ Backup saved before merge.",function(){
+  state.entries=state.entries.filter(function(e){return addedIds.indexOf(e.id)<0});
+  ["expense","income"].forEach(function(ty){state.cats[ty]=(state.cats[ty]||[]).filter(function(c){
+   return addedCats[ty].indexOf(c)<0||state.entries.some(function(e){return e.cat===c})})});
+  save();render();toast("Merge undone — back to before import")})}
 /* Drive sync */
 var driveToken=localStorage.getItem(KEY+".driveToken")||sessionStorage.getItem("expDriveToken")||"",driveFileId=localStorage.getItem(KEY+".driveFileId")||"",driveTimer=null,driveBusy=false,driveTokenExp=parseInt(localStorage.getItem(KEY+".driveTokenExp")||sessionStorage.getItem("expDriveTokenExp")||"0",10)||0,driveSilentBusy=false;
 /* Reuse stored token across close/open until expiry (~1h); migrate old session token */
