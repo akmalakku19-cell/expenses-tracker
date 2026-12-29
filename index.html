@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:75 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:76 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23fffbf0'/%3E%3Crect x='24' y='22' width='54' height='30' rx='8' fill='%23f3d67b'/%3E%3Crect x='16' y='36' width='68' height='42' rx='12' fill='%231b5e3e'/%3E%3Crect x='58' y='50' width='26' height='16' rx='8' fill='%23144a31'/%3E%3Ccircle cx='69' cy='58' r='3.5' fill='%23fff0b3'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -676,6 +676,9 @@ td.r,th.r{text-align:right}
 .catMeta span{max-width:100%;overflow-wrap:anywhere}
 td,th{overflow-wrap:anywhere}
 .anLegRow span,.mmCurRow b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.restoreBanner{display:none;background:#fff7e6;border:1.5px solid #d97706;border-radius:16px;padding:12px 14px;margin:10px 0 2px}
+.restoreBanner.on{display:block}.restoreBanner b{color:#92400e}.restoreBanner p{margin:4px 0 10px;font-size:13px;color:#78350f}
+.restoreBanner .btn{width:100%}.restoreBanner .restoreDismiss{display:block;margin:8px auto 0;background:none;border:0;color:#92400e;font-size:12px;text-decoration:underline}
 @media print{nav,.modal,.toast,.noPrint,#splash,#lock,#addPop{display:none!important}
  body{background:#fff}.wrap{padding-bottom:20px}}
 </style></head><body>
@@ -689,6 +692,7 @@ td,th{overflow-wrap:anywhere}
 <section id="scr-home" class="screen on">
  <div class="between greetRow"><div><div class="greetLine"><span id="greeting">Good morning</span>, Abdul</div><div class="muted" id="todayLabel"></div></div>
  <button class="myMoneyPill" id="myMoneyBtn" onclick="openMyMoney(event)" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h13v3M4 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2Z"/><circle cx="17" cy="14" r="1"/></svg>My Money ⌄</button></div>
+ <div class="restoreBanner" id="restoreBanner" role="alert"><b>⚠ Bank accounts / cards missing</b><p id="restoreBannerText"></p><button class="btn" onclick="restoreAccountsFromBackup()">Restore my accounts + cards</button><button class="restoreDismiss" onclick="dismissRestoreBanner()">Not now</button></div>
  <div class="heroSwipe" id="heroSwipe" aria-label="Spent summary and daily expense chart">
   <div class="heroPage"><div class="card hero shotHero">
   <div class="shotHeroTop"><span id="spentLabel">Spent this month</span><span class="nearPill" id="nearPill">● Near limit</span></div>
@@ -759,11 +763,11 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v75 (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v76 (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
- <div class="card"><h2>Backup &amp; report</h2><button class="btn" onclick="openReport()">View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0">Merge import<input type="file" accept=".json,application/json" style="display:none" onchange="mergeImportBackup(this)"></label></div><label class="btn2" style="display:block;text-align:center;margin-top:9px">Replace import (old)<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label><p class="muted"><b>Merge import</b> adds only new entries — duplicates are skipped, your accounts, cards &amp; settings stay as they are, and a backup is saved first. You will see a preview count before anything changes. Replace import overwrites current data.</p><p class="muted">Data saved on this device + Drive when connected.</p></div>
+ <div class="card"><h2>Backup &amp; report</h2><button class="btn" onclick="openReport()">View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0">Merge import<input type="file" accept=".json,application/json" style="display:none" onchange="mergeImportBackup(this)"></label></div><button class="btn" id="restoreAcctBtn" style="margin-top:9px" onclick="restoreAccountsFromBackup()">Restore accounts from backup</button><label class="btn2" style="display:block;text-align:center;margin-top:9px">Replace import (old)<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label><p class="muted"><b>Merge import</b> adds only new entries — duplicates are skipped, your accounts, cards &amp; settings stay as they are, and a backup is saved first. You will see a preview count before anything changes. Replace import overwrites current data and now refuses entries-only merge files. <b>Restore accounts</b> brings back bank accounts/cards from the pre-import backup on this phone and keeps imported entries.</p><p class="muted">Data saved on this device + Drive when connected.</p></div>
 </section>
 </div>
 
@@ -864,7 +868,8 @@ function normalizeState(){state.settings=Object.assign({},DEFAULTS.settings,stat
  function _migratePay(x){if(!x)return;
   if(x.payMethod==="upi"){var u=_oldUpis.find(function(v){return v.id===x.payId});_toAcct(x,(u&&u.accountId)||x.accountId)}
   else if(x.payMethod==="card"){var c=state.cards.find(function(v){return v.id===x.cardId});
-   if(!c||c.kind!=="credit"||x.type==="income")_toAcct(x,c?c.accountId:x.accountId)}
+   if(!c&&!x.cardId&&(x.paidByOriginal||x.source)){x.accountId=""}/* imported, card unknown: stay unassigned, never force to Cash */
+   else if(!c||c.kind!=="credit"||x.type==="income")_toAcct(x,c?c.accountId:x.accountId)}
   delete x.payId;delete x.split;delete x.splitNames;delete x.splitAmts}
  state.entries.forEach(_migratePay);state.bills.forEach(_migratePay);state.subscriptions.forEach(_migratePay);
  delete state.upis;
@@ -879,7 +884,12 @@ function fmt(n){n=Math.round(+n||0);return (n<0?"-₹":"₹")+Math.abs(n).toLoca
 function fmtK(n){n=+n||0;var a=Math.abs(n);if(a>=100000)return (n<0?"-₹":"₹")+(a/100000).toFixed(a%100000?1:0).replace(/\.0$/,"")+"L";if(a>=1000)return (n<0?"-₹":"₹")+(a/1000).toFixed(a%1000?1:0).replace(/\.0$/,"")+"K";return fmt(n)}
 function save(){try{var _old=null;try{_old=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
   if(_old&&_richness(_old)>0&&_richness(state)===0){toast("⚠ Empty save blocked — your data is protected. Reopen the app.");return}
-  if(_richness(state)>0)localStorage.setItem(KEY+".lastGood",JSON.stringify(state));
+  if(_richness(state)>0){var _lgA=null;try{_lgA=JSON.parse(localStorage.getItem(KEY+".lastGood")||"null")}catch(e){}
+   var _lgS=_lgA&&_lgA.state?_lgA.state:_lgA;
+   var _lgBanks=_lgS?(_lgS.accounts||[]).filter(function(a){return a.type==="bank"}).length:0;
+   var _lgCards=_lgS?(_lgS.cards||[]).length:0;
+   var _curBanks=(state.accounts||[]).filter(function(a){return a.type==="bank"}).length;
+   if(!((_lgBanks>_curBanks||_lgCards>(state.cards||[]).length)&&_curBanks===0))localStorage.setItem(KEY+".lastGood",JSON.stringify(state))}
   localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(KEY+".updatedAt",String(Date.now()))}catch(e){toast("⚠ Save failed — phone storage full. Export backup in Settings.");return}if(window.__driveScheduleSync)window.__driveScheduleSync()}
 var _toastTimer=null;function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(_toastTimer);_toastTimer=setTimeout(function(){e.style.display="none"},2600)}
 var _undoFn=null;function toastUndo(t,fn){var e=$("toast");_undoFn=fn;e.innerHTML=esc(t)+'<button class="toastUndo" onclick="doUndoToast()">Undo</button>';e.style.display="block";clearTimeout(_toastTimer);_toastTimer=setTimeout(function(){e.style.display="none";_undoFn=null},6000)}
@@ -1045,6 +1055,7 @@ function renderDailyChart(entries,now){
  return vals;
 }
 function render(){
+ if(typeof renderRestoreBanner==="function")renderRestoreBanner();
  setupHeroSwipe();
  var now=new Date(),h=now.getHours();
  $("greeting").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening");
@@ -2539,6 +2550,10 @@ function exportBackup(){grace();var blob=new Blob([JSON.stringify(state,null,2)]
 function importBackup(input){grace();var f=input.files[0];input.value="";if(!f)return;
  f.text().then(function(t){var j=JSON.parse(t);var s=j.state||j;
   if(!s||!Array.isArray(s.entries))return toast("Invalid backup file");
+  if(j._mergeImport||!Array.isArray(s.accounts)||!Array.isArray(s.cards))
+   return toast("⚠ Entries-only file — use Merge import, not Replace. Nothing changed.");
+  var _fBanks=s.accounts.filter(function(a){return a.type==="bank"}).length;
+  if(!_fBanks&&bankAccounts().length&&!confirm("⚠ This file has NO bank account, but you have "+bankAccounts().length+" here ("+bankAccounts().map(function(a){return a.name}).join(", ")+"). Replacing will remove them. Continue?"))return;
   if(!confirm("Import backup with "+s.entries.length+" entries? This replaces current data."))return;
   _savePreImportBackup("replace");
   state=Object.assign(structuredClone(DEFAULTS),s);normalizeState();save();render();toast("Backup imported ✓")})
@@ -2601,14 +2616,12 @@ function _planMerge(s){
   if(pm==="card"){
    var card=matchCard(raw.cardId);
    if(card&&card.kind==="credit"){e.payMethod="card";e.cardId=card.id;e.accountId=card.accountId||"cash"}
-   else{e.payMethod="cash";e.accountId="cash";e.cardId="";toCash++}}
+   else{e.payMethod="card";e.accountId="";e.cardId="";toCash++}}
   else if(pm==="bank"){
    var acct=matchAccount(raw.accountId);
    if(acct&&acct.type==="bank"){e.payMethod="bank";e.accountId=acct.id;e.cardId=""}
    else if(acct&&acct.type==="cash"){e.payMethod="cash";e.accountId="cash";e.cardId=""}
-   else{var db=state.accounts.find(function(a){return a.id===state.settings.defaultBankId&&a.type==="bank"});
-    if(db){e.payMethod="bank";e.accountId=db.id;e.cardId=""}
-    else{e.payMethod="cash";e.accountId="cash";e.cardId="";toCash++}}}
+   else{e.payMethod="bank";e.accountId="";e.cardId="";toCash++}}
   else{e.payMethod="cash";e.accountId="cash";e.cardId=""}
   seenIds[e.id]=1;seenFp[fp]=1;add.push(e)});
  var inc=0,exp=0;add.forEach(function(e){if(e.type==="income")inc+=e.amount;else if(e.type==="expense")exp+=e.amount});
@@ -2634,7 +2647,7 @@ function mergeImportBackup(input){grace();var f=input.files[0];input.value="";if
    +rows.map(function(r){return '<div class="row" style="justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--pale2)"><span style="flex:1;min-width:0">'+esc(r[0])+'</span><b style="flex:0 0 auto;text-align:right">'+r[1]+'</b></div>'}).join("")
    +(plan.add.length?'<p class="muted" style="margin-top:9px">New total: income '+fmt(plan.inc)+' • expense '+fmt(plan.exp)
      +(plan.from?' • '+esc(plan.from)+(plan.to!==plan.from?' → '+esc(plan.to):''):'')+'</p>':'')
-   +(plan.toCash?'<p class="muted">⚠ '+plan.toCash+' new entr'+(plan.toCash===1?'y':'ies')+' had an account/card not found here, so '+(plan.toCash===1?'it':'they')+' will go to Cash.</p>':'')
+   +(plan.toCash?'<p class="muted">⚠ '+plan.toCash+' new entr'+(plan.toCash===1?'y':'ies')+' had an account/card not found here, so '+(plan.toCash===1?'it':'they')+' will stay unassigned — no bank/card balance changes.</p>':'')
    +(newCats?'<p class="muted">New categories: '+esc(plan.catPlan.expense.concat(plan.catPlan.income).join(", "))+'</p>':'')
    +'<p class="muted">A backup of your current data is saved (download + on this phone) before merging.</p>'
    +(plan.add.length||newCats
@@ -2657,6 +2670,82 @@ function confirmMergeImport(){grace();var plan=_pendingMerge;if(!plan)return;
   ["expense","income"].forEach(function(ty){state.cats[ty]=(state.cats[ty]||[]).filter(function(c){
    return addedCats[ty].indexOf(c)<0||state.entries.some(function(e){return e.cat===c})})});
   save();render();toast("Merge undone — back to before import")})}
+
+/* Restore accounts/cards from preImportBackup / lastGood, keeping imported entries.
+   Root cause 29 Dec: entries-only merge file via Replace import wiped accounts;
+   card entries were forced to Cash (negative Cash). Restore = prior full state
+   UNION current entries (deduped), imported unknown bank/card stays unassigned. */
+function _bankCountOf(s){return ((s&&s.accounts)||[]).filter(function(a){return a&&a.type==="bank"}).length}
+function _readStoredState(suffix){try{var j=JSON.parse(localStorage.getItem(KEY+suffix)||"null");
+ var s=j&&j.state?j.state:j;return s&&typeof s==="object"&&Array.isArray(s.entries)?s:null}catch(e){return null}}
+function _restoreCandidate(){
+ var curB=_bankCountOf(state),curC=(state.cards||[]).length;
+ var order=[["pre-import backup",".preImportBackup"],["last good backup",".lastGood"],["corrupt backup",".corruptBackup"]];
+ for(var i=0;i<order.length;i++){var s=_readStoredState(order[i][1]);if(!s)continue;
+  if(_bankCountOf(s)>curB||(s.cards||[]).length>curC)return{label:order[i][0],state:s}}
+ return null}
+function _restoreSig(cand){return ((cand.state.accounts||[]).map(function(a){return a.id}).join(","))+"|"+((cand.state.cards||[]).map(function(c){return c.id}).join(","))}
+function renderRestoreBanner(){
+ var b=$("restoreBanner"),btn=$("restoreAcctBtn");if(!b&&!btn)return;
+ var cand=_restoreCandidate();
+ if(btn){btn.textContent=cand?"Restore accounts from backup ✓":"Restore accounts from backup";
+  btn.style.opacity=cand?"1":".55"}
+ if(!b)return;
+ if(!cand){b.classList.remove("on");return}
+ try{if(localStorage.getItem(KEY+".restoreDismissed")==_restoreSig(cand)){b.classList.remove("on");return}}catch(e){}
+ var banks=(cand.state.accounts||[]).filter(function(a){return a.type==="bank"}).map(function(a){return a.name});
+ var cards=(cand.state.cards||[]).map(function(c){return c.bank+(c.last4?" ••••"+c.last4:"")});
+ var tx=$("restoreBannerText");
+ if(tx)tx.textContent="Found in "+cand.label+" on this phone: "+banks.concat(cards).join(", ")
+  +". One tap restores them and keeps your imported entries — nothing is deleted.";
+ b.classList.add("on")}
+function dismissRestoreBanner(){var cand=_restoreCandidate();
+ try{if(cand)localStorage.setItem(KEY+".restoreDismissed",_restoreSig(cand))}catch(e){}
+ var b=$("restoreBanner");if(b)b.classList.remove("on")}
+function _unionById(base,extra){var seen={},out=[];
+ (base||[]).forEach(function(x){if(x&&x.id)seen[String(x.id)]=1;out.push(x)});
+ (extra||[]).forEach(function(x){if(x&&x.id&&seen[String(x.id)])return;if(x&&x.id)seen[String(x.id)]=1;out.push(x)});
+ return out}
+function restoreAccountsFromBackup(){grace();
+ var cand=_restoreCandidate();
+ if(!cand)return toast("No backup with bank accounts/cards found on this phone. Try Drive Sync now, or import your downloaded before-import backup file.");
+ try{localStorage.setItem(KEY+".preRestoreBackup",JSON.stringify({at:new Date().toISOString(),state:state}))}catch(e){}
+ var base=Object.assign(structuredClone(DEFAULTS),structuredClone(cand.state));
+ base.settings=Object.assign({},DEFAULTS.settings,base.settings||{});
+ if(state.settings){if(state.settings.driveConnected)base.settings.driveConnected=true;
+  if(state.settings.driveEmail)base.settings.driveEmail=state.settings.driveEmail}
+ /* accounts/cards: backup first, plus anything current-only */
+ base.accounts=_unionById(base.accounts,state.accounts);
+ base.cards=_unionById(base.cards,state.cards);
+ /* categories union */
+ base.cats=base.cats||structuredClone(DEFAULTS.cats);
+ ["expense","income"].forEach(function(ty){base.cats[ty]=base.cats[ty]||[];
+  ((state.cats&&state.cats[ty])||[]).forEach(function(c){
+   if(!base.cats[ty].some(function(x){return _normKey(x)===_normKey(c)}))base.cats[ty].push(c)})});
+ /* other sections union by id so nothing current-only is lost */
+ ["lent","emis","subscriptions","goals","bills","kudka","challenges"].forEach(function(k){
+  base[k]=_unionById(base[k],state[k])});
+ if(!base.budgets)base.budgets=state.budgets;
+ /* entries union: prior entries + imported/current entries, deduped */
+ var ids={},fps={},merged=[];
+ (base.entries||[]).forEach(function(e){if(e&&e.id)ids[String(e.id)]=1;if(e)fps[_entryFingerprint(e)]=1;merged.push(e)});
+ var kept=0;
+ (state.entries||[]).forEach(function(raw){if(!raw)return;
+  if(raw.id&&ids[String(raw.id)])return;
+  if(fps[_entryFingerprint(raw)])return;
+  var e=Object.assign({},raw);
+  /* imported unknown-account entries: unassign instead of Cash/default-bank deduction */
+  if(e.paidByOriginal==="Card"||(e.source&&e.payMethod==="cash"&&e.paidByOriginal&&e.paidByOriginal!=="Cash")){
+   e.payMethod="card";e.cardId="";e.accountId=""}
+  else if(e.payMethod==="bank"&&!base.accounts.some(function(a){return a.id===e.accountId})){e.accountId="";e.cardId=""}
+  else if(e.payMethod==="card"&&!base.cards.some(function(c){return c.id===e.cardId})){e.cardId="";e.accountId=""}
+  if(e.id)ids[String(e.id)]=1;fps[_entryFingerprint(e)]=1;merged.push(e);kept++});
+ base.entries=merged;
+ state=base;normalizeState();
+ try{localStorage.removeItem(KEY+".restoreDismissed")}catch(e){}
+ save();render();
+ var names=bankAccounts().map(function(a){return a.name}).join(", ");
+ toast("Accounts restored ✓ "+names+" • "+kept+" imported entr"+(kept===1?"y":"ies")+" kept")}
 /* Drive sync */
 var driveToken=localStorage.getItem(KEY+".driveToken")||sessionStorage.getItem("expDriveToken")||"",driveFileId=localStorage.getItem(KEY+".driveFileId")||"",driveTimer=null,driveBusy=false,driveTokenExp=parseInt(localStorage.getItem(KEY+".driveTokenExp")||sessionStorage.getItem("expDriveTokenExp")||"0",10)||0,driveSilentBusy=false;
 /* Reuse stored token across close/open until expiry (~1h); migrate old session token */
@@ -2719,7 +2808,8 @@ async function driveUploadOnce(payload,useId){var meta=useId?{name:DRIVE_FILE}:{
  var url=useId?("https://www.googleapis.com/upload/drive/v3/files/"+useId+"?uploadType=multipart")
   :"https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart";
  return fetch(url,{method:useId?"PATCH":"POST",headers:driveHeaders(),body:form})}
-async function driveUpload(){if(driveBusy)return;if(!driveTokenFresh()&&!(await driveEnsureToken())){driveArmGesture();driveStatus(driveGestureFailed?"Google sign-in was cancelled — tap Reconnect Google Drive in Settings to try again. Data safe on this device.":"Auto reconnect on first tap — Google Drive backup will resume automatically. Data safe on this device.");driveBtnLabel();return}driveBusy=true;driveStatus("Syncing to Google Drive…");
+async function driveUpload(){if(driveBusy)return;
+ if(typeof _restoreCandidate==="function"&&_restoreCandidate()){driveStatus("⚠ Accounts missing here but found in phone backup — tap Restore my accounts first. Drive copy NOT overwritten.");return}if(!driveTokenFresh()&&!(await driveEnsureToken())){driveArmGesture();driveStatus(driveGestureFailed?"Google sign-in was cancelled — tap Reconnect Google Drive in Settings to try again. Data safe on this device.":"Auto reconnect on first tap — Google Drive backup will resume automatically. Data safe on this device.");driveBtnLabel();return}driveBusy=true;driveStatus("Syncing to Google Drive…");
  try{if(_richness(state)===0){driveStatus("⚠ Empty data — Drive upload blocked to protect your backup.");driveBusy=false;return}
   var payload=JSON.stringify({updatedAt:driveLocalUpdated()||Date.now(),state:state});
   var r=await driveUploadOnce(payload,driveFileId);
@@ -2739,6 +2829,10 @@ async function drivePull(){var f=await driveFind();if(!f)return driveUpload();
  var j=await driveDownload(f.id);
  if(j&&j.state&&_richness(j.state)===0&&_richness(state)>0){driveStatus("⚠ Drive copy is empty — keeping this phone's data and re-uploading.");return driveUpload()}
  if(j&&j.state&&(j.updatedAt||0)>driveLocalUpdated()){
+  if(j.state&&(_bankCountOf(j.state)>_bankCountOf(state)||(j.state.cards||[]).length>(state.cards||[]).length)){
+   try{localStorage.setItem(KEY+".preImportBackup",JSON.stringify({at:new Date().toISOString(),kind:"drive",state:j.state}))}catch(e){}
+   if(confirm("Google Drive has your bank accounts/cards that are missing here. Restore them and keep imported entries?")){restoreAccountsFromBackup();driveStatus("Accounts restored from Drive ✓");return}
+   driveStatus("⚠ Drive has your accounts — tap Restore my accounts. Drive copy NOT overwritten.");return}
   if(_richness(state)===0||confirm("Newer Expenses Tracker data found in Google Drive. Load it?")){
    state=Object.assign(structuredClone(DEFAULTS),j.state);normalizeState();
    localStorage.setItem(KEY,JSON.stringify(state));
