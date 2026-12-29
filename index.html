@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:78 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:79 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -776,11 +776,12 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v78 (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v79 Reset (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
  <div class="card"><h2>Backup &amp; report</h2><button class="btn" onclick="openReport()">View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0">Merge import<input type="file" accept=".json,application/json" style="display:none" onchange="mergeImportBackup(this)"></label></div><button class="btn" id="restoreAcctBtn" style="margin-top:9px" onclick="restoreAccountsFromBackup()">Restore accounts from backup</button><label class="btn2" style="display:block;text-align:center;margin-top:9px">Replace import (old)<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label><p class="muted"><b>Merge import</b> adds only new entries — duplicates are skipped, your accounts, cards &amp; settings stay as they are, and a backup is saved first. You will see a preview count before anything changes. Replace import overwrites current data and now refuses entries-only merge files. <b>Restore accounts</b> brings back bank accounts/cards from the pre-import backup on this phone and keeps imported entries.</p><p class="muted">Data saved on this device + Drive when connected.</p></div>
+ <div class="card"><h2>Reset tracker</h2><p class="muted">Clear everything and start fresh — entries, bank accounts, cards, Lent, subscriptions, Saving Challenges, budgets, custom categories &amp; PIN/Face ID. Only the Cash account stays, at ₹0.</p><div id="resetRestoreWrap"></div><button class="btnDanger" onclick="openResetTracker()">Reset — clear everything</button></div>
 </section>
 </div>
 
@@ -1236,7 +1237,7 @@ function renderHistory(){
   var restorePage=histPage;
   requestAnimationFrame(function(){if(pagesEl.clientWidth)pagesEl.scrollLeft=restorePage*pagesEl.clientWidth})}
 }
-function renderSettings(){applyTheme();
+function renderSettings(){applyTheme();renderResetRestore();
  $("pinStatus").textContent=state.settings.pinHash?("PIN is set."+(state.settings.faceIdCred?" Face ID enabled.":" Face ID not enabled.")):"No PIN set yet.";
  $("faceBtn").textContent=state.settings.faceIdCred?"Disable Face ID":"Enable Face ID";
  $("catManage").innerHTML=["expense","income"].map(function(type){
@@ -2614,6 +2615,66 @@ document.addEventListener("visibilitychange",function(){
 window.addEventListener("pagehide",function(){if(Date.now()>graceUntil)lockApp()});
 window.addEventListener("pageshow",function(e){if(e.persisted)lockApp()});
 /* Backup */
+
+/* Reset tracker (v79): full clear with confirm + backup + undo.
+   Bypasses the empty-save guard deliberately and removes lastGood /
+   pre-import / corrupt backups so cleared data cannot resurrect on
+   reopen or via Restore-accounts. Drive: cleared copy uploaded when
+   token is fresh; otherwise disconnected so old Drive data cannot
+   come back on its own. */
+function _preResetBackup(){try{var j=JSON.parse(localStorage.getItem(KEY+".preResetBackup")||"null");
+ return j&&j.state&&Array.isArray(j.state.entries)?j:null}catch(e){return null}}
+function renderResetRestore(){var w=$("resetRestoreWrap");if(!w)return;var b=_preResetBackup();
+ if(!b){w.innerHTML="";return}
+ var d=b.at?new Date(b.at).toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"";
+ w.innerHTML='<button class="btn" style="margin-bottom:9px" onclick="restorePreResetBackup(false)">Restore pre-reset backup'+(d?" ("+d:"")+" • "+b.state.entries.length+" entries"+(d?")":"")+'</button>'
+  +'<button class="btn2" style="margin-bottom:9px" onclick="deletePreResetBackup()">Delete that backup</button>'}
+function deletePreResetBackup(){grace();if(!confirm("Delete the pre-reset backup on this phone? Reset then cannot be undone from here."))return;
+ try{localStorage.removeItem(KEY+".preResetBackup")}catch(e){}renderSettings();toast("Pre-reset backup deleted")}
+function openResetTracker(){grace();
+ var banks=state.accounts.filter(function(a){return a.type==="bank"}).length;
+ var rows=[[state.entries.length,"entries"],[banks,"bank accounts"],[(state.cards||[]).length,"cards"],
+  [(state.lent||[]).length,"Lent"],[(state.subscriptions||[]).length,"subscriptions"],
+  [(state.challenges||[]).length,"Saving Challenges"],[(state.emis||[]).length,"EMIs"],[(state.bills||[]).length,"recurring bills"]];
+ var list=rows.filter(function(r){return r[0]>0}).map(function(r){return r[0]+" "+r[1]}).join(" • ")||"Nothing saved yet";
+ var driveNote=(typeof driveWasConnected==="function"&&driveWasConnected())
+  ?'<p class="muted">Google Drive is connected: the cleared copy will be uploaded to Drive too (or Drive will be disconnected if it cannot be reached, so old data does not come back).</p>':"";
+ openModal('<h2>Reset — clear everything?</h2>'
+  +'<p class="muted">This clears: <b>'+esc(list)+'</b>, budgets, custom categories and PIN/Face ID. Only Cash stays, at ₹0. This is a fresh start.</p>'
+  +driveNote
+  +'<label style="display:flex;gap:9px;align-items:flex-start;margin:12px 0;font-weight:700"><input type="checkbox" id="resetKeepBackup" checked style="width:20px;height:20px;flex:0 0 auto"> <span>Keep a backup on this phone<small style="display:block;font-weight:500" class="muted">Undo after reset, or restore later from Settings → Reset tracker.</small></span></label>'
+  +'<button class="btn2" onclick="exportBackup()">Download backup file first</button>'
+  +'<button class="btnDanger" style="margin-top:9px" onclick="confirmResetTracker()">Yes, clear everything</button>'
+  +'<button class="btn2" style="margin-top:9px" onclick="closeModal()">Cancel</button>')}
+function confirmResetTracker(){grace();
+ var keep=$("resetKeepBackup")?$("resetKeepBackup").checked:true;
+ if(keep){try{localStorage.setItem(KEY+".preResetBackup",JSON.stringify({at:new Date().toISOString(),state:state}))}
+  catch(e){return toast("⚠ Backup failed — reset stopped. Download a backup file first.")}}
+ else{try{localStorage.removeItem(KEY+".preResetBackup")}catch(e){}}
+ var wasDrive=(typeof driveWasConnected==="function"&&driveWasConnected());
+ var driveFresh=wasDrive&&typeof driveTokenFresh==="function"&&driveTokenFresh();
+ state=structuredClone(DEFAULTS);normalizeState();
+ [".lastGood",".preImportBackup",".corruptBackup",".preRestoreBackup",".restoreDismissed"].forEach(function(x){
+  try{localStorage.removeItem(KEY+x)}catch(e){}});
+ try{localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(KEY+".updatedAt",String(Date.now()))}catch(e){}
+ closeModal();show("home");
+ if(driveFresh){window.__allowEmptyDriveUpload=true;driveUpload()}
+ else if(wasDrive){driveToken="";driveTokenExp=0;if(typeof driveClearStoredToken==="function")driveClearStoredToken();
+  try{localStorage.setItem(KEY+".driveConnected","0");localStorage.removeItem(KEY+".driveEmail")}catch(e){}
+  if(typeof driveBtnLabel==="function")driveBtnLabel();
+  if(typeof driveStatus==="function")driveStatus("Disconnected by reset — old Drive copy will not come back unless you reconnect.")}
+ if(keep)toastUndo("Tracker cleared ✓ Fresh start.",function(){restorePreResetBackup(true)});
+ else toast("Tracker cleared ✓ Fresh start.")}
+function restorePreResetBackup(fromUndo){grace();var b=_preResetBackup();
+ if(!b)return toast("No pre-reset backup on this phone");
+ if(!fromUndo&&!confirm("Restore the pre-reset backup ("+b.state.entries.length+" entries)? Anything added after the reset will be replaced."))return;
+ state=Object.assign(structuredClone(DEFAULTS),structuredClone(b.state));normalizeState();
+ try{localStorage.removeItem(KEY+".preResetBackup");
+  localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(KEY+".updatedAt",String(Date.now()));
+  if(_richness(state)>0)localStorage.setItem(KEY+".lastGood",JSON.stringify(state))}catch(e){}
+ closeModal();render();
+ if(window.__driveScheduleSync)window.__driveScheduleSync();
+ toast("Restored ✓ "+state.entries.length+" entries back")}
 function exportBackup(){grace();var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="expenses-tracker-backup-"+today()+".json";a.click();toast("Backup exported ✓")}
@@ -2880,7 +2941,8 @@ async function driveUploadOnce(payload,useId){var meta=useId?{name:DRIVE_FILE}:{
  return fetch(url,{method:useId?"PATCH":"POST",headers:driveHeaders(),body:form})}
 async function driveUpload(){if(driveBusy)return;
  if(typeof _restoreCandidate==="function"&&_restoreCandidate()){driveStatus("⚠ Accounts missing here but found in phone backup — tap Restore my accounts first. Drive copy NOT overwritten.");return}if(!driveTokenFresh()&&!(await driveEnsureToken())){driveArmGesture();driveStatus(driveGestureFailed?"Google sign-in was cancelled — tap Reconnect Google Drive in Settings to try again. Data safe on this device.":"Auto reconnect on first tap — Google Drive backup will resume automatically. Data safe on this device.");driveBtnLabel();return}driveBusy=true;driveStatus("Syncing to Google Drive…");
- try{if(_richness(state)===0){driveStatus("⚠ Empty data — Drive upload blocked to protect your backup.");driveBusy=false;return}
+ try{if(_richness(state)===0&&!window.__allowEmptyDriveUpload){driveStatus("⚠ Empty data — Drive upload blocked to protect your backup.");driveBusy=false;return}
+  window.__allowEmptyDriveUpload=false;
   var payload=JSON.stringify({updatedAt:driveLocalUpdated()||Date.now(),state:state});
   var r=await driveUploadOnce(payload,driveFileId);
   if(!r.ok&&(r.status===403||r.status===404)&&driveFileId){driveFileId="";localStorage.removeItem(KEY+".driveFileId");
