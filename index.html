@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:81 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:82 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -88,9 +88,8 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .statIc{width:30px;height:30px;margin:0 auto 4px;border-radius:9px;background:var(--pale);display:grid;place-items:center}
 .statIc svg{width:17px;height:17px}
 /* sections + categories */
-.shotSec,.secHead{margin:12px 0 3px}
-.shotSec small{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--muted)}
-.shotSec h2,.secHead h2{font-size:15.5px;margin:0}
+.shotSec,.secHead{margin:14px 0 6px;align-items:center}
+.shotSec h2,.secHead h2{font-size:16px;margin:0;white-space:nowrap}
 .seePill{background:var(--card);border:1px solid var(--line2);color:var(--forest2);
  font-weight:700;font-size:12px;padding:7px 11px;border-radius:99px;min-height:38px}
 .catBox{padding:9px 6px}
@@ -102,7 +101,9 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .cc b{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .catAmt{font-size:12px;font-weight:800}
 .catPct{font-size:11.5px;font-weight:700}
-.catNote{font-size:12px;color:var(--muted);margin:-4px 2px 0}
+.catNote{font-size:12px;color:var(--muted);margin:5px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catNote:empty{display:none}
+.catEmpty{grid-column:1/-1;margin:0;padding:7px 8px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* transactions — grouped by date, compact one-line meta (v51) */
 .txChips{display:flex;align-items:center;gap:6px;margin:2px 0 4px}
 .txChip{min-height:32px;padding:5px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line2);
@@ -735,12 +736,12 @@ td,th{overflow-wrap:anywhere}
   </div></div>
  </div>
  <div class="shotDots" id="heroDots"><button class="on" aria-label="Spent summary" onclick="goHeroPage(0)"></button><button aria-label="Daily expense chart" onclick="goHeroPage(1)"></button></div>
- <div class="between shotSec"><div><small>WHERE IT WENT</small><h2>Categories</h2></div><button class="seePill" onclick="show('history')">See all →</button></div>
+ <div class="between shotSec"><h2>Categories</h2><button class="seePill" onclick="show('history')">See all →</button></div>
  <div class="card catBox"><div class="catCircles" id="dashCats"></div></div>
  <p class="catNote" id="catNote"></p>
  <div class="between secHead"><h2>Accounts</h2></div>
  <div class="dashSwipe" id="dashAccounts"></div>
- <div class="between shotSec"><div><small>LATEST ACTIVITY</small><h2>Transactions</h2></div><button class="seePill" onclick="show('history')">See all →</button></div>
+ <div class="between shotSec"><h2>Transactions</h2><button class="seePill" onclick="show('history')">See all →</button></div>
  <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
  <div id="dashTx"></div>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
@@ -789,7 +790,7 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v81 Subscriptions Clean (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v82 Categories One Line (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
@@ -1141,8 +1142,8 @@ function render(){
   var pp=t.expense?Math.round(byCat[c]/t.expense*100):0;
   var cc=catCol(c);
   return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="cring" style="background:'+catGrad(cc)+'">'+catIcon(c)+'</div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div><div class="catPct" style="color:'+cc+'">'+pp+'%</div></div>'}).join("")
-  :'<p class="muted">No expenses this month yet. Tap + to add your first entry.</p>';
- $("catNote").textContent=cats.length?("Categories = all payments, total "+fmt(t.expense)+" this month. Hero above shows "+(db?db.name+" only":"your default bank only")+"."):"";
+  :'<p class="catEmpty">No expenses this month yet — tap + to add.</p>';
+ $("catNote").textContent=cats.length?("All payments • "+fmt(t.expense)+" • Hero: "+(db?db.name:"default bank")+" only"):"";
  $("txMonthLab").textContent=now.toLocaleDateString("en-IN",{month:"short",year:"numeric"});
  var recentAll=state.entries.filter(function(e){return txFilter==="all"||e.type===txFilter})
   .slice().sort(function(a,b){return b.date.localeCompare(a.date)});
