@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:76 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:77 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23fffbf0'/%3E%3Crect x='24' y='22' width='54' height='30' rx='8' fill='%23f3d67b'/%3E%3Crect x='16' y='36' width='68' height='42' rx='12' fill='%231b5e3e'/%3E%3Crect x='58' y='50' width='26' height='16' rx='8' fill='%23144a31'/%3E%3Ccircle cx='69' cy='58' r='3.5' fill='%23fff0b3'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -136,6 +136,19 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .histClear{flex:0 0 auto;min-height:40px;padding:5px 13px;border-radius:11px;background:var(--dangerBg);border:1px solid #f3c2c2;color:var(--danger);font-weight:800;font-size:12.5px}
 .histClear:disabled{opacity:.38}
 .histCount{font-size:12px;color:var(--muted);font-weight:600;margin-top:8px;text-align:center}
+/* history swipe pages (v77): 10 per page */
+.histPages{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0;padding:0 0 4px;overscroll-behavior-x:contain}
+.histPages::-webkit-scrollbar{display:none}
+.histPage{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;padding:0 1px}
+.histPager{display:flex;align-items:center;justify-content:center;gap:10px;margin:9px 0 2px}
+.histPagerBtn{flex:0 0 34px;width:34px;height:34px;border-radius:99px;background:var(--card);border:1px solid var(--line2);color:var(--forest2);font-size:18px;font-weight:800;line-height:1}
+.histPagerBtn:disabled{opacity:.35}
+.histPageLab{font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+.histShowing{font-size:11.5px;color:var(--muted);font-weight:600;text-align:center;margin-top:2px}
+.histDots{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:7px 0 2px}
+.histDots i{width:6px;height:6px;border-radius:99px;background:#c9d4c6}
+.histDots i.on{width:18px;background:var(--forest)}
+.histSwipeHint{text-align:center;font-size:11px;color:var(--muted);margin:6px 0 2px}
 .txDayHead{display:flex;justify-content:space-between;align-items:baseline;gap:9px;margin:11px 2px 5px;
  font-size:12px;font-weight:800;color:var(--forest2)}
 .txDayHead:first-child{margin-top:4px}
@@ -763,7 +776,7 @@ td,th{overflow-wrap:anywhere}
  <button class="btn" onclick="openReport()">View report</button><button class="btn2" style="margin-top:9px" onclick="openMonthlyReport()">Monthly closing report</button></section>
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
- <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v76 (compact). One clean look on every screen.</p></div>
+ <div class="card"><h2>Appearance</h2><p class="muted">Forest Cream theme • Expenses Tracker v77 (compact). One clean look on every screen.</p></div>
  <div class="card"><h2>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div>
  <div class="card"><h2>Categories</h2><div id="catManage"></div></div>
  <div class="card"><h2>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
@@ -946,11 +959,18 @@ function txHtml(e,clickable,grouped){
  return '<div class="txWrap" ontouchstart="txSwipeStart(event,this)" ontouchmove="txSwipeMove(event,this)" ontouchend="txSwipeEnd(event,this)">'
  +'<div class="txActions"><button class="txAct edit" onclick="event.stopPropagation();openEntry(\''+e.id+'\')">Edit</button>'
  +'<button class="txAct del" onclick="event.stopPropagation();deleteTx(\''+e.id+'\')">Delete</button></div>'+row+'</div>'}
-var txSwipeX=null,txSwipeY=null,txSwipedAt=0;
-function txSwipeStart(ev,wrap){var t=ev.touches[0];txSwipeX=t.clientX;txSwipeY=t.clientY}
-function txSwipeMove(ev,wrap){if(txSwipeX===null)return;var t=ev.touches[0],dx=t.clientX-txSwipeX,dy=t.clientY-txSwipeY;
- if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy)*1.4){wrap.classList.toggle("open",dx<0);txSwipedAt=Date.now()}}
-function txSwipeEnd(ev,wrap){txSwipeX=null;txSwipeY=null}
+var txSwipeX=null,txSwipeY=null,txSwipedAt=0,txSwipeDX=0,txSwipeWasOpen=false;
+function txSwipeStart(ev,wrap){var t=ev.touches[0];txSwipeX=t.clientX;txSwipeY=t.clientY;txSwipeDX=0;txSwipeWasOpen=wrap.classList.contains("open")}
+function txSwipeMove(ev,wrap){if(txSwipeX===null)return;var t=ev.touches[0],dx=t.clientX-txSwipeX,dy=t.clientY-txSwipeY;txSwipeDX=dx;
+ if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy)*1.4){
+  var inHist=wrap.closest&&wrap.closest(".histPages");
+  if(inHist&&dx<-170)wrap.classList.remove("open");
+  else wrap.classList.toggle("open",dx<0);
+  txSwipedAt=Date.now()}}
+function txSwipeEnd(ev,wrap){var dx=txSwipeDX,wasOpen=txSwipeWasOpen;txSwipeX=null;txSwipeY=null;txSwipeDX=0;
+ if(wrap.closest&&wrap.closest(".histPages")&&typeof histPageGo==="function"){
+  if(dx<-170)histPageGo(1);
+  else if(dx>90&&!wasOpen)histPageGo(-1)}}
 function txRowTap(row,id){if(Date.now()-txSwipedAt<350)return;
  var wrap=row.parentNode;
  if(wrap&&wrap.classList.contains("txWrap")&&wrap.classList.contains("open")){wrap.classList.remove("open");return}
@@ -963,17 +983,18 @@ function txDayLabel(d){var x=new Date(d+"T00:00:00");if(isNaN(x))return d;
  var t=new Date();t.setHours(0,0,0,0);var diff=Math.round((t-x)/86400000);
  var base=x.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:x.getFullYear()!==t.getFullYear()?"numeric":undefined});
  if(diff===0)return"Today \u00b7 "+base;if(diff===1)return"Yesterday \u00b7 "+base;return base}
-function txGrouped(list){
+function txGrouped(list,opts){opts=opts||{};
  var sorted=list.slice().sort(function(a,b){return b.date.localeCompare(a.date)});
  var groups=[],byDate={};
  sorted.forEach(function(e){if(!byDate[e.date]){byDate[e.date]={date:e.date,items:[],net:0};groups.push(byDate[e.date])}
   byDate[e.date].items.push(e);
   byDate[e.date].net+=(e.type==="income"||e.type==="transfer-in"?1:-1)*(+e.amount||0)});
  return groups.map(function(g){
-  var tot=(g.net>0?"+":"")+fmt(g.net);
-  return '<div class="txDayHead"><span>'+esc(txDayLabel(g.date))+'</span><span class="txDayTotal'+(g.net>0?" pos":"")+'">'+tot+'</span></div>'
+  var dayNet=(opts.dayTotals&&opts.dayTotals[g.date]!=null)?opts.dayTotals[g.date]:g.net;
+  var tot=(dayNet>0?"+":"")+fmt(dayNet);
+  return '<div class="txDayHead"><span>'+esc(txDayLabel(g.date))+'</span><span class="txDayTotal'+(dayNet>0?" pos":"")+'">'+tot+'</span></div>'
   +'<div class="txCard">'+g.items.map(function(e){return txHtml(e,true,true)}).join("")+'</div>'}).join("")
- +'<div class="txHint">swipe a row for Edit / Delete</div>'}
+ +(opts.hint===false?"":'<div class="txHint">swipe a row for Edit / Delete</div>')}
 var txFilter="all";
 function setTxFilter(f){txFilter=f;
  document.querySelectorAll("[data-txf]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-txf")===f)});
@@ -1112,6 +1133,25 @@ function openCategory(cat,type,ret){catReturn=ret||'home';
 }
 /* History filters (v61): month prev/next + All, type, category, account, search */
 var histMonthOff=0,histAll=false,histType="all",histCat="",histAcct="";
+var histPage=0,histPagesTotal=1,histListTotal=0,histFilterSig=null;
+function histPagerSync(){
+ var lab=$("histPageLab"),sh=$("histShowing"),dots=$("histDots"),prev=$("histPrevBtn"),next=$("histNextBtn");
+ if(lab)lab.textContent="Page "+(histPage+1)+" of "+histPagesTotal;
+ if(sh)sh.textContent=histListTotal?("Showing "+(histPage*10+1)+"\u2013"+Math.min(histListTotal,histPage*10+10)+" of "+histListTotal):"";
+ if(dots)Array.prototype.forEach.call(dots.children,function(d,i){d.classList.toggle("on",i===histPage)});
+ if(prev)prev.disabled=histPage<=0;
+ if(next)next.disabled=histPage>=histPagesTotal-1}
+function histPageGo(d){
+ var target=Math.max(0,Math.min(histPagesTotal-1,histPage+d));
+ if(target===histPage)return;
+ histPage=target;
+ var el=$("histPagesEl");
+ if(el&&el.clientWidth)el.scrollTo({left:histPage*el.clientWidth,behavior:"smooth"});
+ histPagerSync()}
+function histPagesScroll(el){
+ if(!el||!el.clientWidth)return;
+ var pg=Math.max(0,Math.min(histPagesTotal-1,Math.round(el.scrollLeft/el.clientWidth)));
+ if(pg!==histPage){histPage=pg;histPagerSync()}}
 function histMonthDate(){var t=new Date();return new Date(t.getFullYear(),t.getMonth()+histMonthOff,1)}
 function histMonthMove(d){histMonthOff+=d;histAll=false;renderHistory()}
 function histToggleAll(){histAll=!histAll;renderHistory()}
@@ -1162,9 +1202,39 @@ function renderHistory(){
    return true})
   .sort(function(a,b){return b.date.localeCompare(a.date)});
  var t=totals(list);
+ var sig=[histAll,histMonthOff,histType,histCat,histAcct,q].join("|");
+ if(sig!==histFilterSig){histFilterSig=sig;histPage=0}
+ histListTotal=list.length;
+ histPagesTotal=Math.max(1,Math.ceil(list.length/10));
+ if(histPage>histPagesTotal-1)histPage=histPagesTotal-1;
+ if(histPage<0)histPage=0;
  $("histCount").textContent=list.length+(list.length===1?" entry":" entries")+(isDefault?" this month":" matching filter");
  $("historyTotals").innerHTML='<div class="row" style="text-align:center"><div><div class="small">Income</div><b class="amtPos">'+fmt(t.income)+'</b></div><div><div class="small">Expense</div><b class="amtNeg">'+fmt(t.expense)+'</b></div><div><div class="small">Net</div><b>'+fmt(t.net)+'</b></div></div>';
- $("historyTx").innerHTML=list.length?txGrouped(list):'<p class="muted">No entries match this filter.'+(isDefault?" Tap + to add.":" Tap Clear to reset.")+'</p>';
+ if(!list.length){
+  $("historyTx").innerHTML='<p class="muted">No entries match this filter.'+(isDefault?" Tap + to add.":" Tap Clear to reset.")+'</p>';
+  return}
+ var dayTotals={};
+ list.forEach(function(e){dayTotals[e.date]=(dayTotals[e.date]||0)+(e.type==="income"||e.type==="transfer-in"?1:-1)*(+e.amount||0)});
+ var pagesHtml="";
+ for(var pi=0;pi<histPagesTotal;pi++){
+  pagesHtml+='<div class="histPage">'+txGrouped(list.slice(pi*10,pi*10+10),{dayTotals:dayTotals,hint:false})+'</div>'}
+ var dotsHtml="";
+ for(var di=0;di<histPagesTotal;di++)dotsHtml+='<i'+(di===histPage?' class="on"':'')+'></i>';
+ $("historyTx").innerHTML=
+  '<div class="histPages" id="histPagesEl" onscroll="histPagesScroll(this)">'+pagesHtml+'</div>'
+  +(histPagesTotal>1
+    ?'<div class="histPager"><button type="button" class="histPagerBtn" id="histPrevBtn" onclick="histPageGo(-1)" aria-label="Previous page">\u2039</button>'
+     +'<span class="histPageLab" id="histPageLab"></span>'
+     +'<button type="button" class="histPagerBtn" id="histNextBtn" onclick="histPageGo(1)" aria-label="Next page">\u203a</button></div>'
+     +'<div class="histShowing" id="histShowing"></div>'
+     +'<div class="histDots" id="histDots">'+dotsHtml+'</div>'
+     +'<div class="histSwipeHint">swipe sideways for next page \u00b7 short swipe a row for Edit / Delete</div>'
+    :'<div class="txHint">swipe a row for Edit / Delete</div>');
+ histPagerSync();
+ var pagesEl=$("histPagesEl");
+ if(pagesEl&&histPage>0){
+  var restorePage=histPage;
+  requestAnimationFrame(function(){if(pagesEl.clientWidth)pagesEl.scrollLeft=restorePage*pagesEl.clientWidth})}
 }
 function renderSettings(){applyTheme();
  $("pinStatus").textContent=state.settings.pinHash?("PIN is set."+(state.settings.faceIdCred?" Face ID enabled.":" Face ID not enabled.")):"No PIN set yet.";
