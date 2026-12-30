@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:95 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:96 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -51,7 +51,7 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
  color:var(--forest2);font-weight:800;font-size:12.5px;padding:7px 11px;border-radius:99px;min-height:38px;box-shadow:var(--shadow)}
 .myMoneyPill svg{width:16px;height:16px}
 
-/* Books split-flap + My Money (v95 history pager on top; v94 subcategory scroll fix; v93 hero all-accounts + book default bank) + clean Settings arrows */
+/* Books split-flap + My Money (v96 budget per book; v95 history pager on top; v94 subcategory scroll fix; v93 hero all-accounts + book default bank) + clean Settings arrows */
 .bookRow{display:flex;gap:6px;margin:2px 0 8px}
 .bookBox,.bookRow .myMoneyPill{flex:0 0 auto;min-width:0;height:34px;min-height:34px;border-radius:99px}
 .bookRow .myMoneyPill{justify-content:center;font-size:11px;padding:5px 8px;gap:4px}
@@ -892,8 +892,8 @@ td,th{overflow-wrap:anywhere}
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
- <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Accounts &amp; cards same in every book. Transactions separate per book. Oro book-inum default bank vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v95 History Pager</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v95 History Pager (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Accounts &amp; cards same in every book. Transactions &amp; budget separate per book. Oro book-inum default bank-um budget-um vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v96 Budget per Book</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v96 Budget per Book (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
  <div class="setItem" id="set-drive"><button class="setHead" onclick="toggleSet('drive')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 1 1 .6-7.96A5.5 5.5 0 0 1 18.3 12 3.5 3.5 0 0 1 17.5 18H7Z"/></svg></span><span class="setHeadMain"><b>Google Drive sync</b><small>Private backup in your Drive</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div></div>
@@ -972,7 +972,7 @@ function fmtDateShort(iso){var d=new Date(String(iso)+"T00:00:00");return isNaN(
 var DEFAULTS={books:[{id:"mine",name:"Mine",main:true}],activeBookId:"mine",entries:[],accounts:[{id:"cash",type:"cash",name:"Cash",opening:0}],cards:[],
  cats:{expense:["Food","Groceries","Shopping","Transport","Bills","Entertainment","Healthcare","Fuel","Clothing","EMI","Credit card bill","Subscriptions","Savings","Others"],
  income:["Salary","Business","Rent","Others"]},
- budgets:{overall:{amount:0,topups:[]},cats:{}},subcats:{},lent:[],emis:[],subscriptions:[],goals:[],bills:[],kudka:[],challenges:[],kudkaBackup:null,challengeMigratedFromKudka:false,settings:{pinHash:"",faceIdCred:"",theme:"dark",defaultBankId:"",mmOrder:["lent","analytics","kudka","accounts","emi","subscriptions"]}};
+ budgets:{byBook:{mine:{overall:{amount:0,topups:[]},cats:{}}}},subcats:{},lent:[],emis:[],subscriptions:[],goals:[],bills:[],kudka:[],challenges:[],kudkaBackup:null,challengeMigratedFromKudka:false,settings:{pinHash:"",faceIdCred:"",theme:"dark",defaultBankId:"",mmOrder:["lent","analytics","kudka","accounts","emi","subscriptions"]}};
 var CHAL_GRIDS=[5,6,10],CHAL_FINISH=[7,15,30,60,90,180,365];
 function _richness(x){if(!x)return 0;return (x.entries||[]).length*3+Math.max(0,(x.accounts||[]).length-1)*3+(x.cards||[]).length*3+(x.lent||[]).length+(x.subscriptions||[]).length+(x.kudka||[]).length+(x.challenges||[]).length+(x.goals||[]).length+(x.emis||[]).length+(x.bills||[]).length+Math.max(0,((x.books||[]).length)-1)*2}
 var state;try{var _raw=localStorage.getItem(KEY);state=_raw?JSON.parse(_raw):null;
@@ -988,8 +988,7 @@ function normalizeState(){state.settings=Object.assign({},DEFAULTS.settings,stat
  state.entries=state.entries||[];state.accounts=state.accounts||structuredClone(DEFAULTS.accounts);
  state.cards=state.cards||[];state.lent=state.lent||[];state.emis=state.emis||[];
  state.subscriptions=state.subscriptions||[];state.goals=state.goals||[];state.bills=state.bills||[];state.kudka=Array.isArray(state.kudka)?state.kudka:[];state.challenges=Array.isArray(state.challenges)?state.challenges:[];try{migrateKudkaToChallenges()}catch(e){console.warn("challenge migration skipped",e)}
- if(!Array.isArray(state.settings.mmOrder))state.settings.mmOrder=structuredClone(DEFAULTS.settings.mmOrder);state.settings.mmOrder=state.settings.mmOrder.filter(function(id){return["income","goals","bills"].indexOf(id)<0});state.cats=state.cats||structuredClone(DEFAULTS.cats);if(!state.subcats||typeof state.subcats!=="object"||Array.isArray(state.subcats))state.subcats={};state.budgets=state.budgets||structuredClone(DEFAULTS.budgets);
- if(!state.accounts.some(function(a){return a.type==="cash"}))state.accounts.unshift({id:"cash",type:"cash",name:"Cash",opening:0});
+ if(!Array.isArray(state.settings.mmOrder))state.settings.mmOrder=structuredClone(DEFAULTS.settings.mmOrder);state.settings.mmOrder=state.settings.mmOrder.filter(function(id){return["income","goals","bills"].indexOf(id)<0});state.cats=state.cats||structuredClone(DEFAULTS.cats);if(!state.subcats||typeof state.subcats!=="object"||Array.isArray(state.subcats))state.subcats={}; if(!state.accounts.some(function(a){return a.type==="cash"}))state.accounts.unshift({id:"cash",type:"cash",name:"Cash",opening:0});
  var _oldUpis=state.upis||[];
  function _toAcct(x,acct){var a=state.accounts.find(function(v){return v.id===acct});
   if(a&&a.type==="bank"){x.payMethod="bank";x.accountId=a.id}
@@ -1004,7 +1003,7 @@ function normalizeState(){state.settings=Object.assign({},DEFAULTS.settings,stat
    if(!c&&!x.cardId&&(x.paidByOriginal||x.source)){x.accountId=""}/* imported, card unknown: stay unassigned, never force to Cash */
    else if(!c||c.kind!=="credit"||x.type==="income")_toAcct(x,c?c.accountId:x.accountId)}
   delete x.payId;delete x.split;delete x.splitNames;delete x.splitAmts}
- normalizeBooks();
+ normalizeBooks();normalizeBudgets();
  /* v93: pazhaya AI import entries fix — "12:15 PM" time year aayi
     2012 aaya entries correct year-ilekku, description-ile ": PM UPI_"
     prefix remove. Pattern match aavunna entries mathram touch cheyyum. */
@@ -1079,6 +1078,47 @@ function activeBook(){return (state.books||[]).find(function(b){return b.id===st
 function curBookId(){return activeBook().id}
 function inActiveBook(e){return !!e&&(e.bookId||mainBook().id)===curBookId()}
 function bookEntries(){return state.entries.filter(inActiveBook)}
+/* v96: budget oro book-inum separate — overall + category budgets.
+   Pazhaya shared budget main (Mine) book-ilekku mathram pokum;
+   mattu books empty budget-il thudangum, avarkku vere set cheyyam.
+   Accounts/cards same, transactions pole budget-um book-wise. */
+function emptyBudgetSet(){return{overall:{amount:0,topups:[]},cats:{}}}
+function cleanBudget(b){var out={amount:0,topups:[]};if(!b||typeof b!=="object")return out;
+ out.amount=Math.max(0,+b.amount||0);
+ out.topups=(Array.isArray(b.topups)?b.topups:[]).filter(function(t){return t&&+t.amount>0})
+  .map(function(t){return{amount:+t.amount,reason:String(t.reason||""),date:String(t.date||"")}});
+ return out}
+function cleanBudgetSet(x){var out=emptyBudgetSet();if(!x||typeof x!=="object")return out;
+ out.overall=cleanBudget(x.overall);
+ if(x.cats&&typeof x.cats==="object"&&!Array.isArray(x.cats))
+  Object.keys(x.cats).forEach(function(c){out.cats[c]=cleanBudget(x.cats[c])});
+ return out}
+function normalizeBudgets(){
+ var raw=(state.budgets&&typeof state.budgets==="object"&&!Array.isArray(state.budgets))?state.budgets:{};
+ var byBook={};
+ if(raw.byBook&&typeof raw.byBook==="object"&&!Array.isArray(raw.byBook)){
+  (state.books||[]).forEach(function(b){
+   if(raw.byBook[b.id])byBook[b.id]=cleanBudgetSet(raw.byBook[b.id])});
+  /* legacy overall/cats koode undenkil main book-inu, byBook-il illenkil mathram */
+  if(!byBook[mainBook().id]&&(raw.overall||raw.cats))
+   byBook[mainBook().id]=cleanBudgetSet(raw);
+ }else if(raw.overall||raw.cats){
+  /* v95 vare shared budget: main book-inte mathram aavum */
+  byBook[mainBook().id]=cleanBudgetSet(raw);
+ }
+ (state.books||[]).forEach(function(b){if(!byBook[b.id])byBook[b.id]=emptyBudgetSet()});
+ state.budgets={byBook:byBook};
+}
+function bookBudgets(bookId){
+ if(!state.budgets||typeof state.budgets!=="object")state.budgets={byBook:{}};
+ if(!state.budgets.byBook||typeof state.budgets.byBook!=="object")normalizeBudgets();
+ var id=bookId||curBookId();
+ if(!state.budgets.byBook[id])state.budgets.byBook[id]=emptyBudgetSet();
+ var set=state.budgets.byBook[id];
+ if(!set.overall)set.overall={amount:0,topups:[]};
+ if(!set.cats||typeof set.cats!=="object")set.cats={};
+ return set}
+function curBudgets(){return bookBudgets(curBookId())}
 function renderBookBox(){
  var box=$("bookBox");if(!box)return;
  var b=activeBook(),name=String(b.name||"Mine").toUpperCase().slice(0,10);
@@ -1138,7 +1178,7 @@ function renderBooks(){
   return '<div class="bookItem'+(on?" on":"")+'">'
    +'<span class="bookAvatar">'+esc(String(b.name||"B").slice(0,1).toUpperCase())+'</span>'
    +'<span class="bookItemMain"><b>'+esc(b.name)+(b.main?" • MAIN":"")+'</b>'
-   +'<small>'+count+(count===1?" transaction":" transactions")+(on?" • open now":"")+'</small></span>'
+   +'<small>'+count+(count===1?" transaction":" transactions")+(on?" • open now":"")+' • Budget '+fmt(budgetTotal(bookBudgets(b.id).overall))+'</small></span>'
    +(on?'<span class="bookMini">✓</span>':'<button class="bookMini" onclick="selectBook(\''+b.id+'\')">Open</button>')
    +'<button class="bookMini" onclick="renameBook(\''+b.id+'\')">Rename</button>'
    +(b.main?"":'<button class="bookMini danger" onclick="deleteBook(\''+b.id+'\')">Delete</button>')
@@ -1152,7 +1192,7 @@ function addBook(){
  if((state.books||[]).some(function(b){return b.name.toLowerCase()===name.toLowerCase()}))
   return toast("Book already exists");
  var _db0=defaultBank();var b={id:uid(),name:name.slice(0,16),main:false,defaultBankId:_db0?_db0.id:""};
- state.books.push(b);state.activeBookId=b.id;
+ state.books.push(b);bookBudgets(b.id);state.activeBookId=b.id;
  save();render();toast(name+" book added ✓");
 }
 function renameBook(id){
@@ -1166,10 +1206,11 @@ function renameBook(id){
 function deleteBook(id){
  var b=(state.books||[]).find(function(x){return x.id===id});if(!b||b.main)return;
  var count=state.entries.filter(function(e){return e.bookId===id}).length;
- if(!confirm("Delete "+b.name+" book?"+(count?" Its "+count+" transactions will move to "+mainBook().name+" book. Accounts & cards stay same.":"")))
+ if(!confirm("Delete "+b.name+" book?"+(count?" Its "+count+" transactions will move to "+mainBook().name+" book. Accounts & cards stay same.":"")+" Its budget will be removed."))
   return;
  state.entries.forEach(function(e){if(e.bookId===id)e.bookId=mainBook().id});
  state.books=state.books.filter(function(x){return x.id!==id});
+ if(state.budgets&&state.budgets.byBook)delete state.budgets.byBook[id];
  if(state.activeBookId===id)state.activeBookId=mainBook().id;
  save();render();toast(b.name+" book deleted — transactions moved to "+mainBook().name);
 }
@@ -1449,14 +1490,14 @@ function render(){
  /* v93 hero: Spent = active book-ile ella spending-um (cash/bank/UPI/card).
     Left + Per day avg mathram book-inte default bank. */
  var db=defaultBank(),ht=db?totals(m.filter(function(e){return e.accountId===db.id})):{income:0,expense:0,net:0};
- var left=db?accountBalance(db):0,ob=budgetTotal(state.budgets.overall);
+ var left=db?accountBalance(db):0,ob=budgetTotal(curBudgets().overall);
  var pctDen=t.income>0?t.income:(ob>0?ob:0);
  var pct=pctDen>0?Math.min(999,Math.round(t.expense/pctDen*100)):0;
  $("balLab").textContent="Spent this month";$("heroSub").textContent="All accounts";
  $("spentLabel").textContent="Spent this month • All accounts • "+activeBook().name+" book";
  $("routIncome").textContent=fmt(t.income);$("routExpense").textContent=fmt(t.expense);
  $("spentMonth").textContent=fmt(t.expense);
- $("incomeMonth").textContent=t.income>0?("of "+fmt(t.income)+" income • ring = income %"):(ob>0?("Budget "+fmt(ob)+" • ring = budget %"):"Cash • Bank • UPI • Card ellam");
+ $("incomeMonth").textContent=t.income>0?("of "+fmt(t.income)+" income • ring = income %"):(ob>0?("Budget "+fmt(ob)+" • "+activeBook().name+" book • ring = budget %"):"Cash • Bank • UPI • Card ellam");
  $("heroAddBank").style.display=db?"none":"block";
  $("spentRing").style.setProperty("--p",Math.min(100,pct));$("spentPct").textContent=pct+"%";var np=$("nearPill");np.textContent=pct>=70?"● Near limit":"● On track";np.className="nearPill"+(pct>=70?"":" ok");
  var daysLeft=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate()+1;
@@ -1778,9 +1819,12 @@ function saveEntry(){syncDraft();if(!( +draft.amount>0))return toast("Enter amou
  var rd=(typeof anDateOpen!=="undefined")?anDateOpen:"";save();closeModal();render();checkBudgetWarn(draft);toast("Saved ✓");
  if(rd&&draft.date===rd)anOpenDate(rd)}
 function deleteEntry(){if(!confirm("Delete this entry?"))return;var rd=(typeof anDateOpen!=="undefined")?anDateOpen:"";state.entries=state.entries.filter(function(e){return e.id!==draft.id});save();closeModal();render();toast("Deleted");if(rd)anOpenDate(rd)}
-function checkBudgetWarn(e){if(e.type!=="expense")return;var t=totals(periodEntries("month"));
- var ob=budgetTotal(state.budgets.overall);
- if(ob&&t.expense>ob)setTimeout(function(){if(confirm("Monthly budget exceeded by "+fmt(t.expense-ob)+". Add extra budget?"))editBudget("overall")},350)}
+function checkBudgetWarn(e){if(e.type!=="expense")return;
+ var bid=e.bookId||curBookId();
+ var bk=(state.books||[]).find(function(b){return b.id===bid})||activeBook();
+ var t=totals(state.entries.filter(function(x){return (x.bookId||mainBook().id)===bid&&inPeriod(x.date,"month")}));
+ var ob=budgetTotal(bookBudgets(bid).overall);
+ if(ob&&t.expense>ob)setTimeout(function(){if(confirm(bk.name+" book monthly budget exceeded by "+fmt(t.expense-ob)+". Add extra budget?")){state.activeBookId=bid;render();editBudget("overall")}},350)}
 
 
 /* Monthly closing report */
@@ -2619,12 +2663,12 @@ function toggleEmiTick(id,index){var m=state.emis.find(function(x){return x.id==
  save();render()}
 /* Budget */
 function renderBudget(){
- var t=totals(periodEntries("month")),ob=state.budgets.overall,ot=budgetTotal(ob);
+ var t=totals(periodEntries("month")),ob=curBudgets().overall,ot=budgetTotal(ob);
  var html='<div class="card"><div class="between"><h2>Monthly budget • '+esc(activeBook().name)+' book</h2><button class="btn2" style="width:auto" onclick="editBudget(\'overall\')">Set / top-up</button></div>'
  +'<div class="big">'+fmt(t.expense)+'</div><p class="muted">of '+fmt(ot)+' • Left '+fmt(ot-t.expense)+'</p>'
  +'<div class="bar"><i class="'+(ot&&t.expense>ot?"over":"")+'" style="width:'+(ot?Math.min(100,t.expense/ot*100):0)+'%"></i></div>'
- +topupsHtml(ob)+'</div><h3>Category budgets</h3>';
- html+=state.cats.expense.map(function(c){var b=state.budgets.cats[c]||{amount:0,topups:[]},bt=budgetTotal(b);
+ +topupsHtml(ob)+'<p class="muted">Budget oro book-inum separate aanu — '+esc(activeBook().name)+' book-inte budget mathram aanu ithu.</p></div><h3>Category budgets • '+esc(activeBook().name)+' book</h3>';
+ html+=state.cats.expense.map(function(c){var b=curBudgets().cats[c]||{amount:0,topups:[]},bt=budgetTotal(b);
   var spent=periodEntries("month").filter(function(e){return e.type==="expense"&&e.cat===c}).reduce(function(s,e){return s+ +e.amount},0);
   return '<div class="card"><div class="between"><b>'+esc(c)+'</b><button class="btn2" style="width:auto;padding:7px 11px" onclick="editBudget(\''+esc(c).replace(/'/g,"\\'")+'\')">Set / top-up</button></div>'
   +'<p class="muted">Spent '+fmt(spent)+" of "+fmt(bt)+" • Left "+fmt(bt-spent)+'</p><div class="bar"><i class="'+(bt&&spent>bt?"over":"")+'" style="width:'+(bt?Math.min(100,spent/bt*100):0)+'%"></i></div>'+topupsHtml(b)+'</div>'}).join("");
@@ -2632,14 +2676,14 @@ function renderBudget(){
 }
 function topupsHtml(b){if(!b.topups||!b.topups.length)return"";return '<p class="small">Original '+fmt(b.amount)+" • Added "+fmt(b.topups.reduce(function(s,t){return s+ +t.amount},0))+"<br>"
  +b.topups.map(function(t){return "＋ "+fmt(t.amount)+" • "+esc(t.date)+(t.reason?" • "+esc(t.reason):"")}).join("<br>")+'</p>'}
-function editBudget(key){var b=key==="overall"?state.budgets.overall:(state.budgets.cats[key]||{amount:0,topups:[]});
- openModal('<h2>Budget — '+esc(key==="overall"?"Monthly overall":key)+'</h2><label>Budget amount ₹</label><input id="bAmt" type="number" value="'+b.amount+'">'
+function editBudget(key){var b=key==="overall"?curBudgets().overall:(curBudgets().cats[key]||{amount:0,topups:[]});
+ openModal('<h2>Budget — '+esc(key==="overall"?"Monthly overall":key)+' • '+esc(activeBook().name)+' book</h2><label>Budget amount ₹</label><input id="bAmt" type="number" value="'+b.amount+'">'
  +'<label>Add extra top-up ₹ (optional)</label><input id="bTop" type="number" placeholder="0"><label>Top-up reason</label><input id="bReason" placeholder="e.g. Extra shopping">'
  +topupsHtml(b)+'<button class="btn" onclick="saveBudget(\''+esc(key).replace(/'/g,"\\'")+'\')">Save</button><button class="btn2" style="margin-top:9px" onclick="closeModal()">Cancel</button>')}
-function saveBudget(key){var b=key==="overall"?state.budgets.overall:(state.budgets.cats[key]=state.budgets.cats[key]||{amount:0,topups:[]});
+function saveBudget(key){var bs=curBudgets();var b=key==="overall"?bs.overall:(bs.cats[key]=bs.cats[key]||{amount:0,topups:[]});
  b.amount=+$("bAmt").value||0;b.topups=b.topups||[];var top=+$("bTop").value||0;
  if(top>0)b.topups.push({amount:top,reason:$("bReason").value.trim(),date:today()});
- save();closeModal();render();toast("Budget saved ✓")}
+ save();closeModal();render();toast(activeBook().name+" book budget saved ✓")}
 /* Credit card bill + notifications */
 function billCycle(c,ref){ref=ref||new Date();var refDay=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate());
  var bill=dateOn(ref.getFullYear(),ref.getMonth(),c.billDay);
@@ -3166,6 +3210,8 @@ function _planMerge(s){
   if(cur){if(fid)bookMap[fid]=cur.id;return}
   if(!fname)return;
   var _nbDef=fb.defaultBankId?matchAccount(fb.defaultBankId):null;var nb={id:fid&&!(state.books||[]).some(function(b){return String(b.id)===fid})?fid:uid(),name:fname.slice(0,24),main:false,defaultBankId:_nbDef?_nbDef.id:""};
+  var _fbBud=(s.budgets&&s.budgets.byBook&&fid)?s.budgets.byBook[fid]:null;
+  if(_fbBud)nb._budgets=cleanBudgetSet(_fbBud);
   bookPlan.push(nb);if(fid)bookMap[fid]=nb.id});
  var catPlan={expense:[],income:[]},catCanon={expense:{},income:{}};
  ["expense","income"].forEach(function(ty){
@@ -3247,7 +3293,8 @@ function confirmMergeImport(){grace();var plan=_pendingMerge;if(!plan)return;
  var addedIds=plan.add.map(function(e){return e.id});
  var addedCats={expense:plan.catPlan.expense.slice(),income:plan.catPlan.income.slice()};
  var addedBooks=(plan.bookPlan||[]).slice();
- addedBooks.forEach(function(b){if(!(state.books||[]).some(function(x){return x.id===b.id}))state.books.push(b)});
+ addedBooks.forEach(function(b){if(!(state.books||[]).some(function(x){return x.id===b.id})){state.books.push(b);
+   if(b._budgets)bookBudgets(b.id),state.budgets.byBook[b.id]=b._budgets;delete b._budgets}});
  ["expense","income"].forEach(function(ty){plan.catPlan[ty].forEach(function(c){
   if(!(state.cats[ty]||[]).some(function(x){return _normKey(x)===_normKey(c)}))state.cats[ty].push(c)})});
  plan.add.forEach(function(e){state.entries.push(e)});
@@ -3255,6 +3302,8 @@ function confirmMergeImport(){grace();var plan=_pendingMerge;if(!plan)return;
  toastUndo("Merged "+addedIds.length+" new entr"+(addedIds.length===1?"y":"ies")+" ✓ Backup saved before merge.",function(){
   state.entries=state.entries.filter(function(e){return addedIds.indexOf(e.id)<0});
   state.books=(state.books||[]).filter(function(b){return addedBooks.indexOf(b)<0||state.entries.some(function(e){return e.bookId===b.id})});
+  if(state.budgets&&state.budgets.byBook)Object.keys(state.budgets.byBook).forEach(function(k){
+   if(!(state.books||[]).some(function(b){return b.id===k}))delete state.budgets.byBook[k]});
   if(!(state.books||[]).some(function(b){return b.id===state.activeBookId}))state.activeBookId=mainBook().id;
   ["expense","income"].forEach(function(ty){state.cats[ty]=(state.cats[ty]||[]).filter(function(c){
    return addedCats[ty].indexOf(c)<0||state.entries.some(function(e){return e.cat===c})})});
@@ -3318,6 +3367,11 @@ function restoreAccountsFromBackup(){grace();
  ["lent","emis","subscriptions","goals","bills","kudka","challenges"].forEach(function(k){
   base[k]=_unionById(base[k],state[k])});
  if(!base.budgets)base.budgets=state.budgets;
+ else if(state.budgets&&state.budgets.byBook){
+  if(!base.budgets.byBook||typeof base.budgets.byBook!=="object")base.budgets={byBook:{}};
+  (base.books||[]).forEach(function(b){
+   if(!base.budgets.byBook[b.id]&&state.budgets.byBook[b.id])
+    base.budgets.byBook[b.id]=structuredClone(state.budgets.byBook[b.id])})}
  /* entries union: prior entries + imported/current entries, deduped */
  var ids={},fps={},merged=[];
  (base.entries||[]).forEach(function(e){if(e&&e.id)ids[String(e.id)]=1;if(e)fps[_entryFingerprint(e)]=1;merged.push(e)});
@@ -3738,4 +3792,4 @@ function aiConfirmRows(){
  picked.forEach(function(e){state.entries.push(Object.assign({},e))});
  save();closeModal();render();toast(picked.length+" AI transactions added ✓");
 }
-</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){var _hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=95",{updateViaCache:"none"}).then(function(reg){if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});reg.update()}).catch(function(){})})}</script></body></html>
+</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){var _hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=96",{updateViaCache:"none"}).then(function(reg){if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});reg.update()}).catch(function(){})})}</script></body></html>
