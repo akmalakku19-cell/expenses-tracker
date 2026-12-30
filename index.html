@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:87 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:88 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -242,7 +242,6 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .cardNum{font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.88);font-weight:700}
 .acctTop{display:flex;gap:8px;margin:2px 3px 10px}.acctTop button{flex:1;min-height:38px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font-weight:800;font-size:12.5px}.acctDots{display:flex;justify-content:center;gap:5px;margin:8px 0 2px}.acctDots i{width:6px;height:6px;border-radius:99px;background:#c9d4c6}.acctDots i.on{width:18px;background:var(--forest,#14532d)}
 .acctSecHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 3px 7px}.acctSecHead h3{margin:0;font-size:13px;font-weight:900}.acctSecHead button{width:auto;min-height:30px;padding:4px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--forest2);font-weight:800;font-size:11.5px}.cashWrap{margin:0 3px}.cashWrap .bankCard{margin:0}
-.acctHead{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--muted);margin:12px 0 6px}
 .defStar{background:var(--pale);color:var(--forest2);font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px}
 .acctPills{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 .acctPill{width:auto;min-height:34px;background:#fff;border:1px solid rgba(255,255,255,.7);color:#24352a;
@@ -366,7 +365,6 @@ nav>button.plus.open .plusGlyph{transform:rotate(45deg)}
 .catMeta span{background:rgba(255,255,255,.65);border:1px solid var(--pale2);color:var(--forest2);
  font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px}
 /* My Money */
-.mmSheetHead{display:flex;align-items:center;justify-content:space-between}
 .mmSummary{background:linear-gradient(150deg,#f2f7e4,var(--pale2));border:1px solid var(--pale2);
  border-radius:16px;padding:11px;margin:7px 0}
 .mmSummaryGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
@@ -376,16 +374,12 @@ nav>button.plus.open .plusGlyph{transform:rotate(45deg)}
 .mmProgress,.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.7);overflow:hidden;margin-top:8px}
 .mmProgress i,.bar i{display:block;height:100%;background:var(--forest);border-radius:99px}
 .bar{background:var(--pale)}
-.mmSummaryNote{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
-.mmRows{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:2px 10px;box-shadow:var(--shadow)}
 .mmOpt{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line2);cursor:pointer;min-height:50px}
 .mmOpt:last-child{border-bottom:0}
 .mmIc{flex:0 0 34px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
 .mmIc svg{width:18px;height:18px}
 .mmOpt b{font-size:13px}
 .mmOpt .muted{font-size:12px}
-.mmChev{margin-left:auto;color:var(--muted);font-size:20px}
-.mmNew{background:var(--forest);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;margin-left:7px;vertical-align:2px}
 
 /* Analytics (v48 approved demo) — Forest Cream 70% compact, 3 pills */
 .anSub{font-size:11px;color:var(--forest2);font-weight:700}
@@ -697,11 +691,10 @@ button.anDay:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
  padding:9px 14px;border-radius:99px;max-width:90%;text-align:center;display:none;
  box-shadow:0 10px 26px rgba(0,0,0,.25)}
 
-.teal{color:var(--forest2)}.orange{color:var(--amber)}
 .lentActionTop{display:contents}.lentActionIc.get{background:var(--pale);color:var(--forest2)}
 .lentActionIc.owe{background:var(--dangerBg);color:var(--danger)}
-.splashGlow{display:none}.splashLogoZone{display:grid;place-items:center}
-.mmClose{display:none}.head{font-weight:800}
+.splashLogoZone{display:grid;place-items:center}
+.head{font-weight:800}
 
 table{width:100%;border-collapse:collapse;font-size:12.5px;margin:7px 0}
 th,td{padding:6px 5px;border-bottom:1px solid var(--line2);text-align:left}
@@ -740,7 +733,7 @@ td.r,th.r{text-align:right}
 .cc b{white-space:normal;overflow-wrap:anywhere;line-height:1.25;font-size:11px}
 .chip{max-width:100%;overflow-wrap:anywhere;text-align:left}
 .bankName,.notifTitle,.notifSub,.mmOpt b,.lentPersonMain b,.lentRecordMain b,
-.lentPersonMain small,.lentRecordMain small,.chalHero h3,.goalCard b{overflow-wrap:anywhere}
+.lentPersonMain small,.lentRecordMain small,.chalHero h3{overflow-wrap:anywhere}
 .notifMain,.mmOpt>span{min-width:0}
 .detRow>span,.detRow>b{min-width:0;overflow-wrap:anywhere}
 .detRow>b{text-align:right}
@@ -755,7 +748,7 @@ td,th{overflow-wrap:anywhere}
 @media print{nav,.modal,.toast,.noPrint,#splash,#lock,#addPop{display:none!important}
  body{background:#fff}.wrap{padding-bottom:20px}}
 </style></head><body>
-<div id="splash" class="on" role="dialog" aria-label="Expenses Tracker opening" title="Tap to skip"><div class="splashGlow" aria-hidden="true"></div><div class="splashInner"><div class="splashBismillah" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="splashTranslit">Bismillah ir-Rahman ir-Rahim</div><div class="splashDivider" aria-hidden="true">◆</div><div class="splashLogoZone"><div class="splashRing"><i class="splashParticle"></i><i class="splashParticle"></i><i class="splashParticle"></i><i class="splashParticle"></i><div class="splashLogo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="22" width="54" height="30" rx="8" fill="#f3d67b"/><rect x="24" y="30" width="54" height="6" fill="#d9ae3f"/><rect x="16" y="36" width="68" height="42" rx="12" fill="#1b5e3e"/><rect x="58" y="50" width="26" height="16" rx="8" fill="#144a31"/><circle cx="69" cy="58" r="3.5" fill="#fff0b3"/></svg></div></div></div><h1 class="splashTitle">EXPENSES <span>TRACKER</span></h1><p class="splashSub">INCOME • EXPENSES • BALANCE</p><p class="splashTag">Every rupee. Tracked.</p><div class="splashLoad" aria-hidden="true"><i></i></div><div class="splashSkip">TAP TO SKIP</div></div></div><script>setTimeout(function(){var s=document.getElementById("splash"),l=document.getElementById("lock");if(s&&s.classList.contains("on")&&!(l&&l.classList.contains("on"))){s.classList.add("hide");setTimeout(function(){s.classList.remove("on");s.style.display="none"},480)}},4000)</script>
+<div id="splash" class="on" role="dialog" aria-label="Expenses Tracker opening" title="Tap to skip"><div class="splashInner"><div class="splashBismillah" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="splashTranslit">Bismillah ir-Rahman ir-Rahim</div><div class="splashDivider" aria-hidden="true">◆</div><div class="splashLogoZone"><div class="splashRing"><i class="splashParticle"></i><i class="splashParticle"></i><i class="splashParticle"></i><i class="splashParticle"></i><div class="splashLogo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="22" width="54" height="30" rx="8" fill="#f3d67b"/><rect x="24" y="30" width="54" height="6" fill="#d9ae3f"/><rect x="16" y="36" width="68" height="42" rx="12" fill="#1b5e3e"/><rect x="58" y="50" width="26" height="16" rx="8" fill="#144a31"/><circle cx="69" cy="58" r="3.5" fill="#fff0b3"/></svg></div></div></div><h1 class="splashTitle">EXPENSES <span>TRACKER</span></h1><p class="splashSub">INCOME • EXPENSES • BALANCE</p><p class="splashTag">Every rupee. Tracked.</p><div class="splashLoad" aria-hidden="true"><i></i></div><div class="splashSkip">TAP TO SKIP</div></div></div><script>setTimeout(function(){var s=document.getElementById("splash"),l=document.getElementById("lock");if(s&&s.classList.contains("on")&&!(l&&l.classList.contains("on"))){s.classList.add("hide");setTimeout(function(){s.classList.remove("on");s.style.display="none"},480)}},4000)</script>
 <div id="lock"><div><div class="et" style="width:56px;height:56px;margin:auto"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="22" width="54" height="30" rx="8" fill="#f3d67b"/><rect x="24" y="30" width="54" height="6" fill="#d9ae3f"/><rect x="16" y="36" width="68" height="42" rx="12" fill="#1b5e3e"/><rect x="58" y="50" width="26" height="16" rx="8" fill="#144a31"/><circle cx="69" cy="58" r="3.5" fill="#fff0b3"/></svg></div><h2 style="margin-top:11px">Enter PIN</h2><div class="dots" id="pinDots">○○○○</div><div class="pad" id="pinPad"></div><button class="btn2" id="faceUnlock" style="margin-top:16px;display:none" onclick="faceUnlock(true)">◉ Unlock with Face ID</button></div></div>
 <div class="wrap"><div id="mmCurtain" class="mmCurtain" role="dialog" aria-label="My Money"></div>
 
@@ -845,7 +838,7 @@ td,th{overflow-wrap:anywhere}
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
  <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setMore" id="setMore-books">Show less</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Accounts &amp; cards same in every book. Transactions separate per book. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v87 Split-Flap Books</small></span><span class="setMore" id="setMore-appearance">Show more</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v87 Split-Flap Books (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v88 Cleanup</small></span><span class="setMore" id="setMore-appearance">Show more</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v88 Cleanup (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setMore" id="setMore-pin">Show more</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setMore" id="setMore-categories">Show more</span></button><div class="setBody"><div id="catManage"></div></div></div>
  <div class="setItem" id="set-drive"><button class="setHead" onclick="toggleSet('drive')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 1 1 .6-7.96A5.5 5.5 0 0 1 18.3 12 3.5 3.5 0 0 1 17.5 18H7Z"/></svg></span><span class="setHeadMain"><b>Google Drive sync</b><small>Private backup in your Drive</small></span><span class="setMore" id="setMore-drive">Show more</span></button><div class="setBody"><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div></div>
@@ -874,7 +867,6 @@ td,th{overflow-wrap:anywhere}
 <script>
 "use strict";
 var KEY="expensesTracker.v1",DRIVE_FILE="expenses-tracker.json",CLIENT_ID="79823977509-rs1ch1o0stghjrlhf73nnto3s4muk7s4.apps.googleusercontent.com";
-var ICONS={Food:"🍽️",Groceries:"🛒",Shopping:"🛍️",Transport:"🚌",Bills:"⚡",Entertainment:"🎬",Healthcare:"🏥",Fuel:"⛽",Clothing:"👕",Others:"•••",Other:"•••",Salary:"💼",Business:"🏪",Rent:"🏠",EMI:"📆","Credit card bill":"💳",Transfer:"↔️",Lent:"🤝",Borrow:"🤝",Subscriptions:"📺",Savings:"🎯"};
 
 function stdSvg(path){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>'}
 var STD_PATHS={
@@ -964,7 +956,6 @@ function normalizeState(){state.settings=Object.assign({},DEFAULTS.settings,stat
  ["Subscriptions","Savings"].forEach(function(c){if(state.cats.expense&&!state.cats.expense.includes(c))state.cats.expense.splice(Math.max(0,state.cats.expense.length-1),0,c)});}
 normalizeState();
 function applyTheme(){var t="light";state.settings.theme="light";document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#f6f1e3";var a=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(a)a.content="default";}
-function setTheme(t){state.settings.theme="light";applyTheme();toast("Forest Cream theme")}
 function $(id){return document.getElementById(id)}function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmt(n){n=Math.round(+n||0);return (n<0?"-₹":"₹")+Math.abs(n).toLocaleString("en-IN")}
 function fmtK(n){n=+n||0;var a=Math.abs(n);if(a>=100000)return (n<0?"-₹":"₹")+(a/100000).toFixed(a%100000?1:0).replace(/\.0$/,"")+"L";if(a>=1000)return (n<0?"-₹":"₹")+(a/1000).toFixed(a%1000?1:0).replace(/\.0$/,"")+"K";return fmt(n)}
@@ -988,7 +979,7 @@ function inPeriod(d,p){var t=new Date(),x=new Date(d+"T00:00:00");if(p==="all")r
  if(p==="month")return x.getFullYear()===t.getFullYear()&&x.getMonth()===t.getMonth();
  if(p==="last"){var l=new Date(t.getFullYear(),t.getMonth()-1,1);return x.getFullYear()===l.getFullYear()&&x.getMonth()===l.getMonth()}
  if(p==="year")return x.getFullYear()===t.getFullYear();
- if(p==="custom"){var fe=$("fromDate"),te=$("toDate"),f=fe?fe.value:"",to=te?te.value:"";return(!f||d>=f)&&(!to||d<=to)}return true}
+ return true}
 
 /* Books (v87): Mine = main book. Accounts/cards same in every book;
    transactions separate per book. Existing entries go to main book.
@@ -1340,9 +1331,6 @@ function render(){
  renderDailyChart(db?m.filter(function(e){return e.accountId===db.id}):m,now);
  var byCat={};m.filter(function(e){return e.type==="expense"}).forEach(function(e){byCat[e.cat]=(byCat[e.cat]||0)+ +e.amount});
  var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
- var catGrads={Others:"linear-gradient(145deg,#e3eed6,#cfe3b8)",Other:"linear-gradient(145deg,#e3eed6,#cfe3b8)",Fuel:"linear-gradient(145deg,#dbeafe,#bfdbfe)",Bills:"linear-gradient(145deg,#fef3c7,#fde68a)",Food:"linear-gradient(145deg,#ffe4e6,#fecdd3)",Groceries:"linear-gradient(145deg,#ccfbf1,#99f6e4)",Shopping:"linear-gradient(145deg,#ede9fe,#ddd6fe)",Transport:"linear-gradient(145deg,#e0e7ff,#c7d2fe)",Entertainment:"linear-gradient(145deg,#ede9fe,#ddd6fe)",Healthcare:"linear-gradient(145deg,#cffafe,#a5f3fc)",Clothing:"linear-gradient(145deg,#fce7f3,#fbcfe8)",EMI:"linear-gradient(145deg,#ffedd5,#fed7aa)","Credit card bill":"linear-gradient(145deg,#e2e8f0,#64748b)",Subscriptions:"linear-gradient(145deg,#ede9fe,#ddd6fe)",Savings:"linear-gradient(145deg,#dcfce7,#bbf7d0)"};
- var catGradFallback=["linear-gradient(145deg,#e3eed6,#cfe3b8)","linear-gradient(145deg,#dbeafe,#bfdbfe)","linear-gradient(145deg,#fef3c7,#fde68a)","linear-gradient(145deg,#ede9fe,#ddd6fe)","linear-gradient(145deg,#ccfbf1,#99f6e4)","linear-gradient(145deg,#ffe4e6,#fecdd3)"];
- function catGradient(c){if(catGrads[c])return catGrads[c];var h=0;for(var i=0;i<c.length;i++)h=(h*31+c.charCodeAt(i))>>>0;return catGradFallback[h%catGradFallback.length]}
  var catCols=["#d97706","#0284c7","#7c3aed","#e11d48","#0f766e","#65a30d"];
  $("dashCats").innerHTML=cats.length?cats.slice(0,4).map(function(c,i){
   var pp=t.expense?Math.round(byCat[c]/t.expense*100):0;
@@ -1671,17 +1659,6 @@ function openMoneySection(key){
  var mh=$("moneyHead");if(mh)mh.style.display="flex";
  window.scrollTo(0,0);
 }
-function calcNetWorth(){
- var cashA=state.accounts.find(function(a){return a.type==="cash"});
- var cash=cashA?accountBalance(cashA):0;
- var bank=state.accounts.filter(function(a){return a.type==="bank"}).reduce(function(a,x){return a+accountBalance(x)},0);
- var goals=state.goals.reduce(function(a,g){return a+ +g.saved},0)+challengeSavedTotal();
- var credit=state.cards.filter(function(c){return c.kind==="credit"}).reduce(function(a,c){return a+Math.max(0,cardOutstanding(c))},0);
- var emi=state.emis.reduce(function(a,m){return a+Math.max(0,(+m.months-(m.paid||[]).length))* +m.monthly},0);
- var lent=0,borrow=0;
- state.lent.filter(function(l){return !l.settled}).forEach(function(l){if(l.kind==="lent")lent+=+l.amount;else borrow+=+l.amount});
- return{cash:cash,bank:bank,goals:goals,credit:credit,emi:emi,lent:lent,borrow:borrow,
-  total:cash+bank+goals-credit-emi-borrow+lent}}
 var mmEditing=false;
 function mmOrderIds(all){
  var ord=(state.settings&&Array.isArray(state.settings.mmOrder))?state.settings.mmOrder.slice():[];
@@ -2201,8 +2178,6 @@ function markRecBillPaid(id){var x=state.bills.find(function(v){return v.id===id
 function subMonthly(x){var a=+x.amount||0;return x.cycle==="yearly"?a/12:x.cycle==="weekly"?a*52/12:a}
 function subMonthlyTotal(){return state.subscriptions.reduce(function(s2,x){return s2+subMonthly(x)},0)}
 function subSorted(){return state.subscriptions.slice().sort(function(a,b){return (a.nextDate||"9999").localeCompare(b.nextDate||"9999")})}
-function subNextDate(){var l=subSorted();return l.length?l[0].nextDate:""}
-function subPayLabel(x){return payLabel({payMethod:x.payMethod,accountId:x.accountId,cardId:x.cardId})}
 var SUB_BRANDS=[
  {k:["netflix"],d:"netflix.com",c:"#e50914"},
  {k:["amazon","prime"],d:"amazon.in",c:"#ff9900"},
@@ -3303,4 +3278,4 @@ function driveConnect(){grace();
 function driveDisconnect(){driveToken="";driveTokenExp=0;driveGestureBusy=false;driveGestureFailed=false;driveDisarmGesture();driveClearStoredToken();localStorage.setItem(KEY+".driveConnected","0");localStorage.removeItem(KEY+".driveEmail");try{state.settings.driveConnected=false;state.settings.driveEmail="";if(_richness(state)>0)localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}driveStatus("Disconnected. Drive copy stays in your Google account.");driveBtnLabel();toast("Drive disconnected")}
 render();driveBtnLabel();if(driveWasConnected()){driveArmGesture();driveSilentReconnect();}
 applyTheme();if(state.settings.pinHash&&!hubSessionUnlocked())lockApp();else showSplash();
-</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=87").catch(function(){})})}</script></body></html>
+</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){var _hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=88",{updateViaCache:"none"}).then(function(reg){if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});reg.update()}).catch(function(){})})}</script></body></html>

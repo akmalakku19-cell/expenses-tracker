@@ -1,8 +1,11 @@
-/* Expenses Tracker — cache-first app shell (v87 split-flap books).
-   Opens instantly from cache; fresh copy fetched in background for
-   next open. Sync/API calls (POST, cross-origin) are never touched.
-   Data lives in localStorage/Drive, never in this cache. */
-var CACHE = "et-v87";
+/* Expenses Tracker — v88 cleanup.
+   Page navigations are NETWORK-FIRST (fresh HTML whenever online,
+   cached copy only as offline fallback) so a new upload shows on
+   the very next open instead of getting stuck in old cache.
+   Assets stay cache-first with background refresh.
+   Old caches are deleted on activate. Data lives in
+   localStorage/Drive, never in this cache — untouched. */
+var CACHE = "et-v88";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   "./apple-touch-icon.png"];
@@ -25,11 +28,42 @@ self.addEventListener("activate", function (e) {
   );
 });
 
+/* Page asks a waiting worker to take over immediately. */
+self.addEventListener("message", function (e) {
+  if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
+});
+
 self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  var scope = new URL("./", self.location.href).pathname;
+  if (url.pathname.indexOf(scope) !== 0) return;
+  if (url.searchParams.has("fresh")) return;
+
+  var isPage = req.mode === "navigate" ||
+    url.pathname === scope ||
+    /\/index\.html$/.test(url.pathname);
+
+  if (isPage) {
+    e.respondWith(
+      fetch(req, { cache: "no-store" }).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) {
+            c.put("./index.html", copy);
+          });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match("./index.html", { ignoreSearch: true })
+          .then(function (hit) { return hit || caches.match(req, { ignoreSearch: true }); });
+      })
+    );
+    return;
+  }
+
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (hit) {
       var network = fetch(req).then(function (res) {
