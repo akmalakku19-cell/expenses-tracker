@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:93 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:95 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -51,7 +51,7 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
  color:var(--forest2);font-weight:800;font-size:12.5px;padding:7px 11px;border-radius:99px;min-height:38px;box-shadow:var(--shadow)}
 .myMoneyPill svg{width:16px;height:16px}
 
-/* Books split-flap + My Money (v93 hero all-accounts + book default bank) + clean Settings arrows */
+/* Books split-flap + My Money (v95 history pager on top; v94 subcategory scroll fix; v93 hero all-accounts + book default bank) + clean Settings arrows */
 .bookRow{display:flex;gap:6px;margin:2px 0 8px}
 .bookBox,.bookRow .myMoneyPill{flex:0 0 auto;min-width:0;height:34px;min-height:34px;border-radius:99px}
 .bookRow .myMoneyPill{justify-content:center;font-size:11px;padding:5px 8px;gap:4px}
@@ -185,19 +185,22 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .histClear{flex:0 0 auto;min-height:40px;padding:5px 13px;border-radius:11px;background:var(--dangerBg);border:1px solid #f3c2c2;color:var(--danger);font-weight:800;font-size:12.5px}
 .histClear:disabled{opacity:.38}
 .histCount{font-size:12px;color:var(--muted);font-weight:600;margin-top:8px;text-align:center}
-/* history swipe pages (v78): 10 per page */
-.histPages{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0;padding:0 0 4px;overscroll-behavior-x:contain}
+/* history swipe pages (v78): 10 per page. v95: pager sits ABOVE the list
+   (page select without scrolling down) and the pages box height fits the
+   current page, so a short last page (e.g. 2 entries) leaves no blank gap. */
+.histPages{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0;padding:0 0 4px;overscroll-behavior-x:contain;transition:height .25s ease}
 .histPages::-webkit-scrollbar{display:none}
 .histPage{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;padding:0 1px}
-.histPager{display:flex;align-items:center;justify-content:center;gap:10px;margin:9px 0 2px}
+.histPager{display:flex;align-items:center;gap:7px;margin:10px 0 6px}
 .histPagerBtn{flex:0 0 34px;width:34px;height:34px;border-radius:99px;background:var(--card);border:1px solid var(--line2);color:var(--forest2);font-size:18px;font-weight:800;line-height:1}
 .histPagerBtn:disabled{opacity:.35}
 .histPageLab{font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap}
-.histShowing{font-size:11.5px;color:var(--muted);font-weight:600;text-align:center;margin-top:2px}
-.histDots{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:7px 0 2px}
-.histDots i{width:6px;height:6px;border-radius:99px;background:#c9d4c6}
-.histDots i.on{width:18px;background:var(--forest)}
-.histSwipeHint{text-align:center;font-size:11px;color:var(--muted);margin:6px 0 2px}
+.histShowing{font-size:11.5px;color:var(--muted);font-weight:600;text-align:right;margin-left:auto;white-space:nowrap}
+.histDots{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:0 0 7px}
+.histDots button{width:14px;height:14px;border:0;padding:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.histDots button i{display:block;width:6px;height:6px;border-radius:99px;background:#c9d4c6;transition:width .2s ease}
+.histDots button.on i{width:18px;background:var(--forest)}
+.histSwipeHint{text-align:center;font-size:11px;color:var(--muted);margin:7px 0 2px}
 .txDayHead{display:flex;justify-content:space-between;align-items:baseline;gap:9px;margin:11px 2px 5px;
  font-size:12px;font-weight:800;color:var(--forest2)}
 .txDayHead:first-child{margin-top:4px}
@@ -890,7 +893,7 @@ td,th{overflow-wrap:anywhere}
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
  <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Accounts &amp; cards same in every book. Transactions separate per book. Oro book-inum default bank vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v93 Hero + Book Bank</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v93 Hero + Book Bank (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v95 History Pager</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v95 History Pager (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
  <div class="setItem" id="set-drive"><button class="setHead" onclick="toggleSet('drive')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 1 1 .6-7.96A5.5 5.5 0 0 1 18.3 12 3.5 3.5 0 0 1 17.5 18H7Z"/></svg></span><span class="setHeadMain"><b>Google Drive sync</b><small>Private backup in your Drive</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div></div>
@@ -1040,7 +1043,7 @@ var _undoFn=null;function toastUndo(t,fn){var e=$("toast");_undoFn=fn;e.innerHTM
 function doUndoToast(){var f=_undoFn;_undoFn=null;$("toast").style.display="none";if(f)f()}
 function show(s){if(typeof closeAddPop==="function")closeAddPop();if(typeof closeMyMoney==="function")closeMyMoney();document.querySelectorAll(".screen").forEach(function(e){e.classList.remove("on")});$("scr-"+s).classList.add("on");
  document.querySelectorAll("[data-nav]").forEach(function(b){b.classList.toggle("on",b.dataset.nav===s)});window.scrollTo(0,0);render()}
-function openModal(html,keepScroll){var _sh=$("sheet"),_st=(keepScroll&&$("modal").classList.contains("on"))?_sh.scrollTop:0;_sh.innerHTML='<div class="modalCloseBar noPrint"><button class="modalCloseBtn" onclick="closeModal()" aria-label="Close">✕</button></div>'+html;$("modal").classList.add("on");_sh.scrollTop=_st;if(_st)requestAnimationFrame(function(){_sh.scrollTop=_st})}function closeModal(){$("modal").classList.remove("on");if(typeof anDateOpen!=="undefined")anDateOpen=""}
+function openModal(html,keepScroll){var _sh=$("sheet"),_on=$("modal").classList.contains("on"),_st=(keepScroll&&_on)?_sh.scrollTop:0,_sr=null,_sk="";/* v94: redraw replaces sheet HTML, which reset the subcategory pill row to the first pill after selecting one at the end. Preserve its horizontal scroll when type+category are unchanged; a category/type change starts the new row at the first pill. */if(keepScroll&&_on){var _old=$("subcatRow");if(_old){_sr=_old.scrollLeft;_sk=_old.getAttribute("data-subcat-key")||""}}_sh.innerHTML='<div class="modalCloseBar noPrint"><button class="modalCloseBtn" onclick="closeModal()" aria-label="Close">✕</button></div>'+html;$("modal").classList.add("on");var _restore=function(){_sh.scrollTop=_st;if(_sr!=null){var _new=$("subcatRow");if(_new&&(_new.getAttribute("data-subcat-key")||"")===_sk)_new.scrollLeft=_sr}};_restore();if(_st||_sr)requestAnimationFrame(_restore)}function closeModal(){$("modal").classList.remove("on");if(typeof anDateOpen!=="undefined")anDateOpen=""}
 $("modal").addEventListener("click",function(e){if(e.target.id==="modal")closeModal()});
 function inPeriod(d,p){var t=new Date(),x=new Date(d+"T00:00:00");if(p==="all")return true;
  if(p==="month")return x.getFullYear()===t.getFullYear()&&x.getMonth()===t.getMonth();
@@ -1501,20 +1504,31 @@ function openCategory(cat,type,ret){catReturn=ret||'home';
 /* History filters (v61): month prev/next + All, type, category, account, search */
 var histMonthOff=0,histAll=false,histType="all",histCat="",histAcct="";
 var histPage=0,histPagesTotal=1,histListTotal=0,histFilterSig=null;
+function histPagesFit(){
+ /* v95: box height = current page only. Without this the flex row is as
+    tall as the fullest page, so page 3 with 2 entries had a tall blank
+    gap and the pager/report buttons sat far below. */
+ var el=$("histPagesEl");
+ if(!el||!el.children[histPage])return;
+ var h=el.children[histPage].offsetHeight;
+ if(h)el.style.height=(h+4)+"px"}
+window.addEventListener("resize",function(){histPagesFit()});
 function histPagerSync(){
  var lab=$("histPageLab"),sh=$("histShowing"),dots=$("histDots"),prev=$("histPrevBtn"),next=$("histNextBtn");
  if(lab)lab.textContent="Page "+(histPage+1)+" of "+histPagesTotal;
  if(sh)sh.textContent=histListTotal?("Showing "+(histPage*10+1)+"\u2013"+Math.min(histListTotal,histPage*10+10)+" of "+histListTotal):"";
  if(dots)Array.prototype.forEach.call(dots.children,function(d,i){d.classList.toggle("on",i===histPage)});
  if(prev)prev.disabled=histPage<=0;
- if(next)next.disabled=histPage>=histPagesTotal-1}
-function histPageGo(d){
- var target=Math.max(0,Math.min(histPagesTotal-1,histPage+d));
+ if(next)next.disabled=histPage>=histPagesTotal-1;
+ histPagesFit()}
+function histPageTo(p){
+ var target=Math.max(0,Math.min(histPagesTotal-1,p));
  if(target===histPage)return;
  histPage=target;
  var el=$("histPagesEl");
  if(el&&el.clientWidth)el.scrollTo({left:histPage*el.clientWidth,behavior:"smooth"});
  histPagerSync()}
+function histPageGo(d){histPageTo(histPage+d)}
 function histPagesScroll(el){
  if(!el||!el.clientWidth)return;
  var pg=Math.max(0,Math.min(histPagesTotal-1,Math.round(el.scrollLeft/el.clientWidth)));
@@ -1589,16 +1603,19 @@ function renderHistory(){
  for(var pi=0;pi<histPagesTotal;pi++){
   pagesHtml+='<div class="histPage">'+txGrouped(list.slice(pi*10,pi*10+10),{dayTotals:dayTotals,hint:false,selectable:txSel.scope==='hist'})+'</div>'}
  var dotsHtml="";
- for(var di=0;di<histPagesTotal;di++)dotsHtml+='<i'+(di===histPage?' class="on"':'')+'></i>';
+ for(var di=0;di<histPagesTotal;di++)dotsHtml+='<button type="button"'+(di===histPage?' class="on"':'')+' onclick="histPageTo('+di+')" aria-label="Go to page '+(di+1)+'"><i></i></button>';
+ /* v95: pager + dots ABOVE the list — page select cheyyan down scroll venda. */
  $("historyTx").innerHTML=
-  '<div class="histPages" id="histPagesEl" onscroll="histPagesScroll(this)">'+pagesHtml+'</div>'
-  +(histPagesTotal>1
+  (histPagesTotal>1
     ?'<div class="histPager"><button type="button" class="histPagerBtn" id="histPrevBtn" onclick="histPageGo(-1)" aria-label="Previous page">\u2039</button>'
      +'<span class="histPageLab" id="histPageLab"></span>'
-     +'<button type="button" class="histPagerBtn" id="histNextBtn" onclick="histPageGo(1)" aria-label="Next page">\u203a</button></div>'
-     +'<div class="histShowing" id="histShowing"></div>'
+     +'<button type="button" class="histPagerBtn" id="histNextBtn" onclick="histPageGo(1)" aria-label="Next page">\u203a</button>'
+     +'<span class="histShowing" id="histShowing"></span></div>'
      +'<div class="histDots" id="histDots">'+dotsHtml+'</div>'
-     +'<div class="histSwipeHint">swipe sideways for next page \u00b7 short swipe a row for Edit / Delete</div>'
+    :'')
+  +'<div class="histPages" id="histPagesEl" onscroll="histPagesScroll(this)">'+pagesHtml+'</div>'
+  +(histPagesTotal>1
+    ?'<div class="histSwipeHint">swipe sideways for next page \u00b7 short swipe a row for Edit / Delete</div>'
     :'<div class="txHint">'+(txSel.scope==='hist'?'tap rows to select \u00b7 Select all \u00b7 Delete':'swipe a row for Edit / Delete')+'</div>');
  histPagerSync();
  txSelBarSync("hist","histSelBar","histEditBtn",list.length);
@@ -1680,16 +1697,18 @@ function subcatHtml(){
  var opts=subcatOptions(draft.type,draft.cat);
  if(draft.subcat&&opts.indexOf(draft.subcat)<0)opts.unshift(draft.subcat);
  return '<div class="catHead"><label>Subcategory</label><span class="catHint">optional • tap again to remove</span></div>'
- +'<div id="newSubcatBox"></div><div class="subcatRow">'
+ +'<div id="newSubcatBox"></div><div class="subcatRow" id="subcatRow" data-subcat-key="'+esc(subcatKey(draft.type,draft.cat))+'">'
  +opts.map(function(x){return '<button type="button" class="subcatPill'+(draft.subcat===x?" on":"")+'" onclick="pickSubcat(\''+esc(x).replace(/'/g,"\\'")+'\')">'+esc(x)+'</button>'}).join("")
  +'<button type="button" class="subcatPill add" onclick="newSubcat()">+ Add</button></div>'}
 function pickSubcat(x){syncDraft();draft.subcat=(draft.subcat===x?"":x);drawEntry(state.entries.some(function(e){return e.id===draft.id}),true)}
+/* v94: keep the selected pill visible horizontally without moving the sheet vertically. */
+function scrollSubcatIntoView(){var r=$("subcatRow");if(!r)return;var p=r.querySelector(".subcatPill.on");if(!p)return;var rr=r.getBoundingClientRect(),pr=p.getBoundingClientRect();if(pr.left<rr.left||pr.right>rr.right)r.scrollLeft+=pr.left-rr.left-8}
 function newSubcat(){syncDraft();$("newSubcatBox").innerHTML='<div class="row"><input id="newSubcatName" placeholder="New subcategory for '+esc(draft.cat)+'"><button class="btn" style="flex:0 0 90px" onclick="addSubcat()">Add</button></div>';var i=$("newSubcatName");if(i)i.focus({preventScroll:true})}
 function addSubcat(){var n=$("newSubcatName").value.trim().replace(/\s+/g," ");if(!n)return toast("Type subcategory name");
  var opts=subcatOptions(draft.type,draft.cat);
  var existing=opts.find(function(x){return x.toLowerCase()===n.toLowerCase()});
  if(!existing){var k=subcatKey(draft.type,draft.cat);if(!Array.isArray(state.subcats[k]))state.subcats[k]=[];state.subcats[k].push(n);save()}
- draft.subcat=existing||n;drawEntry(state.entries.some(function(e){return e.id===draft.id}),true);toast("Subcategory added ✓")}
+ draft.subcat=existing||n;drawEntry(state.entries.some(function(e){return e.id===draft.id}),true);scrollSubcatIntoView();toast("Subcategory added ✓")}
 function drawEntry(isEdit,keepScroll){
  var cats=state.cats[draft.type];
  var sub=paySubHtml(draft.payMethod,draft.payMethod==="card"?draft.cardId:draft.accountId,"pickSub");
@@ -1711,6 +1730,7 @@ function drawEntry(isEdit,keepScroll){
  +'<input type="file" accept="image/*" onchange="attachReceipt(this)"><p class="small">Receipt is stored in app data, backup &amp; Drive sync. Large photos are compressed; very large files may slow sync.</p>'
  +'<button class="btn" style="margin-top:10px" onclick="saveEntry()">Save</button>'
  +(isEdit?'<button class="btnDanger" style="margin-top:9px" onclick="deleteEntry()">Delete entry</button>':""),keepScroll);
+ if(!keepScroll)scrollSubcatIntoView();
 }
 function syncDraft(){if(!$("eAmt"))return;draft.amount=$("eAmt").value;draft.date=$("eDate").value;draft.desc=$("eDesc").value;
  var b=$("eBillPay");draft.isBillPay=b?b.checked:false;}
@@ -3718,4 +3738,4 @@ function aiConfirmRows(){
  picked.forEach(function(e){state.entries.push(Object.assign({},e))});
  save();closeModal();render();toast(picked.length+" AI transactions added ✓");
 }
-</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){var _hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=93",{updateViaCache:"none"}).then(function(reg){if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});reg.update()}).catch(function(){})})}</script></body></html>
+</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){var _hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=95",{updateViaCache:"none"}).then(function(reg){if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});reg.update()}).catch(function(){})})}</script></body></html>
