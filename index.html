@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:109 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:110 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -967,7 +967,7 @@ td,th{overflow-wrap:anywhere}
  <div class="txSelBar" id="dashSelBar"></div>
  <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
  <div id="dashTx"></div>
- <p class="homeVer" id="homeVer">Expenses v109</p>
+ <p class="homeVer" id="homeVer">Expenses v110</p>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
 </section>
 
@@ -1017,7 +1017,7 @@ td,th{overflow-wrap:anywhere}
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
  <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Bank accounts &amp; cards same in every book. Cash balance, transactions, budget, EMI, Saving Challenge, goals, Lent, subscriptions &amp; recurring bills separate per book. Budget oro book-inum oro month-inum separate — next month budget Budget screen-il ippol thanne set cheyyam. Oro book-inum default bank vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v109 Cash Book</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v109 Cash Book (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v110 No Popup</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v110 No Popup (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-widgets"><button class="setHead" onclick="toggleSet('widgets')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><span class="setHeadMain"><b>Widgets</b><small id="widgetsSub">Home-il kanikkenda widgets add cheyyu</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="widgetsBox"></div><p class="muted">Add cheytha widget mathram Home hero swipe-il varum. Add cheythillenkil kanikkilla. Remove cheythaal Home-il ninnu povum, data povilla.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
@@ -2285,16 +2285,10 @@ function saveEntry(){syncDraft();if(!( +draft.amount>0))return toast("Enter amou
  if(!draft.bookId||!(state.books||[]).some(function(b){return b.id===draft.bookId}))draft.bookId=curBookId();
  var i=state.entries.findIndex(function(e){return e.id===draft.id});
  if(i>=0)state.entries[i]=Object.assign({},draft);else state.entries.push(Object.assign({},draft));
- var rd=(typeof anDateOpen!=="undefined")?anDateOpen:"";save();closeModal();render();checkBudgetWarn(draft);toast("Saved ✓");
+ var rd=(typeof anDateOpen!=="undefined")?anDateOpen:"";save();closeModal();render();toast("Saved ✓");
  if(rd&&draft.date===rd)anOpenDate(rd)}
 function deleteEntry(){if(!confirm("Delete this entry?"))return;var rd=(typeof anDateOpen!=="undefined")?anDateOpen:"";state.entries=state.entries.filter(function(e){return e.id!==draft.id});save();closeModal();render();toast("Deleted");if(rd)anOpenDate(rd)}
-function checkBudgetWarn(e){if(e.type!=="expense")return;
- var bid=e.bookId||curBookId();
- var bk=(state.books||[]).find(function(b){return b.id===bid})||activeBook();
- var mk=String(e.date||"").slice(0,7);if(!validBudgetMonth(mk))mk=budgetMonthKeyOf();
- var t=totals(budgetMonthEntries(mk,bid));
- var ob=budgetTotal(bookBudgets(bid,mk).overall);
- if(ob&&t.expense>ob)setTimeout(function(){if(confirm(bk.name+" book "+budgetMonthLabel(mk)+" budget exceeded by "+fmt(t.expense-ob)+". Add extra budget?")){state.activeBookId=bid;budgetSelMonth=mk;render();editBudget("overall")}},350)}
+/* v110: budget-exceeded popup removed — dashboard Budget pie + Budget screen-il over amount kanam, entry save cheyyumbo popup illa. */
 
 
 
@@ -4387,7 +4381,7 @@ function aiConfirmRows(){
   navigator.serviceWorker.addEventListener("controllerchange",function(){
    if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});
   window.addEventListener("load",function(){
-   navigator.serviceWorker.register("sw.js?v=109",{updateViaCache:"none"})
+   navigator.serviceWorker.register("sw.js?v=110",{updateViaCache:"none"})
     .then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
      reg.update()}).catch(function(){})})}
