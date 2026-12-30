@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:96 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:97 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -51,7 +51,7 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
  color:var(--forest2);font-weight:800;font-size:12.5px;padding:7px 11px;border-radius:99px;min-height:38px;box-shadow:var(--shadow)}
 .myMoneyPill svg{width:16px;height:16px}
 
-/* Books split-flap + My Money (v96 budget per book; v95 history pager on top; v94 subcategory scroll fix; v93 hero all-accounts + book default bank) + clean Settings arrows */
+/* Books split-flap + My Money (v97 everything book-separate; v96 budget per book; v95 history pager on top; v94 subcategory scroll fix; v93 hero all-accounts + book default bank) + clean Settings arrows */
 .bookRow{display:flex;gap:6px;margin:2px 0 8px}
 .bookBox,.bookRow .myMoneyPill{flex:0 0 auto;min-width:0;height:34px;min-height:34px;border-radius:99px}
 .bookRow .myMoneyPill{justify-content:center;font-size:11px;padding:5px 8px;gap:4px}
@@ -892,8 +892,8 @@ td,th{overflow-wrap:anywhere}
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
- <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Accounts &amp; cards same in every book. Transactions &amp; budget separate per book. Oro book-inum default bank-um budget-um vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v96 Budget per Book</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v96 Budget per Book (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Accounts &amp; cards same in every book. Transactions, budget, EMI, Saving Challenge, goals, Lent, subscriptions &amp; recurring bills separate per book. Oro book-inum default bank-um budget-um vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v97 Book Separate</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v97 Book Separate (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
  <div class="setItem" id="set-drive"><button class="setHead" onclick="toggleSet('drive')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 1 1 .6-7.96A5.5 5.5 0 0 1 18.3 12 3.5 3.5 0 0 1 17.5 18H7Z"/></svg></span><span class="setHeadMain"><b>Google Drive sync</b><small>Private backup in your Drive</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div></div>
@@ -1003,7 +1003,7 @@ function normalizeState(){state.settings=Object.assign({},DEFAULTS.settings,stat
    if(!c&&!x.cardId&&(x.paidByOriginal||x.source)){x.accountId=""}/* imported, card unknown: stay unassigned, never force to Cash */
    else if(!c||c.kind!=="credit"||x.type==="income")_toAcct(x,c?c.accountId:x.accountId)}
   delete x.payId;delete x.split;delete x.splitNames;delete x.splitAmts}
- normalizeBooks();normalizeBudgets();
+ normalizeBooks();normalizeBudgets();normalizeBookItems();
  /* v93: pazhaya AI import entries fix — "12:15 PM" time year aayi
     2012 aaya entries correct year-ilekku, description-ile ": PM UPI_"
     prefix remove. Pattern match aavunna entries mathram touch cheyyum. */
@@ -1078,6 +1078,22 @@ function activeBook(){return (state.books||[]).find(function(b){return b.id===st
 function curBookId(){return activeBook().id}
 function inActiveBook(e){return !!e&&(e.bookId||mainBook().id)===curBookId()}
 function bookEntries(){return state.entries.filter(inActiveBook)}
+/* v97: ellaam book-wise separate — EMI, Saving Challenge, goals, Lent,
+   subscriptions, recurring bills. Accounts/cards/categories mathram same.
+   Pazhaya items (bookId illathathu) main (Mine) book-ilekku pokum;
+   puthiya book empty aayi thudangum, avide add cheyyunnathu avide mathram. */
+var BOOK_SCOPED=["lent","emis","subscriptions","goals","bills","challenges","kudka"];
+function normalizeBookItems(){
+ var main=mainBook();
+ BOOK_SCOPED.forEach(function(k){
+  if(!Array.isArray(state[k]))state[k]=[];
+  state[k].forEach(function(x){
+   if(x&&typeof x==="object"&&!(state.books||[]).some(function(b){return b.id===x.bookId}))x.bookId=main.id})});
+}
+function bookItems(key,bookId){
+ var id=bookId||curBookId();
+ return (state[key]||[]).filter(function(x){return x&&(x.bookId||mainBook().id)===id})}
+function curItems(key){return bookItems(key,curBookId())}
 /* v96: budget oro book-inum separate — overall + category budgets.
    Pazhaya shared budget main (Mine) book-ilekku mathram pokum;
    mattu books empty budget-il thudangum, avarkku vere set cheyyam.
@@ -1140,6 +1156,7 @@ function cycleBook(dir){
  var i=books.findIndex(function(b){return b.id===curBookId()});
  if(i<0)i=0;
  state.activeBookId=books[(i+(dir||1)+books.length)%books.length].id;
+ chalSelId="";lentPerson="";
  save();render();
  var box=$("bookBox");
  if(box){box.classList.remove("flipping");void box.offsetWidth;box.classList.add("flipping");
@@ -1148,7 +1165,7 @@ function cycleBook(dir){
 }
 function selectBook(id){
  if(!(state.books||[]).some(function(b){return b.id===id}))return;
- state.activeBookId=id;save();render();toast(activeBook().name+" book");
+ state.activeBookId=id;chalSelId="";lentPerson="";save();render();toast(activeBook().name+" book");
 }
 var _bookTX=null,_bookTY=null;
 function bookTouchStart(ev){var t=ev.touches[0];_bookTX=t.clientX;_bookTY=t.clientY}
@@ -1168,6 +1185,7 @@ function renderBooks(){
  var banks=bankAccounts();
  el.innerHTML=(state.books||[]).map(function(b){
   var count=state.entries.filter(function(e){return (e.bookId||mainBook().id)===b.id}).length;
+  var scopedN=bookItems("emis",b.id).length+bookItems("challenges",b.id).length+bookItems("goals",b.id).length+bookItems("lent",b.id).length+bookItems("subscriptions",b.id).length+bookItems("bills",b.id).length;
   var on=b.id===curBookId();
   var def=bookDefaultBank(b);
   var defRow=banks.length?'<div class="bookDefRow"><small>Default bank:</small>'
@@ -1178,7 +1196,7 @@ function renderBooks(){
   return '<div class="bookItem'+(on?" on":"")+'">'
    +'<span class="bookAvatar">'+esc(String(b.name||"B").slice(0,1).toUpperCase())+'</span>'
    +'<span class="bookItemMain"><b>'+esc(b.name)+(b.main?" • MAIN":"")+'</b>'
-   +'<small>'+count+(count===1?" transaction":" transactions")+(on?" • open now":"")+' • Budget '+fmt(budgetTotal(bookBudgets(b.id).overall))+'</small></span>'
+   +'<small>'+count+(count===1?" transaction":" transactions")+(on?" • open now":"")+' • Budget '+fmt(budgetTotal(bookBudgets(b.id).overall))+(scopedN?' • EMI/Saving/etc '+scopedN:'')+'</small></span>'
    +(on?'<span class="bookMini">✓</span>':'<button class="bookMini" onclick="selectBook(\''+b.id+'\')">Open</button>')
    +'<button class="bookMini" onclick="renameBook(\''+b.id+'\')">Rename</button>'
    +(b.main?"":'<button class="bookMini danger" onclick="deleteBook(\''+b.id+'\')">Delete</button>')
@@ -1206,13 +1224,16 @@ function renameBook(id){
 function deleteBook(id){
  var b=(state.books||[]).find(function(x){return x.id===id});if(!b||b.main)return;
  var count=state.entries.filter(function(e){return e.bookId===id}).length;
- if(!confirm("Delete "+b.name+" book?"+(count?" Its "+count+" transactions will move to "+mainBook().name+" book. Accounts & cards stay same.":"")+" Its budget will be removed."))
+ var scopedN=0;BOOK_SCOPED.forEach(function(k){scopedN+=bookItems(k,id).length});
+ if(!confirm("Delete "+b.name+" book?"+((count||scopedN)?" Its "+count+" transactions"+(scopedN?" and "+scopedN+" EMI/Saving/goal/Lent/subscription/bill items":"")+" will move to "+mainBook().name+" book. Accounts & cards stay same.":"")+" Its budget will be removed."))
   return;
  state.entries.forEach(function(e){if(e.bookId===id)e.bookId=mainBook().id});
+ BOOK_SCOPED.forEach(function(k){(state[k]||[]).forEach(function(x){if(x&&x.bookId===id)x.bookId=mainBook().id})});
+ chalSelId="";lentPerson="";
  state.books=state.books.filter(function(x){return x.id!==id});
  if(state.budgets&&state.budgets.byBook)delete state.budgets.byBook[id];
  if(state.activeBookId===id)state.activeBookId=mainBook().id;
- save();render();toast(b.name+" book deleted — transactions moved to "+mainBook().name);
+ save();render();toast(b.name+" book deleted — items moved to "+mainBook().name);
 }
 function toggleSet(id){
  var item=$("set-"+id);if(!item)return;
@@ -1836,7 +1857,7 @@ function openMonthlyReport(monthVal){
  var savings=list.filter(function(e){return e.type==="expense"&&/saving/i.test(e.cat)}).reduce(function(a,e){return a+ +e.amount},0);
  var spent=t.expense-savings,net=t.income-spent-savings;
  var cardDues=state.cards.filter(function(c){return c.kind==="credit"}).reduce(function(a,c){return a+Math.max(0,cardOutstanding(c))},0);
- var emiRem=state.emis.reduce(function(a,m){return a+Math.max(0,(+m.months-(m.paid||[]).length))* +m.monthly},0);
+ var emiRem=curItems("emis").reduce(function(a,m){return a+Math.max(0,(+m.months-(m.paid||[]).length))* +m.monthly},0);
  var byCat={};list.filter(function(e){return e.type==="expense"}).forEach(function(e){byCat[e.cat]=(byCat[e.cat]||0)+ +e.amount});
  var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
  var label=new Date(y,mo,1).toLocaleDateString("en-IN",{month:"long",year:"numeric"});
@@ -1848,7 +1869,7 @@ function openMonthlyReport(monthVal){
  +'<div class="row" style="text-align:center"><div class="card"><div class="small">Savings</div><b style="color:var(--pos)">'+fmt(savings)+'</b></div><div class="card"><div class="small">Net left</div><b>'+fmt(net)+'</b></div></div>'
  +'<table><tr><td>Card dues (now)</td><td class="r"><b>'+fmt(cardDues)+'</b></td></tr>'
  +'<tr><td>EMI remaining</td><td class="r"><b>'+fmt(emiRem)+'</b></td></tr>'
- +'<tr><td>Goals saved</td><td class="r"><b>'+fmt(state.goals.reduce(function(a,g){return a+ +g.saved},0))+'</b></td></tr></table>'
+ +'<tr><td>Goals saved</td><td class="r"><b>'+fmt(curItems("goals").reduce(function(a,g){return a+ +g.saved},0))+'</b></td></tr></table>'
  +'<h3>Categories</h3>'+(cats.length?cats.map(function(c){return '<div class="tx"><span>'+esc(c)+'</span><b>'+fmt(byCat[c])+'</b></div>'}).join(""):'<p class="muted">No expenses this month.</p>')
  +'<h3>Accounts</h3>'+state.accounts.map(function(a){return '<div class="tx"><span>'+esc(a.name)+'</span><b>'+fmt(accountBalance(a))+'</b></div>'}).join("")
  +'<div class="row noPrint" style="margin-top:10px"><button class="btn2" onclick="window.print()">⬇ Download / Print PDF</button><button class="btn" onclick="shareText(window.__monthlyText)">Share</button></div>')}
@@ -1859,7 +1880,7 @@ function openMoneySection(key){
  closeMyMoney();closeModal();show("money");
  document.querySelectorAll(".moneySec").forEach(function(e){e.classList.remove("on")});
  var el=$("msec-"+key);if(el)el.classList.add("on");
- $("moneyTitle").textContent=MONEY_SECTIONS[key]||"My Money";
+ $("moneyTitle").textContent=(MONEY_SECTIONS[key]||"My Money")+(["lent","emi","subscriptions","goals","kudka","bills"].indexOf(key)>=0?" • "+activeBook().name+" book":"");
  var mh=$("moneyHead");if(mh)mh.style.display="flex";
  window.scrollTo(0,0);
 }
@@ -1914,18 +1935,18 @@ function renderMmCurtain(){
  var creditCards=state.cards.filter(function(a){return a.kind==="credit"});
  var outstanding=creditCards.reduce(function(s2,a){return s2+Math.max(0,cardOutstanding(a))},0);
  var get=0,pay=0;
- state.lent.filter(function(l){return !l.settled}).forEach(function(l){if(l.kind==="lent")get+=+l.amount;else pay+=+l.amount});
- var goalsSaved=state.goals.reduce(function(a,g){return a+ +g.saved},0);
+ curItems("lent").filter(function(l){return !l.settled}).forEach(function(l){if(l.kind==="lent")get+=+l.amount;else pay+=+l.amount});
+ var goalsSaved=curItems("goals").reduce(function(a,g){return a+ +g.saved},0);
  var emiRem=0,nextDue="";
- state.emis.forEach(function(mm){var paid=(mm.paid||[]).length;emiRem+=Math.max(0,(+mm.months-paid))* +mm.monthly;
+ curItems("emis").forEach(function(mm){var paid=(mm.paid||[]).length;emiRem+=Math.max(0,(+mm.months-paid))* +mm.monthly;
   var d=nextEmiDue(mm);if(d&&(!nextDue||d<nextDue))nextDue=d});
  var items={
   lent:{icon:stdSvg(STD_PATHS.Swap),color:"#7c3aed",bg:"rgba(139,92,246,.16)",title:"Lent & Borrowed",sub:get>=pay?("Get "+fmtK(get-pay)):("Pay "+fmtK(pay-get)),act:function(){closeMyMoney();openMoneySection("lent")}},
   analytics:{icon:stdSvg(STD_PATHS.Chart),color:"#7c3aed",bg:"rgba(139,92,246,.16)",title:"Analytics",sub:"Reports and trends",act:function(){closeMyMoney();openReport()}},
-  kudka:{icon:stdSvg(STD_PATHS.Pot),color:"#b45309",bg:"rgba(245,158,11,.14)",title:"Saving Challenge",sub:state.challenges.length?(fmt(challengeSavedTotal())+" saved • "+state.challenges.length+(state.challenges.length===1?" challenge":" challenges")):"Tap to start",act:function(){closeMyMoney();openMoneySection("kudka")}},
+  kudka:{icon:stdSvg(STD_PATHS.Pot),color:"#b45309",bg:"rgba(245,158,11,.14)",title:"Saving Challenge",sub:curItems("challenges").length?(fmt(challengeSavedTotal())+" saved • "+curItems("challenges").length+(curItems("challenges").length===1?" challenge":" challenges")):"Tap to start",act:function(){closeMyMoney();openMoneySection("kudka")}},
   accounts:{icon:stdSvg(STD_PATHS.Bank),color:"#0284c7",bg:"rgba(56,189,248,.14)",title:"Accounts",sub:"Balance "+fmt((cash?accountBalance(cash):0)+bankTotal)+" • Card "+fmt(outstanding),act:function(){closeMyMoney();openMoneySection("accounts")}},
-  emi:{icon:stdSvg(STD_PATHS.EMI),color:"#e11d48",bg:"rgba(244,63,94,.13)",title:"EMI",sub:state.emis.length?("Next "+(nextDue||"—")+" • "+fmt(emiRem)):"No EMI yet",act:function(){closeMyMoney();openMoneySection("emi")}},
-  subscriptions:{icon:stdSvg(STD_PATHS.Subscriptions),color:"#9333ea",bg:"rgba(192,132,252,.13)",title:"Subscriptions",sub:state.subscriptions.length?(fmt(subMonthlyTotal())+"/month • "+state.subscriptions.length):"No subscriptions yet",act:function(){closeMyMoney();openMoneySection("subscriptions")}}
+  emi:{icon:stdSvg(STD_PATHS.EMI),color:"#e11d48",bg:"rgba(244,63,94,.13)",title:"EMI",sub:curItems("emis").length?("Next "+(nextDue||"—")+" • "+fmt(emiRem)):"No EMI yet",act:function(){closeMyMoney();openMoneySection("emi")}},
+  subscriptions:{icon:stdSvg(STD_PATHS.Subscriptions),color:"#9333ea",bg:"rgba(192,132,252,.13)",title:"Subscriptions",sub:curItems("subscriptions").length?(fmt(subMonthlyTotal())+"/month • "+curItems("subscriptions").length):"No subscriptions yet",act:function(){closeMyMoney();openMoneySection("subscriptions")}}
  };
  var ids=mmOrderIds(Object.keys(items));
  c.className="mmCurtain"+(c.classList.contains("on")?" on":"")+(mmEditing?" editing":"");
@@ -2002,14 +2023,14 @@ function renderMoney(){
   +'<div class="acctPills" style="margin-top:9px"><button class="acctPill" onclick="editCard(\''+c.id+'\')">Edit</button>'+(c.kind==="credit"?'<button class="acctPill" onclick="openBill(\''+c.id+'\')">Bill</button><button class="acctPill" onclick="payBill(\''+c.id+'\')">Pay bill</button>':"")+'</div></div>'}).join("")
   :'<div class="card" style="min-width:82%"><p class="muted">No cards yet. Add debit / credit card below.</p></div>';
  renderLent();
- $("emiBox").innerHTML=state.emis.length?state.emis.map(function(m){
+ $("emiBox").innerHTML=curItems("emis").length?curItems("emis").map(function(m){
   var paid=(m.paid||[]).length,total=+m.monthly* +m.months,rem=(+m.months-paid)* +m.monthly;
   return '<div class="card"><div class="between"><b>'+esc(m.name)+'</b><button class="btn2" style="width:auto;padding:7px 11px" onclick="editEmi(\''+m.id+'\')">Edit</button></div>'
   +'<p class="muted">'+fmt(m.monthly)+'/month • Started '+esc(m.start)+' • '+m.months+' months • Total '+fmt(total)+'<br>Paid '+paid+"/"+m.months+" • Remaining "+fmt(rem)+" • Next due "+esc(nextEmiDue(m)||"Done ✓")+'</p>'
   +'<div class="bar"><i style="width:'+(m.months?paid/m.months*100:0)+'%"></i></div><p class="small">Tap month tick when paid:</p><div class="ticks">'
   +Array.from({length:+m.months},function(_,i){var p=(m.paid||[]).find(function(x){return x.index===i});
    return '<button class="tick '+(p?"paid":"")+'" title="'+(p?esc(p.date):"")+'" onclick="toggleEmiTick(\''+m.id+'\','+i+')">'+(p?"✓":i+1)+'</button>'}).join("")+'</div></div>'}).join("")
-  :'<div class="card"><p class="muted">No EMI yet. Add below to track monthly ticks.</p></div>';
+  : '<div class="card"><p class="muted">No EMI in '+esc(activeBook().name)+' book yet. Add below to track monthly ticks.</p></div>';
 
  /* Detailed account sections */
  (function(){
@@ -2087,7 +2108,7 @@ function acctDots(sw){if(!sw)return;var d=sw.nextElementSibling;
 
 /* Savings goals */
 function renderGoals(){var el=$("goalBox");if(!el)return;
- el.innerHTML=state.goals.length?state.goals.map(function(g){
+ el.innerHTML=curItems("goals").length?curItems("goals").map(function(g){
   var pct=g.target?Math.min(100,Math.round(+g.saved/+g.target*100)):0;
   var left=Math.max(0,+g.target- +g.saved);
   return '<div class="card"><div style="display:flex;gap:14px;align-items:center">'
@@ -2095,7 +2116,7 @@ function renderGoals(){var el=$("goalBox");if(!el)return;
   +'<p class="muted">'+fmt(g.saved)+' saved of '+fmt(g.target)+'<br>Left '+fmt(left)+(g.deadline?" • By "+esc(g.deadline):"")+(left<=0?" • Done ✓":"")+'</p>'
   +'<div class="bar"><i style="width:'+pct+'%"></i></div></div></div>'
   +'<div class="row" style="margin-top:8px"><button class="btn" onclick="addGoalMoney(\''+g.id+'\')">+ Add money</button><button class="btn2" onclick="editGoal(\''+g.id+'\')">Edit</button></div></div>'}).join("")
-  :'<div class="card"><p class="muted">No savings goal yet. Add emergency fund, travel, phone etc below.</p></div>'}
+  :'<div class="card"><p class="muted">No savings goal in '+esc(activeBook().name)+' book yet. Add emergency fund, travel, phone etc below.</p></div>'}
 function editGoal(id){var g=id?state.goals.find(function(x){return x.id===id}):{id:uid(),name:"",target:"",saved:0,deadline:""};
  openModal('<h2>'+(id?"Edit":"Add")+' savings goal</h2><label>Goal name</label><input id="gName" placeholder="e.g. Emergency fund" value="'+esc(g.name)+'">'
  +'<label>Target amount ₹</label><input id="gTarget" type="number" value="'+esc(g.target)+'">'
@@ -2105,7 +2126,7 @@ function editGoal(id){var g=id?state.goals.find(function(x){return x.id===id}):{
  +(id?'<button class="btnDanger" style="margin-top:9px" onclick="deleteGoal(\''+id+'\')">Delete goal</button>':"")
  +'<button class="btn2" style="margin-top:9px" onclick="closeModal()">Cancel</button>')}
 function saveGoal(id){var g=state.goals.find(function(x){return x.id===id});
- if(!g){g={id:id};state.goals.push(g)}
+ if(!g){g={id:id,bookId:curBookId()};state.goals.push(g)}
  g.name=$("gName").value.trim();if(!g.name)return toast("Enter goal name");
  g.target=+$("gTarget").value;if(!(g.target>0))return toast("Enter target amount");
  g.saved=Math.max(0,+$("gSaved").value||0);g.deadline=$("gDeadline").value;
@@ -2123,7 +2144,7 @@ function saveGoalMoney(id){var g=state.goals.find(function(x){return x.id===id})
  var amt=+$("gmAmt").value;if(!(amt>0))return toast("Enter amount");
  var acct=$("gmAcct").value;
  state.entries.push({id:uid(),type:"expense",amount:amt,date:$("gmDate").value||today(),cat:"Savings",
-  desc:"Goal: "+g.name,payMethod:acct==="cash"?"cash":"bank",accountId:acct,goalId:id,bookId:curBookId()});
+  desc:"Goal: "+g.name,payMethod:acct==="cash"?"cash":"bank",accountId:acct,goalId:id,bookId:g.bookId||curBookId()});
  g.saved=+g.saved+amt;save();closeModal();render();toast("Added to goal ✓ "+fmt(g.saved)+" saved")}
 
 /* Saving Challenge (replaces Kudka; old Kudka data kept in state.kudkaBackup) */
@@ -2219,8 +2240,8 @@ function migrateKudkaToChallenges(){
  state.challengeMigratedFromKudka=true;
 }
 function challengeSaved(ch){if(!ch||!ch.boxes)return 0;var s=0;ch.boxes.forEach(function(a,i){if(ch.ticks&&ch.ticks[i])s+=+a||0});return s}
-function challengeSavedTotal(){return (state.challenges||[]).reduce(function(a,c){return a+challengeSaved(c)},0)}
-function challengeSel(){return (state.challenges||[]).find(function(c){return c.id===chalSelId})||state.challenges[0]||null}
+function challengeSavedTotal(){return curItems("challenges").reduce(function(a,c){return a+challengeSaved(c)},0)}
+function challengeSel(){var list=curItems("challenges");return list.find(function(c){return c.id===chalSelId})||list[0]||null}
 function challengeEnd(ch){var d=new Date((ch.start||today())+"T00:00:00");d.setDate(d.getDate()+Math.max(1,+ch.finishDays||180));return localISO(d)}
 function challengeDaysLeft(ch){return Math.round((new Date(challengeEnd(ch)+"T00:00:00")-new Date(today()+"T00:00:00"))/86400000)}
 function chalBoxStyle(a,target,n){
@@ -2231,17 +2252,17 @@ function chalBoxStyle(a,target,n){
  return "background:"+pal[0]+";color:"+pal[1]+";border-color:"+pal[2];
 }
 function renderChallenge(){var el=$("challengeBox");if(!el)return;
- if(!state.challenges.length){
-  el.innerHTML='<div class="card" style="margin-top:10px"><p class="muted">No Saving Challenge yet. Tap <b>+ New challenge</b> — amount, box grid (5×5 / 6×6 / 10×10) and finish time (7–365 days, 180 and 365 separate) select cheyyu. Save cheyyumbo aa amount-inte box tap cheythal tick aavum ✓</p></div>';return}
+ if(!curItems("challenges").length){
+  el.innerHTML='<div class="card" style="margin-top:10px"><p class="muted">No Saving Challenge in '+esc(activeBook().name)+' book yet. Tap <b>+ New challenge</b> — amount, box grid (5×5 / 6×6 / 10×10) and finish time (7–365 days, 180 and 365 separate) select cheyyu. Save cheyyumbo aa amount-inte box tap cheythal tick aavum ✓</p></div>';return}
  var ch=challengeSel();chalSelId=ch.id;
  var saved=challengeSaved(ch),still=Math.max(0,ch.target-saved);
  var done=ch.boxes.filter(function(a,i){return ch.ticks&&ch.ticks[i]}).length;
  var left=ch.boxes.length-done,pct=ch.target?Math.min(100,Math.round(saved/ch.target*100)):0;
  var dl=challengeDaysLeft(ch),end=challengeEnd(ch);
  var daysTxt=left===0?"🎉 Challenge complete!":dl>0?("⏱ "+dl+" days left"):dl===0?"⏱ Last day today!":("⏱ "+Math.abs(dl)+" days over");
- var chips=state.challenges.map(function(x){
+ var chips=curItems("challenges").map(function(x){
   return '<button class="chalChip'+(x.id===ch.id?" on":"")+'" data-cid="'+x.id+'" onclick="selectChallenge(\''+x.id+'\')"><b>'+esc(x.name)+'</b><small>'+x.grid+'×'+x.grid+' · '+fmt(x.target)+' · '+x.finishDays+' days</small></button>'}).join("");
- var dots=state.challenges.map(function(x){return '<span class="chalDot'+(x.id===ch.id?" on":"")+'"></span>'}).join("");
+ var dots=curItems("challenges").map(function(x){return '<span class="chalDot'+(x.id===ch.id?" on":"")+'"></span>'}).join("");
  var boxes=ch.boxes.map(function(a,i){var on=!!(ch.ticks&&ch.ticks[i]);
   return '<button class="chalBox'+(on?" done":"")+'" style="'+chalBoxStyle(a,ch.target,ch.boxes.length)+'" onclick="toggleChallengeTick(\''+ch.id+'\','+i+')" aria-label="Box '+(i+1)+' '+fmt(a)+(on?" saved, tap to untick":" tap to tick")+'"><span class="chalAmt">'+(+a).toLocaleString("en-IN")+'</span>'+(on?'<small>✓ saved</small>':"")+'</button>'}).join("");
  el.innerHTML='<div class="chalSwipe" id="chalSwipe" onscroll="challengeSwipeScroll()">'+chips+'</div>'
@@ -2313,7 +2334,7 @@ function saveChallenge(id){var name=$("chName").value.trim()||"Saving Challenge"
   ch.name=name;ch.target=target;ch.grid=chalDraftGrid;ch.finishDays=chalDraftFinish;
   if(regen){ch.boxes=challengeBoxAmounts(target,n);challengeApplySaved(ch,saved)}
  }else{
-  ch={id:uid(),name:name,target:target,grid:chalDraftGrid,finishDays:chalDraftFinish,
+  ch={id:uid(),bookId:curBookId(),name:name,target:target,grid:chalDraftGrid,finishDays:chalDraftFinish,
    start:today(),boxes:challengeBoxAmounts(target,n),ticks:{},createdAt:new Date().toISOString()};
   state.challenges.push(ch);
  }
@@ -2332,7 +2353,7 @@ function deleteChallenge(id){var ch=state.challenges.find(function(x){return x.i
 /* Recurring bills */
 function recBillPayLabel(x){return payLabel({payMethod:x.payMethod,accountId:x.accountId,cardId:x.cardId})}
 function renderRecBills(){var el=$("billBox");if(!el)return;
- var list=state.bills.slice().sort(function(a,b){return (a.nextDate||"9999").localeCompare(b.nextDate||"9999")}),td=today();
+ var list=curItems("bills").slice().sort(function(a,b){return (a.nextDate||"9999").localeCompare(b.nextDate||"9999")}),td=today();
  el.innerHTML=list.length?list.map(function(x){
   var diff=Math.round((new Date(x.nextDate)-new Date(td))/86400000),due=diff<0,soon=diff>=0&&diff<=3;
   return '<div class="card" style="'+(due?"border:2px solid #ff4d5e;background:var(--dueBg)":soon?"border:2px solid #ffb020;background:var(--warnBg)":"")+'">'
@@ -2340,10 +2361,10 @@ function renderRecBills(){var el=$("billBox");if(!el)return;
   +'<p class="muted">Due '+esc(x.nextDate)+(due?" • 🔴 Overdue":soon?" • ⏰ Due in "+diff+" day(s)":"")
   +' • '+esc(x.cycle)+'<br>Paid by '+esc(recBillPayLabel(x))+(x.category?" • "+esc(x.category):"")+'</p>'
   +'<div class="row"><button class="btn" onclick="markRecBillPaid(\''+x.id+'\')">✓ Tick paid</button><button class="btn2" onclick="editRecBill(\''+x.id+'\')">Edit</button></div></div>'}).join("")
-  :'<div class="card"><p class="muted">No recurring bills yet. Add electricity, recharge, rent, water etc below.</p></div>'}
+  :'<div class="card"><p class="muted">No recurring bills in '+esc(activeBook().name)+' book yet. Add electricity, recharge, rent, water etc below.</p></div>'}
 var billDraft=null;
 function editRecBill(id){var x=id?state.bills.find(function(v){return v.id===id}):null;
- billDraft=x?Object.assign({},x):{id:uid(),name:"",amount:"",cycle:"monthly",nextDate:today(),category:"Bills",payMethod:"cash",accountId:"cash",cardId:""};
+ billDraft=x?Object.assign({},x):{id:uid(),bookId:curBookId(),name:"",amount:"",cycle:"monthly",nextDate:today(),category:"Bills",payMethod:"cash",accountId:"cash",cardId:""};
  drawRecBill(!!x)}
 function syncRecBill(){if(!$("rbName"))return;billDraft.name=$("rbName").value;billDraft.amount=$("rbAmt").value;
  billDraft.cycle=$("rbCycle").value;billDraft.nextDate=$("rbNext").value;billDraft.category=$("rbCat").value}
@@ -2375,13 +2396,13 @@ function deleteRecBill(id){if(!confirm("Delete recurring bill? Entries stay."))r
 function markRecBillPaid(id){var x=state.bills.find(function(v){return v.id===id});if(!x)return;
  var err=validateSubPay(x);if(err){toast(err+" — edit bill");editRecBill(id);return}
  var e={id:uid(),type:"expense",amount:+x.amount,date:today(),cat:x.category||"Bills",desc:x.name+" bill",
-  payMethod:x.payMethod,accountId:x.accountId||"",cardId:x.cardId||"",billId:id,bookId:curBookId()};
+  payMethod:x.payMethod,accountId:x.accountId||"",cardId:x.cardId||"",billId:id,bookId:x.bookId||curBookId()};
  var rerr=resolveEntry(e);if(rerr)return toast(rerr);
  state.entries.push(e);x.nextDate=advanceSubDate(x.nextDate,x.cycle);
  save();render();toast(x.name+" paid ✓ Next "+x.nextDate)}
 function subMonthly(x){var a=+x.amount||0;return x.cycle==="yearly"?a/12:x.cycle==="weekly"?a*52/12:a}
-function subMonthlyTotal(){return state.subscriptions.reduce(function(s2,x){return s2+subMonthly(x)},0)}
-function subSorted(){return state.subscriptions.slice().sort(function(a,b){return (a.nextDate||"9999").localeCompare(b.nextDate||"9999")})}
+function subMonthlyTotal(){return curItems("subscriptions").reduce(function(s2,x){return s2+subMonthly(x)},0)}
+function subSorted(){return curItems("subscriptions").slice().sort(function(a,b){return (a.nextDate||"9999").localeCompare(b.nextDate||"9999")})}
 var SUB_BRANDS=[
  {k:["netflix"],d:"netflix.com",c:"#e50914"},
  {k:["amazon","prime"],d:"amazon.in",c:"#ff9900"},
@@ -2421,7 +2442,7 @@ function subAcctShort(x){if(x.payMethod==="cash")return"Cash";
  if(x.payMethod==="card"){var c=state.cards.find(function(v){return v.id===x.cardId});return c?(c.bank+acctLast4(c.bank,c.last4)):"Credit Card"}
  var a=state.accounts.find(function(v){return v.id===x.accountId});if(x.payMethod==="upi")return a?("UPI \u2022 "+a.name+acctLast4(a.name,a.last4)):"UPI";return a?(a.name+acctLast4(a.name,a.last4)):"Bank"}
 function renderSubs(){var el=$("subBox");if(!el)return;var list=subSorted(),td=today();
- if(!list.length){el.innerHTML='<div class="subList"><div class="subEmpty">No subscriptions yet.<br>Tap <b>+ Add subscription</b> above — Netflix, Prime, recharge, apps etc.</div></div>';return}
+ if(!list.length){el.innerHTML='<div class="subList"><div class="subEmpty">No subscriptions in '+esc(activeBook().name)+' book yet.<br>Tap <b>+ Add subscription</b> above — Netflix, Prime, recharge, apps etc.</div></div>';return}
  var next=list[0],ndiff=Math.round((new Date(next.nextDate+"T00:00:00")-new Date(td+"T00:00:00"))/86400000);
  var nlab=ndiff<0?"overdue":ndiff===0?"today":ndiff===1?"tomorrow":"in "+ndiff+" days";
  el.innerHTML='<div class="subSummary"><div><b>'+list.length+' active</b><small>Next '+esc(next.name)+' • '+fmtDateShort(next.nextDate)+' • '+nlab+'</small></div>'
@@ -2443,7 +2464,7 @@ function renderSubs(){var el=$("subBox");if(!el)return;var list=subSorted(),td=t
 }
 var subDraft=null;
 function editSub(id){var x=id?state.subscriptions.find(function(v){return v.id===id}):null;
- subDraft=x?Object.assign({},x):{id:uid(),name:"",amount:"",cycle:"monthly",nextDate:today(),payMethod:"cash",accountId:"cash",cardId:"",autoRenew:true,reminderDays:3};
+ subDraft=x?Object.assign({},x):{id:uid(),bookId:curBookId(),name:"",amount:"",cycle:"monthly",nextDate:today(),payMethod:"cash",accountId:"cash",cardId:"",autoRenew:true,reminderDays:3};
  drawSub(!!x)}
 function syncSub(){if(!$("sName"))return;subDraft.name=$("sName").value;subDraft.amount=$("sAmt").value;subDraft.cycle=$("sCycle").value;
  subDraft.nextDate=$("sNext").value;subDraft.autoRenew=$("sAuto").checked;subDraft.reminderDays=+$("sRemind").value||3}
@@ -2484,7 +2505,7 @@ function advanceSubDate(date,cycle){var d=new Date(date+"T00:00:00");
 function markSubPaid(id){var x=state.subscriptions.find(function(v){return v.id===id});if(!x)return;
  var err=validateSubPay(x);if(err){toast(err+" — edit subscription");editSub(id);return}
  var e={id:uid(),type:"expense",amount:+x.amount,date:today(),cat:"Subscriptions",desc:x.name+" subscription",
-  payMethod:x.payMethod,accountId:x.accountId||"",cardId:x.cardId||"",subId:id,bookId:curBookId()};
+  payMethod:x.payMethod,accountId:x.accountId||"",cardId:x.cardId||"",subId:id,bookId:x.bookId||curBookId()};
  var rerr=resolveEntry(e);if(rerr)return toast(rerr);
  state.entries.push(e);x.nextDate=advanceSubDate(x.nextDate,x.cycle);
  save();render();toast(x.name+" paid ✓ Next "+x.nextDate)}
@@ -2540,10 +2561,10 @@ function lentAvatar(name){
 function renderLent(){
  var el=$("lentBox");if(!el)return;
  var get=0,owe=0;
- state.lent.filter(function(l){return !l.settled}).forEach(function(l){if(l.kind==="lent")get+=+l.amount;else owe+=+l.amount});
+ curItems("lent").filter(function(l){return !l.settled}).forEach(function(l){if(l.kind==="lent")get+=+l.amount;else owe+=+l.amount});
  var net=get-owe,total=get+owe,getPct=total?Math.round(get/total*100):0;
  var peopleMap={},people=[];
- state.lent.forEach(function(l){
+ curItems("lent").forEach(function(l){
   var key=String(l.person||"").trim().toLowerCase()||"unknown";
   if(!peopleMap[key]){peopleMap[key]={name:l.person||"Unknown",open:0,net:0,records:0};people.push(peopleMap[key])}
   var p=peopleMap[key];p.records++;
@@ -2556,7 +2577,7 @@ function renderLent(){
   if(lentFilter==="settled")return p.open===0;
   return true;
  });
- var records=state.lent.slice().sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""))});
+ var records=curItems("lent").slice().sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""))});
  if(lentPerson)records=records.filter(function(l){return String(l.person||"").trim().toLowerCase()===lentPerson.trim().toLowerCase()});
  records=records.filter(function(l){
   if(lentFilter==="get")return !l.settled&&l.kind==="lent";
@@ -2612,14 +2633,14 @@ function editLent(id,kind){var l=id?state.lent.find(function(x){return x.id===id
  +'<button class="btn" onclick="saveLent(\''+l.id+'\')">Save</button>'
  +(id?'<button class="btnDanger" style="margin-top:9px" onclick="deleteLent(\''+id+'\')">Delete</button>':"")
  +'<button class="btn2" style="margin-top:9px" onclick="closeModal()">Cancel</button>')}
-function saveLent(id){var l=state.lent.find(function(x){return x.id===id});if(!l){l={id:id,settled:false};state.lent.push(l)}
+function saveLent(id){var l=state.lent.find(function(x){return x.id===id});if(!l){l={id:id,bookId:curBookId(),settled:false};state.lent.push(l)}
  l.kind=$("lKind").value;l.person=$("lPerson").value.trim();if(!l.person)return toast("Enter person name");
  l.amount=+$("lAmt").value;if(!(l.amount>0))return toast("Enter amount");l.date=$("lDate").value;l.note=$("lNote").value;l.accountId=$("lAcct").value;
  save();closeModal();render();toast("Saved ✓")}
 function deleteLent(id){state.lent=state.lent.filter(function(l){return l.id!==id});save();closeModal();render()}
 function toggleLent(id){var l=state.lent.find(function(x){return x.id===id});l.settled=!l.settled;
  if(l.settled&&l.accountId){state.entries.push({id:uid(),type:l.kind==="lent"?"income":"expense",amount:+l.amount,date:today(),
-  cat:l.kind==="lent"?"Lent":"Borrow",desc:(l.kind==="lent"?"Lent returned by ":"Borrow repaid to ")+l.person,payMethod:l.accountId==="cash"?"cash":"bank",accountId:l.accountId,lentId:id,bookId:curBookId()})}
+  cat:l.kind==="lent"?"Lent":"Borrow",desc:(l.kind==="lent"?"Lent returned by ":"Borrow repaid to ")+l.person,payMethod:l.accountId==="cash"?"cash":"bank",accountId:l.accountId,lentId:id,bookId:l.bookId||curBookId()})}
  if(!l.settled)state.entries=state.entries.filter(function(e){return e.lentId!==id});
  save();render();toast(l.settled?"Settled ✓":"Pending again")}
 function emiSim(P,r,emi,n,extra,prepay,prepayAfter){var bal=P,interest=0,paid=0,rows=[],yInt=0,yPrin=0;for(var m=1;m<=n&&bal>0.5;m++){var intr=bal*r;var prin=Math.min(bal,Math.max(0,emi-intr)+extra);if(prepay>0&&m===Math.max(1,prepayAfter))prin=Math.min(bal,prin+prepay);bal-=prin;interest+=intr;paid+=intr+prin;yInt+=intr;yPrin+=prin;if(m%12===0||bal<=0.5){rows.push({y:Math.ceil(m/12),prin:yPrin,intr:yInt,bal:Math.max(0,bal)});yInt=0;yPrin=0}if(prin<=0)break}return{months:Math.min(m,n),interest:interest,total:paid,rows:rows}}
@@ -2643,7 +2664,7 @@ function editEmi(id){var m=id?state.emis.find(function(x){return x.id===id}):{id
  +'<button class="btn" onclick="saveEmi(\''+m.id+'\')">Save</button>'
  +(id?'<button class="btnDanger" style="margin-top:9px" onclick="deleteEmi(\''+id+'\')">Delete EMI</button>':"")
  +'<button class="btn2" style="margin-top:9px" onclick="closeModal()">Cancel</button>')}
-function saveEmi(id){var m=state.emis.find(function(x){return x.id===id});if(!m){m={id:id,paid:[]};state.emis.push(m)}
+function saveEmi(id){var m=state.emis.find(function(x){return x.id===id});if(!m){m={id:id,bookId:curBookId(),paid:[]};state.emis.push(m)}
  m.name=$("mName").value.trim();if(!m.name)return toast("Enter EMI name");m.monthly=+$("mMonthly").value;
  if(!(m.monthly>0))return toast("Enter monthly amount");m.start=$("mStart").value;m.months=Math.max(1,+$("mMonths").value||1);
  m.dueDay=Math.min(31,Math.max(1,+$("mDue").value||5));m.accountId=$("mAcct").value;m.paid=m.paid||[];
@@ -2658,7 +2679,7 @@ function toggleEmiTick(id,index){var m=state.emis.find(function(x){return x.id==
  if(i>=0){m.paid.splice(i,1);state.entries=state.entries.filter(function(e){return !(e.emiId===id&&e.emiIndex===index)});toast("Tick removed")}
  else{m.paid.push({index:index,date:today()});
   if(m.accountId)state.entries.push({id:uid(),type:"expense",amount:+m.monthly,date:today(),cat:"EMI",desc:m.name+" EMI month "+(index+1),
-   payMethod:m.accountId==="cash"?"cash":"bank",accountId:m.accountId,emiId:id,emiIndex:index,bookId:curBookId()});
+   payMethod:m.accountId==="cash"?"cash":"bank",accountId:m.accountId,emiId:id,emiIndex:index,bookId:m.bookId||curBookId()});
   toast("EMI paid ✓")}
  save();render()}
 /* Budget */
@@ -2732,16 +2753,16 @@ function notifications(){var out=[],td=today();
   if(b.remaining>0){var diff=daysTo(r.cy.dueDate);
    if(diff<=5){var pill=duePillFor(diff,r.cy.dueDate);
    out.push({icon:"💳",title:c.bank+" bill",sub:(b.total>0?"Bill "+fmtDateShort(r.cy.billDate):"Outstanding bill")+" • Due "+fmtDateShort(r.cy.dueDate)+(b.paid>0?" • Paid "+fmt(b.paid):""),amount:b.remaining,pill:pill,action:"openBill('"+c.id+"')",diff:diff,tick:c.id})}}});
- state.subscriptions.forEach(function(x){if(!x.nextDate)return;
+ curItems("subscriptions").forEach(function(x){if(!x.nextDate)return;
   var diff=daysTo(x.nextDate),rem=x.reminderDays==null?3:+x.reminderDays;
   if(diff<0||diff<=Math.max(3,rem))out.push({icon:"📺",title:x.name+" subscription",sub:"Renews "+fmtDateShort(x.nextDate),amount:+x.amount||0,pill:duePillFor(diff,x.nextDate),action:"openMoneySection('subscriptions')",diff:diff})});
- state.bills.forEach(function(x){if(!x.nextDate)return;
+ curItems("bills").forEach(function(x){if(!x.nextDate)return;
   var diff=daysTo(x.nextDate);
   if(diff<0||diff<=3)out.push({icon:"🧾",title:x.name+" bill",sub:"Due "+fmtDateShort(x.nextDate),amount:+x.amount||0,pill:duePillFor(diff,x.nextDate),action:"openMoneySection('bills')",diff:diff})});
- state.goals.forEach(function(g){if(!g.deadline||+g.saved>=+g.target)return;
+ curItems("goals").forEach(function(g){if(!g.deadline||+g.saved>=+g.target)return;
   var diff=daysTo(g.deadline);
   if(diff>=0&&diff<=7)out.push({icon:"🎯",title:g.name+" goal",sub:"Deadline "+fmtDateShort(g.deadline)+" • Left to save",amount:Math.max(0,+g.target- +g.saved),pill:duePillFor(diff,g.deadline),action:"openMoneySection('goals')",diff:diff})});
- state.emis.forEach(function(m){var due=nextEmiDue(m);if(!due)return;
+ curItems("emis").forEach(function(m){var due=nextEmiDue(m);if(!due)return;
   var diff=daysTo(due);
   if(diff<=3)out.push({icon:"📆",title:m.name+" EMI",sub:"Due "+fmtDateShort(due),amount:+m.monthly||0,pill:duePillFor(diff,due),action:"openMoneySection('emi')",diff:diff})});
  return out.sort(function(a,b){return a.diff-b.diff})}
@@ -3253,9 +3274,31 @@ function _planMerge(s){
    else{e.payMethod=pm;e.accountId="";e.cardId="";toCash++}}
   else{e.payMethod="cash";e.accountId="cash";e.cardId=""}
   seenIds[e.id]=1;seenFp[fp]=1;add.push(e)});
+ /* v97: EMI/Saving/goals/Lent/subscriptions/bills-um merge cheyyum,
+    file-ile book-ilekku thanne (bookMap), duplicate id skip. */
+ var itemPlan=[];
+ ["lent","emis","subscriptions","goals","bills","challenges"].forEach(function(k){
+  var curItemIds={};(state[k]||[]).forEach(function(x){if(x&&x.id)curItemIds[String(x.id)]=1});
+  (Array.isArray(s[k])?s[k]:[]).forEach(function(raw){
+   if(!raw||typeof raw!=="object")return;
+   var iid=raw.id?String(raw.id):"";
+   if(iid&&curItemIds[iid])return;
+   var it=Object.assign({},raw);it.id=iid||uid();curItemIds[it.id]=1;
+   it.bookId=(raw.bookId&&bookMap[String(raw.bookId)])?bookMap[String(raw.bookId)]:curBookId();
+   if(k==="emis"||k==="lent"){
+    if(it.accountId&&it.accountId!=="cash"){var _ma=matchAccount(it.accountId);
+     it.accountId=(_ma&&(_ma.type==="bank"||_ma.type==="cash"))?_ma.id:""}}
+   if(k==="subscriptions"||k==="bills"){
+    if(it.payMethod==="card"){var _mc=matchCard(it.cardId);
+     if(_mc&&_mc.kind==="credit"){it.cardId=_mc.id;it.accountId=_mc.accountId||"cash"}else{it.cardId="";it.accountId=""}}
+    else if(it.payMethod==="bank"||it.payMethod==="upi"){var _mb=matchAccount(it.accountId);
+     if(_mb&&_mb.type==="bank"){it.accountId=_mb.id;it.cardId=""}
+     else if(_mb&&_mb.type==="cash"){it.payMethod="cash";it.accountId="cash";it.cardId=""}
+     else{it.accountId="";it.cardId=""}}}
+   itemPlan.push({key:k,item:it})})});
  var inc=0,exp=0;add.forEach(function(e){if(e.type==="income")inc+=e.amount;else if(e.type==="expense")exp+=e.amount});
  var dates=add.map(function(e){return e.date}).sort();
- return{add:add,catPlan:catPlan,bookPlan:bookPlan,fileCount:(s.entries||[]).length,dupId:dupId,dupExact:dupExact,
+ return{add:add,itemPlan:itemPlan,catPlan:catPlan,bookPlan:bookPlan,fileCount:(s.entries||[]).length,dupId:dupId,dupExact:dupExact,
   invalid:invalid,toCash:toCash,inc:inc,exp:exp,
   from:dates[0]||"",to:dates[dates.length-1]||""}}
 function mergeImportBackup(input){grace();var f=input.files[0];input.value="";if(!f)return;
@@ -3271,6 +3314,7 @@ function mergeImportBackup(input){grace();var f=input.files[0];input.value="";if
    ["Invalid entries skipped",plan.invalid],
    ["New categories to add",newCats],
    ["New books to add",(plan.bookPlan||[]).length],
+   ["New EMI/Saving/goal/Lent/subscription/bill items",(plan.itemPlan||[]).length],
    ["Entries after merge",state.entries.length+plan.add.length]];
   var html='<h2>Merge import preview</h2>'
    +'<p class="muted">Nothing is changed yet. Your accounts ('+state.accounts.length+'), cards ('+state.cards.length+') and settings stay exactly as they are.</p>'
@@ -3281,8 +3325,8 @@ function mergeImportBackup(input){grace();var f=input.files[0];input.value="";if
    +(newCats?'<p class="muted">New categories: '+esc(plan.catPlan.expense.concat(plan.catPlan.income).join(", "))+'</p>':'')
    +((plan.bookPlan||[]).length?'<p class="muted">New books: '+esc(plan.bookPlan.map(function(b){return b.name}).join(", "))+'</p>':'<p class="muted">New entries will go to your '+esc(activeBook().name)+' book.</p>')
    +'<p class="muted">A backup of your current data is saved (download + on this phone) before merging.</p>'
-   +(plan.add.length||newCats
-     ?'<button class="btn" onclick="confirmMergeImport()">Merge '+plan.add.length+' new entr'+(plan.add.length===1?'y':'ies')+'</button>'
+   +(plan.add.length||newCats||(plan.itemPlan||[]).length
+     ?'<button class="btn" onclick="confirmMergeImport()">Merge '+plan.add.length+' new entr'+(plan.add.length===1?'y':'ies')+((plan.itemPlan||[]).length?' + '+(plan.itemPlan||[]).length+' items':'')+'</button>'
      :'<p class="muted"><b>Nothing new to add</b> — everything in this file is already here.</p>')
    +'<button class="btn2" style="margin-top:9px" onclick="cancelMergeImport()">Cancel</button>';
   openModal(html)})
@@ -3298,10 +3342,13 @@ function confirmMergeImport(){grace();var plan=_pendingMerge;if(!plan)return;
  ["expense","income"].forEach(function(ty){plan.catPlan[ty].forEach(function(c){
   if(!(state.cats[ty]||[]).some(function(x){return _normKey(x)===_normKey(c)}))state.cats[ty].push(c)})});
  plan.add.forEach(function(e){state.entries.push(e)});
+ var addedItems=(plan.itemPlan||[]).slice();
+ addedItems.forEach(function(p){if(!Array.isArray(state[p.key]))state[p.key]=[];state[p.key].push(p.item)});
  _pendingMerge=null;closeModal();save();render();
  toastUndo("Merged "+addedIds.length+" new entr"+(addedIds.length===1?"y":"ies")+" ✓ Backup saved before merge.",function(){
   state.entries=state.entries.filter(function(e){return addedIds.indexOf(e.id)<0});
-  state.books=(state.books||[]).filter(function(b){return addedBooks.indexOf(b)<0||state.entries.some(function(e){return e.bookId===b.id})});
+  addedItems.forEach(function(p){state[p.key]=(state[p.key]||[]).filter(function(x){return x.id!==p.item.id})});
+  state.books=(state.books||[]).filter(function(b){return addedBooks.indexOf(b)<0||state.entries.some(function(e){return e.bookId===b.id})||BOOK_SCOPED.some(function(k){return (state[k]||[]).some(function(x){return x&&x.bookId===b.id})})});
   if(state.budgets&&state.budgets.byBook)Object.keys(state.budgets.byBook).forEach(function(k){
    if(!(state.books||[]).some(function(b){return b.id===k}))delete state.budgets.byBook[k]});
   if(!(state.books||[]).some(function(b){return b.id===state.activeBookId}))state.activeBookId=mainBook().id;
@@ -3792,4 +3839,4 @@ function aiConfirmRows(){
  picked.forEach(function(e){state.entries.push(Object.assign({},e))});
  save();closeModal();render();toast(picked.length+" AI transactions added ✓");
 }
-</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){var _hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=96",{updateViaCache:"none"}).then(function(reg){if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});reg.update()}).catch(function(){})})}</script></body></html>
+</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){var _hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=97",{updateViaCache:"none"}).then(function(reg){if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});reg.update()}).catch(function(){})})}</script></body></html>
