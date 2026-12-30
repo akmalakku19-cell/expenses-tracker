@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:102 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:103 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -51,7 +51,7 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
  color:var(--forest2);font-weight:800;font-size:12.5px;padding:7px 11px;border-radius:99px;min-height:38px;box-shadow:var(--shadow)}
 .myMoneyPill svg{width:16px;height:16px}
 
-/* Books split-flap + My Money (v102 hero swipe budget pie; v101 render fix; v100 audit fix; v99 AI float; v98 zoom fix; v97 everything book-separate; v96 budget per book; v95 history pager on top; v94 subcategory scroll fix; v93 hero all-accounts + book default bank) + clean Settings arrows */
+/* Books split-flap + My Money (v103 calendar replaces daily chart; v102 hero swipe budget pie; v101 render fix; v100 audit fix; v99 AI float; v98 zoom fix; v97 everything book-separate; v96 budget per book; v95 history pager on top; v94 subcategory scroll fix; v93 hero all-accounts + book default bank) + clean Settings arrows */
 .bookRow{display:flex;gap:6px;margin:2px 0 8px}
 .bookBox,.bookRow .myMoneyPill{flex:0 0 auto;min-width:0;height:34px;min-height:34px;border-radius:99px}
 .bookRow .myMoneyPill{justify-content:center;font-size:11px;padding:5px 8px;gap:4px}
@@ -123,11 +123,22 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .shotBottom small{display:block;font-size:11px;color:var(--muted);line-height:1.25}
 .shotBottom b{display:block;font-size:13.5px;white-space:nowrap;line-height:1.3;margin-top:1px}
 .shotBottom .shotSub{display:block;font-size:10.5px;color:var(--muted);line-height:1.3;margin-top:1px}
-.heroChart{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:11px;box-shadow:var(--shadow);height:100%}
-.heroChartTop{display:flex;justify-content:space-between;font-size:14px}
-.heroChartTop span{color:var(--muted);font-size:13px}
-#dailyChart svg{width:100%;height:76px;display:block;margin-top:8px}
-.heroChartFoot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.heroCal{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:10px 11px;box-shadow:var(--shadow);height:100%}
+.heroCalTop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.heroCalTop b{font-size:13px;color:var(--forest2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heroCalTop span{font-size:11px;color:var(--muted);white-space:nowrap}
+.heroCalHead,.heroCalGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.heroCalHead{margin-top:7px}
+.heroCalHead span{text-align:center;font-size:9.5px;font-weight:800;color:var(--muted)}
+.heroCalGrid{margin-top:3px}
+.heroDay{min-height:31px;border:0;border-radius:7px;background:#f4f0dd;padding:2px 1px;text-align:center;overflow:hidden;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.heroDay b{display:block;font-size:10.5px;line-height:1.15}
+.heroDay small{display:block;font-size:8.5px;font-weight:800;line-height:1.15;white-space:nowrap}
+.heroDay.empty{background:transparent;cursor:default}
+.heroDay.today{outline:2px solid var(--amber);outline-offset:-2px}
+.heroDay.future{opacity:.45}
+.heroDay .heroDayInc{color:var(--forest2)}
+.heroDay:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
 .budgetPieCard{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:11px 12px;box-shadow:var(--shadow);height:100%}
 .budgetPieTop{font-size:12px;font-weight:800;color:var(--forest2)}
 .budgetPieAmt{font-size:20px;font-weight:900;letter-spacing:-.5px;margin-top:3px;white-space:nowrap}
@@ -833,7 +844,7 @@ td,th{overflow-wrap:anywhere}
   </div>
  </div>
  <div class="restoreBanner" id="restoreBanner" role="alert"><b>⚠ Bank accounts / cards missing</b><p id="restoreBannerText"></p><button class="btn" onclick="restoreAccountsFromBackup()">Restore my accounts + cards</button><button class="restoreDismiss" onclick="dismissRestoreBanner()">Not now</button></div>
- <div class="heroSwipe" id="heroSwipe" aria-label="Spent summary, budget pie chart and daily expense chart">
+ <div class="heroSwipe" id="heroSwipe" aria-label="Spent summary, budget pie chart and spending calendar">
   <div class="heroPage"><div class="card hero shotHero">
   <div class="shotHeroTop"><span id="spentLabel">Spent this month</span><span class="nearPill" id="nearPill">● Near limit</span></div>
   <div class="shotMid"><div><div class="shotAmt" id="spentMonth">₹0</div><div class="muted" id="incomeMonth">of ₹0 income</div>
@@ -848,13 +859,13 @@ td,th{overflow-wrap:anywhere}
    <div class="budgetPieLeft" id="budgetPieLeft">Budget left ₹0</div>
    <div class="budgetPieBody"><div class="budgetPie" id="budgetPie"><div><span><b id="budgetPiePct">0%</b><small>used</small></span></div></div><div class="budgetLegend" id="budgetLegend"></div></div>
   </div></div>
-  <div class="heroPage"><div class="heroChart">
-   <div class="heroChartTop"><b>Daily expenses</b><span id="dailyChartMax">Max ₹0</span></div>
-   <div id="dailyChart"></div>
-   <div class="heroChartFoot"><span id="dailyChartStart">1</span><span>Swipe back ‹</span><span id="dailyChartEnd">Today</span></div>
+  <div class="heroPage"><div class="heroCal">
+   <div class="heroCalTop"><b id="heroCalTitle">Calendar</b><span id="heroCalTotal">Tap a date</span></div>
+   <div class="heroCalHead"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+   <div class="heroCalGrid" id="heroCalGrid"></div>
   </div></div>
  </div>
- <div class="shotDots" id="heroDots"><button class="on" aria-label="Spent summary" onclick="goHeroPage(0)"></button><button aria-label="Budget used pie chart" onclick="goHeroPage(1)"></button><button aria-label="Daily expense chart" onclick="goHeroPage(2)"></button></div>
+ <div class="shotDots" id="heroDots"><button class="on" aria-label="Spent summary" onclick="goHeroPage(0)"></button><button aria-label="Budget used pie chart" onclick="goHeroPage(1)"></button><button aria-label="Spending calendar" onclick="goHeroPage(2)"></button></div>
  <div class="between shotSec"><h2>Categories</h2><button class="seePill" onclick="show('history')">See all →</button></div>
  <div class="card catBox"><div class="catCircles" id="dashCats"></div></div>
  <p class="catNote" id="catNote"></p>
@@ -864,7 +875,7 @@ td,th{overflow-wrap:anywhere}
  <div class="txSelBar" id="dashSelBar"></div>
  <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
  <div id="dashTx"></div>
- <p class="homeVer" id="homeVer">Expenses v102</p>
+ <p class="homeVer" id="homeVer">Expenses v103</p>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
 </section>
 
@@ -914,7 +925,7 @@ td,th{overflow-wrap:anywhere}
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
  <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Accounts &amp; cards same in every book. Transactions, budget, EMI, Saving Challenge, goals, Lent, subscriptions &amp; recurring bills separate per book. Oro book-inum default bank-um budget-um vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v102 Hero Swipe</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v102 Hero Swipe (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v103 Calendar</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v103 Calendar (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
  <div class="setItem" id="set-drive"><button class="setHead" onclick="toggleSet('drive')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 1 1 .6-7.96A5.5 5.5 0 0 1 18.3 12 3.5 3.5 0 0 1 17.5 18H7Z"/></svg></span><span class="setHeadMain"><b>Google Drive sync</b><small>Private backup in your Drive</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div></div>
@@ -1577,20 +1588,34 @@ function renderBudgetPie(entries,tot){
   var pp=Math.round(byCat[c]/spent*100);
   return '<span><i style="background:'+catCol(c)+'"></i>'+esc(c)+' '+pp+'%<b>'+fmt(byCat[c])+'</b></span>'}).join("");
 }
-function renderDailyChart(entries,now){
- if(!$("dailyChart")||!$("dailyChartMax"))return [];
+/* v103: daily line chart venda — pakaram calendar. Oro date-inum
+   aa date total spend kanikkum; date tap cheythaal aa day-ile
+   transaction list open aavum (active book mathram). */
+function renderHeroCalendar(entries,now){
+ if(!$("heroCalGrid"))return [];
  entries=Array.isArray(entries)?entries:[];now=now||new Date();
- var days=now.getDate(),vals=[],max=0;
- for(var d=1;d<=days;d++){var ds=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");var v=entries.filter(function(e){return e.type==="expense"&&e.date===ds}).reduce(function(a,e){return a+ +e.amount},0);vals.push(v);if(v>max)max=v}
- var W=320,H=92,P=8,pts=vals.map(function(v,i){var x=days===1?W/2:P+i*(W-2*P)/Math.max(1,days-1);var y=max?H-8-(v/max)*(H-22):H-8;return [x,y]});
- var line=pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ");
- var area=pts.length?("M"+pts[0][0].toFixed(1)+","+H+" L"+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" L")+" L"+pts[pts.length-1][0].toFixed(1)+","+H+" Z"):"";
- var last=pts[pts.length-1]||[P,H-8];
- $("dailyChart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Daily expenses line chart"><path d="'+area+'" fill="rgba(46,139,79,.18)"/><polyline points="'+line+'" fill="none" stroke="#1e6b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="4" fill="#1e6b3a" stroke="#f6f1e3" stroke-width="2"/></svg>';
- $("dailyChartMax").textContent="Max "+fmt(max);
- $("dailyChartStart").textContent="1 "+now.toLocaleDateString("en-IN",{month:"short"});
- $("dailyChartEnd").textContent=days+" "+now.toLocaleDateString("en-IN",{month:"short"});
- return vals;
+ var y=now.getFullYear(),mo=now.getMonth(),lastDay=new Date(y,mo+1,0).getDate();
+ var offset=(new Date(y,mo,1).getDay()+6)%7;
+ var spend={},inc={},total=0,max=0;
+ entries.forEach(function(e){
+  var d=+String(e.date||"").slice(8,10);if(!d)return;
+  if(e.type==="expense"){spend[d]=(spend[d]||0)+(+e.amount||0);total+=(+e.amount||0)}
+  else if(e.type==="income")inc[d]=(inc[d]||0)+(+e.amount||0)});
+ Object.keys(spend).forEach(function(k){if(spend[k]>max)max=spend[k]});
+ var cells="";
+ for(var i=0;i<offset;i++)cells+='<div class="heroDay empty"></div>';
+ for(var day=1;day<=lastDay;day++){
+  var amt=spend[day]||0,iv=inc[day]||0,ratio=max?amt/max:0;
+  var iso=y+"-"+String(mo+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+  var bg=amt?"background:rgba(30,107,58,"+(0.14+ratio*0.78).toFixed(2)+");color:"+(ratio>0.55?"#fff":"#1d2b1f"):(iv?"background:var(--pale)":"");
+  var cls="heroDay"+(day===now.getDate()?" today":"")+(day>now.getDate()?" future":"");
+  var inner="<b>"+day+"</b>"+(amt?"<small>"+fmtK(amt)+"</small>":(iv?'<small class="heroDayInc">+'+fmtK(iv)+"</small>":""));
+  cells+='<button type="button" class="'+cls+'" style="'+bg+'" onclick="anOpenDate(\''+iso+'\',true)" aria-label="See transactions on '+esc(txDateLabel(iso))+(amt?", spent "+fmt(amt):"")+'">'+inner+"</button>";
+ }
+ $("heroCalGrid").innerHTML=cells;
+ $("heroCalTitle").textContent=now.toLocaleDateString("en-IN",{month:"long",year:"numeric"})+" \u2022 "+activeBook().name;
+ $("heroCalTotal").textContent="Spent "+fmt(total)+" \u2022 tap a date";
+ return spend;
 }
 function render(){
  /* v101: render-inte thudakkathil oru error vannalum home sections
@@ -1681,7 +1706,7 @@ function render(){
   var el=$("dashAccounts");if(el&&!el.innerHTML)
    el.innerHTML='<div class="bankCard" style="'+cashStyle()+'" onclick="openMoneySection(\'accounts\')"><div class="between"><div class="bankName">Accounts</div><div class="cardKind">WALLET</div></div><div class="bal">'+fmt(0)+'</div><div class="sub">Tap to open accounts</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">₹ INR</div></div></div>'});
  safeRender("budgetPie",function(){renderBudgetPie(m,t)});
- safeRender("dailyChart",function(){renderDailyChart(m,now)});
+ safeRender("heroCalendar",function(){renderHeroCalendar(m,now)});
  safeRender("money",renderMoney);
  safeRender("budget",renderBudget);
  safeRender("history",renderHistory);
@@ -3141,16 +3166,16 @@ function anAccount(d,monName){
   +anRows(where,det.spent,anCatIcon)+'</div>';
  return html;
 }
-var anDateOpen="";
+var anDateOpen="",anDateFromHome=false;
 function anBackToAnalytics(){anDateOpen="";renderAnalytics()}
-function anOpenDate(iso){
- var list=bookEntries().filter(function(e){return e.date===iso&&(e.type==="income"||e.type==="expense")});
+function anOpenDate(iso,fromHome){if(fromHome!==undefined)anDateFromHome=!!fromHome;fromHome=anDateFromHome;
+ var list=txSortDesc(bookEntries().filter(function(e){return e.date===iso&&(e.type==="income"||e.type==="expense")}));
  var income=0,spent=0,saved=0;
  list.forEach(function(e){var a=+e.amount||0;
   if(e.type==="income")income+=a;else if(anIsSaved(e))saved+=a;else spent+=a});
  var net=income-spent-saved;
  var title=new Date(iso+"T00:00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"long",year:"numeric"});
- var html='<div class="anDateTop"><button class="subBackBtn" onclick="anBackToAnalytics()" aria-label="Back to Analytics">\u2039 Analytics</button>'
+ var html='<div class="anDateTop"><button class="subBackBtn" onclick="'+(fromHome?"closeModal()":"anBackToAnalytics()")+'" aria-label="'+(fromHome?"Back to Home":"Back to Analytics")+'">\u2039 '+(fromHome?"Home":"Analytics")+'</button>'
   +'<h2>'+esc(title)+'</h2></div>'
   +'<div class="anDateHero"><div class="anDateGrid">'
   +'<span><small>Income</small><b style="color:var(--forest2)">'+fmt(income)+'</b></span>'
@@ -3164,7 +3189,7 @@ function anOpenDate(iso){
  openModal(html);
  /* X on this page also goes back to Analytics (back pill does the same) */
  var xb=document.querySelector(".modalCloseBtn");
- if(xb){xb.setAttribute("onclick","anBackToAnalytics()");xb.setAttribute("aria-label","Back to Analytics")}
+ if(xb&&!fromHome){xb.setAttribute("onclick","anBackToAnalytics()");xb.setAttribute("aria-label","Back to Analytics")}
 }
 function renderAnalytics(){
  anDateOpen="";
@@ -4018,7 +4043,7 @@ function aiConfirmRows(){
   navigator.serviceWorker.addEventListener("controllerchange",function(){
    if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});
   window.addEventListener("load",function(){
-   navigator.serviceWorker.register("sw.js?v=102",{updateViaCache:"none"})
+   navigator.serviceWorker.register("sw.js?v=103",{updateViaCache:"none"})
     .then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
      reg.update()}).catch(function(){})})}
