@@ -1,11 +1,11 @@
-/* Expenses Tracker — v106 pills — History Category/Account filter wrap pills, card name only (v105 widgets, v104 hero size, v103 calendar, v101 render fix kept).
+/* Expenses Tracker — v107 budget month — budget per book + month, next month set now (v106 pills, v105 widgets, v103 calendar, v101 render fix kept).
    Page navigations are NETWORK-FIRST (fresh HTML whenever online,
    cached copy only as offline fallback) so a new upload shows on
    the very next open instead of getting stuck in old cache.
    Assets stay cache-first with background refresh.
    Old caches are deleted on activate. Data lives in
    localStorage/Drive, never in this cache — untouched. */
-var CACHE = "et-v106";
+var CACHE = "et-v107";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   "./apple-touch-icon.png"];
