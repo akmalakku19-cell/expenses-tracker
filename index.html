@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:91 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:92 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -51,7 +51,7 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
  color:var(--forest2);font-weight:800;font-size:12.5px;padding:7px 11px;border-radius:99px;min-height:38px;box-shadow:var(--shadow)}
 .myMoneyPill svg{width:16px;height:16px}
 
-/* Books split-flap + My Money (v91 smaller buttons, full greeting) + clean Settings arrows */
+/* Books split-flap + My Money (v92 edit select-all delete) + clean Settings arrows */
 .bookRow{display:flex;gap:6px;margin:2px 0 8px}
 .bookBox,.bookRow .myMoneyPill{flex:0 0 auto;min-width:0;height:34px;min-height:34px;border-radius:99px}
 .bookRow .myMoneyPill{justify-content:center;font-size:11px;padding:5px 8px;gap:4px}
@@ -224,6 +224,17 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .txAmtWrap>span{display:block}
 .txWhen{font-size:11px;color:var(--muted)}
 .txHint{text-align:center;font-size:11px;color:var(--muted);margin:7px 0 2px}
+/* v92 edit select-all delete */
+.txHeadBtns{display:flex;gap:6px;align-items:center}
+.txSelBar{display:none;align-items:center;gap:7px;margin:8px 0 2px;padding:8px 10px;background:var(--card);border:1px solid var(--line2);border-radius:13px;box-shadow:var(--shadow)}
+.txSelBar.on{display:flex}
+.txSelBar .selCount{flex:1;min-width:0;font-size:12.5px;font-weight:800;color:var(--forest2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txSelBtn{flex:0 0 auto;min-height:36px;padding:5px 13px;border-radius:99px;border:1px solid var(--line2);background:var(--pale);color:var(--forest2);font-weight:800;font-size:12.5px}
+.txSelBtn.del{background:var(--dangerBg);border-color:#f3c2c2;color:var(--danger)}
+.txSelBtn:disabled{opacity:.38}
+.txCheck{flex:0 0 24px;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:#fff;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900;line-height:1}
+.tx.selected{background:var(--pale);box-shadow:inset 0 0 0 2px var(--forest)}
+.tx.selected .txCheck{background:var(--forest);border-color:var(--forest)}
 /* account cards */
 .dashSwipe,.swipe{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 14px;
  scrollbar-width:none;margin:0 -11px;padding:2px 14px 6px}
@@ -748,7 +759,7 @@ td,th{overflow-wrap:anywhere}
 @media print{nav,.modal,.toast,.noPrint,#splash,#lock,#addPop{display:none!important}
  body{background:#fff}.wrap{padding-bottom:20px}}
 
-/* v91 home head: full greeting + smaller book/My Money buttons, same line with gap */
+/* home head: full greeting + smaller book/My Money buttons, same line with gap */
 .homeHead{display:flex;align-items:center;gap:10px;margin:2px 0 9px}
 .homeHead .greetRow{flex:1 1 auto;min-width:0;margin:0}
 .homeHead .greetLine{font-size:13.5px;line-height:1.2;letter-spacing:-.2px;white-space:normal;overflow:visible;text-overflow:clip}
@@ -821,7 +832,8 @@ td,th{overflow-wrap:anywhere}
  <p class="catNote" id="catNote"></p>
  <div class="between secHead"><h2>Accounts</h2></div>
  <div class="dashSwipe" id="dashAccounts"></div>
- <div class="between shotSec"><h2>Transactions</h2><button class="seePill" onclick="show('history')">See all →</button></div>
+ <div class="between shotSec"><h2>Transactions</h2><span class="txHeadBtns"><button class="seePill" id="dashEditBtn" onclick="txEditToggle('home')">Edit</button><button class="seePill" onclick="show('history')">See all →</button></span></div>
+ <div class="txSelBar" id="dashSelBar"></div>
  <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
  <div id="dashTx"></div>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
@@ -858,7 +870,8 @@ td,th{overflow-wrap:anywhere}
 
 <section id="scr-budget" class="screen"><h2 style="margin-top:11px">Budget</h2><div id="budgetBox"></div></section>
 
-<section id="scr-history" class="screen"><h2 style="margin-top:11px">History</h2>
+<section id="scr-history" class="screen"><div class="between shotSec" style="margin-top:11px"><h2>History</h2><button class="seePill" id="histEditBtn" onclick="txEditToggle('hist')">Edit</button></div>
+ <div class="txSelBar" id="histSelBar"></div>
  <div class="histFilter">
   <div class="histMonthRow"><button class="histNav" onclick="histMonthMove(-1)" aria-label="Previous month">‹</button><div class="histMonthLab" id="histMonthLab">This month</div><button class="histNav" onclick="histMonthMove(1)" aria-label="Next month">›</button><button class="histAllBtn" id="histAllBtn" onclick="histToggleAll()">All</button></div>
   <div class="histTypeRow"><button class="txChip on" data-histtype="all" onclick="setHistType('all')">All</button><button class="txChip" data-histtype="expense" onclick="setHistType('expense')">Expense</button><button class="txChip" data-histtype="income" onclick="setHistType('income')">Income</button></div>
@@ -872,7 +885,7 @@ td,th{overflow-wrap:anywhere}
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
  <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Accounts &amp; cards same in every book. Transactions separate per book. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v91 Small Buttons</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v91 Small Buttons (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v92 Edit Select</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v92 Edit Select (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
  <div class="setItem" id="set-drive"><button class="setHead" onclick="toggleSet('drive')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 1 1 .6-7.96A5.5 5.5 0 0 1 18.3 12 3.5 3.5 0 0 1 17.5 18H7Z"/></svg></span><span class="setHeadMain"><b>Google Drive sync</b><small>Private backup in your Drive</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div></div>
@@ -1206,11 +1219,13 @@ function txAcctInfo(e){
  if(e.payMethod==="upi")return{name:a?("UPI \u2022 "+a.name+acctLast4(a.name,a.last4)):"UPI",fg:"#0f766e",bg:"#ccfbf1"};
  if(a){var th2=bankTheme(a.name,"bank",a.id);return{name:"Bank \u2022 "+a.name+acctLast4(a.name,a.last4),fg:th2.c1,bg:"color-mix(in srgb,"+th2.c2+" 13%,transparent)"}}
  return{name:"Bank",fg:"#003a8c",bg:"#dbeafe"}}
-function txHtml(e,clickable,grouped){
+function txHtml(e,clickable,grouped,selectable){
  var sign=e.type==="income"||e.type==="transfer-in"?"+":e.type==="expense"||e.type==="transfer-out"?"-":"";
  var col=catCol(e.cat),title=e.desc||e.cat||"Others",acct=txAcctInfo(e);
  var thumb=e.receipt?'<img class="thumb" src="'+e.receipt+'" alt="Receipt" onclick="event.stopPropagation();viewReceipt(\''+e.id+'\')">':"";
- var row='<div class="tx" style="--txc:'+col+(clickable?';cursor:pointer':"")+'" '+(clickable?'onclick="txRowTap(this,\''+e.id+'\')"':"")+'>'
+ var sel=selectable&&txSel.ids[e.id];
+ var row='<div class="tx'+(sel?' selected':'')+'" style="--txc:'+col+(clickable||selectable?';cursor:pointer':"")+'" '+(selectable?'onclick="txSelToggle(\''+e.id+'\')"':clickable?'onclick="txRowTap(this,\''+e.id+'\')"':"")+'>'
+ +(selectable?'<span class="txCheck">'+(sel?'✓':'')+'</span>':"")
  +(thumb||'<div class="txIcon" style="background:'+catGrad(col)+'">'+catIcon(e.cat)+'</div>')
  +'<div class="txDetails"><div class="txTitle">'+esc(title)+'</div>'
  +'<div class="txMeta"><span class="txCatLab">'+esc((e.cat||"Others")+(e.subcat?" \u2022 "+e.subcat:""))+'</span><span class="txSep">\u2022</span>'
@@ -1219,6 +1234,7 @@ function txHtml(e,clickable,grouped){
  +'</div></div>'
  +'<div class="txAmtWrap"><span class="'+(sign==="+"?"amtPos":"amtNeg")+'">'+sign+fmt(e.amount)+'</span>'
  +(grouped?"":'<span class="txWhen" title="'+esc(txDateLabel(e.date))+'">'+esc(txWhen(e.date))+'</span>')+'</div></div>';
+ if(selectable)return '<div class="txWrap">'+row+'</div>';
  if(!clickable)return row;
  return '<div class="txWrap" ontouchstart="txSwipeStart(event,this)" ontouchmove="txSwipeMove(event,this)" ontouchend="txSwipeEnd(event,this)">'
  +'<div class="txActions"><button class="txAct edit" onclick="event.stopPropagation();openEntry(\''+e.id+'\')">Edit</button>'
@@ -1243,6 +1259,47 @@ function deleteTx(id){var e=state.entries.find(function(x){return x.id===id});if
  if(!confirm("Delete this entry?\n"+(e.desc||e.cat)+" \u2022 "+fmt(e.amount)))return;
  state.entries=state.entries.filter(function(x){return x.id!==id});save();render();toast("Deleted");
  if(typeof anDateOpen!=="undefined"&&anDateOpen)anOpenDate(anDateOpen)}
+/* v92: Edit -> select rows / Select all -> Delete (with Undo) */
+var txSel={scope:"",ids:{}};
+function txSelCount(){return Object.keys(txSel.ids).length}
+function txEditToggle(scope){
+ if(txSel.scope===scope){txSel.scope="";txSel.ids={}}
+ else{txSel.scope=scope;txSel.ids={}}
+ render()}
+function txSelToggle(id){
+ if(txSel.ids[id])delete txSel.ids[id];else txSel.ids[id]=1;
+ render()}
+function txSelVisibleIds(scope){
+ if(scope==="home")return bookEntries().filter(function(e){return txFilter==="all"||e.type===txFilter}).map(function(e){return e.id});
+ return (window._histListIds||[]).slice()}
+function txSelAll(scope){
+ var ids=txSelVisibleIds(scope),all=ids.length&&ids.every(function(id){return txSel.ids[id]});
+ txSel.ids={};
+ if(!all)ids.forEach(function(id){txSel.ids[id]=1});
+ render()}
+function txSelDelete(scope){
+ var ids=Object.keys(txSel.ids);if(!ids.length)return;
+ var picked=state.entries.filter(function(e){return txSel.ids[e.id]});
+ var total=picked.reduce(function(a,e){return a+(+e.amount||0)},0);
+ if(!confirm("Delete "+picked.length+" selected transaction"+(picked.length===1?"":"s")+"?\nTotal "+fmt(total)+"\nAccounts & cards same aayirikkum, ee entries mathram povum."))return;
+ var removed=picked.map(function(e){return Object.assign({},e)});
+ state.entries=state.entries.filter(function(e){return !txSel.ids[e.id]});
+ txSel.scope="";txSel.ids={};
+ save();render();
+ toastUndo(removed.length+" deleted",function(){
+  removed.forEach(function(e){if(!state.entries.some(function(x){return x.id===e.id}))state.entries.push(e)});
+  save();render()})}
+function txSelBarSync(scope,barId,btnId,total){
+ var bar=$(barId),btn=$(btnId),on=txSel.scope===scope;
+ if(btn)btn.textContent=on?"Done":"Edit";
+ if(!bar)return;
+ bar.className="txSelBar"+(on?" on":"");
+ if(!on){bar.innerHTML="";return}
+ var n=txSelCount(),ids=txSelVisibleIds(scope);
+ var all=ids.length&&ids.every(function(id){return txSel.ids[id]});
+ bar.innerHTML='<span class="selCount">'+n+" selected</span>"
+  +'<button class="txSelBtn" onclick="txSelAll(\''+scope+'\')">'+(all?"Clear":"Select all")+'</button>'
+  +'<button class="txSelBtn del" '+(n?"":"disabled")+' onclick="txSelDelete(\''+scope+'\')">Delete'+(n?" ("+n+")":"")+'</button>'}
 function txDayLabel(d){var x=new Date(d+"T00:00:00");if(isNaN(x))return d;
  var t=new Date();t.setHours(0,0,0,0);var diff=Math.round((t-x)/86400000);
  var base=x.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:x.getFullYear()!==t.getFullYear()?"numeric":undefined});
@@ -1257,8 +1314,8 @@ function txGrouped(list,opts){opts=opts||{};
   var dayNet=(opts.dayTotals&&opts.dayTotals[g.date]!=null)?opts.dayTotals[g.date]:g.net;
   var tot=(dayNet>0?"+":"")+fmt(dayNet);
   return '<div class="txDayHead"><span>'+esc(txDayLabel(g.date))+'</span><span class="txDayTotal'+(dayNet>0?" pos":"")+'">'+tot+'</span></div>'
-  +'<div class="txCard">'+g.items.map(function(e){return txHtml(e,true,true)}).join("")+'</div>'}).join("")
- +(opts.hint===false?"":'<div class="txHint">swipe a row for Edit / Delete</div>')}
+  +'<div class="txCard">'+g.items.map(function(e){return txHtml(e,true,true,opts.selectable)}).join("")+'</div>'}).join("")
+ +(opts.hint===false?"":'<div class="txHint">'+(opts.selectable?'tap rows to select \u00b7 Select all \u00b7 Delete':'swipe a row for Edit / Delete')+'</div>')}
 var txFilter="all";
 function setTxFilter(f){txFilter=f;
  document.querySelectorAll("[data-txf]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-txf")===f)});
@@ -1374,7 +1431,10 @@ function render(){
  var recent=recentAll.slice(0,8);
  if(recent.length&&recentAll.length>recent.length){var lastD=recent[recent.length-1].date;
   for(var ri=recent.length;ri<recentAll.length&&recentAll[ri].date===lastD;ri++)recent.push(recentAll[ri])}
- $("dashTx").innerHTML=recent.length?txGrouped(recent):'<p class="muted">No transactions in '+esc(activeBook().name)+' book yet.</p>';
+ var dashEditing=txSel.scope==="home";
+ var dashList=dashEditing?recentAll:recent;
+ $("dashTx").innerHTML=dashList.length?txGrouped(dashList,{selectable:dashEditing}):'<p class="muted">No transactions in '+esc(activeBook().name)+' book yet.</p>';
+ txSelBarSync("home","dashSelBar","dashEditBtn",recentAll.length);
  renderDashAccounts();renderMoney();renderBudget();renderHistory();renderSettings();renderBell();
 }
 var catReturn='home';
@@ -1472,13 +1532,16 @@ function renderHistory(){
  $("histCount").textContent=list.length+(list.length===1?" entry":" entries")+(isDefault?" this month":" matching filter");
  $("historyTotals").innerHTML='<div class="row" style="text-align:center"><div><div class="small">Income</div><b class="amtPos">'+fmt(t.income)+'</b></div><div><div class="small">Expense</div><b class="amtNeg">'+fmt(t.expense)+'</b></div><div><div class="small">Net</div><b>'+fmt(t.net)+'</b></div></div>';
  if(!list.length){
+  window._histListIds=[];
   $("historyTx").innerHTML='<p class="muted">No entries match this filter.'+(isDefault?" Tap + to add.":" Tap Clear to reset.")+'</p>';
+  txSelBarSync("hist","histSelBar","histEditBtn",0);
   return}
+ window._histListIds=list.map(function(e){return e.id});
  var dayTotals={};
  list.forEach(function(e){dayTotals[e.date]=(dayTotals[e.date]||0)+(e.type==="income"||e.type==="transfer-in"?1:-1)*(+e.amount||0)});
  var pagesHtml="";
  for(var pi=0;pi<histPagesTotal;pi++){
-  pagesHtml+='<div class="histPage">'+txGrouped(list.slice(pi*10,pi*10+10),{dayTotals:dayTotals,hint:false})+'</div>'}
+  pagesHtml+='<div class="histPage">'+txGrouped(list.slice(pi*10,pi*10+10),{dayTotals:dayTotals,hint:false,selectable:txSel.scope==='hist'})+'</div>'}
  var dotsHtml="";
  for(var di=0;di<histPagesTotal;di++)dotsHtml+='<i'+(di===histPage?' class="on"':'')+'></i>';
  $("historyTx").innerHTML=
@@ -1490,8 +1553,9 @@ function renderHistory(){
      +'<div class="histShowing" id="histShowing"></div>'
      +'<div class="histDots" id="histDots">'+dotsHtml+'</div>'
      +'<div class="histSwipeHint">swipe sideways for next page \u00b7 short swipe a row for Edit / Delete</div>'
-    :'<div class="txHint">swipe a row for Edit / Delete</div>');
+    :'<div class="txHint">'+(txSel.scope==='hist'?'tap rows to select \u00b7 Select all \u00b7 Delete':'swipe a row for Edit / Delete')+'</div>');
  histPagerSync();
+ txSelBarSync("hist","histSelBar","histEditBtn",list.length);
  var pagesEl=$("histPagesEl");
  if(pagesEl&&histPage>0){
   var restorePage=histPage;
@@ -3390,13 +3454,21 @@ function aiFindDate(text){
   return y.getFullYear()+"-"+aiPad(y.getMonth()+1)+"-"+aiPad(y.getDate())}
  if(/\btoday\b/.test(t))return today();
  m=t.match(/\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b/);if(m)return aiISO(m[1],m[2],m[3]);
- m=t.match(/\b(\d{1,2})[-/](\d{1,2})[-/](20\d{2}|\d{2})\b/);if(m)return aiISO(m[3],m[2],m[1]);
+ m=t.match(/\b(\d{1,2})[-/](\d{1,2})[-/](20\d{2}|\d{2})(?!\d|:)/);if(m)return aiISO(m[3],m[2],m[1]);
  m=t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]{3,9})\.?\s+(20\d{2})\b/);
  if(m&&AI_MONTHS[m[2]])return aiISO(m[3],AI_MONTHS[m[2]],m[1]);
  m=t.match(/\b([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d{2})\b/);
  if(m&&AI_MONTHS[m[1]])return aiISO(m[3],AI_MONTHS[m[1]],m[2]);
- m=t.match(/\b(\d{1,2})[- ]([a-z]{3,9})[- ](20\d{2}|\d{2})\b/);
- if(m&&AI_MONTHS[m[2]])return aiISO(m[3],AI_MONTHS[m[2]],m[1]);
+ m=t.match(/\b(\d{1,2})[- ]([a-z]{3,9})[- ](20\d{2}|\d{2})(?!\d|:)/);
+ if(m&&AI_MONTHS[m[2]]&&!(m[3].length===2&&+m[3]<20))return aiISO(m[3],AI_MONTHS[m[2]],m[1]);
+ /* "30 Dec 12:15 PM" / "30 Dec" — no year in line: use current year,
+    the 12 is the time, never the year */
+ m=t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]{3,9})\b/);
+ if(m&&AI_MONTHS[m[2]])return aiISO(new Date().getFullYear(),AI_MONTHS[m[2]],m[1]);
+ m=t.match(/\b([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b/);
+ if(m&&AI_MONTHS[m[1]])return aiISO(new Date().getFullYear(),AI_MONTHS[m[1]],m[2]);
+ m=t.match(/\b(\d{1,2})[-/](\d{1,2})(?!\d|[-/:])/);
+ if(m)return aiISO(new Date().getFullYear(),m[2],m[1]);
  return "";
 }
 function aiAmounts(text){
@@ -3476,8 +3548,10 @@ function aiDesc(text,instruction){
   return line.length>4&&!/total|balance|date|amount|receipt|invoice|thank|welcome|gst|phone|address/i.test(line)
    &&!aiFindDate(line)&&aiAmounts(line).length<2;
  })||ins||"AI transaction";
- cand=cand.replace(/^(upi[_ -]?|paid to|merchant|description|narration)\s*:?\s*/i,"")
-  .replace(/\s+/g," ").trim().slice(0,80);
+ cand=cand.replace(/\b\d{1,2}:\d{2}\s*(am|pm)?\b/gi," ")
+  .replace(/^[^a-z0-9]+/i,"").replace(/^(am|pm)\b\s*:?\s*/i,"")
+  .replace(/^(upi[_ -]?|paid to|merchant|description|narration)\s*:?\s*/i,"")
+  .replace(/^[^a-z0-9]+/i,"").replace(/\s+/g," ").trim().slice(0,80);
  return cand||"AI transaction";
 }
 function aiMakeRow(text,instruction){
@@ -3499,9 +3573,9 @@ function aiStatementRows(text,instruction){
   var amts=aiAmounts(line).filter(function(a){return a.value>=1});
   if(!amts.length)return;
   var amt=amts[amts.length-1].value;
-  var desc=line.replace(/₹|rs\.?|inr/gi," ").replace(/[0-9][0-9,]*(\.[0-9]{1,2})?/g," ")
+  var desc=line.replace(/\b\d{1,2}:\d{2}\s*(am|pm)?\b/gi," ").replace(/₹|rs\.?|inr/gi," ").replace(/[0-9][0-9,]*(\.[0-9]{1,2})?/g," ")
    .replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)(uary|ruary|ch|il|e|y|ust|tember|ober|ember)?\b/gi," ")
-   .replace(/\b(dr|cr|debit|credit)\b/gi," ").replace(/\s+/g," ").trim().slice(0,80);
+   .replace(/\b(dr|cr|debit|credit|am|pm)\b/gi," ").replace(/^[^a-z0-9]+/i,"").replace(/\s+/g," ").trim().slice(0,80);
   if(desc.length<3)desc="Statement transaction";
   var type=/\b(cr|credit|received|refund)\b/i.test(line)&&!/credit card/i.test(line)?"income":"expense";
   var pay=aiPay(String(instruction||"")+"\n"+line);
@@ -3596,4 +3670,4 @@ function aiConfirmRows(){
  picked.forEach(function(e){state.entries.push(Object.assign({},e))});
  save();closeModal();render();toast(picked.length+" AI transactions added ✓");
 }
-</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){var _hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=91",{updateViaCache:"none"}).then(function(reg){if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});reg.update()}).catch(function(){})})}</script></body></html>
+</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){var _hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=92",{updateViaCache:"none"}).then(function(reg){if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});reg.update()}).catch(function(){})})}</script></body></html>
