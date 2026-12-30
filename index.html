@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:100 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:101 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -51,7 +51,7 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
  color:var(--forest2);font-weight:800;font-size:12.5px;padding:7px 11px;border-radius:99px;min-height:38px;box-shadow:var(--shadow)}
 .myMoneyPill svg{width:16px;height:16px}
 
-/* Books split-flap + My Money (v100 audit fix; v99 AI float; v98 zoom fix; v97 everything book-separate; v96 budget per book; v95 history pager on top; v94 subcategory scroll fix; v93 hero all-accounts + book default bank) + clean Settings arrows */
+/* Books split-flap + My Money (v101 render fix; v100 audit fix; v99 AI float; v98 zoom fix; v97 everything book-separate; v96 budget per book; v95 history pager on top; v94 subcategory scroll fix; v93 hero all-accounts + book default bank) + clean Settings arrows */
 .bookRow{display:flex;gap:6px;margin:2px 0 8px}
 .bookBox,.bookRow .myMoneyPill{flex:0 0 auto;min-width:0;height:34px;min-height:34px;border-radius:99px}
 .bookRow .myMoneyPill{justify-content:center;font-size:11px;padding:5px 8px;gap:4px}
@@ -151,6 +151,7 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .catPct{font-size:11.5px;font-weight:700}
 .catNote{font-size:12px;color:var(--muted);margin:5px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .catNote:empty{display:none}
+.homeVer{text-align:center;font-size:10.5px;color:var(--muted);opacity:.75;margin:14px 0 4px}
 .catEmpty{grid-column:1/-1;margin:0;padding:7px 8px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* transactions — grouped by date, compact one-line meta (v51) */
 .txChips{display:flex;align-items:center;gap:6px;margin:2px 0 4px}
@@ -845,6 +846,7 @@ td,th{overflow-wrap:anywhere}
  <div class="txSelBar" id="dashSelBar"></div>
  <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
  <div id="dashTx"></div>
+ <p class="homeVer" id="homeVer">Expenses v101</p>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
 </section>
 
@@ -894,7 +896,7 @@ td,th{overflow-wrap:anywhere}
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
  <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Accounts &amp; cards same in every book. Transactions, budget, EMI, Saving Challenge, goals, Lent, subscriptions &amp; recurring bills separate per book. Oro book-inum default bank-um budget-um vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v100 Audit Fix</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v100 Audit Fix (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v101 Render Fix</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v101 Render Fix (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
  <div class="setItem" id="set-drive"><button class="setHead" onclick="toggleSet('drive')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 1 1 .6-7.96A5.5 5.5 0 0 1 18.3 12 3.5 3.5 0 0 1 17.5 18H7Z"/></svg></span><span class="setHeadMain"><b>Google Drive sync</b><small>Private backup in your Drive</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div></div>
@@ -987,6 +989,13 @@ state=Object.assign(structuredClone(DEFAULTS),state);state.settings=Object.assig
 if(!Array.isArray(state.accounts))state.accounts=structuredClone(DEFAULTS.accounts);
 if(!Array.isArray(state.entries))state.entries=[];if(!Array.isArray(state.cards))state.cards=[];
 if(!state.accounts.some(function(a){return a&&a.type==="cash"}))state.accounts.unshift({id:"cash",type:"cash",name:"Cash",opening:0});
+/* v101 ROOT CAUSE FIX: BOOK_SCOPED normalizeState()-inu munpu define
+   cheyyanam. v97 muthal ithu thazhe aayirunnu — normalizeState()
+   load-il vilikkumbol BOOK_SCOPED undefined aayi script avide ninnu,
+   athinu sheshamulla var assignments (CAT_COLS, txSel, txFilter...)
+   run aayilla. Hero mathram kanichu, categories/accounts/transactions
+   blank aayi. Data poyittilla, render mathram ninnathaayirunnu. */
+var BOOK_SCOPED=["lent","emis","subscriptions","goals","bills","challenges","kudka"];
 function normalizeState(){state.settings=Object.assign({},DEFAULTS.settings,state.settings||{});if(state.settings.theme!=="light"&&state.settings.theme!=="dark")state.settings.theme="dark";
  state.entries=state.entries||[];state.accounts=state.accounts||structuredClone(DEFAULTS.accounts);
  state.cards=state.cards||[];state.lent=state.lent||[];state.emis=state.emis||[];
@@ -1006,6 +1015,22 @@ function normalizeState(){state.settings=Object.assign({},DEFAULTS.settings,stat
    if(!c&&!x.cardId&&(x.paidByOriginal||x.source)){x.accountId=""}/* imported, card unknown: stay unassigned, never force to Cash */
    else if(!c||c.kind!=="credit"||x.type==="income")_toAcct(x,c?c.accountId:x.accountId)}
   delete x.payId;delete x.split;delete x.splitNames;delete x.splitAmts}
+ /* v101: oru malformed entry (null / date number / amount string)
+    render motham nirtharuthu. Values delete cheyyilla, type mathram
+    safe aakkum; object allaatha garbage entry mathram ozhivakkum. */
+ state.entries=(Array.isArray(state.entries)?state.entries:[]).filter(function(e){return e&&typeof e==="object"});
+ state.entries.forEach(function(e){
+  if(e.id==null||e.id==="")e.id=uid();else e.id=String(e.id);
+  if(typeof e.date==="number"&&isFinite(e.date)){var _dd=new Date(e.date);e.date=isNaN(_dd)?today():localISO(_dd)}
+  else e.date=String(e.date||"").slice(0,10)||today();
+  e.amount=+e.amount||0;
+  e.type=String(e.type||"expense");
+  e.cat=String(e.cat||"Others")||"Others";
+  if(e.desc!=null)e.desc=String(e.desc);
+  if(e.subcat!=null)e.subcat=String(e.subcat)});
+ state.accounts=(Array.isArray(state.accounts)?state.accounts:[]).filter(function(a){return a&&typeof a==="object"});
+ state.cards=(Array.isArray(state.cards)?state.cards:[]).filter(function(c){return c&&typeof c==="object"});
+ if(!state.accounts.some(function(a){return a.type==="cash"}))state.accounts.unshift({id:"cash",type:"cash",name:"Cash",opening:0});
  normalizeBooks();normalizeBudgets();normalizeBookItems();
  /* v93: pazhaya AI import entries fix — "12:15 PM" time year aayi
     2012 aaya entries correct year-ilekku, description-ile ": PM UPI_"
@@ -1088,7 +1113,6 @@ function bookEntries(){return state.entries.filter(inActiveBook)}
    subscriptions, recurring bills. Accounts/cards/categories mathram same.
    Pazhaya items (bookId illathathu) main (Mine) book-ilekku pokum;
    puthiya book empty aayi thudangum, avide add cheyyunnathu avide mathram. */
-var BOOK_SCOPED=["lent","emis","subscriptions","goals","bills","challenges","kudka"];
 function normalizeBookItems(){
  var main=mainBook();
  BOOK_SCOPED.forEach(function(k){
@@ -1425,7 +1449,11 @@ function txGrouped(list,opts){opts=opts||{};
   var dayNet=(opts.dayTotals&&opts.dayTotals[g.date]!=null)?opts.dayTotals[g.date]:g.net;
   var tot=(dayNet>0?"+":"")+fmt(dayNet);
   return '<div class="txDayHead"><span>'+esc(txDayLabel(g.date))+'</span><span class="txDayTotal'+(dayNet>0?" pos":"")+'">'+tot+'</span></div>'
-  +'<div class="txCard">'+g.items.map(function(e){return txHtml(e,true,true,opts.selectable)}).join("")+'</div>'}).join("")
+  +'<div class="txCard">'+g.items.map(function(e){try{return txHtml(e,true,true,opts.selectable)}catch(err){
+    return '<div class="tx"><div class="txDetails"><div class="txTitle">'+esc(e.desc||e.cat||"Others")+'</div>'
+     +'<div class="txMeta"><span class="txCatLab">'+esc(e.cat||"Others")+'</span></div></div>'
+     +'<div class="txAmtWrap"><span class="'+(e.type==="income"?"amtPos":"amtNeg")+'">'
+     +(e.type==="income"?"+":"-")+fmt(e.amount)+'</span></div></div>'}}).join("")+'</div>'}).join("")
  +(opts.hint===false?"":'<div class="txHint">'+(opts.selectable?'tap rows to select \u00b7 Select all \u00b7 Delete':'swipe a row for Edit / Delete')+'</div>')}
 var txFilter="all";
 function setTxFilter(f){txFilter=f;
@@ -1438,10 +1466,10 @@ function viewReceipt(id){var e=state.entries.find(function(x){return x.id===id})
 /* Account month details */
 function acctMonth(a){var list=periodEntriesAll("month").filter(function(e){return e.accountId===a.id});
  var inn=0,out=0;list.forEach(function(e){if(e.type==="income"||e.type==="transfer-in")inn+=+e.amount;else if(e.type==="expense"||e.type==="transfer-out")out+=+e.amount});
- return{inn:inn,out:out,count:list.length,list:list.slice().sort(function(x,y){return y.date.localeCompare(x.date)})}}
+ return{inn:inn,out:out,count:list.length,list:list.slice().sort(function(x,y){return String(y.date).localeCompare(String(x.date))})}}
 function cardMonth(c){var list=periodEntriesAll("month").filter(function(e){return e.cardId===c.id});
  var spent=0,paid=0;list.forEach(function(e){if(e.isBillPay)paid+=+e.amount;else if(e.type==="expense")spent+=+e.amount});
- return{spent:spent,paid:paid,count:list.length,list:list.slice().sort(function(x,y){return y.date.localeCompare(x.date)})}}
+ return{spent:spent,paid:paid,count:list.length,list:list.slice().sort(function(x,y){return String(y.date).localeCompare(String(x.date))})}}
 function detTx(list){return list.length?list.slice(0,5).map(function(e){return txHtml(e,true)}).join(""):'<p class="muted">No transactions this month.</p>'}
 
 /* Account card colours — Cash green kept; each bank/card its own colour (v50) */
@@ -1498,7 +1526,10 @@ function setupHeroSwipe(){var el=$("heroSwipe");if(!el||el.dataset.ready)return;
    Screenshot-il hero ₹8,837 kanichu, categories/accounts/transactions
    blank aayi — render middle-il ninnu poya pattern. Ella section-um
    separate safe aayi run cheyyum, error vannal aa section mathram skip. */
-function safeRender(name,fn){try{return fn()}catch(e){if(window.console)console.warn("render section skipped:",name,e);return null}}
+function safeRender(name,fn,fallback){try{return fn()}catch(e){
+ if(window.console)console.warn("render section skipped:",name,e);
+ if(fallback){try{return fallback(e)}catch(e2){if(window.console)console.warn("render fallback skipped:",name,e2)}}
+ return null}}
 function renderDailyChart(entries,now){
  if(!$("dailyChart")||!$("dailyChartMax"))return [];
  entries=Array.isArray(entries)?entries:[];now=now||new Date();
@@ -1515,14 +1546,22 @@ function renderDailyChart(entries,now){
  return vals;
 }
 function render(){
- if(typeof renderRestoreBanner==="function")renderRestoreBanner();
- setupHeroSwipe();renderBookBox();
+ /* v101: render-inte thudakkathil oru error vannalum home sections
+    (categories/accounts/transactions) blank aavaruthu. Ella bhagavum
+    separate safe; hero kazhinju chart alla, aadyam sections. */
+ safeRender("restoreBanner",function(){if(typeof renderRestoreBanner==="function")renderRestoreBanner()});
+ safeRender("bookBox",function(){setupHeroSwipe();renderBookBox()});
  var now=new Date(),h=now.getHours();
- $("greeting").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening");
- $("todayLabel").textContent=now.toLocaleDateString("en-IN",{weekday:"long",month:"long",day:"numeric"});
- var m=periodEntries("month"),t=totals(m);
+ safeRender("greeting",function(){
+  $("greeting").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening");
+  $("todayLabel").textContent=now.toLocaleDateString("en-IN",{weekday:"long",month:"long",day:"numeric"})});
+ var m=[],t={income:0,expense:0,net:0};
+ try{m=periodEntries("month");t=totals(m)}catch(e){
+  try{var _ym=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+   m=bookEntries().filter(function(x){return String(x.date).slice(0,7)===_ym});t=totals(m)}catch(e2){m=[]}}
  /* v93 hero: Spent = active book-ile ella spending-um (cash/bank/UPI/card).
     Left + Per day avg mathram book-inte default bank. */
+ safeRender("hero",function(){
  var db=defaultBank(),ht=db?totals(m.filter(function(e){return e.accountId===db.id})):{income:0,expense:0,net:0};
  var left=db?accountBalance(db):0,ob=budgetTotal(curBudgets().overall);
  var pctDen=t.income>0?t.income:(ob>0?ob:0);
@@ -1540,7 +1579,7 @@ function render(){
  $("leftSub").textContent=db?((ht.income||ht.expense)?("Income +"+fmt(ht.income)+" • Spent "+fmt(ht.expense)):("No "+activeBook().name+" entries on this bank • All spent "+fmt(t.expense))):"Add a bank account";
  $("perDay").textContent=fmt(daysLeft?left/daysLeft:0);
  $("perDaySub").textContent=db?("Left ÷ "+daysLeft+(daysLeft===1?" day":" days")):"";
- safeRender("dailyChart",function(){renderDailyChart(m,now)});
+ });
  safeRender("categories",function(){
   /* Hero total-um categories-um same month list thanne; category name
      illatha entry "Others" aayi varum, total mismatch varilla. */
@@ -1552,11 +1591,15 @@ function render(){
   if(!cats.length&&t.expense>0){byCat["Others"]=t.expense;cats=["Others"]}
   $("dashCats").innerHTML=cats.length?cats.slice(0,4).map(function(c,i){
    var pp=t.expense?Math.round(byCat[c]/t.expense*100):0;
-   var cc=catCol(c);
-   return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="cring" style="background:'+catGrad(cc)+'">'+catIcon(c)+'</div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div><div class="catPct" style="color:'+cc+'">'+pp+'%</div></div>'}).join("")
+   try{var cc=catCol(c);
+   return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="cring" style="background:'+catGrad(cc)+'">'+catIcon(c)+'</div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div><div class="catPct" style="color:'+cc+'">'+pp+'%</div></div>'}
+   catch(err){return '<div class="cc"><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div><div class="catPct">'+pp+'%</div></div>'}}).join("")
    :'<p class="catEmpty">No expenses this month yet — tap + to add.</p>';
   $("catNote").textContent=cats.length?(activeBook().name+" book • All accounts • "+fmt(t.expense)):"";
- });
+ },function(){
+  var el=$("dashCats");if(el&&t.expense>0)el.innerHTML='<p class="catEmpty">Spent '+fmt(t.expense)+' this month</p>';
+  else if(el&&!el.innerHTML)el.innerHTML='<p class="catEmpty">No expenses this month yet — tap + to add.</p>'});
+
  safeRender("transactions",function(){
   $("txMonthLab").textContent=now.toLocaleDateString("en-IN",{month:"short",year:"numeric"});
   var recentAll=txSortDesc(bookEntries().filter(function(e){return txFilter==="all"||e.type===txFilter}));
@@ -1570,9 +1613,21 @@ function render(){
   var dashList=dashEditing?recentAll:recent;
   $("dashTx").innerHTML=dashList.length?txGrouped(dashList,{selectable:dashEditing}):'<p class="muted">No transactions in '+esc(activeBook().name)+' book yet.</p>';
   txSelBarSync("home","dashSelBar","dashEditBtn",recentAll.length);
- });
- /* Accounts hero/cats/tx error vannalum kananam — separate safe. */
- safeRender("accounts",renderDashAccounts);
+ },function(){
+  var el=$("dashTx");if(!el)return;
+  var rows=txSortDesc(m.filter(function(e){return e.type==="expense"})).slice(0,8);
+  el.innerHTML=rows.length?rows.map(function(e){
+   return '<div class="tx"><div class="txDetails"><div class="txTitle">'+esc(e.desc||e.cat||"Others")+'</div>'
+    +'<div class="txMeta"><span class="txCatLab">'+esc(e.cat||"Others")+' • '+esc(e.date)+'</span></div></div>'
+    +'<div class="txAmtWrap"><span class="amtNeg">-'+fmt(e.amount)+'</span></div></div>'}).join("")
+   :'<p class="muted">No transactions yet.</p>'});
+
+ /* Accounts hero/cats/tx error vannalum kananam — separate safe,
+    blank aayaal placeholder cards enkilum kanikkum. */
+ safeRender("accounts",renderDashAccounts,function(){
+  var el=$("dashAccounts");if(el&&!el.innerHTML)
+   el.innerHTML='<div class="bankCard" style="'+cashStyle()+'" onclick="openMoneySection(\'accounts\')"><div class="between"><div class="bankName">Accounts</div><div class="cardKind">WALLET</div></div><div class="bal">'+fmt(0)+'</div><div class="sub">Tap to open accounts</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">₹ INR</div></div></div>'});
+ safeRender("dailyChart",function(){renderDailyChart(m,now)});
  safeRender("money",renderMoney);
  safeRender("budget",renderBudget);
  safeRender("history",renderHistory);
@@ -3870,7 +3925,50 @@ function aiConfirmRows(){
  picked.forEach(function(e){state.entries.push(Object.assign({},e))});
  save();closeModal();render();toast(picked.length+" AI transactions added ✓");
 }
-</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){var _hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=100",{updateViaCache:"none"}).then(function(reg){if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});reg.update()}).catch(function(){})})}</script><script>/* v98 zoom fix: double-tap zoom guard (interactive elements exempt so
+</script><script>/* v101 self-update: puthiya version upload aayaal open page thanne
+   kandu pidichu reload cheyyum — cache-il stuck aayi pazhaya page
+   kanikkunna preshnam ozhivakkan. Loop guard und (max 3). */
+(function(){
+ var ET_CUR=101,_lastCheck=0;
+ function etReload(){
+  try{var n=+sessionStorage.getItem("etForceReloads")||0;
+   if(n>=3)return;sessionStorage.setItem("etForceReloads",String(n+1))}catch(e){}
+  var done=function(){var u=new URL(location.href);
+   u.searchParams.set("fresh",String(Date.now()));location.replace(u.toString())};
+  if(window.caches&&caches.keys){
+   caches.keys().then(function(keys){
+    return Promise.all(keys.map(function(k){
+     return k.indexOf("et-")===0?caches.delete(k):null}))})
+    .then(done).catch(done);
+  }else done()}
+ function etCheckUpdate(){
+  var now=Date.now();if(now-_lastCheck<20000)return;_lastCheck=now;
+  fetch("index.html?fresh="+now,{cache:"no-store"})
+   .then(function(r){return r.ok?r.text():""})
+   .then(function(txt){
+    var mm=txt.match(/APP_VERSION:(\d+)/);
+    if(!mm)return;
+    var latest=+mm[1];
+    if(latest>ET_CUR)etReload();
+    else{try{sessionStorage.removeItem("etForceReloads")}catch(e){}}})
+   .catch(function(){})}
+ function etRefresh(){
+  try{if(typeof render==="function")render()}catch(e){}
+  etCheckUpdate()}
+ window.addEventListener("load",etCheckUpdate);
+ window.addEventListener("pageshow",function(e){if(e.persisted)etRefresh();else etCheckUpdate()});
+ document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible")etRefresh()});
+ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
+  var _hadCtl=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){
+   if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});
+  window.addEventListener("load",function(){
+   navigator.serviceWorker.register("sw.js?v=101",{updateViaCache:"none"})
+    .then(function(reg){
+     if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
+     reg.update()}).catch(function(){})})}
+})();</script><script>/* v98 zoom fix: double-tap zoom guard (interactive elements exempt so
    fast taps/PIN still register; pinch kept) + greeting/date/book fallback
    so the home head never sits on static "Good morning" / empty book pill. */
 (function(){var lt=0,lx=0,ly=0;

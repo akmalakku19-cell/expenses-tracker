@@ -1,11 +1,11 @@
-/* Expenses Tracker — v100 audit fix (section-safe render; v99 AI float + v98 zoom fix kept).
+/* Expenses Tracker — v101 render fix (sections first + fallbacks + self-update; v100 audit fix kept).
    Page navigations are NETWORK-FIRST (fresh HTML whenever online,
    cached copy only as offline fallback) so a new upload shows on
    the very next open instead of getting stuck in old cache.
    Assets stay cache-first with background refresh.
    Old caches are deleted on activate. Data lives in
    localStorage/Drive, never in this cache — untouched. */
-var CACHE = "et-v100";
+var CACHE = "et-v101";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   "./apple-touch-icon.png"];
