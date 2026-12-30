@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:92 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:93 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -51,7 +51,7 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
  color:var(--forest2);font-weight:800;font-size:12.5px;padding:7px 11px;border-radius:99px;min-height:38px;box-shadow:var(--shadow)}
 .myMoneyPill svg{width:16px;height:16px}
 
-/* Books split-flap + My Money (v92 edit select-all delete) + clean Settings arrows */
+/* Books split-flap + My Money (v93 hero all-accounts + book default bank) + clean Settings arrows */
 .bookRow{display:flex;gap:6px;margin:2px 0 8px}
 .bookBox,.bookRow .myMoneyPill{flex:0 0 auto;min-width:0;height:34px;min-height:34px;border-radius:99px}
 .bookRow .myMoneyPill{justify-content:center;font-size:11px;padding:5px 8px;gap:4px}
@@ -90,6 +90,10 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .bookItemMain small{display:block;color:var(--muted);font-size:11.5px}
 .bookMini{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--forest2);padding:6px 7px}
 .bookMini.danger{color:var(--danger)}
+.bookDefRow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 0 9px 43px}
+.bookDefRow small{color:var(--muted);font-size:11px;font-weight:700}
+.bookDefPill{font-size:11px;font-weight:800;color:var(--forest2);background:#fff;border:1px solid var(--line2);border-radius:99px;padding:5px 9px;min-height:30px}
+.bookDefPill.on{background:var(--forest);border-color:var(--forest);color:#fff}
 .bookAddRow{display:flex;gap:8px;margin-top:10px}
 .bookAddRow input{flex:1;min-width:0}
 .bookAddRow button{flex:0 0 auto;width:auto;padding-left:16px;padding-right:16px}
@@ -114,10 +118,11 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .shotRing>div{width:50px;height:50px;border-radius:50%;background:#fbfdf4;display:grid;place-items:center;text-align:center}
 .shotRing b{display:block;font-size:14px;line-height:1.1}
 .shotRing small{display:block;font-size:11px;color:var(--muted);line-height:1.1}
-.shotBottom{display:grid;grid-template-columns:1fr 1fr;margin-top:10px;padding-top:9px;border-top:1px solid rgba(30,107,58,.18)}
+.shotBottom{display:grid;grid-template-columns:1.3fr 1fr;margin-top:10px;padding-top:9px;border-top:1px solid rgba(30,107,58,.18)}
 .shotBottom>span{min-width:0}.shotBottom>span+span{border-left:1px solid rgba(30,107,58,.18);padding-left:12px}
 .shotBottom small{display:block;font-size:11px;color:var(--muted);line-height:1.25}
 .shotBottom b{display:block;font-size:14px;line-height:1.3;margin-top:1px}
+.shotBottom .shotSub{display:block;font-size:10.5px;color:var(--muted);line-height:1.3;margin-top:1px}
 .heroChart{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:11px;box-shadow:var(--shadow);height:100%}
 .heroChartTop{display:flex;justify-content:space-between;font-size:14px}
 .heroChartTop span{color:var(--muted);font-size:13px}
@@ -817,7 +822,7 @@ td,th{overflow-wrap:anywhere}
   <div class="shotMid"><div><div class="shotAmt" id="spentMonth">₹0</div><div class="muted" id="incomeMonth">of ₹0 income</div>
   <button class="btn2" id="heroAddBank" style="width:auto;margin-top:8px;display:none" onclick="openMoneySection('bank')">+ Add bank account</button></div>
   <div class="shotRing" id="spentRing"><div><span><b id="spentPct">0%</b><small>used</small></span></div></div></div>
-  <div class="shotBottom"><span><small>Left</small><b id="leftMonth">₹0</b></span><span><small>Per day</small><b id="perDay">₹0</b></span></div>
+  <div class="shotBottom"><span><small id="leftLab">Left</small><b id="leftMonth">₹0</b><span class="shotSub" id="leftSub"></span></span><span><small>Per day avg</small><b id="perDay">₹0</b><span class="shotSub" id="perDaySub"></span></span></div>
   <span id="balLab" style="display:none"></span><span id="heroSub" style="display:none"></span>
   </div></div>
   <div class="heroPage"><div class="heroChart">
@@ -884,8 +889,8 @@ td,th{overflow-wrap:anywhere}
 
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
- <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Accounts &amp; cards same in every book. Transactions separate per book. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v92 Edit Select</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v92 Edit Select (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Accounts &amp; cards same in every book. Transactions separate per book. Oro book-inum default bank vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v93 Hero + Book Bank</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v93 Hero + Book Bank (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
  <div class="setItem" id="set-drive"><button class="setHead" onclick="toggleSet('drive')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 1 1 .6-7.96A5.5 5.5 0 0 1 18.3 12 3.5 3.5 0 0 1 17.5 18H7Z"/></svg></span><span class="setHeadMain"><b>Google Drive sync</b><small>Private backup in your Drive</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div></div>
@@ -997,6 +1002,20 @@ function normalizeState(){state.settings=Object.assign({},DEFAULTS.settings,stat
    else if(!c||c.kind!=="credit"||x.type==="income")_toAcct(x,c?c.accountId:x.accountId)}
   delete x.payId;delete x.split;delete x.splitNames;delete x.splitAmts}
  normalizeBooks();
+ /* v93: pazhaya AI import entries fix — "12:15 PM" time year aayi
+    2012 aaya entries correct year-ilekku, description-ile ": PM UPI_"
+    prefix remove. Pattern match aavunna entries mathram touch cheyyum. */
+ state.entries.forEach(function(e){
+  if(!e)return;
+  var d0=String(e.desc||"");
+  var legacy=/^\s*:?\s*(am|pm)\b/i.test(d0)&&/upi[_ -]/i.test(d0);
+  if(legacy&&/^20(1\d|2[0-2])-\d{2}-\d{2}$/.test(String(e.date||""))){
+   var md=String(e.date).slice(5),yr=new Date().getFullYear();
+   var cand=yr+"-"+md;
+   if(cand>today())cand=(yr-1)+"-"+md;
+   e.date=cand;}
+  var d1=d0.replace(/^\s*:?\s*(am|pm)?\s*:?\s*upi[_ -]+/i,"").trim();
+  if(d1&&d1!==d0)e.desc=d1;});
  state.entries.forEach(_migratePay);state.bills.forEach(_migratePay);state.subscriptions.forEach(_migratePay);
  delete state.upis;
  var _banks=state.accounts.filter(function(a){return a.type==="bank"});
@@ -1043,7 +1062,7 @@ function normalizeBooks(){
   var key=name.toLowerCase();
   if(names[key]){var n=2;while(names[key+" "+n])n++;name=name+" "+n;key=name.toLowerCase()}
   names[key]=1;
-  out.push({id:id,name:name,main:!!b.main})});
+  out.push({id:id,name:name,main:!!b.main,defaultBankId:String(b.defaultBankId||"")})});
  if(!out.length)out=structuredClone(DEFAULTS.books);
  var main=out.find(function(b){return b.main})||out.find(function(b){return b.id==="mine"})||out[0];
  out.forEach(function(b){b.main=(b===main)});
@@ -1103,9 +1122,16 @@ function bookTouchEnd(ev){
 }
 function renderBooks(){
  var el=$("booksBox");if(!el)return;
+ var banks=bankAccounts();
  el.innerHTML=(state.books||[]).map(function(b){
   var count=state.entries.filter(function(e){return (e.bookId||mainBook().id)===b.id}).length;
   var on=b.id===curBookId();
+  var def=bookDefaultBank(b);
+  var defRow=banks.length?'<div class="bookDefRow"><small>Default bank:</small>'
+   +banks.map(function(a){
+     return '<button class="bookDefPill'+(def&&def.id===a.id?" on":"")+'" onclick="setBookDefaultBank(\''+b.id+'\',\''+a.id+'\')">'
+      +esc(a.name+(a.last4?" ••••"+a.last4:""))+(def&&def.id===a.id?" ✓":"")+'</button>'}).join("")
+   +'</div>':'<div class="bookDefRow"><small>Default bank: add a bank account first</small></div>';
   return '<div class="bookItem'+(on?" on":"")+'">'
    +'<span class="bookAvatar">'+esc(String(b.name||"B").slice(0,1).toUpperCase())+'</span>'
    +'<span class="bookItemMain"><b>'+esc(b.name)+(b.main?" • MAIN":"")+'</b>'
@@ -1113,7 +1139,7 @@ function renderBooks(){
    +(on?'<span class="bookMini">✓</span>':'<button class="bookMini" onclick="selectBook(\''+b.id+'\')">Open</button>')
    +'<button class="bookMini" onclick="renameBook(\''+b.id+'\')">Rename</button>'
    +(b.main?"":'<button class="bookMini danger" onclick="deleteBook(\''+b.id+'\')">Delete</button>')
-   +'</div>'}).join("")
+   +'</div>'+defRow}).join("")
   +'<div class="bookAddRow"><input id="newBookName" maxlength="16" placeholder="New book name, e.g. Family">'
   +'<button class="btn" onclick="addBook()">+ Add book</button></div>';
 }
@@ -1122,7 +1148,7 @@ function addBook(){
  if(!name)return toast("Enter book name");
  if((state.books||[]).some(function(b){return b.name.toLowerCase()===name.toLowerCase()}))
   return toast("Book already exists");
- var b={id:uid(),name:name.slice(0,16),main:false};
+ var _db0=defaultBank();var b={id:uid(),name:name.slice(0,16),main:false,defaultBankId:_db0?_db0.id:""};
  state.books.push(b);state.activeBookId=b.id;
  save();render();toast(name+" book added ✓");
 }
@@ -1159,9 +1185,20 @@ function totals(list){var i=0,x=0;list.forEach(function(e){if(e.type==="income")
 function accountBalance(a){var b=+a.opening||0;state.entries.forEach(function(e){if(e.accountId!==a.id)return;
  if(e.type==="income")b+=+e.amount;else if(e.type==="expense")b-=+e.amount;else if(e.type==="transfer-out")b-=+e.amount;else if(e.type==="transfer-in")b+=+e.amount});return b}
 function bankAccounts(){return state.accounts.filter(function(a){return a.type==="bank"})}
-function defaultBank(){var b=bankAccounts();return b.find(function(a){return a.id===state.settings.defaultBankId})||b[0]||null}
-function setDefaultBank(id){var a=bankAccounts().find(function(x){return x.id===id});if(!a)return;state.settings.defaultBankId=id;save();render();toast("Default bank: "+a.name)}
-function defBtn(a){var isDef=defaultBank()&&defaultBank().id===a.id;return '<button class="acctPill" onclick="event.stopPropagation();setDefaultBank(\''+a.id+'\')">'+(isDef?"Default":"Set as default")+"</button>"}
+/* v93: oro book-inum vere default bank. Book-inu set cheythittillenkil
+   global default, athum illenkil first bank. */
+function bookDefaultBank(b){var banks=bankAccounts();if(!banks.length)return null;
+ var own=b&&banks.find(function(a){return a.id===b.defaultBankId});
+ if(own)return own;
+ return banks.find(function(a){return a.id===state.settings.defaultBankId})||banks[0]}
+function defaultBank(){return bookDefaultBank(activeBook())}
+function setBookDefaultBank(bookId,bankId){var b=(state.books||[]).find(function(x){return x.id===bookId});
+ var a=bankAccounts().find(function(x){return x.id===bankId});if(!b||!a)return;
+ b.defaultBankId=bankId;
+ if(b.main)state.settings.defaultBankId=bankId;/* global fallback main book mathram; mattu book default maarilla */
+ save();render();toast(b.name+" book default bank: "+a.name)}
+function setDefaultBank(id){setBookDefaultBank(curBookId(),id)}
+function defBtn(a){var isDef=defaultBank()&&defaultBank().id===a.id;return '<button class="acctPill" title="Default bank for '+esc(activeBook().name)+' book" onclick="event.stopPropagation();setDefaultBank(\''+a.id+'\')">'+(isDef?"Default ✓":"Set as default")+"</button>"}
 function cardOutstanding(c){var b=0;state.entries.forEach(function(e){if(e.cardId!==c.id)return;
  if(e.isBillPay)b-=+e.amount;else if(e.type==="expense")b+=+e.amount});return b}
 function acctLast4(name,last4){return last4&&String(name||"").indexOf(last4)<0?" \u2022\u2022\u2022\u2022"+last4:""}
@@ -1197,7 +1234,7 @@ function paySubHtml(method,selId,fn){
  if(!banks.length)return '<p class="muted">No bank account yet'+(method==="upi"?" for UPI":"")+'. Add in My Money.</p>';
  var db=defaultBank(),selB=banks.find(function(a){return a.id===selId}),detB="";
  if(selB)detB=esc(selB.name+acctLast4(selB.name,selB.last4))
-  +(method==="upi"?' \u2022 UPI':"")+(db&&db.id===selB.id?' \u2022 Default bank':"")
+  +(method==="upi"?' \u2022 UPI':"")+(db&&db.id===selB.id?' \u2022 Default for '+esc(activeBook().name)+' book':"")
   +' \u2022 Balance <b>'+esc(fmt(accountBalance(selB)))+'</b>';
  return '<div class="paySelLab">Select bank</div><div class="payPills">'+banks.map(function(a){var th=bankTheme(a.name,"bank",a.id);
   return payPill(selId===a.id,fn,"bank",a.id,String(a.name||"B").slice(0,1).toUpperCase(),th.c2,a.name+acctLast4(a.name,a.last4))}).join("")+'</div>'
@@ -1304,8 +1341,11 @@ function txDayLabel(d){var x=new Date(d+"T00:00:00");if(isNaN(x))return d;
  var t=new Date();t.setHours(0,0,0,0);var diff=Math.round((t-x)/86400000);
  var base=x.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:x.getFullYear()!==t.getFullYear()?"numeric":undefined});
  if(diff===0)return"Today \u00b7 "+base;if(diff===1)return"Yesterday \u00b7 "+base;return base}
+function txSortDesc(list){var idx={};state.entries.forEach(function(e,i){idx[e.id]=i});
+ return list.slice().sort(function(a,b){var d=String(b.date).localeCompare(String(a.date));
+  if(d)return d;return (idx[b.id]==null?-1:idx[b.id])-(idx[a.id]==null?-1:idx[a.id])})}
 function txGrouped(list,opts){opts=opts||{};
- var sorted=list.slice().sort(function(a,b){return b.date.localeCompare(a.date)});
+ var sorted=txSortDesc(list);
  var groups=[],byDate={};
  sorted.forEach(function(e){if(!byDate[e.date]){byDate[e.date]={date:e.date,items:[],net:0};groups.push(byDate[e.date])}
   byDate[e.date].items.push(e);
@@ -1362,7 +1402,7 @@ function renderDashAccounts(){
  var cash=state.accounts.find(function(a){return a.type==="cash"});
  var cashBal=cash?accountBalance(cash):0,cashUsed=cash?acctMonth(cash).out:0;
  var html=banks.length?banks.map(function(a){var isDef=defaultBank()&&defaultBank().id===a.id;
-  return '<div class="bankCard" style="'+bankStyle(a.name,a.id)+'" onclick="openMoneySection(\'bank\')"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?"DEFAULT BANK":"BANK")+'</div></div>'
+  return '<div class="bankCard" style="'+bankStyle(a.name,a.id)+'" onclick="openMoneySection(\'bank\')"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?("DEFAULT • "+activeBook().name.toUpperCase()):"BANK")+'</div></div>'
   +'<div class="bal">'+fmt(accountBalance(a))+'</div><div class="sub">Balance • Used '+fmt(acctMonth(a).out)+' this month</div>'
   +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(a.last4)+'</div></div></div>'}).join("")
   :'<div class="bankCard" style="'+bankStyle("")+'" onclick="openMoneySection(\'bank\')"><div class="between"><div class="bankName">Bank Accounts</div><div class="cardKind">BANK</div></div><div class="bal">'+fmt(0)+'</div><div class="sub">No bank account yet • Tap to add</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum("")+'</div></div></div>';
@@ -1403,19 +1443,26 @@ function render(){
  $("greeting").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening");
  $("todayLabel").textContent=now.toLocaleDateString("en-IN",{weekday:"long",month:"long",day:"numeric"});
  var m=periodEntries("month"),t=totals(m);
+ /* v93 hero: Spent = active book-ile ella spending-um (cash/bank/UPI/card).
+    Left + Per day avg mathram book-inte default bank. */
  var db=defaultBank(),ht=db?totals(m.filter(function(e){return e.accountId===db.id})):{income:0,expense:0,net:0};
  var left=db?accountBalance(db):0,ob=budgetTotal(state.budgets.overall);
- var pctDen=ht.income>0?ht.income:(ob>0?ob:(left+ht.expense));
- var pct=pctDen>0?Math.min(999,Math.round(ht.expense/pctDen*100)):(ht.expense?100:0);
- $("balLab").textContent="Spent this month";$("heroSub").textContent=db?db.name:"";
- $("spentLabel").textContent=db?("Spent this month • "+db.name+" • "+activeBook().name+" book"):("Spent this month • "+activeBook().name+" book");$("routIncome").textContent=fmt(t.income);$("routExpense").textContent=fmt(t.expense);
- $("spentMonth").textContent=fmt(ht.expense);
- $("incomeMonth").textContent=db?(ht.income>0?("of "+fmt(ht.income)+" income • ring = income %"):(ob>0?("Budget "+fmt(ob)+" • ring = budget %"):("Balance basis • ring = spent share"))):"Add a bank account to see bank spending here";
+ var pctDen=t.income>0?t.income:(ob>0?ob:0);
+ var pct=pctDen>0?Math.min(999,Math.round(t.expense/pctDen*100)):0;
+ $("balLab").textContent="Spent this month";$("heroSub").textContent="All accounts";
+ $("spentLabel").textContent="Spent this month • All accounts • "+activeBook().name+" book";
+ $("routIncome").textContent=fmt(t.income);$("routExpense").textContent=fmt(t.expense);
+ $("spentMonth").textContent=fmt(t.expense);
+ $("incomeMonth").textContent=t.income>0?("of "+fmt(t.income)+" income • ring = income %"):(ob>0?("Budget "+fmt(ob)+" • ring = budget %"):"Cash • Bank • UPI • Card ellam");
  $("heroAddBank").style.display=db?"none":"block";
  $("spentRing").style.setProperty("--p",Math.min(100,pct));$("spentPct").textContent=pct+"%";var np=$("nearPill");np.textContent=pct>=70?"● Near limit":"● On track";np.className="nearPill"+(pct>=70?"":" ok");
  var daysLeft=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate()+1;
- $("leftMonth").textContent=fmt(left);$("perDay").textContent=fmt(daysLeft?left/daysLeft:0);
- renderDailyChart(db?m.filter(function(e){return e.accountId===db.id}):m,now);
+ $("leftLab").textContent=db?("Left • "+db.name+(db.last4?" ••••"+db.last4:"")):"Left";
+ $("leftMonth").textContent=fmt(left);
+ $("leftSub").textContent=db?("Income +"+fmt(ht.income)+" • Spent "+fmt(ht.expense)):"Add a bank account";
+ $("perDay").textContent=fmt(daysLeft?left/daysLeft:0);
+ $("perDaySub").textContent=db?("Left ÷ "+daysLeft+(daysLeft===1?" day":" days")):"";
+ renderDailyChart(m,now);
  var byCat={};m.filter(function(e){return e.type==="expense"}).forEach(function(e){byCat[e.cat]=(byCat[e.cat]||0)+ +e.amount});
  var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
  var catCols=["#d97706","#0284c7","#7c3aed","#e11d48","#0f766e","#65a30d"];
@@ -1424,10 +1471,9 @@ function render(){
   var cc=catCol(c);
   return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="cring" style="background:'+catGrad(cc)+'">'+catIcon(c)+'</div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div><div class="catPct" style="color:'+cc+'">'+pp+'%</div></div>'}).join("")
   :'<p class="catEmpty">No expenses this month yet — tap + to add.</p>';
- $("catNote").textContent=cats.length?(activeBook().name+" book • All payments • "+fmt(t.expense)+" • Hero: "+(db?db.name:"default bank")+" only"):"";
+ $("catNote").textContent=cats.length?(activeBook().name+" book • All accounts • "+fmt(t.expense)):"";
  $("txMonthLab").textContent=now.toLocaleDateString("en-IN",{month:"short",year:"numeric"});
- var recentAll=bookEntries().filter(function(e){return txFilter==="all"||e.type===txFilter})
-  .slice().sort(function(a,b){return b.date.localeCompare(a.date)});
+ var recentAll=txSortDesc(bookEntries().filter(function(e){return txFilter==="all"||e.type===txFilter}));
  var recent=recentAll.slice(0,8);
  if(recent.length&&recentAll.length>recent.length){var lastD=recent[recent.length-1].date;
   for(var ri=recent.length;ri<recentAll.length&&recentAll[ri].date===lastD;ri++)recent.push(recentAll[ri])}
@@ -1441,7 +1487,7 @@ var catReturn='home';
 function goCatBack(){show(catReturn||'home')}
 function openCategory(cat,type,ret){catReturn=ret||'home';
  var month=periodEntries("month");
- var list=month.filter(function(e){return e.cat===cat&&e.type===type}).sort(function(a,b){return b.date.localeCompare(a.date)});
+ var list=txSortDesc(month.filter(function(e){return e.cat===cat&&e.type===type}));
  var total=list.reduce(function(s,e){return s+ +e.amount},0);
  var monthTotal=month.filter(function(e){return e.type===type}).reduce(function(s,e){return s+ +e.amount},0);
  var pct=monthTotal?Math.round(total/monthTotal*100):0;
@@ -1520,8 +1566,8 @@ function renderHistory(){
    if(histCat&&e.cat!==histCat)return false;
    if(!histAcctMatch(e))return false;
    if(q&&((e.desc||"")+" "+(e.cat||"")+" "+(e.subcat||"")+" "+payLabel(e)+" "+e.amount).toLowerCase().indexOf(q)<0)return false;
-   return true})
-  .sort(function(a,b){return b.date.localeCompare(a.date)});
+   return true});
+ list=txSortDesc(list);
  var t=totals(list);
  var sig=[curBookId(),histAll,histMonthOff,histType,histCat,histAcct,q].join("|");
  if(sig!==histFilterSig){histFilterSig=sig;histPage=0}
@@ -1884,7 +1930,7 @@ function renderMoney(){
  var cash=state.accounts.find(function(a){return a.type==="cash"});
  $("cashBox").innerHTML='<div class="acct cashCard bankCard" style="'+cashStyle()+'"><div class="between"><div class="bankName">Cash</div><div class="cardKind">WALLET</div></div><div class="bal">'+fmt(accountBalance(cash))+'</div><div class="sub">Balance • Used '+fmt(acctMonth(cash).out)+' this month • Opening '+fmt(cash.opening)+'</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">₹ INR</div></div><div class="acctPills" style="margin-top:9px"><button class="acctPill" onclick="editAccount(\'cash\')">Edit</button></div></div>';
  var banks=state.accounts.filter(function(a){return a.type==="bank"});
- $("bankSwipe").innerHTML=banks.length?banks.map(function(a){var isDef=defaultBank()&&defaultBank().id===a.id;return '<div class="acct bankCard" style="'+bankStyle(a.name,a.id)+'"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?"DEFAULT BANK":"BANK")+'</div></div><div class="bal">'+fmt(accountBalance(a))+'</div><div class="sub">Balance • Used '+fmt(acctMonth(a).out)+' this month</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(a.last4)+'</div></div><div class="acctPills" style="margin-top:9px"><button class="acctPill" onclick="editAccount(\''+a.id+'\')">Edit</button>'+defBtn(a)+'</div></div>'}).join("")
+ $("bankSwipe").innerHTML=banks.length?banks.map(function(a){var isDef=defaultBank()&&defaultBank().id===a.id;return '<div class="acct bankCard" style="'+bankStyle(a.name,a.id)+'"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?("DEFAULT • "+activeBook().name.toUpperCase()):"BANK")+'</div></div><div class="bal">'+fmt(accountBalance(a))+'</div><div class="sub">Balance • Used '+fmt(acctMonth(a).out)+' this month</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(a.last4)+'</div></div><div class="acctPills" style="margin-top:9px"><button class="acctPill" onclick="editAccount(\''+a.id+'\')">Edit</button>'+defBtn(a)+'</div></div>'}).join("")
   :'<div class="card" style="min-width:82%"><p class="muted">No bank account yet. Add below — balance will tally automatically.</p></div>';
  $("cardSwipe").innerHTML=state.cards.length?state.cards.map(function(c){
   var out=c.kind==="credit"?cardOutstanding(c):0;
@@ -1950,7 +1996,7 @@ function renderAccounts(){var el=$("accountsBox");if(!el)return;
  +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">\u20b9 INR</div></div>'
  +'<div class="between" style="margin-top:10px"><span class="small">Tap for details</span><button class="acctPill" onclick="event.stopPropagation();editAccount(\'cash\')">Edit</button></div></div>');
  banks.forEach(function(a){var isDef=defaultBank()&&defaultBank().id===a.id;
-  bankCards.push('<div class="acctCard bankCard" style="'+bankStyle(a.name,a.id)+'" onclick="openMoneySection(\'bank\')"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?"DEFAULT BANK":"BANK")+'</div></div>'
+  bankCards.push('<div class="acctCard bankCard" style="'+bankStyle(a.name,a.id)+'" onclick="openMoneySection(\'bank\')"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?("DEFAULT • "+activeBook().name.toUpperCase()):"BANK")+'</div></div>'
   +'<div class="bal">'+fmt(accountBalance(a))+'</div><div class="sub">Balance \u2022 Used '+fmt(acctMonth(a).out)+' this month</div>'
   +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(a.last4)+'</div></div>'
   +'<div class="between" style="margin-top:10px"><span class="small">Tap for details</span><span class="acctPills">'+defBtn(a)+'<button class="acctPill" onclick="event.stopPropagation();editAccount(\''+a.id+'\')">Edit</button></span></div></div>')});
@@ -2393,7 +2439,7 @@ function saveAccount(id){var a=state.accounts.find(function(x){return x.id===id}
  a.opening=+$("aOpen").value||0;
  if(a.type==="bank"&&!bankAccounts().some(function(x){return x.id===state.settings.defaultBankId}))state.settings.defaultBankId=a.id;
  save();closeModal();render();toast("Saved ✓")}
-function deleteAccount(id){if(!confirm("Delete this bank account? Entries stay."))return;state.accounts=state.accounts.filter(function(a){return a.id!==id});var b=bankAccounts();if(!b.some(function(x){return x.id===state.settings.defaultBankId}))state.settings.defaultBankId=b.length?b[0].id:"";save();closeModal();render()}
+function deleteAccount(id){if(!confirm("Delete this bank account? Entries stay."))return;state.accounts=state.accounts.filter(function(a){return a.id!==id});var b=bankAccounts();if(!b.some(function(x){return x.id===state.settings.defaultBankId}))state.settings.defaultBankId=b.length?b[0].id:"";(state.books||[]).forEach(function(bk){if(!b.some(function(x){return x.id===bk.defaultBankId}))bk.defaultBankId=b.length?b[0].id:""});save();closeModal();render()}
 function editCard(id){var c=id?state.cards.find(function(x){return x.id===id}):{id:uid(),kind:"credit",bank:"",last4:"",billDay:1,dueDay:15,limit:"",accountId:"cash"};
  openModal('<h2>'+(id?"Edit":"Add")+' card</h2><label>Type</label><select id="cKind"><option value="credit" '+(c.kind==="credit"?"selected":"")+'>Credit card</option><option value="debit" '+(c.kind==="debit"?"selected":"")+'>Debit card</option></select>'
  +'<label>Bank name</label><input id="cBank" value="'+esc(c.bank)+'"><label>Last 4 digits (optional)</label><input id="cLast" maxlength="4" inputmode="numeric" value="'+esc(c.last4||"")+'">'
@@ -3099,7 +3145,7 @@ function _planMerge(s){
    ||(fname?(state.books||[]).find(function(b){return _normKey(b.name)===_normKey(fname)}):null);
   if(cur){if(fid)bookMap[fid]=cur.id;return}
   if(!fname)return;
-  var nb={id:fid&&!(state.books||[]).some(function(b){return String(b.id)===fid})?fid:uid(),name:fname.slice(0,24),main:false};
+  var _nbDef=fb.defaultBankId?matchAccount(fb.defaultBankId):null;var nb={id:fid&&!(state.books||[]).some(function(b){return String(b.id)===fid})?fid:uid(),name:fname.slice(0,24),main:false,defaultBankId:_nbDef?_nbDef.id:""};
   bookPlan.push(nb);if(fid)bookMap[fid]=nb.id});
  var catPlan={expense:[],income:[]},catCanon={expense:{},income:{}};
  ["expense","income"].forEach(function(ty){
@@ -3550,7 +3596,7 @@ function aiDesc(text,instruction){
  })||ins||"AI transaction";
  cand=cand.replace(/\b\d{1,2}:\d{2}\s*(am|pm)?\b/gi," ")
   .replace(/^[^a-z0-9]+/i,"").replace(/^(am|pm)\b\s*:?\s*/i,"")
-  .replace(/^(upi[_ -]?|paid to|merchant|description|narration)\s*:?\s*/i,"")
+  .replace(/^(upi[_ -]+|paid to|merchant|description|narration)\s*:?\s*/i,"")
   .replace(/^[^a-z0-9]+/i,"").replace(/\s+/g," ").trim().slice(0,80);
  return cand||"AI transaction";
 }
@@ -3569,12 +3615,14 @@ function aiStatementRows(text,instruction){
  lines.forEach(function(line){
   if(rows.length>=100)return;
   var date=aiFindDate(line);if(!date)return;
-  if(/opening|closing|balance|total due|minimum due|statement date|due date/i.test(line))return;
+  if(/opening|closing|balance|total|minimum due|statement date|due date|spends|ending|note:|reversal/i.test(line))return;
   var amts=aiAmounts(line).filter(function(a){return a.value>=1});
   if(!amts.length)return;
-  var amt=amts[amts.length-1].value;
+  var marked=amts.filter(function(a){return a.marked});
+  var amt=(marked.length?marked[marked.length-1]:amts[amts.length-1]).value;
   var desc=line.replace(/\b\d{1,2}:\d{2}\s*(am|pm)?\b/gi," ").replace(/₹|rs\.?|inr/gi," ").replace(/[0-9][0-9,]*(\.[0-9]{1,2})?/g," ")
    .replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)(uary|ruary|ch|il|e|y|ust|tember|ober|ember)?\b/gi," ")
+   .replace(/\bupi[_ -]+/gi," ")
    .replace(/\b(dr|cr|debit|credit|am|pm)\b/gi," ").replace(/^[^a-z0-9]+/i,"").replace(/\s+/g," ").trim().slice(0,80);
   if(desc.length<3)desc="Statement transaction";
   var type=/\b(cr|credit|received|refund)\b/i.test(line)&&!/credit card/i.test(line)?"income":"expense";
@@ -3670,4 +3718,4 @@ function aiConfirmRows(){
  picked.forEach(function(e){state.entries.push(Object.assign({},e))});
  save();closeModal();render();toast(picked.length+" AI transactions added ✓");
 }
-</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){var _hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=92",{updateViaCache:"none"}).then(function(reg){if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});reg.update()}).catch(function(){})})}</script></body></html>
+</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){var _hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=93",{updateViaCache:"none"}).then(function(reg){if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});reg.update()}).catch(function(){})})}</script></body></html>
