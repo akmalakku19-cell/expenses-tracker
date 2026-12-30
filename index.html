@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:105 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:106 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -51,7 +51,7 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
  color:var(--forest2);font-weight:800;font-size:12.5px;padding:7px 11px;border-radius:99px;min-height:38px;box-shadow:var(--shadow)}
 .myMoneyPill svg{width:16px;height:16px}
 
-/* Books split-flap + My Money (v105 widgets: Settings-il add cheythaal mathram Home hero swipe-il Daily Spend Line Chart; v104 hero size equal; v103 calendar replaces daily chart; v102 hero swipe budget pie; v101 render fix; v100 audit fix; v99 AI float; v98 zoom fix; v97 everything book-separate; v96 budget per book; v95 history pager on top; v94 subcategory scroll fix; v93 hero all-accounts + book default bank) + clean Settings arrows */
+/* Books split-flap + My Money (v106 history filter pills; v105 widgets: Settings-il add cheythaal mathram Home hero swipe-il Daily Spend Line Chart; v104 hero size equal; v103 calendar replaces daily chart; v102 hero swipe budget pie; v101 render fix; v100 audit fix; v99 AI float; v98 zoom fix; v97 everything book-separate; v96 budget per book; v95 history pager on top; v94 subcategory scroll fix; v93 hero all-accounts + book default bank) + clean Settings arrows */
 .bookRow{display:flex;gap:6px;margin:2px 0 8px}
 .bookBox,.bookRow .myMoneyPill{flex:0 0 auto;min-width:0;height:34px;min-height:34px;border-radius:99px}
 .bookRow .myMoneyPill{justify-content:center;font-size:11px;padding:5px 8px;gap:4px}
@@ -221,14 +221,15 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .histPick span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .histPickChev{flex:0 0 auto;color:var(--forest2);font-size:15px;line-height:1}
 .histPick.on{background:var(--pale);border-color:var(--pale2);color:var(--forest2)}
-.histPickList{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.histPickOpt{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:8px 11px;background:var(--card);border:1px solid var(--line2);border-radius:12px;font-size:13.5px;font-weight:700;color:var(--ink);text-align:left}
-.histPickOpt .hpLab{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.histPickOpt .hpCheck{flex:0 0 auto;color:var(--forest);font-weight:900}
-.histPickOpt.sel{background:var(--pale);border-color:var(--pale2);color:var(--forest2)}
-.histPickIc{flex:0 0 28px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#fff}
-.histPickIc svg{width:15px;height:15px}
-.histPickIc.all{background:linear-gradient(145deg,#2e8b57,var(--forest2));font-size:14px;font-weight:900}
+.histPickSub{margin:0 0 2px;font-size:12px;color:var(--muted)}
+.histPickList{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.histPickOpt{display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:38px;padding:7px 12px 7px 8px;background:var(--card);border:1px solid var(--line2);border-radius:99px;font-size:13px;font-weight:800;color:var(--ink);text-align:left;box-shadow:0 1px 4px rgba(60,80,50,.05)}
+.histPickOpt .hpLab{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.histPickOpt.sel{background:var(--forest2);border-color:var(--forest2);color:#fff}
+.hpDot{position:relative;flex:0 0 18px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:var(--forest2);font-size:11px;font-weight:900;line-height:1}
+.hpDot::after{content:"";width:5px;height:5px;border-radius:50%;background:#fff}
+.histPickOpt.sel .hpDot{background:#fff!important}
+.histPickOpt.sel .hpDot::after{display:none}
 .histSearchRow{display:flex;gap:7px;margin-top:8px}
 .histSearchRow input{flex:1;min-width:0;min-height:40px;font-size:16px;padding:7px 10px}
 .histClear{flex:0 0 auto;min-height:40px;padding:5px 13px;border-radius:11px;background:var(--dangerBg);border:1px solid #f3c2c2;color:var(--danger);font-weight:800;font-size:12.5px}
@@ -907,7 +908,7 @@ td,th{overflow-wrap:anywhere}
  <div class="txSelBar" id="dashSelBar"></div>
  <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
  <div id="dashTx"></div>
- <p class="homeVer" id="homeVer">Expenses v105</p>
+ <p class="homeVer" id="homeVer">Expenses v106</p>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
 </section>
 
@@ -957,7 +958,7 @@ td,th{overflow-wrap:anywhere}
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
  <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Accounts &amp; cards same in every book. Transactions, budget, EMI, Saving Challenge, goals, Lent, subscriptions &amp; recurring bills separate per book. Oro book-inum default bank-um budget-um vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v105 Widgets</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v105 Widgets (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v106 Pills</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v106 Pills (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-widgets"><button class="setHead" onclick="toggleSet('widgets')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><span class="setHeadMain"><b>Widgets</b><small id="widgetsSub">Home-il kanikkenda widgets add cheyyu</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="widgetsBox"></div><p class="muted">Add cheytha widget mathram Home hero swipe-il varum. Add cheythillenkil kanikkilla. Remove cheythaal Home-il ninnu povum, data povilla.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
@@ -1914,16 +1915,17 @@ function histAcctMatch(e){
  return true}
 
 function histCatOpts(){var catSet={};(histType==="all"?["expense","income"]:[histType]).forEach(function(ty){(state.cats[ty]||[]).forEach(function(c){catSet[c]=1})});bookEntries().forEach(function(e){if((histType==="all"||e.type===histType)&&e.cat)catSet[e.cat]=1});return Object.keys(catSet).sort()}
-function histAcctOpts(){var o=[{v:"",lab:"All accounts"},{v:"cash",lab:"Cash"}];state.accounts.filter(function(a){return a.type==="bank"}).forEach(function(a){o.push({v:"acct:"+a.id,lab:a.name})});state.cards.forEach(function(c){o.push({v:"card:"+c.id,lab:c.bank+(c.last4?" ••••"+c.last4:"")})});return o}
+function histAcctOpts(){var o=[{v:"",lab:"All accounts",col:"#175c31"},{v:"cash",lab:"Cash",col:"#1e7a3c"}];state.accounts.filter(function(a){return a.type==="bank"}).forEach(function(a){o.push({v:"acct:"+a.id,lab:a.name,col:bankTheme(a.name,"bank",a.id).c2})});state.cards.forEach(function(c){o.push({v:"card:"+c.id,lab:c.bank,col:bankTheme(c.bank,"credit",c.id).c2})});return o}
 function openHistPick(kind){
  var isCat=kind==="cat",cur=isCat?histCat:histAcct;
  var opts=isCat?[{v:"",lab:"All categories"}].concat(histCatOpts().map(function(c){return{v:c,lab:c}})):histAcctOpts();
  var rows=opts.map(function(o,i){
   var sel=o.v===cur;
-  var ic=isCat?(o.v?'<span class="histPickIc" style="background:'+catGrad(o.v)+'">'+catIcon(o.v)+'</span>':'<span class="histPickIc all">≡</span>'):'<span class="histPickIc all">'+(o.v==="cash"?"₹":o.v?"▭":"≡")+'</span>';
-  return '<button type="button" class="histPickOpt'+(sel?" sel":"")+'" data-histpick="'+i+'" onclick="pickHistOpt(\''+kind+'\','+i+')">'+ic+'<span class="hpLab">'+esc(o.lab)+'</span>'+(sel?'<span class="hpCheck">✓</span>':"")+'</button>'}).join("");
+  var col=isCat?(o.v?catCol(o.v):"#175c31"):(o.col||"#175c31");
+  var dot='<span class="hpDot" style="background:'+col+'" aria-hidden="true">'+(sel?"✓":"")+'</span>';
+  return '<button type="button" class="histPickOpt'+(sel?" sel":"")+'" data-histpick="'+i+'" aria-pressed="'+(sel?"true":"false")+'" onclick="pickHistOpt(\''+kind+'\','+i+')">'+dot+'<span class="hpLab">'+esc(o.lab)+'</span></button>'}).join("");
  window._histPickOpts=opts;
- openModal('<h2>'+(isCat?"Category":"Account")+'</h2><div class="histPickList">'+rows+'</div>');
+ openModal('<h2>'+(isCat?"Category":"Account")+'</h2><p class="histPickSub">'+(isCat?"Tap pill = select • selected green ✓":"Same pills style • account + card")+'</p><div class="histPickList">'+rows+'</div>');
 }
 function pickHistOpt(kind,i){var o=(window._histPickOpts||[])[i];if(!o)return;if(kind==="cat")histCat=o.v;else histAcct=o.v;closeModal();renderHistory()}
 function renderHistory(){
@@ -4184,7 +4186,7 @@ function aiConfirmRows(){
   navigator.serviceWorker.addEventListener("controllerchange",function(){
    if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});
   window.addEventListener("load",function(){
-   navigator.serviceWorker.register("sw.js?v=105",{updateViaCache:"none"})
+   navigator.serviceWorker.register("sw.js?v=106",{updateViaCache:"none"})
     .then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
      reg.update()}).catch(function(){})})}
