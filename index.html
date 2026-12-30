@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:99 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:100 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -51,7 +51,7 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
  color:var(--forest2);font-weight:800;font-size:12.5px;padding:7px 11px;border-radius:99px;min-height:38px;box-shadow:var(--shadow)}
 .myMoneyPill svg{width:16px;height:16px}
 
-/* Books split-flap + My Money (v99 AI float; v98 zoom fix; v97 everything book-separate; v96 budget per book; v95 history pager on top; v94 subcategory scroll fix; v93 hero all-accounts + book default bank) + clean Settings arrows */
+/* Books split-flap + My Money (v100 audit fix; v99 AI float; v98 zoom fix; v97 everything book-separate; v96 budget per book; v95 history pager on top; v94 subcategory scroll fix; v93 hero all-accounts + book default bank) + clean Settings arrows */
 .bookRow{display:flex;gap:6px;margin:2px 0 8px}
 .bookBox,.bookRow .myMoneyPill{flex:0 0 auto;min-width:0;height:34px;min-height:34px;border-radius:99px}
 .bookRow .myMoneyPill{justify-content:center;font-size:11px;padding:5px 8px;gap:4px}
@@ -894,7 +894,7 @@ td,th{overflow-wrap:anywhere}
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
  <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Accounts &amp; cards same in every book. Transactions, budget, EMI, Saving Challenge, goals, Lent, subscriptions &amp; recurring bills separate per book. Oro book-inum default bank-um budget-um vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v99 AI Float</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v99 AI Float (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v100 Audit Fix</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v100 Audit Fix (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
  <div class="setItem" id="set-drive"><button class="setHead" onclick="toggleSet('drive')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 1 1 .6-7.96A5.5 5.5 0 0 1 18.3 12 3.5 3.5 0 0 1 17.5 18H7Z"/></svg></span><span class="setHeadMain"><b>Google Drive sync</b><small>Private backup in your Drive</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div></div>
@@ -1494,7 +1494,14 @@ function heroPageFromScroll(left,width){var step=Math.max(1,width-32);return wid
 function goHeroPage(i){var el=$("heroSwipe");if(!el)return;el.scrollTo({left:i*Math.max(1,el.clientWidth-32),behavior:"smooth"});updateHeroDots(i)}
 function updateHeroDots(i){var d=$("heroDots");if(!d)return;Array.prototype.forEach.call(d.children,function(b,j){b.className=j===i?"on":""})}
 function setupHeroSwipe(){var el=$("heroSwipe");if(!el||el.dataset.ready)return;el.dataset.ready="1";el.addEventListener("scroll",function(){updateHeroDots(heroPageFromScroll(el.scrollLeft,el.clientWidth))},{passive:true})}
+/* v100 audit: oru section error vannalum bakki sections blank aavaruthu.
+   Screenshot-il hero ₹8,837 kanichu, categories/accounts/transactions
+   blank aayi — render middle-il ninnu poya pattern. Ella section-um
+   separate safe aayi run cheyyum, error vannal aa section mathram skip. */
+function safeRender(name,fn){try{return fn()}catch(e){if(window.console)console.warn("render section skipped:",name,e);return null}}
 function renderDailyChart(entries,now){
+ if(!$("dailyChart")||!$("dailyChartMax"))return [];
+ entries=Array.isArray(entries)?entries:[];now=now||new Date();
  var days=now.getDate(),vals=[],max=0;
  for(var d=1;d<=days;d++){var ds=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");var v=entries.filter(function(e){return e.type==="expense"&&e.date===ds}).reduce(function(a,e){return a+ +e.amount},0);vals.push(v);if(v>max)max=v}
  var W=320,H=92,P=8,pts=vals.map(function(v,i){var x=days===1?W/2:P+i*(W-2*P)/Math.max(1,days-1);var y=max?H-8-(v/max)*(H-22):H-8;return [x,y]});
@@ -1530,29 +1537,47 @@ function render(){
  var daysLeft=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate()+1;
  $("leftLab").textContent=db?("Left • "+db.name+(db.last4?" ••••"+db.last4:"")):"Left";
  $("leftMonth").textContent=fmt(left);
- $("leftSub").textContent=db?("Income +"+fmt(ht.income)+" • Spent "+fmt(ht.expense)):"Add a bank account";
+ $("leftSub").textContent=db?((ht.income||ht.expense)?("Income +"+fmt(ht.income)+" • Spent "+fmt(ht.expense)):("No "+activeBook().name+" entries on this bank • All spent "+fmt(t.expense))):"Add a bank account";
  $("perDay").textContent=fmt(daysLeft?left/daysLeft:0);
  $("perDaySub").textContent=db?("Left ÷ "+daysLeft+(daysLeft===1?" day":" days")):"";
- renderDailyChart(m,now);
- var byCat={};m.filter(function(e){return e.type==="expense"}).forEach(function(e){byCat[e.cat]=(byCat[e.cat]||0)+ +e.amount});
- var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
- var catCols=["#d97706","#0284c7","#7c3aed","#e11d48","#0f766e","#65a30d"];
- $("dashCats").innerHTML=cats.length?cats.slice(0,4).map(function(c,i){
-  var pp=t.expense?Math.round(byCat[c]/t.expense*100):0;
-  var cc=catCol(c);
-  return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="cring" style="background:'+catGrad(cc)+'">'+catIcon(c)+'</div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div><div class="catPct" style="color:'+cc+'">'+pp+'%</div></div>'}).join("")
-  :'<p class="catEmpty">No expenses this month yet — tap + to add.</p>';
- $("catNote").textContent=cats.length?(activeBook().name+" book • All accounts • "+fmt(t.expense)):"";
- $("txMonthLab").textContent=now.toLocaleDateString("en-IN",{month:"short",year:"numeric"});
- var recentAll=txSortDesc(bookEntries().filter(function(e){return txFilter==="all"||e.type===txFilter}));
- var recent=recentAll.slice(0,8);
- if(recent.length&&recentAll.length>recent.length){var lastD=recent[recent.length-1].date;
-  for(var ri=recent.length;ri<recentAll.length&&recentAll[ri].date===lastD;ri++)recent.push(recentAll[ri])}
- var dashEditing=txSel.scope==="home";
- var dashList=dashEditing?recentAll:recent;
- $("dashTx").innerHTML=dashList.length?txGrouped(dashList,{selectable:dashEditing}):'<p class="muted">No transactions in '+esc(activeBook().name)+' book yet.</p>';
- txSelBarSync("home","dashSelBar","dashEditBtn",recentAll.length);
- renderDashAccounts();renderMoney();renderBudget();renderHistory();renderSettings();renderBell();
+ safeRender("dailyChart",function(){renderDailyChart(m,now)});
+ safeRender("categories",function(){
+  /* Hero total-um categories-um same month list thanne; category name
+     illatha entry "Others" aayi varum, total mismatch varilla. */
+  var byCat=Object.create(null);
+  m.filter(function(e){return e.type==="expense"}).forEach(function(e){
+   var c=String(e.cat||"").trim()||"Others";
+   byCat[c]=(byCat[c]||0)+(+e.amount||0)});
+  var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
+  if(!cats.length&&t.expense>0){byCat["Others"]=t.expense;cats=["Others"]}
+  $("dashCats").innerHTML=cats.length?cats.slice(0,4).map(function(c,i){
+   var pp=t.expense?Math.round(byCat[c]/t.expense*100):0;
+   var cc=catCol(c);
+   return '<div class="cc" onclick="openCategory(\''+esc(c).replace(/'/g,"\\'")+'\',\'expense\')"><div class="cring" style="background:'+catGrad(cc)+'">'+catIcon(c)+'</div><b>'+esc(c)+'</b><div class="catAmt">'+fmt(byCat[c])+'</div><div class="catPct" style="color:'+cc+'">'+pp+'%</div></div>'}).join("")
+   :'<p class="catEmpty">No expenses this month yet — tap + to add.</p>';
+  $("catNote").textContent=cats.length?(activeBook().name+" book • All accounts • "+fmt(t.expense)):"";
+ });
+ safeRender("transactions",function(){
+  $("txMonthLab").textContent=now.toLocaleDateString("en-IN",{month:"short",year:"numeric"});
+  var recentAll=txSortDesc(bookEntries().filter(function(e){return txFilter==="all"||e.type===txFilter}));
+  /* Hero-il spent undenkil transactions blank aavaruthu: filter empty
+     aanel ee month-ile entries thanne kanikkum. */
+  if(!recentAll.length&&t.expense>0)recentAll=txSortDesc(m.filter(function(e){return e.type==="expense"}));
+  var recent=recentAll.slice(0,8);
+  if(recent.length&&recentAll.length>recent.length){var lastD=recent[recent.length-1].date;
+   for(var ri=recent.length;ri<recentAll.length&&recentAll[ri].date===lastD;ri++)recent.push(recentAll[ri])}
+  var dashEditing=txSel.scope==="home";
+  var dashList=dashEditing?recentAll:recent;
+  $("dashTx").innerHTML=dashList.length?txGrouped(dashList,{selectable:dashEditing}):'<p class="muted">No transactions in '+esc(activeBook().name)+' book yet.</p>';
+  txSelBarSync("home","dashSelBar","dashEditBtn",recentAll.length);
+ });
+ /* Accounts hero/cats/tx error vannalum kananam — separate safe. */
+ safeRender("accounts",renderDashAccounts);
+ safeRender("money",renderMoney);
+ safeRender("budget",renderBudget);
+ safeRender("history",renderHistory);
+ safeRender("settings",renderSettings);
+ safeRender("bell",renderBell);
 }
 var catReturn='home';
 function goCatBack(){show(catReturn||'home')}
@@ -3845,7 +3870,7 @@ function aiConfirmRows(){
  picked.forEach(function(e){state.entries.push(Object.assign({},e))});
  save();closeModal();render();toast(picked.length+" AI transactions added ✓");
 }
-</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){var _hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=99",{updateViaCache:"none"}).then(function(reg){if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});reg.update()}).catch(function(){})})}</script><script>/* v98 zoom fix: double-tap zoom guard (interactive elements exempt so
+</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){var _hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=100",{updateViaCache:"none"}).then(function(reg){if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});reg.update()}).catch(function(){})})}</script><script>/* v98 zoom fix: double-tap zoom guard (interactive elements exempt so
    fast taps/PIN still register; pinch kept) + greeting/date/book fallback
    so the home head never sits on static "Good morning" / empty book pill. */
 (function(){var lt=0,lx=0,ly=0;
