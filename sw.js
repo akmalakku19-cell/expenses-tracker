@@ -1,11 +1,11 @@
-/* Expenses Tracker — v97 everything book-separate (EMI/Saving/goals/Lent/subscriptions/bills per book; v96 budget per book kept).
+/* Expenses Tracker — v99 AI float (draggable AI button, position remembered; v98 zoom fix kept).
    Page navigations are NETWORK-FIRST (fresh HTML whenever online,
    cached copy only as offline fallback) so a new upload shows on
    the very next open instead of getting stuck in old cache.
    Assets stay cache-first with background refresh.
    Old caches are deleted on activate. Data lives in
    localStorage/Drive, never in this cache — untouched. */
-var CACHE = "et-v97";
+var CACHE = "et-v99";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   "./apple-touch-icon.png"];
