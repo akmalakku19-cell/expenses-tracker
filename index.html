@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:90 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:91 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -51,21 +51,21 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
  color:var(--forest2);font-weight:800;font-size:12.5px;padding:7px 11px;border-radius:99px;min-height:38px;box-shadow:var(--shadow)}
 .myMoneyPill svg{width:16px;height:16px}
 
-/* Books split-flap + My Money (v90 same line with greeting, gap, not packed) + clean Settings arrows */
-.bookRow{display:flex;gap:8px;margin:2px 0 8px}
-.bookBox,.bookRow .myMoneyPill{flex:1 1 0;min-width:0;height:42px;min-height:42px;border-radius:99px}
-.bookRow .myMoneyPill{justify-content:center;font-size:12.5px;padding:6px 10px}
-.bookRow .myMoneyPill svg{width:15px;height:15px}
+/* Books split-flap + My Money (v91 smaller buttons, full greeting) + clean Settings arrows */
+.bookRow{display:flex;gap:6px;margin:2px 0 8px}
+.bookBox,.bookRow .myMoneyPill{flex:0 0 auto;min-width:0;height:34px;min-height:34px;border-radius:99px}
+.bookRow .myMoneyPill{justify-content:center;font-size:11px;padding:5px 8px;gap:4px}
+.bookRow .myMoneyPill svg{width:12px;height:12px}
 .bookBox{background:linear-gradient(160deg,#223528,#141f18);border:1px solid #2e4a38;color:#fff;
- display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 8px 3px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 7px 2px;
  box-shadow:0 3px 10px rgba(20,50,30,.20);touch-action:none;overflow:hidden}
-.flapTiles{display:flex;gap:2px;justify-content:center;width:100%;max-width:100%;perspective:300px}
+.flapTiles{display:flex;gap:1px;justify-content:center;width:100%;max-width:100%;perspective:300px}
 .flapTile{flex:0 1 auto;min-width:0;background:linear-gradient(180deg,#fffdf2 49%,#ddd5ba 50%,#f7f1dc 51%);
  border-radius:4px;display:grid;place-items:center;font-weight:900;color:#1d2b1f;line-height:1;
  box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(0,0,0,.35);transform-origin:50% 50%}
 .bookDots{display:flex;gap:4px;align-items:center;line-height:0}
-.bookDots i{width:5px;height:5px;border-radius:99px;background:#5f7163;display:block}
-.bookDots i.on{width:13px;background:#f3d67b}
+.bookDots i{width:4px;height:4px;border-radius:99px;background:#5f7163;display:block}
+.bookDots i.on{width:10px;background:#f3d67b}
 @keyframes flapFlip{0%{transform:rotateX(0)}45%{transform:rotateX(-88deg)}55%{transform:rotateX(88deg)}100%{transform:rotateX(0)}}
 .bookBox.flipping .flapTile{animation:flapFlip .44s ease both}
 @media (prefers-reduced-motion:reduce){.bookBox.flipping .flapTile{animation:none}}
@@ -748,18 +748,18 @@ td,th{overflow-wrap:anywhere}
 @media print{nav,.modal,.toast,.noPrint,#splash,#lock,#addPop{display:none!important}
  body{background:#fff}.wrap{padding-bottom:20px}}
 
-/* v90 home head: greeting + book + My Money same line, clear gap */
-.homeHead{display:flex;align-items:center;gap:16px;margin:2px 0 9px}
+/* v91 home head: full greeting + smaller book/My Money buttons, same line with gap */
+.homeHead{display:flex;align-items:center;gap:10px;margin:2px 0 9px}
 .homeHead .greetRow{flex:1 1 auto;min-width:0;margin:0}
-.homeHead .greetLine{font-size:15px;line-height:1.2}
-.homeHead #todayLabel{font-size:11px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.homeHead .bookRow{flex:0 0 auto;display:flex;gap:7px;margin:0}
-.homeHead .bookBox,.homeHead .bookRow .myMoneyPill{flex:0 0 auto;height:40px;min-height:40px}
-.homeHead .bookBox{min-width:94px;padding:4px 9px 3px}
-.homeHead .bookRow .myMoneyPill{padding:6px 10px;gap:5px}
-.mmChevDown{flex:0 0 auto;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:1px}
-@media(max-width:380px){.homeHead{gap:10px}.homeHead .greetLine{font-size:13.5px}.homeHead .bookBox{min-width:86px;padding-left:7px;padding-right:7px}.homeHead .bookRow .myMoneyPill{font-size:11.5px;padding:6px 8px}.homeHead .bookRow .myMoneyPill svg{display:none}.homeHead .bookRow{gap:6px}}
-/* v90 AI add: side button + upload/instruction popup */
+.homeHead .greetLine{font-size:13.5px;line-height:1.2;letter-spacing:-.2px;white-space:normal;overflow:visible;text-overflow:clip}
+.homeHead #todayLabel{font-size:10.5px;line-height:1.25;white-space:normal;overflow:visible;text-overflow:clip}
+.homeHead .bookRow{flex:0 0 auto;display:flex;gap:6px;margin:0}
+.homeHead .bookBox,.homeHead .bookRow .myMoneyPill{flex:0 0 auto;height:34px;min-height:34px}
+.homeHead .bookBox{min-width:0;padding:3px 7px 2px}
+.homeHead .bookRow .myMoneyPill{padding:5px 8px;gap:4px}
+.mmChevDown{flex:0 0 auto;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:0}
+@media(max-width:380px){.homeHead{gap:8px}.homeHead .greetLine{font-size:12.5px}.homeHead .bookBox{padding-left:6px;padding-right:6px}.homeHead .bookRow .myMoneyPill{font-size:10.5px;padding:5px 7px}.homeHead .bookRow .myMoneyPill svg{width:11px;height:11px}.homeHead .bookRow{gap:5px}}
+/* AI add: side button + upload/instruction popup */
 .aiFab{position:fixed;right:10px;bottom:calc(148px + env(safe-area-inset-bottom));z-index:55;display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:9px 13px;border-radius:99px;background:linear-gradient(145deg,var(--forest),var(--forest2));color:#fff;font-weight:900;box-shadow:0 8px 22px rgba(23,92,49,.32);border:1px solid rgba(255,255,255,.55)}
 .aiFab span{color:#f3d67b;font-size:16px;line-height:1}
 .aiDrop{display:block;border:1.5px dashed #9db894;background:#fbf7e9;border-radius:14px;padding:16px 12px;text-align:center;cursor:pointer}
@@ -872,7 +872,7 @@ td,th{overflow-wrap:anywhere}
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
  <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Accounts &amp; cards same in every book. Transactions separate per book. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v90 AI Add</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v90 AI Add (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v91 Small Buttons</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v91 Small Buttons (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
  <div class="setItem" id="set-drive"><button class="setHead" onclick="toggleSet('drive')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 1 1 .6-7.96A5.5 5.5 0 0 1 18.3 12 3.5 3.5 0 0 1 17.5 18H7Z"/></svg></span><span class="setHeadMain"><b>Google Drive sync</b><small>Private backup in your Drive</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your tracker.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div></div>
@@ -1048,9 +1048,9 @@ function renderBookBox(){
  var box=$("bookBox");if(!box)return;
  var b=activeBook(),name=String(b.name||"Mine").toUpperCase().slice(0,10);
  var len=Math.max(1,name.length);
- var tw=len<=4?21:len<=6?17:len<=8?14:11;
- var th=23;
- var fs=len<=4?14:len<=6?12:len<=8?10.5:9;
+ var tw=len<=4?15:len<=6?11:len<=8?8.5:7;
+ var th=17;
+ var fs=len<=4?11:len<=6?9:len<=8?8:7;
  $("bookTiles").innerHTML=name.split("").map(function(ch,i){
   return '<span class="flapTile" style="width:'+tw+'px;height:'+th+'px;font-size:'+fs+'px;animation-delay:'+(i*45)+'ms">'+esc(ch===" "?"\u00a0":ch)+'</span>'}).join("");
  $("bookDots").innerHTML=(state.books||[]).map(function(x){
@@ -3309,7 +3309,7 @@ function driveDisconnect(){driveToken="";driveTokenExp=0;driveGestureBusy=false;
 render();driveBtnLabel();if(driveWasConnected()){driveArmGesture();driveSilentReconnect();}
 applyTheme();if(state.settings.pinHash&&!hubSessionUnlocked())lockApp();else showSplash();
 
-/* ===== v90 AI Add Transaction =====
+/* ===== AI Add Transaction =====
    Side AI button -> upload PDF/photo/text + instruction box -> read on
    this phone (PDF text / photo OCR library loaded only when needed;
    the file itself is not uploaded to a server by this app) -> editable
@@ -3596,4 +3596,4 @@ function aiConfirmRows(){
  picked.forEach(function(e){state.entries.push(Object.assign({},e))});
  save();closeModal();render();toast(picked.length+" AI transactions added ✓");
 }
-</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){var _hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=90",{updateViaCache:"none"}).then(function(reg){if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});reg.update()}).catch(function(){})})}</script></body></html>
+</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){var _hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=91",{updateViaCache:"none"}).then(function(reg){if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});reg.update()}).catch(function(){})})}</script></body></html>
