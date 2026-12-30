@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:107 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:108 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -51,7 +51,7 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
  color:var(--forest2);font-weight:800;font-size:12.5px;padding:7px 11px;border-radius:99px;min-height:38px;box-shadow:var(--shadow)}
 .myMoneyPill svg{width:16px;height:16px}
 
-/* Books split-flap + My Money (v107 budget per book + month, next month budget ippol set cheyyam; v106 history filter pills; v105 widgets: Settings-il add cheythaal mathram Home hero swipe-il Daily Spend Line Chart; v104 hero size equal; v103 calendar replaces daily chart; v102 hero swipe budget pie; v101 render fix; v100 audit fix; v99 AI float; v98 zoom fix; v97 everything book-separate; v96 budget per book; v95 history pager on top; v94 subcategory scroll fix; v93 hero all-accounts + book default bank) + clean Settings arrows */
+/* Books split-flap + My Money (v108 budget neat & clean; v107 budget per book + month, next month budget ippol set cheyyam; v106 history filter pills; v105 widgets: Settings-il add cheythaal mathram Home hero swipe-il Daily Spend Line Chart; v104 hero size equal; v103 calendar replaces daily chart; v102 hero swipe budget pie; v101 render fix; v100 audit fix; v99 AI float; v98 zoom fix; v97 everything book-separate; v96 budget per book; v95 history pager on top; v94 subcategory scroll fix; v93 hero all-accounts + book default bank) + clean Settings arrows */
 .bookRow{display:flex;gap:6px;margin:2px 0 8px}
 .bookBox,.bookRow .myMoneyPill{flex:0 0 auto;min-width:0;height:34px;min-height:34px;border-radius:99px}
 .bookRow .myMoneyPill{justify-content:center;font-size:11px;padding:5px 8px;gap:4px}
@@ -235,16 +235,65 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .histClear{flex:0 0 auto;min-height:40px;padding:5px 13px;border-radius:11px;background:var(--dangerBg);border:1px solid #f3c2c2;color:var(--danger);font-weight:800;font-size:12.5px}
 .histClear:disabled{opacity:.38}
 .histCount{font-size:12px;color:var(--muted);font-weight:600;margin-top:8px;text-align:center}
-/* budget month selector (v107): next month budget ippol thanne set cheyyam */
-.budgetMonthCard{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--shadow);padding:10px;margin:2px 0 10px}
+/* budget neat & clean (v108, approved demo; v107 month selector kept):
+   Budget + book pill, compact month card, This/Next pills, dark green
+   monthly hero with ring, ONE white category list card (row tap =
+   set/top-up), + Add at top, unset categories as pills below. */
+.budHead{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:11px 0 2px}
+.budTitle{font-size:19px;font-weight:900;letter-spacing:-.3px;margin:0}
+.budBookPill{flex:0 0 auto;background:linear-gradient(145deg,var(--forest),var(--forest2));color:#fff;font-weight:800;font-size:12px;padding:7px 13px;border-radius:99px;white-space:nowrap;box-shadow:var(--shadow)}
+.budSub{font-size:12px;color:var(--muted);margin:0 0 10px}
+.budgetMonthCard{background:var(--card);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow);padding:10px;margin:2px 0 9px}
 .budgetMonthRow{display:flex;align-items:center;gap:7px}
 .budgetMonthLab{flex:1;min-width:0;text-align:center}
-.budgetMonthLab b{display:block;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.budgetMonthLab b{display:block;font-size:15px;line-height:1.2;color:var(--forest2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .budgetMonthLab small{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.budgetMonthBtns{display:flex;gap:7px;margin-top:9px}
-.budgetMonthBtns button{flex:1;min-height:38px;border-radius:99px;background:var(--pale);border:1px solid var(--pale2);color:var(--forest2);font-weight:800;font-size:12.5px;padding:6px 10px}
+.budgetMonthBtns{display:flex;gap:8px;margin:0 0 10px}
+.budgetMonthBtns button{flex:1;min-height:38px;border-radius:99px;background:var(--card);border:1px solid var(--line2);color:var(--forest2);font-weight:800;font-size:12.5px;padding:6px 10px;box-shadow:var(--shadow)}
 .budgetMonthBtns button.on{background:var(--forest);border-color:var(--forest);color:#fff}
-.budgetCopyBtn{width:100%;min-height:40px;margin-top:8px;border-radius:11px;background:#fffdf6;border:1px dashed var(--pale2);color:var(--forest2);font-weight:800;font-size:12.5px;padding:7px 10px}
+.budgetCopyBtn{width:100%;min-height:40px;margin:-2px 0 10px;border-radius:11px;background:#fffdf6;border:1px dashed var(--pale2);color:var(--forest2);font-weight:800;font-size:12.5px;padding:7px 10px}
+.budHero{position:relative;overflow:hidden;background:linear-gradient(150deg,#1e6b3a,#14532d);border-radius:16px;padding:13px 14px;color:#fff;box-shadow:0 6px 18px rgba(20,83,45,.25)}
+.budHero::before,.budHero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}
+.budHero::before{width:150px;height:150px;right:-55px;top:-75px}
+.budHero::after{width:105px;height:105px;right:-30px;bottom:-60px;background:rgba(255,255,255,.07)}
+.budHero>*{position:relative;z-index:1}
+.budHeroTop{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.budHeroLab{font-size:10.5px;font-weight:800;letter-spacing:1.2px;color:#bee0be}
+.budSetPill{flex:0 0 auto;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:11.5px;padding:6px 12px;border-radius:99px;min-height:32px}
+.budHeroMid{display:grid;grid-template-columns:minmax(0,1fr) 62px;align-items:center;column-gap:14px;margin-top:9px}
+.budHeroAmt{font-size:27px;font-weight:900;letter-spacing:-.8px;line-height:1.1;white-space:nowrap}
+.budHeroOf{font-size:12px;color:#d2e6d2;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.budRing{justify-self:end;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#f0c75e calc(var(--p,0)*1%),rgba(255,255,255,.22) 0)}
+.budRing>div{width:48px;height:48px;border-radius:50%;background:#175c31;display:grid;place-items:center;text-align:center}
+.budRing b{display:block;font-size:14px;line-height:1.1}.budRing small{display:block;font-size:10px;color:#d2e6d2;line-height:1.1}
+.budBar{height:7px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:11px}
+.budBar i{display:block;height:100%;background:#f0c75e;border-radius:99px}
+.budBar i.over{background:#f87171}
+.budLeft{font-size:12.5px;font-weight:800;color:#f0c75e;margin-top:8px}
+.budLeft.over{color:#fca5a5}
+.budHero .small{color:#cfe6cf;margin:6px 0 0}
+.budCatHead{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:16px 0 2px}
+.budCatHead h3{font-size:16px;margin:0}
+.budAddPill{flex:0 0 auto;background:var(--pale);border:1px solid var(--pale2);color:var(--forest2);font-weight:800;font-size:12.5px;padding:7px 14px;border-radius:99px;min-height:36px}
+.budCatSub{font-size:12px;color:var(--muted);margin:0 0 8px}
+.budList{background:var(--card);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.budRow{display:block;width:100%;text-align:left;padding:10px 12px;position:relative}
+.budRow+.budRow::before{content:"";position:absolute;left:56px;right:12px;top:0;border-top:1px solid var(--line2)}
+.budRowTop{display:flex;align-items:center;gap:10px}
+.budIc{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;box-shadow:0 4px 10px rgba(20,60,35,.16),inset 0 1px 0 rgba(255,255,255,.35)}
+.budIc svg{width:17px;height:17px}
+.budRowMain{flex:1;min-width:0}
+.budRowMain b{display:block;font-size:13.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.budRowMain small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.budLeftPill{flex:0 0 auto;background:#e8f4e8;color:var(--forest2);font-weight:800;font-size:11.5px;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.budLeftPill.over{background:#fce8e6;color:#c64036}
+.budRowBar{height:6px;border-radius:99px;background:#eceee2;overflow:hidden;margin:8px 0 1px 44px}
+.budRowBar i{display:block;height:100%;border-radius:99px}
+.budEmpty{padding:13px 12px;font-size:12.5px;color:var(--muted);text-align:center}
+.budUnsetLab{font-size:12.5px;font-weight:800;color:var(--muted);margin:14px 0 8px}
+.budUnset{display:flex;flex-wrap:wrap;gap:7px}
+.budUnsetPill{background:var(--card);border:1px solid var(--line2);color:var(--forest2);font-weight:800;font-size:12.5px;padding:8px 13px;border-radius:99px;min-height:38px;box-shadow:var(--shadow);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.budNote{background:var(--pale);border-radius:13px;padding:10px 12px;font-size:12.5px;color:var(--forest2);margin-top:14px;line-height:1.45}
 /* history swipe pages (v78): 10 per page. v95: pager sits ABOVE the list
    (page select without scrolling down) and the pages box height fits the
    current page, so a short last page (e.g. 2 entries) leaves no blank gap. */
@@ -918,7 +967,7 @@ td,th{overflow-wrap:anywhere}
  <div class="txSelBar" id="dashSelBar"></div>
  <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
  <div id="dashTx"></div>
- <p class="homeVer" id="homeVer">Expenses v107</p>
+ <p class="homeVer" id="homeVer">Expenses v108</p>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
 </section>
 
@@ -951,7 +1000,7 @@ td,th{overflow-wrap:anywhere}
  <div class="card hero"><div class="muted" id="catPageSub">Category</div><h2 id="catPageTitle" style="font-size:20px">Category</h2><div class="big" id="catPageTotal">₹0</div><div class="muted" id="catPageCount"></div><div class="catMeta" id="catPageMeta"></div></div>
  <div id="catPageTx"></div></section>
 
-<section id="scr-budget" class="screen"><h2 style="margin-top:11px">Budget</h2><div id="budgetBox"></div></section>
+<section id="scr-budget" class="screen"><div id="budgetBox"></div></section>
 
 <section id="scr-history" class="screen"><div class="between shotSec" style="margin-top:11px"><h2>History</h2><button class="seePill" id="histEditBtn" onclick="txEditToggle('hist')">Edit</button></div>
  <div class="txSelBar" id="histSelBar"></div>
@@ -968,7 +1017,7 @@ td,th{overflow-wrap:anywhere}
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
  <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Accounts &amp; cards same in every book. Transactions, budget, EMI, Saving Challenge, goals, Lent, subscriptions &amp; recurring bills separate per book. Budget oro book-inum oro month-inum separate — next month budget Budget screen-il ippol thanne set cheyyam. Oro book-inum default bank vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v107 Budget Month</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v107 Budget Month (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v108 Budget Clean</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v108 Budget Clean (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-widgets"><button class="setHead" onclick="toggleSet('widgets')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><span class="setHeadMain"><b>Widgets</b><small id="widgetsSub">Home-il kanikkenda widgets add cheyyu</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="widgetsBox"></div><p class="muted">Add cheytha widget mathram Home hero swipe-il varum. Add cheythillenkil kanikkilla. Remove cheythaal Home-il ninnu povum, data povilla.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
@@ -3056,28 +3105,62 @@ function renderBudget(){
  var bs=curBudgets(mk),ob=bs.overall,ot=budgetTotal(ob);
  var prevSet=bookBudgets(curBookId(),prev);
  var showCopy=!budgetSetHasValue(bs)&&budgetSetHasValue(prevSet);
- var html='<div class="budgetMonthCard"><div class="budgetMonthRow">'
+ var pct=ot>0?Math.round(t.expense/ot*100):null;
+ var html='<div class="budHead"><h2 class="budTitle">Budget</h2><span class="budBookPill">'+esc(activeBook().name)+' book</span></div>'
+  +'<p class="budSub">'+esc(budgetMonthLabel(mk))+' • '+esc(budgetRelLabel(mk))+'</p>'
+  +'<div class="budgetMonthCard"><div class="budgetMonthRow">'
   +'<button class="histNav" onclick="budgetMonthMove(-1)" aria-label="Previous month">‹</button>'
-  +'<div class="budgetMonthLab"><b>'+esc(budgetMonthLabel(mk))+'</b><small>'+esc(budgetRelLabel(mk))+' • '+esc(activeBook().name)+' book</small></div>'
-  +'<button class="histNav" onclick="budgetMonthMove(1)" aria-label="Next month">›</button></div>'
+  +'<div class="budgetMonthLab"><b>'+esc(budgetMonthLabel(mk))+'</b><small>'+esc(budgetRelLabel(mk))+'</small></div>'
+  +'<button class="histNav" onclick="budgetMonthMove(1)" aria-label="Next month">›</button></div></div>'
   +'<div class="budgetMonthBtns"><button class="'+(mk===cur?"on":"")+'" onclick="budgetMonthGo(0)">This month</button>'
   +'<button class="'+(mk===next?"on":"")+'" onclick="budgetMonthGo(1)">Next month ›</button></div>'
-  +(showCopy?'<button class="budgetCopyBtn" onclick="copyPrevBudget()">Copy '+esc(budgetMonthLabel(prev,true))+' budget to '+esc(budgetMonthLabel(mk,true))+'</button>':"")
+  +(showCopy?'<button class="budgetCopyBtn" onclick="copyPrevBudget()">Copy '+esc(budgetMonthLabel(prev,true))+' budget to '+esc(budgetMonthLabel(mk,true))+'</button>':"");
+ html+='<div class="budHero"><div class="budHeroTop"><span class="budHeroLab">MONTHLY BUDGET</span>'
+  +'<button class="budSetPill" onclick="editBudget(\'overall\')">Set / top-up</button></div>'
+  +'<div class="budHeroMid"><div><div class="budHeroAmt">'+fmt(t.expense)+'</div>'
+  +'<div class="budHeroOf">'+(ot>0?("spent of "+fmt(ot)):"No budget set for "+esc(budgetMonthLabel(mk,true)))+'</div></div>'
+  +'<div class="budRing" style="--p:'+(pct===null?0:Math.min(100,pct))+'"><div><span><b>'+(pct===null?"—":pct+"%")+'</b><small>used</small></span></div></div></div>'
+  +'<div class="budBar"><i class="'+(ot&&t.expense>ot?"over":"")+'" style="width:'+(ot?Math.min(100,t.expense/ot*100):0)+'%"></i></div>'
+  +(ot>0?(t.expense<=ot?'<div class="budLeft">Left '+fmt(ot-t.expense)+'</div>'
+      :'<div class="budLeft over">Over budget by '+fmt(t.expense-ot)+'</div>')
+    :'<div class="budLeft">Set / top-up tap cheythu budget set cheyyu</div>')
+  +topupsHtml(ob)+'</div>';
+ var rows=state.cats.expense.map(function(c){var b=bs.cats[c]||{amount:0,topups:[]};
+  var spent=monthList.filter(function(e){return e.type==="expense"&&e.cat===c}).reduce(function(x,e){return x+ +e.amount},0);
+  return{c:c,b:b,bt:budgetTotal(b),spent:spent}});
+ var setRows=rows.filter(function(r){return r.bt>0}),unsetRows=rows.filter(function(r){return !(r.bt>0)});
+ html+='<div class="budCatHead"><h3>Category budgets</h3><button class="budAddPill" onclick="addCategoryBudget()">+ Add</button></div>'
+  +'<p class="budCatSub">Tap a row to set / top-up</p><div class="budList">';
+ if(!setRows.length)html+='<div class="budEmpty">No category budgets set yet — thazhe pill tap cheythu add cheyyu.</div>';
+ html+=setRows.map(function(r){var over=r.spent>r.bt,col=catCol(r.c);
+  var topSum=(r.b.topups||[]).reduce(function(x,y){return x+(+y.amount||0)},0);
+  return '<button class="budRow" onclick="editBudget(\''+esc(r.c).replace(/'/g,"\\'")+'\')">'
+   +'<span class="budRowTop"><span class="budIc" style="background:'+catGrad(r.c)+'">'+catIcon(r.c)+'</span>'
+   +'<span class="budRowMain"><b>'+esc(r.c)+'</b><small>'+fmt(r.spent)+" of "+fmt(r.bt)
+   +(topSum>0?" • incl. "+fmt(topSum)+" top-up":"")+'</small></span>'
+   +'<span class="budLeftPill'+(over?" over":"")+'">'+(over?fmt(r.spent-r.bt)+" over":fmt(r.bt-r.spent)+" left")+'</span></span>'
+   +'<span class="budRowBar" style="display:block"><i style="display:block;width:'+Math.min(100,r.spent/r.bt*100)+'%;background:'+(over?"#c64036":col)+'"></i></span></button>'}).join("");
+ html+='</div>';
+ if(unsetRows.length){
+  html+='<div class="budUnsetLab">Not set yet — tap to add</div><div class="budUnset">'
+   +unsetRows.map(function(r){return '<button class="budUnsetPill" onclick="editBudget(\''+esc(r.c).replace(/'/g,"\\'")+'\')">'
+     +esc(r.c)+(r.spent>0?" • "+fmt(r.spent):"")+' +</button>'}).join("")+'</div>'}
+ html+='<div class="budNote">Budget oro book-inum oro month-inum separate aanu. '
+  +(mk===cur?'Next month budget ippol set cheyyan mukalil Next month tap cheyyu — ee month budget maarilla.'
+    :mk>cur?'Ithu '+esc(budgetMonthLabel(mk))+' budget aanu. Aa month varumbol Home-il ithu thanne varum; ee month budget maarilla.'
+    :'Ithu '+esc(budgetMonthLabel(mk))+' budget aanu — aa month-ile spent-odu compare cheyyum.')
   +'</div>';
- html+='<div class="card"><div class="between"><h2>Monthly budget • '+esc(budgetMonthLabel(mk,true))+' • '+esc(activeBook().name)+' book</h2><button class="btn2" style="width:auto" onclick="editBudget(\'overall\')">Set / top-up</button></div>'
- +'<div class="big">'+fmt(t.expense)+'</div><p class="muted">of '+fmt(ot)+' • Left '+fmt(ot-t.expense)+'</p>'
- +'<div class="bar"><i class="'+(ot&&t.expense>ot?"over":"")+'" style="width:'+(ot?Math.min(100,t.expense/ot*100):0)+'%"></i></div>'
- +topupsHtml(ob)+'<p class="muted">Budget oro book-inum oro month-inum separate aanu. '
- +(mk===cur?'Next month budget ippol set cheyyan mukalil Next month tap cheyyu — ee month budget maarilla.'
-   :mk>cur?'Ithu '+esc(budgetMonthLabel(mk))+' budget aanu. Aa month varumbol Home-il ithu thanne varum; ee month budget maarilla.'
-   :'Ithu '+esc(budgetMonthLabel(mk))+' budget aanu — aa month-ile spent-odu compare cheyyum.')
- +'</p></div><h3>Category budgets • '+esc(budgetMonthLabel(mk,true))+' • '+esc(activeBook().name)+' book</h3>';
- html+=state.cats.expense.map(function(c){var b=bs.cats[c]||{amount:0,topups:[]},bt=budgetTotal(b);
-  var spent=monthList.filter(function(e){return e.type==="expense"&&e.cat===c}).reduce(function(s,e){return s+ +e.amount},0);
-  return '<div class="card"><div class="between"><b>'+esc(c)+'</b><button class="btn2" style="width:auto;padding:7px 11px" onclick="editBudget(\''+esc(c).replace(/'/g,"\\'")+'\')">Set / top-up</button></div>'
-  +'<p class="muted">Spent '+fmt(spent)+" of "+fmt(bt)+" • Left "+fmt(bt-spent)+'</p><div class="bar"><i class="'+(bt&&spent>bt?"over":"")+'" style="width:'+(bt?Math.min(100,spent/bt*100):0)+'%"></i></div>'+topupsHtml(b)+'</div>'}).join("");
  $("budgetBox").innerHTML=html;
 }
+function addCategoryBudget(){
+ var bs=curBudgets(budgetSelKey());
+ var unset=state.cats.expense.filter(function(c){return !(budgetTotal(bs.cats[c]||{amount:0,topups:[]})>0)});
+ if(!unset.length)return toast("Ellaa categories-um set aanu — row tap cheythu top-up cheyyu");
+ if(unset.length===1)return editBudget(unset[0]);
+ openModal('<h2>Add category budget • '+esc(budgetMonthLabel(budgetSelKey(),true))+' • '+esc(activeBook().name)+' book</h2>'
+  +'<p class="histPickSub">Tap pill = select</p><div class="budUnset">'
+  +unset.map(function(c){return '<button class="budUnsetPill" onclick="editBudget(\''+esc(c).replace(/'/g,"\\'")+'\')">'+esc(c)+' +</button>'}).join("")
+  +'</div>')}
 function topupsHtml(b){if(!b.topups||!b.topups.length)return"";return '<p class="small">Original '+fmt(b.amount)+" • Added "+fmt(b.topups.reduce(function(s,t){return s+ +t.amount},0))+"<br>"
  +b.topups.map(function(t){return "＋ "+fmt(t.amount)+" • "+esc(t.date)+(t.reason?" • "+esc(t.reason):"")}).join("<br>")+'</p>'}
 function editBudget(key){var mk=budgetSelKey(),bs=curBudgets(mk),b=key==="overall"?bs.overall:(bs.cats[key]||{amount:0,topups:[]});
@@ -4266,7 +4349,7 @@ function aiConfirmRows(){
   navigator.serviceWorker.addEventListener("controllerchange",function(){
    if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});
   window.addEventListener("load",function(){
-   navigator.serviceWorker.register("sw.js?v=107",{updateViaCache:"none"})
+   navigator.serviceWorker.register("sw.js?v=108",{updateViaCache:"none"})
     .then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
      reg.update()}).catch(function(){})})}
