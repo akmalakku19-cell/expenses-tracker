@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:115 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:116 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -461,28 +461,27 @@ nav>button.plus{flex:0 0 44px;width:44px;height:44px;border-radius:50%;
 nav>button.plus .plusGlyph{display:block;line-height:1;transition:transform .28s cubic-bezier(.2,1.2,.4,1)}
 nav>button.plus.open{border-color:#e8c26a;box-shadow:0 0 0 3px rgba(217,174,63,.38),0 0 24px rgba(217,174,63,.55),0 10px 24px rgba(11,61,36,.42)}
 nav>button.plus.open .plusGlyph{transform:rotate(45deg)}
-/* Gold Coin Bubbles (v114): Gold Halo + tap -> Income/Expense/Account gold-rim coin bubbles, small rupee coins float */
+/* Dial Wheel (v116): Gold Halo + tap -> compact clean semicircle dial, 3 sectors. Not too large. */
 #addPop{position:fixed;inset:0;z-index:60;background:rgba(29,43,31,.34);opacity:0;pointer-events:none;transition:opacity .22s}
 #addPop.on{opacity:1;pointer-events:auto}
-.addPopBox{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));width:min(356px,calc(100% - 22px));height:196px}
-.addPopPill{position:absolute;width:104px;height:104px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:4px solid #d9ae3f;color:#fff;font-size:14px;font-weight:800;opacity:0;transform:translateY(26px) scale(.45);transform-origin:50% 100%;pointer-events:none;transition:opacity .2s,transform .38s cubic-bezier(.2,1.45,.4,1);box-shadow:inset 0 0 0 2px rgba(255,238,175,.55),inset 0 -14px 24px rgba(0,0,0,.18),0 0 18px rgba(217,174,63,.45),0 14px 28px rgba(40,60,35,.28)}
-.addPopPill::before{content:"";position:absolute;top:10px;left:16px;width:34px;height:18px;border-radius:50%;background:rgba(255,255,255,.38);transform:rotate(-18deg);pointer-events:none}
-.addPopPill .apIc{display:grid;place-items:center;font-size:27px;font-weight:800;line-height:1.1;color:#fff}
-.addPopPill .apIc svg{width:30px;height:30px}
-.addPopPill.income{left:0;bottom:0;background:radial-gradient(circle at 35% 28%,#34c759,#1d9e4b 55%,#147a38)}
-.addPopPill.expense{left:calc(50% - 58px);bottom:66px;width:116px;height:116px;z-index:2;background:radial-gradient(circle at 35% 28%,#1f7a45,#14532d 58%,#0b3d24)}
-.addPopPill.account{right:0;bottom:0;background:radial-gradient(circle at 35% 28%,#4f8ef7,#2563eb 55%,#1d4ed8)}
-#addPop.on .addPopPill{opacity:1;transform:none;pointer-events:auto}
-#addPop.on .addPopPill.income{transition-delay:.02s}
-#addPop.on .addPopPill.expense{transition-delay:.09s}
-#addPop.on .addPopPill.account{transition-delay:.16s}
-.addPopCoin{position:absolute;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e8c26a 55%,#c9972f);border:1.5px solid #b8860b;color:#7a5510;font-size:11px;font-weight:900;box-shadow:0 4px 10px rgba(120,85,10,.35);opacity:0;pointer-events:none;transition:opacity .3s .18s}
-#addPop.on .addPopCoin{opacity:1;animation:coinFloat 2.6s ease-in-out infinite}
-.addPopCoin.c1{left:6px;top:2px}.addPopCoin.c2{right:14px;top:-16px;width:26px;height:26px;font-size:13px;animation-delay:.4s}
-.addPopCoin.c3{left:calc(50% - 11px);bottom:-34px;animation-delay:.8s}.addPopCoin.c4{right:-4px;bottom:104px;width:18px;height:18px;font-size:9px;animation-delay:1.2s}
-.addPopCoin.c5{left:64px;top:-24px;width:18px;height:18px;font-size:9px;animation-delay:1.6s}
-@keyframes coinFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@media (prefers-reduced-motion:reduce){.addPopPill{transition:opacity .15s}#addPop.on .addPopCoin{animation:none}}
+.addPopBox{position:absolute;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));width:min(286px,calc(100% - 44px));aspect-ratio:2/1;transform:translateX(-50%) translateY(16px) scale(.86) rotate(-3deg);transform-origin:50% 100%;opacity:0;transition:opacity .18s,transform .34s cubic-bezier(.2,1.35,.4,1)}
+#addPop.on .addPopBox{opacity:1;transform:translateX(-50%)}
+.dialWheel{position:absolute;inset:0;border-radius:999px 999px 16px 16px;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 1.5px rgba(217,174,63,.75),0 18px 36px rgba(11,61,36,.34),inset 0 1px 0 rgba(255,255,255,.5);
+ background:conic-gradient(from 270deg at 50% 100%,transparent 0deg 59.3deg,#fff 59.3deg 60.7deg,transparent 60.7deg 119.3deg,#fff 119.3deg 120.7deg,transparent 120.7deg 180deg,transparent 180deg),conic-gradient(from 270deg at 50% 100%,#1d9e4b 0deg 60deg,#0b3d24 60deg 120deg,#2563eb 120deg 180deg,transparent 180deg)}
+.dialWheel::before{content:"";position:absolute;left:50%;bottom:0;width:47%;aspect-ratio:2/1;transform:translateX(-50%);border-radius:999px 999px 0 0;background:var(--bg);box-shadow:0 0 0 3px #fff,0 -2px 10px rgba(11,61,36,.14);z-index:1}
+.dialSec{position:absolute;inset:0;z-index:2;color:#fff;font-size:12.5px;font-weight:850;letter-spacing:.1px;-webkit-tap-highlight-color:transparent}
+.dialSec:active{filter:brightness(1.14)}
+.dialSec:focus-visible{outline:3px solid #d9ae3f;outline-offset:-5px}
+.dialSec.income{clip-path:polygon(0 0,50% 0,50% 100%,0 100%)}
+.dialSec.expense{clip-path:polygon(24% 0,76% 0,50% 100%)}
+.dialSec.account{clip-path:polygon(50% 0,100% 0,100% 100%,50% 100%)}
+.dialLab{position:absolute;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.05;text-shadow:0 1px 3px rgba(0,0,0,.28);pointer-events:none}
+.dialLab .apIc{display:grid;place-items:center;font-size:17px;font-weight:850;line-height:1}
+.dialLab .apIc svg{width:19px;height:19px}
+.dialSec.income .dialLab{left:9%;bottom:17%}
+.dialSec.expense .dialLab{left:50%;top:8%;transform:translateX(-50%)}
+.dialSec.account .dialLab{right:7%;bottom:17%}
+@media (prefers-reduced-motion:reduce){.addPopBox{transition:opacity .15s}}
 /* modal sheet — one sticky X */
 .modal{position:fixed;inset:0;background:rgba(29,43,31,.45);display:none;z-index:80}
 .modal.on{display:flex;align-items:flex-end;justify-content:center}
@@ -1012,7 +1011,7 @@ td,th{overflow-wrap:anywhere}
  <div class="txSelBar" id="dashSelBar"></div>
  <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
  <div id="dashTx"></div>
- <p class="homeVer" id="homeVer">Expenses v115</p>
+ <p class="homeVer" id="homeVer">Expenses v116</p>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
 </section>
 
@@ -1062,7 +1061,7 @@ td,th{overflow-wrap:anywhere}
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
  <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Bank accounts &amp; cards same in every book. Cash balance, transactions, budget, EMI, Saving Challenge, goals, Lent, subscriptions &amp; recurring bills separate per book. Budget oro book-inum oro month-inum separate — next month budget Budget screen-il ippol thanne set cheyyam. Oro book-inum default bank vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v115 Seven-Day Bars</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v115 Seven-Day Bars widget (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v116 Dial Wheel</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v116 Dial Wheel + Premium Line icons (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-widgets"><button class="setHead" onclick="toggleSet('widgets')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><span class="setHeadMain"><b>Widgets</b><small id="widgetsSub">Home-il kanikkenda widgets add cheyyu</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="widgetsBox"></div><p class="muted">Add cheytha widget mathram Home hero swipe-il varum. Add cheythillenkil kanikkilla. Remove cheythaal Home-il ninnu povum, data povilla.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
@@ -1081,10 +1080,11 @@ td,th{overflow-wrap:anywhere}
 
 <div id="addPop" onclick="addPopBackdrop(event)" role="dialog" aria-label="Add">
  <div class="addPopBox">
-  <span class="addPopCoin c1" aria-hidden="true">₹</span><span class="addPopCoin c2" aria-hidden="true">₹</span><span class="addPopCoin c3" aria-hidden="true">₹</span><span class="addPopCoin c4" aria-hidden="true">₹</span><span class="addPopCoin c5" aria-hidden="true">₹</span>
-  <button class="addPopPill income" onclick="addPopGo('income')"><span class="apIc" aria-hidden="true">₹</span>Income</button>
-  <button class="addPopPill expense" onclick="addPopGo('expense')"><span class="apIc" aria-hidden="true">−</span>Expense</button>
-  <button class="addPopPill account" onclick="addPopGo('accounts')"><span class="apIc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/><circle cx="17.5" cy="14.5" r="1" fill="currentColor"/></svg></span>Account</button>
+  <div class="dialWheel">
+   <button class="dialSec income" onclick="addPopGo('income')" aria-label="Add income"><span class="dialLab"><span class="apIc" aria-hidden="true">₹</span>Income</span></button>
+   <button class="dialSec expense" onclick="addPopGo('expense')" aria-label="Add expense"><span class="dialLab"><span class="apIc" aria-hidden="true">−</span>Expense</span></button>
+   <button class="dialSec account" onclick="addPopGo('accounts')" aria-label="Accounts"><span class="dialLab"><span class="apIc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/><circle cx="17.5" cy="14.5" r="1" fill="currentColor"/></svg></span>Account</span></button>
+  </div>
  </div>
 </div>
 
@@ -1095,16 +1095,16 @@ td,th{overflow-wrap:anywhere}
 "use strict";
 var KEY="expensesTracker.v1",DRIVE_FILE="expenses-tracker.json",CLIENT_ID="79823977509-rs1ch1o0stghjrlhf73nnto3s4muk7s4.apps.googleusercontent.com";
 
-function stdSvg(path){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>'}
+function stdSvg(path){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>'}
 var STD_PATHS={
-Food:'<path d="M7 3v7M4 3v4a3 3 0 0 0 6 0V3M7 10v11M17 3c-2 1-3 4-3 7h3v11"/>',
-Groceries:'<path d="M4 5h2l2 11h10l2-8H7"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>',
-Shopping:'<path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
-Transport:'<path d="M5 16 6.5 7h11L19 16M5 16h14M7 19v-3M17 19v-3"/><circle cx="8" cy="13" r="1"/><circle cx="16" cy="13" r="1"/>',
-Bills:'<path d="M13 2 5 13h6l-1 9 8-11h-6l1-9Z"/>',
+Food:'<path d="M4 17h16M5 17a7 7 0 0 1 14 0M12 10V8M10 8h4M3 20h18"/>',
+Groceries:'<path d="M5 10h14l-1.5 9h-11L5 10Z"/><path d="M8.5 10a3.5 3.5 0 0 1 7 0M9 14v2.5M12 14v2.5M15 14v2.5"/>',
+Shopping:'<path d="M5.5 8h13l-1 12h-11l-1-12Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/><circle cx="9" cy="12" r=".6"/><circle cx="15" cy="12" r=".6"/>',
+Transport:'<path d="M4 16l1.6-6A2 2 0 0 1 7.5 8.5h9A2 2 0 0 1 18.4 10L20 16M4 16h16M6 19v-3M18 19v-3"/><path d="M8 8.5 9.5 12h5L16 8.5"/><circle cx="7.5" cy="13.5" r=".7"/><circle cx="16.5" cy="13.5" r=".7"/>',
+Bills:'<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21V3Z"/><path d="M9 8h6M9 12h6"/>',
 Entertainment:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/>',
 Healthcare:'<path d="M12 21s-7-4.5-9-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 5.5-9 10-9 10Z"/><path d="M12 8v6M9 11h6"/>',
-Fuel:'<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9l3 3v6a2 2 0 0 0 4 0V9l-3-3"/><path d="M8 7h4v4H8z"/>',
+Fuel:'<path d="M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16M3 21h13M14 9l3.5 3.5V18a2 2 0 0 0 4 0V9.5L18 6"/><path d="M8 6.5h3.5V10H8z"/>',
 Clothing:'<path d="m8 4-5 4 3 3 2-1v10h8V10l2 1 3-3-5-4a4 4 0 0 1-8 0Z"/>',
 Others:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
 Salary:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v2M3 13h18"/>',
@@ -1133,8 +1133,18 @@ List:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1"/><circle cx
 Pot:'<path d="M8 4h8M9 4c0 2-3 3-3 7a6 6 0 0 0 12 0c0-4-3-5-3-7"/><path d="M7 20h10M12 11v.01"/>',
 Swap:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>'
 };
-STD_PATHS.Other=STD_PATHS.Others;STD_PATHS.Borrow=STD_PATHS.Lent;
-function catIcon(c){return stdSvg(STD_PATHS[c]||STD_PATHS.Tag)}
+STD_PATHS.Other=STD_PATHS.Others;STD_PATHS.Borrow=STD_PATHS.Lent;STD_PATHS.Health=STD_PATHS.Healthcare;STD_PATHS.Grocery=STD_PATHS.Groceries;STD_PATHS.Restaurant=STD_PATHS.Food;
+function catIcon(c){if(STD_PATHS[c])return stdSvg(STD_PATHS[c]);var n=String(c||"").toLowerCase();
+ if(/fuel|petrol|diesel|gas/.test(n))return stdSvg(STD_PATHS.Fuel);
+ if(/groc|veget|fruit|milk|supermarket|rice/.test(n))return stdSvg(STD_PATHS.Groceries);
+ if(/food|restaurant|cafe|biryani|snack|tea|coffee|dinner|lunch|breakfast/.test(n))return stdSvg(STD_PATHS.Food);
+ if(/shop|cloth|dress|shoe/.test(n))return stdSvg(/cloth|dress|shirt/.test(n)?STD_PATHS.Clothing:STD_PATHS.Shopping);
+ if(/transport|travel|bus|train|taxi|auto|car|bike/.test(n))return stdSvg(STD_PATHS.Transport);
+ if(/bill|rent|electric|water|recharge|mobile|internet|wifi/.test(n))return stdSvg(STD_PATHS.Bills);
+ if(/health|medical|doctor|pharma|hospital/.test(n))return stdSvg(STD_PATHS.Healthcare);
+ if(/salary|income|business/.test(n))return stdSvg(STD_PATHS.Salary);
+ if(/save|saving|goal|invest/.test(n))return stdSvg(STD_PATHS.Savings);
+ return stdSvg(STD_PATHS.Tag)}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function localISO(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function today(){return localISO(new Date())}
@@ -1591,7 +1601,7 @@ function txDateLabel(d){var x=new Date(d+"T00:00:00");return isNaN(x)?d:x.toLoca
 var CAT_COLS={Others:"#64748b",Other:"#64748b","Credit card bill":"#ef4444",Food:"#1e6b3a",Shopping:"#3b82f6",Fuel:"#fb923c",Bills:"#ca8a04",Groceries:"#16a34a",Transport:"#6366f1",Entertainment:"#9333ea",Healthcare:"#0891b2",Clothing:"#db2777",EMI:"#f87171",Subscriptions:"#7c3aed",Savings:"#059669",Salary:"#0f766e",Business:"#0284c7",Rent:"#b45309",Transfer:"#64748b",Lent:"#b45309",Borrow:"#b45309"};
 function catCol(c){if(CAT_COLS[c])return CAT_COLS[c];var pal=["#1e6b3a","#3b82f6","#b45309","#7c3aed","#e11d48","#16a34a"],h=0,st=String(c||"");for(var i=0;i<st.length;i++)h=(h*31+st.charCodeAt(i))>>>0;return pal[h%pal.length]}
 function catGrad(c){var col=typeof c==="string"&&c.charAt(0)==="#"?c:catCol(c);
- return "linear-gradient(145deg,color-mix(in srgb,"+col+" 68%,#fff),"+col+" 58%,color-mix(in srgb,"+col+" 82%,#000))"}
+ return "radial-gradient(130% 75% at 50% 0%,rgba(255,255,255,.30),rgba(255,255,255,0) 55%),linear-gradient(145deg,color-mix(in srgb,"+col+" 68%,#fff),"+col+" 58%,color-mix(in srgb,"+col+" 82%,#000))"}
 function txWhen(d){var x=new Date(d+"T00:00:00");if(isNaN(x))return d;var t=new Date();t.setHours(0,0,0,0);var diff=Math.round((t-x)/86400000);
  if(diff===0)return"Today";if(diff===1)return"Yesterday";if(diff>1&&diff<7)return diff+" days ago";
  return x.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:x.getFullYear()!==t.getFullYear()?"numeric":undefined})}
@@ -4438,7 +4448,7 @@ function aiConfirmRows(){
   navigator.serviceWorker.addEventListener("controllerchange",function(){
    if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});
   window.addEventListener("load",function(){
-   navigator.serviceWorker.register("sw.js?v=115",{updateViaCache:"none"})
+   navigator.serviceWorker.register("sw.js?v=116",{updateViaCache:"none"})
     .then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
      reg.update()}).catch(function(){})})}
