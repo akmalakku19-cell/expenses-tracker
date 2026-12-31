@@ -1,11 +1,11 @@
-/* Expenses Tracker — v112 Fan Pop Plus — centre + tap cheythaal Income/Expense/Account pills fan pole, gold-ring X (v111 EMI Timeline Due, Add buttons mukalil (v110 no budget popup, v109 cash book, v108 budget clean — neat & clean budget screen (v107 budget per book + month kept) (v106 pills, v105 widgets, v103 calendar, v101 render fix kept).
+/* Expenses Tracker — v113 Gold Halo Plus — dark-green centre +, gold ring + soft glow, centre-pop Income/Expense/Account (v111 EMI Timeline Due, Add buttons mukalil (v110 no budget popup, v109 cash book, v108 budget clean — neat & clean budget screen (v107 budget per book + month kept) (v106 pills, v105 widgets, v103 calendar, v101 render fix kept).
    Page navigations are NETWORK-FIRST (fresh HTML whenever online,
    cached copy only as offline fallback) so a new upload shows on
    the very next open instead of getting stuck in old cache.
    Assets stay cache-first with background refresh.
    Old caches are deleted on activate. Data lives in
    localStorage/Drive, never in this cache — untouched. */
-var CACHE = "et-v112";
+var CACHE = "et-v113";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   "./apple-touch-icon.png"];
