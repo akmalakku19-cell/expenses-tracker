@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:110 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:111 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -751,8 +751,45 @@ button.anDay:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
 .chalLab{font-size:11px;letter-spacing:.08em;font-weight:800;color:var(--muted);margin-top:14px}
 /* EMI + goals + budget */
 .emiCard{margin-top:12px}
-.emiCalcHead{display:flex;align-items:center;justify-content:space-between}
-.emiTag{background:var(--pale);color:var(--forest2);font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:99px}
+.secTop{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:10px 0 9px;min-width:0}
+.secTop h3{margin:0;font-size:17px;line-height:1.15}
+.secTop p{margin:2px 0 0;font-size:11.5px;color:var(--muted);font-weight:700}
+.secAdd{flex:0 0 auto;background:linear-gradient(145deg,var(--forest),var(--forest2));color:#fff;font-weight:800;font-size:12.5px;min-height:34px;padding:6px 13px;border-radius:99px;box-shadow:var(--shadow);white-space:nowrap}
+.emiHero{display:grid;grid-template-columns:1fr 1fr 1.15fr;background:linear-gradient(135deg,#0b3d24,#14532d 58%,#1b5e3e);color:#fff;border-radius:16px;padding:12px 13px;box-shadow:var(--shadow);margin-bottom:10px;min-width:0}
+.emiHero>div{min-width:0;padding:0 10px}
+.emiHero>div:first-child{padding-left:0}
+.emiHero>div+div{border-left:1px solid rgba(255,255,255,.28)}
+.emiHero small{display:block;font-size:10px;letter-spacing:.11em;font-weight:800;color:#cfe8cf;white-space:nowrap}
+.emiHero b{display:block;font-size:16px;line-height:1.25;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.emiItem{padding:13px}
+.emiItemHead{display:flex;align-items:center;gap:10px;min-width:0}
+.emiIcon{flex:0 0 38px;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#f87171,#dc2626);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px;box-shadow:0 6px 14px rgba(220,38,38,.25)}
+.emiItemHead>div:nth-child(2){flex:1;min-width:0}
+.emiItemHead b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.emiItemHead small{display:block;color:var(--muted);font-size:11.5px;font-weight:700;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.emiEdit{flex:0 0 auto;background:var(--pale);color:var(--forest2);font-weight:800;font-size:12px;min-height:30px;padding:5px 14px;border-radius:99px}
+.emiTimeline{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin:12px -13px 2px;padding:2px 13px 4px;-webkit-overflow-scrolling:touch}
+.emiTimeline::-webkit-scrollbar{display:none}
+.emiTrack{display:flex;justify-content:space-between;position:relative;width:max-content;min-width:100%}
+.emiTrack:before{content:"";position:absolute;left:39px;right:39px;top:37px;height:5px;border-radius:99px;background:var(--pale2)}
+.emiTrack.single:before{display:none}
+.emiNode{position:relative;flex:0 0 78px;min-width:78px;background:none;border:0;padding:0 3px;text-align:center;color:var(--ink);font:inherit;cursor:pointer}
+.emiNodeDate{display:block;font-size:12.5px;font-weight:800;min-height:16px;white-space:nowrap}
+.emiDot{position:relative;z-index:1;width:30px;height:30px;margin:7px auto 6px;border-radius:50%;border:3px solid var(--forest);background:#fff;display:grid;place-items:center;font-size:11px;font-weight:900;color:var(--forest2)}
+.emiNode.paid .emiDot{background:var(--forest);color:#fff}
+.emiNode.next .emiDot{box-shadow:0 0 0 5px var(--pale)}
+.emiNode.overdue .emiDot{border-color:#dc2626;color:#dc2626;box-shadow:0 0 0 5px #fee2e2}
+.emiNodeAmt{display:block;font-size:12.5px;font-weight:800;color:var(--forest2);white-space:nowrap}
+.emiNodeSt{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:1px;white-space:nowrap}
+.emiNode.overdue .emiNodeSt{color:#dc2626}
+.emiRows{margin-top:8px}
+.emiCalcToggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;padding:0;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-height:40px}
+.emiCalcToggle b{display:block;font-size:14.5px}
+.emiCalcToggle small{display:block;color:var(--muted);font-size:11.5px;font-weight:700;margin-top:1px}
+.emiCalcChev{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--pale);color:var(--forest2);display:grid;place-items:center;font-weight:900;transition:transform .2s}
+.emiCalcCard.open .emiCalcChev{transform:rotate(90deg)}
+.emiCalcBody{display:none;margin-top:6px}
+.emiCalcCard.open .emiCalcBody{display:block}
 .emiField{margin:10px 0}
 .emiField label{margin:0}
 .emiNum{width:96px;text-align:right;font-weight:800}
@@ -772,10 +809,6 @@ button.anDay:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
  background:conic-gradient(var(--forest) calc(var(--p,0)*1%),var(--pale) 0)}
 .goalRing i{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;
  font-style:normal;font-weight:800;font-size:12.5px}
-.ticks{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-.tick{min-width:38px;height:38px;padding:0 8px;border-radius:12px;background:var(--card);
- border:1px solid var(--line);font-weight:700;font-size:13px}
-.tick.paid{background:var(--forest);border-color:var(--forest);color:#fff}
 /* lock + splash */
 #lock{position:fixed;inset:0;z-index:130;background:linear-gradient(180deg,var(--bg),var(--bg2));
  display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
@@ -967,7 +1000,7 @@ td,th{overflow-wrap:anywhere}
  <div class="txSelBar" id="dashSelBar"></div>
  <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
  <div id="dashTx"></div>
- <p class="homeVer" id="homeVer">Expenses v110</p>
+ <p class="homeVer" id="homeVer">Expenses v111</p>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
 </section>
 
@@ -977,11 +1010,11 @@ td,th{overflow-wrap:anywhere}
  <button class="btn2" style="margin-top:10px" onclick="openTransfer()">Transfer between accounts</button></div>
  <div class="moneySec" id="msec-cash"><div id="cashBox"></div><div id="cashDetail"></div>
  <h3>Transfer</h3><button class="btn2" onclick="openTransfer()">Transfer between accounts</button></div>
- <div class="moneySec" id="msec-bank"><div class="swipe" id="bankSwipe"></div><div id="bankDetail"></div><button class="btn2" onclick="editAccount()">+ Add bank account</button>
+ <div class="moneySec" id="msec-bank"><div class="secTop"><div><h3>Bank Accounts</h3><p>Balance ella book-ilum same</p></div><button class="secAdd" onclick="editAccount()">+ Add bank account</button></div><div class="swipe" id="bankSwipe"></div><div id="bankDetail"></div>
  <h3>Transfer</h3><button class="btn2" onclick="openTransfer()">Transfer between accounts</button></div>
- <div class="moneySec" id="msec-credit"><div class="swipe" id="cardSwipe"></div><div id="creditDetail"></div><button class="btn2" onclick="editCard()">+ Add card</button></div>
+ <div class="moneySec" id="msec-credit"><div class="secTop"><div><h3>Cards</h3><p>Credit / debit cards</p></div><button class="secAdd" onclick="editCard()">+ Add card</button></div><div class="swipe" id="cardSwipe"></div><div id="creditDetail"></div></div>
  <div class="moneySec" id="msec-lent"><div id="lentBox"></div></div>
- <div class="moneySec" id="msec-emi"><div id="emiBox"></div><div class="card emiCard"><div class="emiCalcHead"><b>EMI Calculator</b><span class="emiTag">Random calculation</span></div>
+ <div class="moneySec" id="msec-emi"><div id="emiBox"></div><div class="card emiCard emiCalcCard" id="emiCalcCard"><button class="emiCalcToggle" onclick="toggleEmiCalc()" aria-expanded="false" id="emiCalcToggle"><span><b>EMI Calculator</b><small>Try any loan • extra payment plan</small></span><span class="emiCalcChev" aria-hidden="true">›</span></button><div class="emiCalcBody">
 <div class="emiField"><div class="between"><label for="emiCalcAmt">Loan amount ₹</label><input id="emiCalcAmt" class="emiNum" type="number" inputmode="decimal" min="0" value="500000" oninput="calcEmi('amt')"></div><input id="emiRangeAmt" class="emiRange" type="range" min="10000" max="5000000" step="5000" value="500000" oninput="calcEmi('rAmt')"></div>
 <div class="emiField"><div class="between"><label for="emiCalcRate">Interest rate % / year</label><input id="emiCalcRate" class="emiNum" type="number" inputmode="decimal" min="0" step="0.1" value="10" oninput="calcEmi('rate')"></div><input id="emiRangeRate" class="emiRange" type="range" min="0" max="24" step="0.1" value="10" oninput="calcEmi('rRate')"></div>
 <div class="emiField"><div class="between"><label for="emiCalcMonths">Tenure (months)</label><input id="emiCalcMonths" class="emiNum" type="number" inputmode="numeric" min="1" value="60" oninput="calcEmi('months')"></div><input id="emiRangeMonths" class="emiRange" type="range" min="6" max="360" step="1" value="60" oninput="calcEmi('rMonths')"></div>
@@ -989,10 +1022,10 @@ td,th{overflow-wrap:anywhere}
 <div class="emiField"><div class="between"><label for="emiExtraMonthly">Extra every month ₹</label><input id="emiExtraMonthly" class="emiNum" type="number" inputmode="decimal" min="0" value="0" oninput="calcEmi('extra')"></div><input id="emiRangeExtra" class="emiRange" type="range" min="0" max="50000" step="500" value="0" oninput="calcEmi('rExtra')"></div>
 <div class="emiGrid2"><label>One-time prepayment ₹<input id="emiPrepay" type="number" inputmode="decimal" min="0" value="0" oninput="calcEmi()"></label><label>Prepay after (months)<input id="emiPrepayAfter" type="number" inputmode="numeric" min="0" value="12" oninput="calcEmi()"></label></div>
 <div class="emiOut"><div><small>Monthly EMI</small><b id="emiCalcMonthly">—</b></div><div><small>Payoff time</small><b id="emiPayoff">—</b></div><div><small>Total interest</small><b id="emiCalcInterest">—</b></div><div><small>Interest saved</small><b id="emiSaved" class="amtPos">—</b></div><div class="full"><small>Total payable</small><b id="emiCalcTotal">—</b></div></div>
-<div class="emiAmortHead">Amortization summary</div><div id="emiAmort" class="emiAmort"></div></div><button class="btn2" onclick="editEmi()">+ Add EMI</button></div>
- <div class="moneySec" id="msec-goals"><div id="goalBox"></div><button class="btn2" onclick="editGoal()">+ Add savings goal</button></div>
+<div class="emiAmortHead">Amortization summary</div><div id="emiAmort" class="emiAmort"></div></div></div></div>
+ <div class="moneySec" id="msec-goals"><div class="secTop"><div><h3>Savings Goals</h3><p>Active book mathram</p></div><button class="secAdd" onclick="editGoal()">+ Add savings goal</button></div><div id="goalBox"></div></div>
  <div class="moneySec" id="msec-kudka"><div class="chalTop"><span class="muted" style="font-weight:800">Saving Challenge</span><button class="chalAdd" onclick="openChallengeAdd()">+ New challenge</button></div><div id="challengeBox"></div></div>
- <div class="moneySec" id="msec-bills"><div id="billBox"></div><button class="btn2" onclick="editRecBill()">+ Add recurring bill</button></div>
+ <div class="moneySec" id="msec-bills"><div class="secTop"><div><h3>Recurring Bills</h3><p>Active book mathram</p></div><button class="secAdd" onclick="editRecBill()">+ Add recurring bill</button></div><div id="billBox"></div></div>
  <div class="moneySec" id="msec-subscriptions"><div class="subAddBar"><button class="subAddBtn" onclick="editSub()">+ Add subscription</button></div><div id="subBox"></div></div>
 </section>
 
@@ -1017,7 +1050,7 @@ td,th{overflow-wrap:anywhere}
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
  <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Bank accounts &amp; cards same in every book. Cash balance, transactions, budget, EMI, Saving Challenge, goals, Lent, subscriptions &amp; recurring bills separate per book. Budget oro book-inum oro month-inum separate — next month budget Budget screen-il ippol thanne set cheyyam. Oro book-inum default bank vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v110 No Popup</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v110 No Popup (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v111 EMI Timeline</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v111 EMI Timeline (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-widgets"><button class="setHead" onclick="toggleSet('widgets')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><span class="setHeadMain"><b>Widgets</b><small id="widgetsSub">Home-il kanikkenda widgets add cheyyu</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="widgetsBox"></div><p class="muted">Add cheytha widget mathram Home hero swipe-il varum. Add cheythillenkil kanikkilla. Remove cheythaal Home-il ninnu povum, data povilla.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
@@ -2288,7 +2321,7 @@ function saveEntry(){syncDraft();if(!( +draft.amount>0))return toast("Enter amou
  var rd=(typeof anDateOpen!=="undefined")?anDateOpen:"";save();closeModal();render();toast("Saved ✓");
  if(rd&&draft.date===rd)anOpenDate(rd)}
 function deleteEntry(){if(!confirm("Delete this entry?"))return;var rd=(typeof anDateOpen!=="undefined")?anDateOpen:"";state.entries=state.entries.filter(function(e){return e.id!==draft.id});save();closeModal();render();toast("Deleted");if(rd)anOpenDate(rd)}
-/* v110: budget-exceeded popup removed — dashboard Budget pie + Budget screen-il over amount kanam, entry save cheyyumbo popup illa. */
+/* v111: EMI Timeline Due — Add mukalil, clean writing, due-date timeline, calculator collapsed; vere sections Add-um mukalil. v110: budget-exceeded popup removed — dashboard Budget pie + Budget screen-il over amount kanam, entry save cheyyumbo popup illa. */
 
 
 
@@ -2455,26 +2488,62 @@ function mmDragStart(e,row){
 }
 
 /* My Money */
+/* v111 EMI Timeline Due */
+function emiDueDate(m,i){
+ var st=new Date(String(m.start||today())+"T00:00:00");if(isNaN(st))st=new Date();
+ var day=+m.dueDay||st.getDate();
+ var first=dateOn(st.getFullYear(),st.getMonth(),day);
+ var shift=first<new Date(st.getFullYear(),st.getMonth(),st.getDate())?1:0;
+ return localISO(dateOn(st.getFullYear(),st.getMonth()+shift+i,day))}
+function emiNextIndex(m){for(var i=0;i<+m.months;i++){if(!(m.paid||[]).some(function(x){return x.index===i}))return i}return -1}
+function fmtDateClean(iso){var d=new Date(String(iso||"")+"T00:00:00");return isNaN(d)?String(iso||"—"):d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+function renderEmis(){
+ var list=curItems("emis"),active=list.filter(function(m){return emiNextIndex(m)>=0});
+ var monthly=active.reduce(function(a,m){return a+(+m.monthly||0)},0);
+ var rem=list.reduce(function(a,m){return a+Math.max(0,+m.months-(m.paid||[]).length)*(+m.monthly||0)},0);
+ var nextIso="";
+ active.forEach(function(m){var d=emiDueDate(m,emiNextIndex(m));if(!nextIso||d<nextIso)nextIso=d});
+ var html='<div class="secTop"><div><h3>Your EMIs</h3><p>'+active.length+' active • '+esc(activeBook().name)+' book</p></div>'
+  +'<button class="secAdd" onclick="editEmi()">+ Add EMI</button></div>'
+  +'<div class="emiHero"><div><small>MONTHLY</small><b>'+fmt(monthly)+'</b></div>'
+  +'<div><small>REMAINING</small><b>'+fmt(rem)+'</b></div>'
+  +'<div><small>NEXT DUE</small><b>'+(nextIso?fmtDateClean(nextIso):"Done ✓")+'</b></div></div>';
+ if(!list.length)return html+'<div class="card"><p class="muted">No EMI in '+esc(activeBook().name)+' book yet. Add above to track due dates.</p></div>';
+ return html+list.map(function(m){
+  var paid=(m.paid||[]).length,total=(+m.monthly||0)*(+m.months||0);
+  var left=Math.max(0,+m.months-paid)*(+m.monthly||0),nextIdx=emiNextIndex(m),td=today();
+  var nodes=Array.from({length:+m.months||0},function(_,i){
+   var p=(m.paid||[]).find(function(x){return x.index===i}),due=emiDueDate(m,i);
+   var isNext=i===nextIdx,over=isNext&&due<td;
+   var st=p?"Paid":over?"Overdue":isNext?"Next due":"Due";
+   return '<button class="emiNode'+(p?" paid":"")+(isNext?" next":"")+(over?" overdue":"")+'" title="'+(p?("Paid "+fmtDateClean(p.date)):"Tap to tick paid")+'" aria-label="'+esc(m.name)+' month '+(i+1)+', due '+fmtDateClean(due)+', '+st+'" onclick="toggleEmiTick(\''+m.id+'\','+i+')">'
+    +'<span class="emiNodeDate">'+fmtDateShort(due)+'</span>'
+    +'<span class="emiDot">'+(p?"✓":i+1)+'</span>'
+    +'<span class="emiNodeAmt">'+fmt(m.monthly)+'</span>'
+    +'<span class="emiNodeSt">'+st+'</span></button>'}).join("");
+  return '<div class="card emiItem"><div class="emiItemHead"><span class="emiIcon">'+esc(String(m.name||"E").trim().charAt(0).toUpperCase()||"E")+'</span>'
+   +'<div><b>'+esc(m.name)+'</b><small>'+fmt(m.monthly)+'/month • '+m.months+' months</small></div>'
+   +'<button class="emiEdit" onclick="editEmi(\''+m.id+'\')">Edit</button></div>'
+   +'<div class="emiTimeline"><div class="emiTrack'+((+m.months||0)<2?" single":"")+'">'+nodes+'</div></div>'
+   +'<div class="emiRows"><div class="detRow"><span>Paid</span><b>'+paid+' / '+m.months+'</b></div>'
+   +'<div class="detRow"><span>Remaining</span><b>'+fmt(left)+'</b></div>'
+   +'<div class="detRow"><span>Total</span><b>'+fmt(total)+'</b></div></div></div>'}).join("")}
+function toggleEmiCalc(){var c=$("emiCalcCard"),t=$("emiCalcToggle");if(!c)return;
+ var open=c.classList.toggle("open");if(t)t.setAttribute("aria-expanded",open?"true":"false");
+ if(open)calcEmi()}
 function renderMoney(){
  var cash=state.accounts.find(function(a){return a.type==="cash"});
  $("cashBox").innerHTML='<div class="acct cashCard bankCard" style="'+cashStyle()+'"><div class="between"><div class="bankName">Cash</div><div class="cardKind">WALLET</div></div><div class="bal">'+fmt(accountBalance(cash))+'</div><div class="sub">Balance • '+esc(activeBook().name)+' book • Used '+fmt(acctMonth(cash).out)+' this month • Opening '+fmt(cashOpening())+'</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">₹ INR</div></div><div class="acctPills" style="margin-top:9px"><button class="acctPill" onclick="editAccount(\'cash\')">Edit</button></div></div>';
  var banks=state.accounts.filter(function(a){return a.type==="bank"});
  $("bankSwipe").innerHTML=banks.length?banks.map(function(a){var isDef=defaultBank()&&defaultBank().id===a.id;return '<div class="acct bankCard" style="'+bankStyle(a.name,a.id)+'"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?("DEFAULT • "+activeBook().name.toUpperCase()):"BANK")+'</div></div><div class="bal">'+fmt(accountBalance(a))+'</div><div class="sub">Balance • Used '+fmt(acctMonth(a).out)+' this month</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(a.last4)+'</div></div><div class="acctPills" style="margin-top:9px"><button class="acctPill" onclick="editAccount(\''+a.id+'\')">Edit</button>'+defBtn(a)+'</div></div>'}).join("")
-  :'<div class="card" style="min-width:82%"><p class="muted">No bank account yet. Add below — balance will tally automatically.</p></div>';
+  :'<div class="card" style="min-width:82%"><p class="muted">No bank account yet. Add above — balance will tally automatically.</p></div>';
  $("cardSwipe").innerHTML=state.cards.length?state.cards.map(function(c){
   var out=c.kind==="credit"?cardOutstanding(c):0;
   return '<div class="acct bankCard" style="'+(c.kind==="credit"?creditStyle(c.bank,c.id):bankStyle(c.bank,c.id))+'"><div class="between"><div class="bankName">'+esc(c.bank)+'</div><div class="cardKind">'+(c.kind==="credit"?"CREDIT CARD":"DEBIT CARD")+'</div></div><div class="bal">'+(c.kind==="credit"?fmt(out):"—")+'</div><div class="sub">'+(c.kind==="credit"?'Outstanding • Due '+ordinalDay(c.dueDay)+' • Spent '+fmt(cardMonth(c).spent)+' this month • Bill day '+c.billDay+(c.limit?" • Limit "+fmt(c.limit):""):'Debit card')+'</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(c.last4)+'</div></div>'
   +'<div class="acctPills" style="margin-top:9px"><button class="acctPill" onclick="editCard(\''+c.id+'\')">Edit</button>'+(c.kind==="credit"?'<button class="acctPill" onclick="openBill(\''+c.id+'\')">Bill</button><button class="acctPill" onclick="payBill(\''+c.id+'\')">Pay bill</button>':"")+'</div></div>'}).join("")
-  :'<div class="card" style="min-width:82%"><p class="muted">No cards yet. Add debit / credit card below.</p></div>';
+  :'<div class="card" style="min-width:82%"><p class="muted">No cards yet. Add debit / credit card above.</p></div>';
  renderLent();
- $("emiBox").innerHTML=curItems("emis").length?curItems("emis").map(function(m){
-  var paid=(m.paid||[]).length,total=+m.monthly* +m.months,rem=(+m.months-paid)* +m.monthly;
-  return '<div class="card"><div class="between"><b>'+esc(m.name)+'</b><button class="btn2" style="width:auto;padding:7px 11px" onclick="editEmi(\''+m.id+'\')">Edit</button></div>'
-  +'<p class="muted">'+fmt(m.monthly)+'/month • Started '+esc(m.start)+' • '+m.months+' months • Total '+fmt(total)+'<br>Paid '+paid+"/"+m.months+" • Remaining "+fmt(rem)+" • Next due "+esc(nextEmiDue(m)||"Done ✓")+'</p>'
-  +'<div class="bar"><i style="width:'+(m.months?paid/m.months*100:0)+'%"></i></div><p class="small">Tap month tick when paid:</p><div class="ticks">'
-  +Array.from({length:+m.months},function(_,i){var p=(m.paid||[]).find(function(x){return x.index===i});
-   return '<button class="tick '+(p?"paid":"")+'" title="'+(p?esc(p.date):"")+'" onclick="toggleEmiTick(\''+m.id+'\','+i+')">'+(p?"✓":i+1)+'</button>'}).join("")+'</div></div>'}).join("")
-  : '<div class="card"><p class="muted">No EMI in '+esc(activeBook().name)+' book yet. Add below to track monthly ticks.</p></div>';
+ $("emiBox").innerHTML=renderEmis();
 
  /* Detailed account sections */
  (function(){
@@ -2494,7 +2563,7 @@ function renderMoney(){
    +'<div class="detRow"><span>Used / spent this month</span><b class="amtNeg">-'+fmt(mm.out)+'</b></div>'
    +'<div class="detRow"><span>Transactions</span><b>'+mm.count+'</b></div>'
    +'<h3>Recent transactions</h3>'+detTx(mm.list)+'</div>'}).join("")
-   :'<div class="card"><p class="muted">No bank account yet. Add below.</p></div>';
+   :'<div class="card"><p class="muted">No bank account yet. Add above.</p></div>';
   var credits2=state.cards.filter(function(c){return c.kind==="credit"});
   $("creditDetail").innerHTML=credits2.length?credits2.map(function(c){var mm=cardMonth(c),out2=cardOutstanding(c);
    return '<div class="card"><div class="between"><b>'+esc(c.bank)+(c.last4?' ••••'+esc(c.last4):"")+'</b><b>'+fmt(out2)+'</b></div>'
@@ -2506,7 +2575,7 @@ function renderMoney(){
    +'<div class="detRow"><span>Due day</span><b>'+c.dueDay+'</b></div>'
    +'<div class="detRow"><span>Transactions</span><b>'+mm.count+'</b></div>'
    +'<h3>Recent transactions</h3>'+detTx(mm.list)+'</div>'}).join("")
-   :'<div class="card"><p class="muted">No credit card yet. Add below.</p></div>';
+   :'<div class="card"><p class="muted">No credit card yet. Add above.</p></div>';
  })();
  renderAccounts();renderSubs();renderGoals();renderRecBills();renderChallenge();
 }
@@ -2560,7 +2629,7 @@ function renderGoals(){var el=$("goalBox");if(!el)return;
   +'<p class="muted">'+fmt(g.saved)+' saved of '+fmt(g.target)+'<br>Left '+fmt(left)+(g.deadline?" • By "+esc(g.deadline):"")+(left<=0?" • Done ✓":"")+'</p>'
   +'<div class="bar"><i style="width:'+pct+'%"></i></div></div></div>'
   +'<div class="row" style="margin-top:8px"><button class="btn" onclick="addGoalMoney(\''+g.id+'\')">+ Add money</button><button class="btn2" onclick="editGoal(\''+g.id+'\')">Edit</button></div></div>'}).join("")
-  :'<div class="card"><p class="muted">No savings goal in '+esc(activeBook().name)+' book yet. Add emergency fund, travel, phone etc below.</p></div>'}
+  :'<div class="card"><p class="muted">No savings goal in '+esc(activeBook().name)+' book yet. Add emergency fund, travel, phone etc above.</p></div>'}
 function editGoal(id){var g=id?state.goals.find(function(x){return x.id===id}):{id:uid(),name:"",target:"",saved:0,deadline:""};
  openModal('<h2>'+(id?"Edit":"Add")+' savings goal</h2><label>Goal name</label><input id="gName" placeholder="e.g. Emergency fund" value="'+esc(g.name)+'">'
  +'<label>Target amount ₹</label><input id="gTarget" type="number" value="'+esc(g.target)+'">'
@@ -2805,7 +2874,7 @@ function renderRecBills(){var el=$("billBox");if(!el)return;
   +'<p class="muted">Due '+esc(x.nextDate)+(due?" • 🔴 Overdue":soon?" • ⏰ Due in "+diff+" day(s)":"")
   +' • '+esc(x.cycle)+'<br>Paid by '+esc(recBillPayLabel(x))+(x.category?" • "+esc(x.category):"")+'</p>'
   +'<div class="row"><button class="btn" onclick="markRecBillPaid(\''+x.id+'\')">✓ Tick paid</button><button class="btn2" onclick="editRecBill(\''+x.id+'\')">Edit</button></div></div>'}).join("")
-  :'<div class="card"><p class="muted">No recurring bills in '+esc(activeBook().name)+' book yet. Add electricity, recharge, rent, water etc below.</p></div>'}
+  :'<div class="card"><p class="muted">No recurring bills in '+esc(activeBook().name)+' book yet. Add electricity, recharge, rent, water etc above.</p></div>'}
 var billDraft=null;
 function editRecBill(id){var x=id?state.bills.find(function(v){return v.id===id}):null;
  billDraft=x?Object.assign({},x):{id:uid(),bookId:curBookId(),name:"",amount:"",cycle:"monthly",nextDate:today(),category:"Bills",payMethod:"cash",accountId:"cash",cardId:""};
@@ -4381,7 +4450,7 @@ function aiConfirmRows(){
   navigator.serviceWorker.addEventListener("controllerchange",function(){
    if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});
   window.addEventListener("load",function(){
-   navigator.serviceWorker.register("sw.js?v=110",{updateViaCache:"none"})
+   navigator.serviceWorker.register("sw.js?v=111",{updateViaCache:"none"})
     .then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
      reg.update()}).catch(function(){})})}
