@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:114 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:115 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -151,23 +151,28 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .budgetLegend span{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .budgetLegend i{flex:0 0 auto;width:9px;height:9px;border-radius:50%}
 .budgetLegend b{margin-left:auto;font-size:11.5px}
-/* v105 Widgets: Daily Spend Line Chart (Settings-il add cheythaal mathram) */
-.lineCard{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:11px 12px;box-shadow:var(--shadow);height:100%;display:flex;flex-direction:column}
-.lineTop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.lineTop b{font-size:12px;font-weight:800;color:var(--forest2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lineTop span{font-size:11px;color:var(--muted);white-space:nowrap}
-.lineAmt{font-size:20px;font-weight:900;letter-spacing:-.5px;margin-top:3px;white-space:nowrap}
-.lineHint{font-size:11px;color:var(--muted);margin-top:1px}
-.lineChartWrap{position:relative;flex:1;min-height:96px;margin-top:6px;touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.lineChartWrap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.lineGuide{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed #c9a227;opacity:0;pointer-events:none}
-.lineDot{position:absolute;width:11px;height:11px;border-radius:50%;background:#c9a227;border:2.5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3);transform:translate(-50%,-50%);opacity:0;pointer-events:none}
-.lineTip{position:absolute;top:-4px;transform:translateX(-50%);background:var(--forest2);color:#fff;font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;z-index:2}
-.lineHL{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.lineHL>div{background:var(--pale);border-radius:10px;padding:6px 9px;min-width:0}
-.lineHL small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.4px;color:var(--muted)}
-.lineHL b{display:block;font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lineHL span{display:block;font-size:10px;color:var(--muted)}
+/* v115 Widgets: Daily Spend Seven-Day Bars (v105 line chart replace;
+   Settings-il add cheythaal mathram Home hero swipe-il varum) */
+.sevenCard{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:11px 12px;box-shadow:var(--shadow);height:100%;display:flex;flex-direction:column}
+.sevenTop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sevenTop b{font-size:12px;font-weight:800;color:var(--forest2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sevenAvg{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--forest2);background:var(--pale);border-radius:99px;padding:4px 10px;white-space:nowrap}
+.sevenAmtRow{display:flex;align-items:baseline;gap:9px;margin-top:3px;min-width:0}
+.sevenAmt{font-size:20px;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
+.sevenRange{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sevenBarsWrap{position:relative;flex:1;min-height:104px;margin-top:4px}
+.sevenAvgLine{position:absolute;left:0;right:0;border-top:2px dashed #d9ae3f;pointer-events:none;z-index:1}
+.sevenAvgLine span{position:absolute;right:0;top:-15px;font-size:9.5px;font-weight:800;color:#a07c1e}
+.sevenBars{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.sevenCol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.sevenVal{font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap;margin-bottom:3px}
+.sevenCol.today .sevenVal{color:var(--forest2);font-weight:900}
+.sevenBar{width:64%;max-width:34px;min-height:3px;border-radius:7px;background:#8cc896;flex:0 0 auto}
+.sevenBar.max{background:linear-gradient(180deg,var(--forest),var(--forest2))}
+.sevenBar.today{background:linear-gradient(180deg,#e8c55c,#d9ae3f);box-shadow:0 2px 8px rgba(217,174,63,.45)}
+.sevenDay{font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.1}
+.sevenCol.today .sevenDay{color:var(--forest2);font-weight:900}
+.sevenTodayLab{font-size:9.5px;font-weight:800;color:var(--forest2);line-height:1.1;min-height:11px}
 .widRow{display:flex;align-items:center;gap:10px;padding:9px 0}
 .widIc{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--pale);color:var(--forest2);display:grid;place-items:center}
 .widIc svg{width:21px;height:21px}
@@ -991,15 +996,13 @@ td,th{overflow-wrap:anywhere}
    <div class="heroCalHead"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
    <div class="heroCalGrid" id="heroCalGrid"></div>
   </div></div>
-  <div class="heroPage" id="heroWidgetPage" style="display:none"><div class="lineCard">
-   <div class="lineTop"><b id="lineTitle">Daily spend</b><span id="lineMonth"></span></div>
-   <div class="lineAmt" id="lineAmt">₹0</div>
-   <div class="lineHint">Touch / drag cheyyu — date + amount kanikkum</div>
-   <div class="lineChartWrap" id="lineChartWrap" role="img" aria-label="Daily spend line chart. Touch to see date and amount."><div id="lineSvg"></div><div class="lineGuide" id="lineGuide"></div><div class="lineDot" id="lineDot"></div><div class="lineTip" id="lineTip"></div></div>
-   <div class="lineHL"><div><small>▲ HIGH</small><b id="lineHigh">₹0</b><span id="lineHighDate"></span></div><div><small>▼ LOW</small><b id="lineLow">₹0</b><span id="lineLowDate"></span></div></div>
+  <div class="heroPage" id="heroWidgetPage" style="display:none"><div class="sevenCard">
+   <div class="sevenTop"><b id="sevenTitle">Daily spend • Last 7 days</b><span class="sevenAvg" id="sevenAvg">Avg ₹0</span></div>
+   <div class="sevenAmtRow"><div class="sevenAmt" id="sevenAmt">Today ₹0</div><span class="sevenRange" id="sevenRange"></span></div>
+   <div class="sevenBarsWrap" id="sevenBarsWrap" role="img" aria-label="Daily spend last seven days bar chart. Tap a bar to see that day."><div class="sevenAvgLine" id="sevenAvgLine" style="display:none"><span>avg</span></div><div class="sevenBars" id="sevenBars"></div></div>
   </div></div>
  </div>
- <div class="shotDots" id="heroDots"><button class="on" aria-label="Spent summary" onclick="goHeroPage(0)"></button><button aria-label="Budget used pie chart" onclick="goHeroPage(1)"></button><button aria-label="Spending calendar" onclick="goHeroPage(2)"></button><button id="heroDotWidget" aria-label="Daily spend line chart" onclick="goHeroPage(3)" style="display:none"></button></div>
+ <div class="shotDots" id="heroDots"><button class="on" aria-label="Spent summary" onclick="goHeroPage(0)"></button><button aria-label="Budget used pie chart" onclick="goHeroPage(1)"></button><button aria-label="Spending calendar" onclick="goHeroPage(2)"></button><button id="heroDotWidget" aria-label="Daily spend seven-day bars" onclick="goHeroPage(3)" style="display:none"></button></div>
  <div class="between shotSec"><h2>Categories</h2><button class="seePill" onclick="show('history')">See all →</button></div>
  <div class="card catBox"><div class="catCircles" id="dashCats"></div></div>
  <p class="catNote" id="catNote"></p>
@@ -1009,7 +1012,7 @@ td,th{overflow-wrap:anywhere}
  <div class="txSelBar" id="dashSelBar"></div>
  <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
  <div id="dashTx"></div>
- <p class="homeVer" id="homeVer">Expenses v114</p>
+ <p class="homeVer" id="homeVer">Expenses v115</p>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
 </section>
 
@@ -1059,7 +1062,7 @@ td,th{overflow-wrap:anywhere}
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
  <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Bank accounts &amp; cards same in every book. Cash balance, transactions, budget, EMI, Saving Challenge, goals, Lent, subscriptions &amp; recurring bills separate per book. Budget oro book-inum oro month-inum separate — next month budget Budget screen-il ippol thanne set cheyyam. Oro book-inum default bank vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v114 Gold Coin</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v114 Gold Coin Bubbles (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v115 Seven-Day Bars</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v115 Seven-Day Bars widget (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-widgets"><button class="setHead" onclick="toggleSet('widgets')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><span class="setHeadMain"><b>Widgets</b><small id="widgetsSub">Home-il kanikkenda widgets add cheyyu</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="widgetsBox"></div><p class="muted">Add cheytha widget mathram Home hero swipe-il varum. Add cheythillenkil kanikkilla. Remove cheythaal Home-il ninnu povum, data povilla.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
@@ -1162,8 +1165,10 @@ if(!state.accounts.some(function(a){return a&&a.type==="cash"}))state.accounts.u
    blank aayi. Data poyittilla, render mathram ninnathaayirunnu. */
 var BOOK_SCOPED=["lent","emis","subscriptions","goals","bills","challenges","kudka"];
 function normalizeState(){state.settings=Object.assign({},DEFAULTS.settings,state.settings||{});
- /* v105: widgets default empty — add cheythaal mathram Home-il. Unknown/duplicate ozhivakkum. */
- state.settings.widgets=Array.isArray(state.settings.widgets)?state.settings.widgets.filter(function(w,i,a){return w==="dailyLine"&&a.indexOf(w)===i}):[];if(state.settings.theme!=="light"&&state.settings.theme!=="dark")state.settings.theme="dark";
+ /* v105: widgets default empty — add cheythaal mathram Home-il. Unknown/duplicate ozhivakkum.
+    v115: pazhaya dailyLine widget sevenDay aayi migrate cheyyum — add cheythathu
+    nashtapedilla, Seven-Day Bars thanne Home-il varum. */
+ state.settings.widgets=Array.isArray(state.settings.widgets)?state.settings.widgets.map(function(w){return w==="dailyLine"?"sevenDay":w}).filter(function(w,i,a){return w==="sevenDay"&&a.indexOf(w)===i}):[];if(state.settings.theme!=="light"&&state.settings.theme!=="dark")state.settings.theme="dark";
  state.entries=state.entries||[];state.accounts=state.accounts||structuredClone(DEFAULTS.accounts);
  state.cards=state.cards||[];state.lent=state.lent||[];state.emis=state.emis||[];
  state.subscriptions=state.subscriptions||[];state.goals=state.goals||[];state.bills=state.bills||[];state.kudka=Array.isArray(state.kudka)?state.kudka:[];state.challenges=Array.isArray(state.challenges)?state.challenges:[];try{migrateKudkaToChallenges()}catch(e){console.warn("challenge migration skipped",e)}
@@ -1766,7 +1771,7 @@ function renderDashAccounts(){
 /* Dashboard + render */
 function budgetTotal(b){return (+b.amount||0)+(b.topups||[]).reduce(function(s,t){return s+(+t.amount||0)},0)}
 
-function heroPageFromScroll(left,width){var step=Math.max(1,width-32);var maxP=widgetAdded("dailyLine")?3:2;return width>0?Math.max(0,Math.min(maxP,Math.round(left/step))):0}
+function heroPageFromScroll(left,width){var step=Math.max(1,width-32);var maxP=widgetAdded("sevenDay")?3:2;return width>0?Math.max(0,Math.min(maxP,Math.round(left/step))):0}
 function goHeroPage(i){var el=$("heroSwipe");if(!el)return;el.scrollTo({left:i*Math.max(1,el.clientWidth-32),behavior:"smooth"});updateHeroDots(i)}
 function updateHeroDots(i){var d=$("heroDots");if(!d)return;Array.prototype.forEach.call(d.children,function(b,j){b.className=j===i?"on":""})}
 function setupHeroSwipe(){var el=$("heroSwipe");if(!el||el.dataset.ready)return;el.dataset.ready="1";el.addEventListener("scroll",function(){updateHeroDots(heroPageFromScroll(el.scrollLeft,el.clientWidth))},{passive:true})}
@@ -1782,7 +1787,7 @@ function safeRender(name,fn,fallback){try{return fn()}catch(e){
 /* v105 Widgets: Settings-il add cheythaal mathram Home hero swipe-il
    varum, illenkil page-um dot-um kanikkilla (Abdul: "ith add akiyal
    awde vana mathi ilenkil kanikenda"). Default onnum added alla. */
-var WIDGET_DEFS=[{id:"dailyLine",name:"Daily Spend Line Chart",desc:"Ee month oro date-ile spend line chart. Touch cheythaal date + amount, High / Low mark-um und."}];
+var WIDGET_DEFS=[{id:"sevenDay",name:"Daily Spend Seven-Day Bars",desc:"Last 7 days spend bars — today gold, gold dashed avg line. Bar tap cheythaal aa day-ile transactions kanikkum."}];
 function widgetAdded(id){return !!(state.settings&&Array.isArray(state.settings.widgets)&&state.settings.widgets.indexOf(id)>=0)}
 function toggleWidget(id){
  if(!state.settings)state.settings={};
@@ -1797,7 +1802,7 @@ function renderWidgets(){
  var box=$("widgetsBox");if(!box)return;
  box.innerHTML=WIDGET_DEFS.map(function(w){
   var on=widgetAdded(w.id);
-  return '<div class="widRow"><span class="widIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="m4 15 5-6 4 3 6-8"/><circle cx="19" cy="4" r="1.6"/></svg></span>'
+  return '<div class="widRow"><span class="widIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M7 20v-6M12 20V7M17 20v-9"/></svg></span>'
    +'<span class="widMain"><b>'+esc(w.name)+'</b><small>'+esc(w.desc)+(on?' <b style="color:var(--forest2)">• Added ✓</b>':'')+'</small></span>'
    +'<button type="button" class="widBtn'+(on?" added":"")+'" onclick="toggleWidget(\''+w.id+'\')" aria-pressed="'+on+'">'+(on?"Remove":"Add")+'</button></div>'}).join("");
  var n=(state.settings.widgets||[]).length,sub=$("widgetsSub");
@@ -1805,83 +1810,56 @@ function renderWidgets(){
  syncHeroWidgets();
 }
 function syncHeroWidgets(){
- var on=widgetAdded("dailyLine"),page=$("heroWidgetPage"),dot=$("heroDotWidget");
+ var on=widgetAdded("sevenDay"),page=$("heroWidgetPage"),dot=$("heroDotWidget");
  if(page)page.style.display=on?"":"none";
  if(dot)dot.style.display=on?"":"none";
  if(!on)updateHeroDots(Math.min(2,heroPageFromScroll($("heroSwipe")?$("heroSwipe").scrollLeft:0,$("heroSwipe")?$("heroSwipe").clientWidth:0)));
 }
-/* Daily line chart: active book, ee month, innu vare ulla days.
-   High = ettavum kooduthal spend ulla day; Low = spend ulla days-il
-   ettavum kuranja day (₹0 days low aayi edukilla, demo pole). */
-var dailyLineData=null;
-function renderDailyLine(entries,now){
- if(!$("lineSvg"))return null;
- entries=Array.isArray(entries)?entries:[];now=now||new Date();
- var y=now.getFullYear(),mo=now.getMonth(),todayD=now.getDate();
- var days=[],total=0;
- for(var d=1;d<=todayD;d++)days.push(0);
- entries.forEach(function(e){
+/* v115 Seven-Day Bars: active book, last 7 days (innu + munpu 6 days,
+   month maarinaalum correct — bookEntries full edukkum, month entries alla).
+   Avg = 7 days total / 7. Today gold, ettavum kooduthal ulla day dark green
+   (today thanne max aanel gold thanne). Bar tap = aa day transactions. */
+function renderSevenDay(now){
+ if(!$("sevenBars"))return null;
+ now=now||new Date();
+ var days=[];
+ for(var k=6;k>=0;k--){
+  var dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()-k);
+  var iso=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
+  days.push({iso:iso,dt:dt,amt:0,today:k===0});}
+ var byIso={};days.forEach(function(d){byIso[d.iso]=d});
+ bookEntries().forEach(function(e){
   if(e.type!=="expense")return;
-  var dd=+String(e.date||"").slice(8,10);
-  if(dd>=1&&dd<=todayD){days[dd-1]+=(+e.amount||0);total+=(+e.amount||0)}});
- var hi=-1,lo=-1;
- days.forEach(function(v,i){
-  if(v>0&&(hi<0||v>days[hi]))hi=i;
-  if(v>0&&(lo<0||v<days[lo]))lo=i});
- dailyLineData={days:days,y:y,mo:mo,hi:hi,lo:lo,total:total};
- $("lineTitle").textContent="Daily spend • "+activeBook().name;
- $("lineMonth").textContent=now.toLocaleDateString("en-IN",{month:"long",year:"numeric"});
- $("lineAmt").textContent=fmt(total);
- var monShort=now.toLocaleDateString("en-IN",{month:"short"});
- $("lineHigh").textContent=hi>=0?fmt(days[hi]):"₹0";
- $("lineHighDate").textContent=hi>=0?((hi+1)+" "+monShort):"No spend yet";
- $("lineLow").textContent=lo>=0?fmt(days[lo]):"₹0";
- $("lineLowDate").textContent=lo>=0?((lo+1)+" "+monShort+" • spend ulla day"):"No spend yet";
- var W=320,H=120,padX=8,padT=14,padB=10,maxV=hi>=0?days[hi]:0;
- function px(i){return days.length>1?padX+i*(W-2*padX)/(days.length-1):W/2}
- function py(v){return maxV>0?(H-padB)-(v/maxV)*(H-padT-padB):H-padB}
- var pts=days.map(function(v,i){return px(i).toFixed(1)+","+py(v).toFixed(1)}).join(" ");
- var area=days.length?("M"+px(0).toFixed(1)+","+(H-padB)+" L"+days.map(function(v,i){return px(i).toFixed(1)+","+py(v).toFixed(1)}).join(" L")+" L"+px(days.length-1).toFixed(1)+","+(H-padB)+" Z"):"";
- var marks="";
- if(hi>=0)marks+='<circle cx="'+px(hi).toFixed(1)+'" cy="'+py(days[hi]).toFixed(1)+'" r="4.5" fill="#1e6b3a" stroke="#fff" stroke-width="2"/>';
- if(lo>=0&&lo!==hi)marks+='<circle cx="'+px(lo).toFixed(1)+'" cy="'+py(days[lo]).toFixed(1)+'" r="4.5" fill="#c9a227" stroke="#fff" stroke-width="2"/>';
- $("lineSvg").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'
-  +(area?'<path d="'+area+'" fill="rgba(30,107,58,.14)"/>':"")
-  +(days.length>1?'<polyline points="'+pts+'" fill="none" stroke="#1e6b3a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>':"")
-  +marks+'</svg>';
- hideLineTip();
- setupLineTouch();
- return dailyLineData;
-}
-function hideLineTip(){
- ["lineGuide","lineDot","lineTip"].forEach(function(id){var e=$(id);if(e)e.style.opacity="0"})}
-function showLineTip(clientX){
- var wrap=$("lineChartWrap");if(!wrap||!dailyLineData||!dailyLineData.days.length)return;
- var r=wrap.getBoundingClientRect();if(!r.width)return;
- var frac=Math.max(0,Math.min(1,(clientX-r.left)/r.width));
- var n=dailyLineData.days.length;
- /* svg padX 8/320 proportion adjust cheythu nearest day */
- var inner=Math.max(0,Math.min(1,(frac-8/320)/(1-16/320)));
- var i=n>1?Math.round(inner*(n-1)):0;
- var v=dailyLineData.days[i];
- var xFrac=n>1?(8+i*(320-16)/(n-1))/320:0.5;
- var maxV=dailyLineData.hi>=0?dailyLineData.days[dailyLineData.hi]:0;
- var yFrac=maxV>0?(110-(v/maxV)*96)/120:110/120;
- var guide=$("lineGuide"),dot=$("lineDot"),tip=$("lineTip");
- if(guide){guide.style.left=(xFrac*100)+"%";guide.style.opacity="1"}
- if(dot){dot.style.left=(xFrac*100)+"%";dot.style.top=(yFrac*100)+"%";dot.style.opacity="1"}
- if(tip){
-  var dt=new Date(dailyLineData.y,dailyLineData.mo,i+1);
-  tip.textContent=dt.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+" • "+fmt(v);
-  tip.style.left=(Math.max(0.14,Math.min(0.86,xFrac))*100)+"%";tip.style.opacity="1"}
-}
-function setupLineTouch(){
- var wrap=$("lineChartWrap");if(!wrap||wrap.dataset.ready)return;wrap.dataset.ready="1";
- var down=false;
- wrap.addEventListener("pointerdown",function(ev){down=true;try{wrap.setPointerCapture(ev.pointerId)}catch(e){}showLineTip(ev.clientX)});
- wrap.addEventListener("pointermove",function(ev){if(down||ev.pointerType==="mouse")showLineTip(ev.clientX)});
- ["pointerup","pointercancel","pointerleave"].forEach(function(t){
-  wrap.addEventListener(t,function(){down=false;if(t!=="pointerup")hideLineTip()})});
+  var d=byIso[String(e.date||"").slice(0,10)];
+  if(d)d.amt+=(+e.amount||0)});
+ var total=days.reduce(function(a,d){return a+d.amt},0);
+ var avg=total/7,maxV=days.reduce(function(a,d){return Math.max(a,d.amt)},0);
+ var today=days[6];
+ $("sevenTitle").textContent="Daily spend \u2022 Last 7 days \u2022 "+activeBook().name;
+ $("sevenAvg").textContent="Avg "+fmt(avg);
+ $("sevenAmt").textContent="Today "+fmt(today.amt);
+ var r0=days[0].dt,r1=today.dt;
+ $("sevenRange").textContent=(r0.getMonth()===r1.getMonth()
+  ? r0.getDate()+" \u2013 "+r1.getDate()+" "+r1.toLocaleDateString("en-IN",{month:"short"})
+  : r0.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+" \u2013 "+r1.toLocaleDateString("en-IN",{day:"numeric",month:"short"}));
+ /* Bar area: max bar = wrap height-inte 64% (value/day/Today labels-inu
+    place venam); avg line bar bottom-il ninnu (day+Today labels ~28px) same scale. */
+ var scale=maxV>0?64/maxV:0;
+ var avgLine=$("sevenAvgLine");
+ if(avgLine){
+  if(maxV>0&&avg>0){avgLine.style.display="";avgLine.style.bottom="calc(28px + "+(avg*scale).toFixed(2)+"%)"}
+  else avgLine.style.display="none";}
+ $("sevenBars").innerHTML=days.map(function(d){
+  var h=maxV>0?Math.max(2,d.amt*scale):2;
+  var cls="sevenBar"+(d.today?" today":(d.amt===maxV&&maxV>0?" max":""));
+  var letter=d.dt.toLocaleDateString("en-IN",{weekday:"narrow"});
+  return '<button type="button" class="sevenCol'+(d.today?" today":"")+'" onclick="anOpenDate(\''+d.iso+'\',true)" aria-label="'
+   +esc(txDateLabel(d.iso))+", spent "+fmt(d.amt)+'">'
+   +'<span class="sevenVal">'+(d.amt?fmtK(d.amt):"\u2013")+'</span>'
+   +'<span class="'+cls+'" style="height:'+h.toFixed(1)+'%"></span>'
+   +'<span class="sevenDay">'+esc(letter)+'</span>'
+   +'<span class="sevenTodayLab">'+(d.today?"Today":"")+'</span></button>'}).join("");
+ return {days:days,total:total,avg:avg,max:maxV};
 }
 /* v102: swipe next box = Budget used piechart, category-wise.
    Pie slices = ee month active book expense categories; centre % =
@@ -2031,7 +2009,7 @@ function render(){
    el.innerHTML='<div class="bankCard" style="'+cashStyle()+'" onclick="openMoneySection(\'accounts\')"><div class="between"><div class="bankName">Accounts</div><div class="cardKind">WALLET</div></div><div class="bal">'+fmt(0)+'</div><div class="sub">Tap to open accounts</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">₹ INR</div></div></div>'});
  safeRender("budgetPie",function(){renderBudgetPie(m,t)});
  safeRender("heroCalendar",function(){renderHeroCalendar(m,now)});
- safeRender("widgets",function(){syncHeroWidgets();if(widgetAdded("dailyLine"))renderDailyLine(m,now)});
+ safeRender("widgets",function(){syncHeroWidgets();if(widgetAdded("sevenDay"))renderSevenDay(now)});
  safeRender("money",renderMoney);
  safeRender("budget",renderBudget);
  safeRender("history",renderHistory);
@@ -4460,7 +4438,7 @@ function aiConfirmRows(){
   navigator.serviceWorker.addEventListener("controllerchange",function(){
    if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});
   window.addEventListener("load",function(){
-   navigator.serviceWorker.register("sw.js?v=114",{updateViaCache:"none"})
+   navigator.serviceWorker.register("sw.js?v=115",{updateViaCache:"none"})
     .then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
      reg.update()}).catch(function(){})})}
