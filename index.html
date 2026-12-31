@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:113 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:114 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -444,7 +444,7 @@ input[type=file]{padding:10px;font-size:16px}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));
  width:min(430px,calc(100% - 18px));height:52px;background:var(--card);border:1px solid var(--line2);
  border-radius:999px;box-shadow:0 8px 26px rgba(60,80,50,.16);display:flex;align-items:center;
- padding:5px;z-index:50}
+ padding:5px;z-index:65}
 nav>button{flex:1;height:42px;border-radius:999px;display:flex;flex-direction:column;align-items:center;
  justify-content:center;gap:1px;font-size:10.5px;font-weight:600;color:var(--muted);min-width:0}
 nav>button .nic{display:grid;place-items:center}
@@ -456,20 +456,28 @@ nav>button.plus{flex:0 0 44px;width:44px;height:44px;border-radius:50%;
 nav>button.plus .plusGlyph{display:block;line-height:1;transition:transform .28s cubic-bezier(.2,1.2,.4,1)}
 nav>button.plus.open{border-color:#e8c26a;box-shadow:0 0 0 3px rgba(217,174,63,.38),0 0 24px rgba(217,174,63,.55),0 10px 24px rgba(11,61,36,.42)}
 nav>button.plus.open .plusGlyph{transform:rotate(45deg)}
-/* Gold Halo Plus (v113): dark-green circle, gold ring + soft glow; centre-pop Income / Expense / Account */
-#addPop{position:fixed;inset:0;z-index:60;background:rgba(29,43,31,.28);opacity:0;pointer-events:none;transition:opacity .22s}
+/* Gold Coin Bubbles (v114): Gold Halo + tap -> Income/Expense/Account gold-rim coin bubbles, small rupee coins float */
+#addPop{position:fixed;inset:0;z-index:60;background:rgba(29,43,31,.34);opacity:0;pointer-events:none;transition:opacity .22s}
 #addPop.on{opacity:1;pointer-events:auto}
-.addPopBox{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));width:min(356px,calc(100% - 22px));height:122px}
-.addPopPill{position:absolute;width:112px;min-height:44px;display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:6px 11px 6px 7px;box-shadow:0 12px 28px rgba(40,60,35,.22);font-size:12.5px;font-weight:800;color:var(--ink);opacity:0;transform:translateY(16px) scale(.55);transform-origin:50% 100%;pointer-events:none;transition:opacity .2s,transform .34s cubic-bezier(.2,1.45,.4,1)}
-.addPopPill .apIc{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff}
-.addPopPill .apIc svg{width:16px;height:16px}
-.addPopPill.income{left:0;bottom:0}.addPopPill.income .apIc{background:linear-gradient(145deg,#2e8b57,var(--forest2))}
-.addPopPill.expense{left:calc(50% - 56px);bottom:52px;transition-delay:0s}.addPopPill.expense .apIc{background:linear-gradient(145deg,#f59e0b,#d97706)}
-.addPopPill.account{right:0;bottom:0}.addPopPill.account .apIc{background:linear-gradient(145deg,#38bdf8,#0284c7)}
+.addPopBox{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));width:min(356px,calc(100% - 22px));height:196px}
+.addPopPill{position:absolute;width:104px;height:104px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:4px solid #d9ae3f;color:#fff;font-size:14px;font-weight:800;opacity:0;transform:translateY(26px) scale(.45);transform-origin:50% 100%;pointer-events:none;transition:opacity .2s,transform .38s cubic-bezier(.2,1.45,.4,1);box-shadow:inset 0 0 0 2px rgba(255,238,175,.55),inset 0 -14px 24px rgba(0,0,0,.18),0 0 18px rgba(217,174,63,.45),0 14px 28px rgba(40,60,35,.28)}
+.addPopPill::before{content:"";position:absolute;top:10px;left:16px;width:34px;height:18px;border-radius:50%;background:rgba(255,255,255,.38);transform:rotate(-18deg);pointer-events:none}
+.addPopPill .apIc{display:grid;place-items:center;font-size:27px;font-weight:800;line-height:1.1;color:#fff}
+.addPopPill .apIc svg{width:30px;height:30px}
+.addPopPill.income{left:0;bottom:0;background:radial-gradient(circle at 35% 28%,#34c759,#1d9e4b 55%,#147a38)}
+.addPopPill.expense{left:calc(50% - 58px);bottom:66px;width:116px;height:116px;z-index:2;background:radial-gradient(circle at 35% 28%,#1f7a45,#14532d 58%,#0b3d24)}
+.addPopPill.account{right:0;bottom:0;background:radial-gradient(circle at 35% 28%,#4f8ef7,#2563eb 55%,#1d4ed8)}
 #addPop.on .addPopPill{opacity:1;transform:none;pointer-events:auto}
 #addPop.on .addPopPill.income{transition-delay:.02s}
 #addPop.on .addPopPill.expense{transition-delay:.09s}
 #addPop.on .addPopPill.account{transition-delay:.16s}
+.addPopCoin{position:absolute;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e8c26a 55%,#c9972f);border:1.5px solid #b8860b;color:#7a5510;font-size:11px;font-weight:900;box-shadow:0 4px 10px rgba(120,85,10,.35);opacity:0;pointer-events:none;transition:opacity .3s .18s}
+#addPop.on .addPopCoin{opacity:1;animation:coinFloat 2.6s ease-in-out infinite}
+.addPopCoin.c1{left:6px;top:2px}.addPopCoin.c2{right:14px;top:-16px;width:26px;height:26px;font-size:13px;animation-delay:.4s}
+.addPopCoin.c3{left:calc(50% - 11px);bottom:-34px;animation-delay:.8s}.addPopCoin.c4{right:-4px;bottom:104px;width:18px;height:18px;font-size:9px;animation-delay:1.2s}
+.addPopCoin.c5{left:64px;top:-24px;width:18px;height:18px;font-size:9px;animation-delay:1.6s}
+@keyframes coinFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.addPopPill{transition:opacity .15s}#addPop.on .addPopCoin{animation:none}}
 /* modal sheet — one sticky X */
 .modal{position:fixed;inset:0;background:rgba(29,43,31,.45);display:none;z-index:80}
 .modal.on{display:flex;align-items:flex-end;justify-content:center}
@@ -1001,7 +1009,7 @@ td,th{overflow-wrap:anywhere}
  <div class="txSelBar" id="dashSelBar"></div>
  <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
  <div id="dashTx"></div>
- <p class="homeVer" id="homeVer">Expenses v113</p>
+ <p class="homeVer" id="homeVer">Expenses v114</p>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
 </section>
 
@@ -1051,7 +1059,7 @@ td,th{overflow-wrap:anywhere}
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
  <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Bank accounts &amp; cards same in every book. Cash balance, transactions, budget, EMI, Saving Challenge, goals, Lent, subscriptions &amp; recurring bills separate per book. Budget oro book-inum oro month-inum separate — next month budget Budget screen-il ippol thanne set cheyyam. Oro book-inum default bank vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v113 Gold Halo</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v113 Gold Halo (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v114 Gold Coin</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v114 Gold Coin Bubbles (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-widgets"><button class="setHead" onclick="toggleSet('widgets')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><span class="setHeadMain"><b>Widgets</b><small id="widgetsSub">Home-il kanikkenda widgets add cheyyu</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="widgetsBox"></div><p class="muted">Add cheytha widget mathram Home hero swipe-il varum. Add cheythillenkil kanikkilla. Remove cheythaal Home-il ninnu povum, data povilla.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
@@ -1070,9 +1078,10 @@ td,th{overflow-wrap:anywhere}
 
 <div id="addPop" onclick="addPopBackdrop(event)" role="dialog" aria-label="Add">
  <div class="addPopBox">
-  <button class="addPopPill income" onclick="addPopGo('income')"><span class="apIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13M6 12l6 6 6-6"/></svg></span>Income</button>
-  <button class="addPopPill expense" onclick="addPopGo('expense')"><span class="apIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V7M6 12l6-6 6 6"/></svg></span>Expense</button>
-  <button class="addPopPill account" onclick="addPopGo('accounts')"><span class="apIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h13v3M4 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2Z"/><circle cx="17" cy="14" r="1"/></svg></span>Account</button>
+  <span class="addPopCoin c1" aria-hidden="true">₹</span><span class="addPopCoin c2" aria-hidden="true">₹</span><span class="addPopCoin c3" aria-hidden="true">₹</span><span class="addPopCoin c4" aria-hidden="true">₹</span><span class="addPopCoin c5" aria-hidden="true">₹</span>
+  <button class="addPopPill income" onclick="addPopGo('income')"><span class="apIc" aria-hidden="true">₹</span>Income</button>
+  <button class="addPopPill expense" onclick="addPopGo('expense')"><span class="apIc" aria-hidden="true">−</span>Expense</button>
+  <button class="addPopPill account" onclick="addPopGo('accounts')"><span class="apIc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/><circle cx="17.5" cy="14.5" r="1" fill="currentColor"/></svg></span>Account</button>
  </div>
 </div>
 
@@ -4451,7 +4460,7 @@ function aiConfirmRows(){
   navigator.serviceWorker.addEventListener("controllerchange",function(){
    if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});
   window.addEventListener("load",function(){
-   navigator.serviceWorker.register("sw.js?v=113",{updateViaCache:"none"})
+   navigator.serviceWorker.register("sw.js?v=114",{updateViaCache:"none"})
     .then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
      reg.update()}).catch(function(){})})}
