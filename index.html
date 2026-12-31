@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:111 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:112 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -454,21 +454,24 @@ nav>button.plus{flex:0 0 44px;width:44px;height:44px;border-radius:50%;
  background:radial-gradient(circle at 35% 30%,#2e8b4f,var(--forest2));color:#fff;font-size:24px;font-weight:600;
  transform:translateY(-13px);border:3px solid var(--bg);box-shadow:0 8px 18px rgba(23,92,49,.35)}
 nav>button.plus .plusGlyph{display:block;line-height:1;transition:transform .28s cubic-bezier(.2,1.2,.4,1)}
+nav>button.plus.open{border-color:#d9ae3f;box-shadow:0 0 0 2px rgba(217,174,63,.35),0 10px 22px rgba(23,92,49,.42)}
 nav>button.plus.open .plusGlyph{transform:rotate(45deg)}
-/* centre + pop — frame 3: Income left, Expense centre-top, Account right */
-#addPop{position:fixed;inset:0;z-index:60;background:rgba(29,43,31,.28);opacity:0;pointer-events:none;transition:opacity .22s}
+/* Fan Pop Plus (v112): tap + — Income / Expense / Account pills fan pole mukalilekku, + appol gold-ring X */
+#addPop{position:fixed;inset:0;z-index:49;background:rgba(29,43,31,.28);opacity:0;pointer-events:none;transition:opacity .22s}
 #addPop.on{opacity:1;pointer-events:auto}
-.addPopBox{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));width:min(356px,calc(100% - 22px));height:122px}
-.addPopPill{position:absolute;width:112px;min-height:44px;display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:6px 11px 6px 7px;box-shadow:0 12px 28px rgba(40,60,35,.22);font-size:12.5px;font-weight:800;color:var(--ink);opacity:0;transform:translateY(16px) scale(.55);transform-origin:50% 100%;pointer-events:none;transition:opacity .2s,transform .34s cubic-bezier(.2,1.45,.4,1)}
-.addPopPill .apIc{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff}
-.addPopPill .apIc svg{width:16px;height:16px}
-.addPopPill.income{left:0;bottom:0}.addPopPill.income .apIc{background:linear-gradient(145deg,#2e8b57,var(--forest2))}
-.addPopPill.expense{left:calc(50% - 56px);bottom:52px;transition-delay:0s}.addPopPill.expense .apIc{background:linear-gradient(145deg,#f59e0b,#d97706)}
-.addPopPill.account{right:0;bottom:0}.addPopPill.account .apIc{background:linear-gradient(145deg,#38bdf8,#0284c7)}
+.addPopBox{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));width:min(356px,calc(100% - 22px));height:140px}
+.fanLines{position:absolute;left:0;top:0;width:100%;height:170px;overflow:visible;pointer-events:none;opacity:0;transition:opacity .25s .08s}
+.fanLines line{stroke:rgba(20,83,45,.45);stroke-width:1.5;stroke-linecap:round}
+#addPop.on .fanLines{opacity:1}
+.addPopPill{position:absolute;width:108px;min-height:42px;display:flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:9px 12px;box-shadow:0 12px 26px rgba(40,60,35,.28);font-size:13px;font-weight:900;color:#fff;opacity:0;pointer-events:none;transition:opacity .18s,transform .38s cubic-bezier(.2,1.45,.4,1)}
+.addPopPill.income{left:6px;bottom:18px;background:linear-gradient(145deg,#22a447,#15803d);transform:translate(72px,42px) scale(.5) rotate(-9deg)}
+.addPopPill.expense{left:calc(50% - 54px);bottom:82px;background:linear-gradient(145deg,#14532d,#0b3d24);transform:translateY(58px) scale(.5)}
+.addPopPill.account{right:6px;bottom:18px;background:linear-gradient(145deg,#2563eb,#1d4ed8);transform:translate(-72px,42px) scale(.5) rotate(9deg)}
 #addPop.on .addPopPill{opacity:1;transform:none;pointer-events:auto}
 #addPop.on .addPopPill.income{transition-delay:.02s}
 #addPop.on .addPopPill.expense{transition-delay:.09s}
 #addPop.on .addPopPill.account{transition-delay:.16s}
+@media (prefers-reduced-motion:reduce){.addPopPill,.fanLines,nav>button.plus .plusGlyph{transition:none}}
 /* modal sheet — one sticky X */
 .modal{position:fixed;inset:0;background:rgba(29,43,31,.45);display:none;z-index:80}
 .modal.on{display:flex;align-items:flex-end;justify-content:center}
@@ -1000,7 +1003,7 @@ td,th{overflow-wrap:anywhere}
  <div class="txSelBar" id="dashSelBar"></div>
  <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
  <div id="dashTx"></div>
- <p class="homeVer" id="homeVer">Expenses v111</p>
+ <p class="homeVer" id="homeVer">Expenses v112</p>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
 </section>
 
@@ -1050,7 +1053,7 @@ td,th{overflow-wrap:anywhere}
 <section id="scr-settings" class="screen"><h2 style="margin-top:11px">Settings</h2>
 <div class="setList">
  <div class="setItem open" id="set-books"><button class="setHead" onclick="toggleSet('books')" aria-expanded="true"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="setHeadMain"><b>Books</b><small>Mine is main • add new book here</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="booksBox"></div><p class="muted">Bank accounts &amp; cards same in every book. Cash balance, transactions, budget, EMI, Saving Challenge, goals, Lent, subscriptions &amp; recurring bills separate per book. Budget oro book-inum oro month-inum separate — next month budget Budget screen-il ippol thanne set cheyyam. Oro book-inum default bank vere set cheyyam. New book add cheyyunnath ivide mathram.</p></div></div>
- <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v111 EMI Timeline</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v111 EMI Timeline (compact). One clean look on every screen.</p></div></div>
+ <div class="setItem" id="set-appearance"><button class="setHead" onclick="toggleSet('appearance')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span><span class="setHeadMain"><b>Appearance</b><small>Forest Cream • v112 Fan Pop</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted">Forest Cream theme • Expenses Tracker v112 Fan Pop (compact). One clean look on every screen.</p></div></div>
  <div class="setItem" id="set-widgets"><button class="setHead" onclick="toggleSet('widgets')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><span class="setHeadMain"><b>Widgets</b><small id="widgetsSub">Home-il kanikkenda widgets add cheyyu</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="widgetsBox"></div><p class="muted">Add cheytha widget mathram Home hero swipe-il varum. Add cheythillenkil kanikkilla. Remove cheythaal Home-il ninnu povum, data povilla.</p></div></div>
  <div class="setItem" id="set-pin"><button class="setHead" onclick="toggleSet('pin')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="setHeadMain"><b>PIN &amp; Face ID</b><small>App lock</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPin()">Set / change PIN</button><button class="btn2" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div><button class="btnDanger" style="margin-top:9px" onclick="removePin()">Remove PIN</button></div></div>
  <div class="setItem" id="set-categories"><button class="setHead" onclick="toggleSet('categories')" aria-expanded="false"><span class="setIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="setHeadMain"><b>Categories</b><small>Expense &amp; income categories</small></span><span class="setArrow" aria-hidden="true">›</span></button><div class="setBody"><div id="catManage"></div></div></div>
@@ -1069,9 +1072,10 @@ td,th{overflow-wrap:anywhere}
 
 <div id="addPop" onclick="addPopBackdrop(event)" role="dialog" aria-label="Add">
  <div class="addPopBox">
-  <button class="addPopPill income" onclick="addPopGo('income')"><span class="apIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13M6 12l6 6 6-6"/></svg></span>Income</button>
-  <button class="addPopPill expense" onclick="addPopGo('expense')"><span class="apIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V7M6 12l6-6 6 6"/></svg></span>Expense</button>
-  <button class="addPopPill account" onclick="addPopGo('accounts')"><span class="apIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h13v3M4 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2Z"/><circle cx="17" cy="14" r="1"/></svg></span>Account</button>
+  <svg class="fanLines" viewBox="0 0 356 170" preserveAspectRatio="none" aria-hidden="true"><line x1="60" y1="122" x2="178" y2="166"/><line x1="178" y1="58" x2="178" y2="166"/><line x1="296" y1="122" x2="178" y2="166"/></svg>
+  <button class="addPopPill income" onclick="addPopGo('income')">Income</button>
+  <button class="addPopPill expense" onclick="addPopGo('expense')">Expense</button>
+  <button class="addPopPill account" onclick="addPopGo('accounts')">Account</button>
  </div>
 </div>
 
@@ -4450,7 +4454,7 @@ function aiConfirmRows(){
   navigator.serviceWorker.addEventListener("controllerchange",function(){
    if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});
   window.addEventListener("load",function(){
-   navigator.serviceWorker.register("sw.js?v=111",{updateViaCache:"none"})
+   navigator.serviceWorker.register("sw.js?v=112",{updateViaCache:"none"})
     .then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
      reg.update()}).catch(function(){})})}
