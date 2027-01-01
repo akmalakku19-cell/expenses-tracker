@@ -1,11 +1,11 @@
-/* Expenses Tracker — v117 Dial Wheel paper-fan open + Premium Line icons (compact semicircle dial viriyum pole open aavum, clean & neat; v116 Dial Wheel, v115 Seven-Day Bars, v111 EMI Timeline Due, Add buttons mukalil (v110 no budget popup, v109 cash book, v108 budget clean — neat & clean budget screen (v107 budget per book + month kept) (v106 pills, v105 widgets, v103 calendar, v101 render fix kept).
+/* Expenses Tracker — v118 Pearl Segment + Premium Line icons (compact ivory segmented bar, Expense centre dark-green pill, clean & neat; v117 Fan Open, v116 Dial Wheel, v115 Seven-Day Bars, v111 EMI Timeline Due, Add buttons mukalil (v110 no budget popup, v109 cash book, v108 budget clean — neat & clean budget screen (v107 budget per book + month kept) (v106 pills, v105 widgets, v103 calendar, v101 render fix kept).
    Page navigations are NETWORK-FIRST (fresh HTML whenever online,
    cached copy only as offline fallback) so a new upload shows on
    the very next open instead of getting stuck in old cache.
    Assets stay cache-first with background refresh.
    Old caches are deleted on activate. Data lives in
    localStorage/Drive, never in this cache — untouched. */
-var CACHE = "et-v117";
+var CACHE = "et-v118";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   "./apple-touch-icon.png"];
