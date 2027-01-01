@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:119 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:120 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1010,7 +1010,7 @@ td,th{overflow-wrap:anywhere}
  <div class="txSelBar" id="dashSelBar"></div>
  <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
  <div id="dashTx"></div>
- <p class="homeVer" id="homeVer">Expenses v119</p>
+ <p class="homeVer" id="homeVer">Expenses v120</p>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
 </section>
 
@@ -1541,6 +1541,29 @@ function accountBalance(a,bookId){
  if(a&&a.type==="cash")return cashBalance(bookId);
  var b=+a.opening||0;state.entries.forEach(function(e){if(e.accountId!==a.id)return;
  if(e.type==="income")b+=+e.amount;else if(e.type==="expense")b-=+e.amount;else if(e.type==="transfer-out")b-=+e.amount;else if(e.type==="transfer-in")b+=+e.amount});return b}
+/* v120: kanikkunna Balance = aa month aa account-ilekku income
+   (transfer-in-um) add cheythittundenkil mathram income - expense.
+   Income add cheythittilla enkil Rs0 thanne — pazhaya month-ile
+   minus Accounts/Dashboard/My Money-il carry aayi kanikkilla;
+   entries History-il thanne undaavum (Abdul, 2027-01-01).
+   Cash book-wise, bank ella bookilum shared (acctMonth pole).
+   accountBalance() all-time tally Edit screen-il mathram. */
+function acctFlow(a,bookId,ym){
+ var bid=bookId||curBookId(),mainId=mainBook().id,inn=0,out=0;
+ if(!a)return{inn:0,out:0};
+ var now=new Date(),key=ym||(now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0"));
+ (state.entries||[]).forEach(function(e){
+  if(!e||e.accountId!==a.id)return;
+  if(a.type==="cash"&&(e.bookId||mainId)!==bid)return;
+  if(String(e.date||"").slice(0,7)!==key)return;
+  if(e.type==="income"||e.type==="transfer-in")inn+=+e.amount||0;
+  else if(e.type==="expense"||e.type==="transfer-out")out+=+e.amount||0});
+ return{inn:inn,out:out}}
+function shownBalance(a,bookId,ym){var f=acctFlow(a,bookId,ym);return f.inn>0?f.inn-f.out:0}
+function balSub(a,bookId){var f=acctFlow(a,bookId);
+ return f.inn>0?("Balance \u2022 Used "+fmt(f.out)+" this month"):"Balance \u2022 No income this month"}
+function cashBalSub(bookId){var f=acctFlow(cashAccount(),bookId);
+ return "Balance \u2022 "+esc(activeBook().name)+" book \u2022 "+(f.inn>0?("Used "+fmt(f.out)+" this month"):"No income this month")}
 function bankAccounts(){return state.accounts.filter(function(a){return a.type==="bank"})}
 /* v93: oro book-inum vere default bank. Book-inu set cheythittillenkil
    global default, athum illenkil first bank. */
@@ -1571,10 +1594,10 @@ function payPill(on,fn,kind,id,ic,icBg,name){
  +(on?'<span class="payPillCheck">\u2713</span>':"")+'</button>'}
 function payDetail(txt){return txt?'<div class="payDetail">'+txt+'</div>':""}
 function paySubHtml(method,selId,fn,bookId){
- if(method==="cash"){var cash=state.accounts.find(function(a){return a.type==="cash"})||{name:"Cash",opening:0};
+ if(method==="cash"){var cash=state.accounts.find(function(a){return a.type==="cash"})||{id:"cash",type:"cash",name:"Cash",opening:0};
   return '<div class="paySelLab">Select account</div><div class="payPills">'
    +payPill(true,fn,"cash","cash","\u20b9","#15803d","Cash")+'</div>'
-   +payDetail('Cash \u2022 '+esc((((state.books||[]).find(function(b){return b.id===(bookId||curBookId())})||activeBook()).name))+' book \u2022 Balance <b>'+esc(fmt(cashBalance(bookId)))+'</b>')}
+   +payDetail('Cash \u2022 '+esc((((state.books||[]).find(function(b){return b.id===(bookId||curBookId())})||activeBook()).name))+' book \u2022 Balance <b>'+esc(fmt(shownBalance(cash,bookId)))+'</b>')}
  if(method==="card"){var cards=state.cards.filter(function(c){return c.kind==="credit"});
   if(!cards.length)return '<p class="muted">No credit cards yet. <a href="#" onclick="openMoneySection(\'credit\');return false">Add credit card in My Money</a></p>';
   var sel=cards.find(function(c){return c.id===selId}),det="";
@@ -1592,7 +1615,7 @@ function paySubHtml(method,selId,fn,bookId){
  var db=defaultBank(),selB=banks.find(function(a){return a.id===selId}),detB="";
  if(selB)detB=esc(selB.name+acctLast4(selB.name,selB.last4))
   +(method==="upi"?' \u2022 UPI':"")+(db&&db.id===selB.id?' \u2022 Default for '+esc(activeBook().name)+' book':"")
-  +' \u2022 Balance <b>'+esc(fmt(accountBalance(selB)))+'</b>';
+  +' \u2022 Balance <b>'+esc(fmt(shownBalance(selB)))+'</b>';
  return '<div class="paySelLab">Select bank</div><div class="payPills">'+banks.map(function(a){var th=bankTheme(a.name,"bank",a.id);
   return payPill(selId===a.id,fn,"bank",a.id,String(a.name||"B").slice(0,1).toUpperCase(),th.c2,a.name+acctLast4(a.name,a.last4))}).join("")+'</div>'
   +payDetail(detB)}
@@ -1761,10 +1784,10 @@ function renderDashAccounts(){
  var banks=state.accounts.filter(function(a){return a.type==="bank"});
  var credits=state.cards.filter(function(c){return c.kind==="credit"});
  var cash=state.accounts.find(function(a){return a.type==="cash"});
- var cashBal=cash?accountBalance(cash):0,cashUsed=cash?acctMonth(cash).out:0;
+ var cashBal=cash?shownBalance(cash):0;
  var html=banks.length?banks.map(function(a){var isDef=defaultBank()&&defaultBank().id===a.id;
   return '<div class="bankCard" style="'+bankStyle(a.name,a.id)+'" onclick="openMoneySection(\'bank\')"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?("DEFAULT • "+activeBook().name.toUpperCase()):"BANK")+'</div></div>'
-  +'<div class="bal">'+fmt(accountBalance(a))+'</div><div class="sub">Balance • Used '+fmt(acctMonth(a).out)+' this month</div>'
+  +'<div class="bal">'+fmt(shownBalance(a))+'</div><div class="sub">'+balSub(a)+'</div>'
   +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(a.last4)+'</div></div></div>'}).join("")
   :'<div class="bankCard" style="'+bankStyle("")+'" onclick="openMoneySection(\'bank\')"><div class="between"><div class="bankName">Bank Accounts</div><div class="cardKind">BANK</div></div><div class="bal">'+fmt(0)+'</div><div class="sub">No bank account yet • Tap to add</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum("")+'</div></div></div>';
  html+=credits.length?credits.map(function(c){var out=Math.max(0,cardOutstanding(c));
@@ -1773,7 +1796,7 @@ function renderDashAccounts(){
   +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(c.last4)+'</div></div></div>'}).join("")
   :'<div class="bankCard" style="'+creditStyle("")+'" onclick="openMoneySection(\'credit\')"><div class="between"><div class="bankName">Credit Cards</div><div class="cardKind">CREDIT CARD</div></div><div class="bal">'+fmt(0)+'</div><div class="sub">Outstanding • Tap to add card</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum("")+'</div></div></div>';
  html+='<div class="bankCard" style="'+cashStyle()+'" onclick="openMoneySection(\'cash\')"><div class="between"><div class="bankName">Cash</div><div class="cardKind">WALLET</div></div>'
- +'<div class="bal">'+fmt(cashBal)+'</div><div class="sub">Balance • '+esc(activeBook().name)+' book • Used '+fmt(cashUsed)+' this month</div>'
+ +'<div class="bal">'+fmt(cashBal)+'</div><div class="sub">'+cashBalSub()+'</div>'
  +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">₹ INR</div></div></div>';
  $("dashAccounts").innerHTML=html;
 }
@@ -1951,8 +1974,8 @@ function render(){
     Income add cheythittilla enkil Left ₹0 thanne — last month used
     aayathu minus aayi carry aavaruthu (Abdul, 2027-01-01). Bank ella
     bookilum shared aanu, so bank flow ella bookil ninnum (acctMonth pole);
-    transfer-in/out-um bank money thanne. Accounts screen-ile bank
-    Balance all-time thanne, athu maattiyittilla. */
+    transfer-in/out-um bank money thanne. v120: Accounts/Dashboard
+    Balance-um same rule (shownBalance) — income illenkil Rs0. */
  var dbIn=0,dbOut=0;
  if(db)periodEntriesAll("month").forEach(function(e){if(e.accountId!==db.id)return;
   if(e.type==="income"||e.type==="transfer-in")dbIn+=+e.amount||0;
@@ -2357,7 +2380,7 @@ function openMonthlyReport(monthVal){
  +'<tr><td>EMI remaining</td><td class="r"><b>'+fmt(emiRem)+'</b></td></tr>'
  +'<tr><td>Goals saved</td><td class="r"><b>'+fmt(curItems("goals").reduce(function(a,g){return a+ +g.saved},0))+'</b></td></tr></table>'
  +'<h3>Categories</h3>'+(cats.length?cats.map(function(c){return '<div class="tx"><span>'+esc(c)+'</span><b>'+fmt(byCat[c])+'</b></div>'}).join(""):'<p class="muted">No expenses this month.</p>')
- +'<h3>Accounts</h3>'+state.accounts.map(function(a){return '<div class="tx"><span>'+esc(a.name+(a.type==="cash"?" • "+activeBook().name+" book":""))+'</span><b>'+fmt(accountBalance(a))+'</b></div>'}).join("")
+ +'<h3>Accounts</h3>'+state.accounts.map(function(a){return '<div class="tx"><span>'+esc(a.name+(a.type==="cash"?" • "+activeBook().name+" book":""))+'</span><b>'+fmt(shownBalance(a,null,mv))+'</b></div>'}).join("")
  +'<div class="row noPrint" style="margin-top:10px"><button class="btn2" onclick="window.print()">⬇ Download / Print PDF</button><button class="btn" onclick="shareText(window.__monthlyText)">Share</button></div>')}
 
 /* My Money sheet + section pages */
@@ -2417,7 +2440,7 @@ function renderMmCurtain(){
  var spent=t.expense-saved,left=t.income-spent-saved;
  var cash=state.accounts.find(function(a){return a.type==="cash"});
  var banks=state.accounts.filter(function(a){return a.type==="bank"});
- var bankTotal=banks.reduce(function(s2,a){return s2+accountBalance(a)},0);
+ var bankTotal=banks.reduce(function(s2,a){return s2+shownBalance(a)},0);
  var creditCards=state.cards.filter(function(a){return a.kind==="credit"});
  var outstanding=creditCards.reduce(function(s2,a){return s2+Math.max(0,cardOutstanding(a))},0);
  var get=0,pay=0;
@@ -2430,7 +2453,7 @@ function renderMmCurtain(){
   lent:{icon:stdSvg(STD_PATHS.Swap),color:"#7c3aed",bg:"rgba(139,92,246,.16)",title:"Lent & Borrowed",sub:get>=pay?("Get "+fmtK(get-pay)):("Pay "+fmtK(pay-get)),act:function(){closeMyMoney();openMoneySection("lent")}},
   analytics:{icon:stdSvg(STD_PATHS.Chart),color:"#7c3aed",bg:"rgba(139,92,246,.16)",title:"Analytics",sub:"Reports and trends",act:function(){closeMyMoney();openReport()}},
   kudka:{icon:stdSvg(STD_PATHS.Pot),color:"#b45309",bg:"rgba(245,158,11,.14)",title:"Saving Challenge",sub:curItems("challenges").length?(fmt(challengeSavedTotal())+" saved • "+curItems("challenges").length+(curItems("challenges").length===1?" challenge":" challenges")):"Tap to start",act:function(){closeMyMoney();openMoneySection("kudka")}},
-  accounts:{icon:stdSvg(STD_PATHS.Bank),color:"#0284c7",bg:"rgba(56,189,248,.14)",title:"Accounts",sub:"Balance "+fmt((cash?accountBalance(cash):0)+bankTotal)+" • Card "+fmt(outstanding),act:function(){closeMyMoney();openMoneySection("accounts")}},
+  accounts:{icon:stdSvg(STD_PATHS.Bank),color:"#0284c7",bg:"rgba(56,189,248,.14)",title:"Accounts",sub:"Balance "+fmt((cash?shownBalance(cash):0)+bankTotal)+" • Card "+fmt(outstanding),act:function(){closeMyMoney();openMoneySection("accounts")}},
   emi:{icon:stdSvg(STD_PATHS.EMI),color:"#e11d48",bg:"rgba(244,63,94,.13)",title:"EMI",sub:curItems("emis").length?("Next "+(nextDue||"—")+" • "+fmt(emiRem)):"No EMI yet",act:function(){closeMyMoney();openMoneySection("emi")}},
   subscriptions:{icon:stdSvg(STD_PATHS.Subscriptions),color:"#9333ea",bg:"rgba(192,132,252,.13)",title:"Subscriptions",sub:curItems("subscriptions").length?(fmt(subMonthlyTotal())+"/month • "+curItems("subscriptions").length):"No subscriptions yet",act:function(){closeMyMoney();openMoneySection("subscriptions")}}
  };
@@ -2542,9 +2565,9 @@ function toggleEmiCalc(){var c=$("emiCalcCard"),t=$("emiCalcToggle");if(!c)retur
  if(open)calcEmi()}
 function renderMoney(){
  var cash=state.accounts.find(function(a){return a.type==="cash"});
- $("cashBox").innerHTML='<div class="acct cashCard bankCard" style="'+cashStyle()+'"><div class="between"><div class="bankName">Cash</div><div class="cardKind">WALLET</div></div><div class="bal">'+fmt(accountBalance(cash))+'</div><div class="sub">Balance • '+esc(activeBook().name)+' book • Used '+fmt(acctMonth(cash).out)+' this month • Opening '+fmt(cashOpening())+'</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">₹ INR</div></div><div class="acctPills" style="margin-top:9px"><button class="acctPill" onclick="editAccount(\'cash\')">Edit</button></div></div>';
+ $("cashBox").innerHTML='<div class="acct cashCard bankCard" style="'+cashStyle()+'"><div class="between"><div class="bankName">Cash</div><div class="cardKind">WALLET</div></div><div class="bal">'+fmt(shownBalance(cash))+'</div><div class="sub">'+cashBalSub()+' • Opening '+fmt(cashOpening())+'</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">₹ INR</div></div><div class="acctPills" style="margin-top:9px"><button class="acctPill" onclick="editAccount(\'cash\')">Edit</button></div></div>';
  var banks=state.accounts.filter(function(a){return a.type==="bank"});
- $("bankSwipe").innerHTML=banks.length?banks.map(function(a){var isDef=defaultBank()&&defaultBank().id===a.id;return '<div class="acct bankCard" style="'+bankStyle(a.name,a.id)+'"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?("DEFAULT • "+activeBook().name.toUpperCase()):"BANK")+'</div></div><div class="bal">'+fmt(accountBalance(a))+'</div><div class="sub">Balance • Used '+fmt(acctMonth(a).out)+' this month</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(a.last4)+'</div></div><div class="acctPills" style="margin-top:9px"><button class="acctPill" onclick="editAccount(\''+a.id+'\')">Edit</button>'+defBtn(a)+'</div></div>'}).join("")
+ $("bankSwipe").innerHTML=banks.length?banks.map(function(a){var isDef=defaultBank()&&defaultBank().id===a.id;return '<div class="acct bankCard" style="'+bankStyle(a.name,a.id)+'"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?("DEFAULT • "+activeBook().name.toUpperCase()):"BANK")+'</div></div><div class="bal">'+fmt(shownBalance(a))+'</div><div class="sub">'+balSub(a)+'</div><div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(a.last4)+'</div></div><div class="acctPills" style="margin-top:9px"><button class="acctPill" onclick="editAccount(\''+a.id+'\')">Edit</button>'+defBtn(a)+'</div></div>'}).join("")
   :'<div class="card" style="min-width:82%"><p class="muted">No bank account yet. Add above — balance will tally automatically.</p></div>';
  $("cardSwipe").innerHTML=state.cards.length?state.cards.map(function(c){
   var out=c.kind==="credit"?cardOutstanding(c):0;
@@ -2558,16 +2581,16 @@ function renderMoney(){
  (function(){
   var cm=cash?acctMonth(cash):{inn:0,out:0,count:0,list:[]};
   $("cashDetail").innerHTML='<div class="card"><h3>Cash details — '+esc(activeBook().name)+' book • this month</h3>'
-   +'<div class="detRow"><span>Balance • '+esc(activeBook().name)+' book</span><b>'+fmt(cash?accountBalance(cash):0)+'</b></div>'
+   +'<div class="detRow"><span>Balance • '+esc(activeBook().name)+' book</span><b>'+fmt(cash?shownBalance(cash):0)+'</b></div>'
    +'<div class="detRow"><span>Money in</span><b class="amtPos">+'+fmt(cm.inn)+'</b></div>'
    +'<div class="detRow"><span>Used / spent</span><b class="amtNeg">-'+fmt(cm.out)+'</b></div>'
    +'<div class="detRow"><span>Transactions</span><b>'+cm.count+'</b></div>'
    +'<h3>Recent transactions</h3>'+detTx(cm.list)+'</div>';
   $("bankDetail").innerHTML=banks.length?banks.map(function(a){var mm=acctMonth(a);
    var isDef=defaultBank()&&defaultBank().id===a.id;
-   return '<div class="card"><div class="between"><b>'+esc(a.name)+(a.last4?' ••••'+esc(a.last4):"")+(isDef?' <span class="defStar">Default</span>':"")+'</b><b>'+fmt(accountBalance(a))+'</b></div>'
+   return '<div class="card"><div class="between"><b>'+esc(a.name)+(a.last4?' ••••'+esc(a.last4):"")+(isDef?' <span class="defStar">Default</span>':"")+'</b><b>'+fmt(shownBalance(a))+'</b></div>'
    +'<div style="margin:8px 0">'+defBtn(a)+'</div>'
-   +'<div class="detRow"><span>Balance</span><b>'+fmt(accountBalance(a))+'</b></div>'
+   +'<div class="detRow"><span>Balance</span><b>'+fmt(shownBalance(a))+'</b></div>'
    +'<div class="detRow"><span>Money in this month</span><b class="amtPos">+'+fmt(mm.inn)+'</b></div>'
    +'<div class="detRow"><span>Used / spent this month</span><b class="amtNeg">-'+fmt(mm.out)+'</b></div>'
    +'<div class="detRow"><span>Transactions</span><b>'+mm.count+'</b></div>'
@@ -2599,12 +2622,12 @@ function renderAccounts(){var el=$("accountsBox");if(!el)return;
  var debits=state.cards.filter(function(c){return c.kind!=="credit"});
  var cashCard='',bankCards=[],creditCards=[],debitCards=[];
  cashCard=('<div class="acctCard bankCard" style="'+cashStyle()+'" onclick="openMoneySection(\'cash\')"><div class="between"><div class="bankName">Cash</div><div class="cardKind">WALLET</div></div>'
- +'<div class="bal">'+fmt(cash?accountBalance(cash):0)+'</div><div class="sub">Balance \u2022 '+esc(activeBook().name)+' book \u2022 Used '+fmt(cash?acctMonth(cash).out:0)+' this month</div>'
+ +'<div class="bal">'+fmt(cash?shownBalance(cash):0)+'</div><div class="sub">'+cashBalSub()+'</div>'
  +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">\u20b9 INR</div></div>'
  +'<div class="between" style="margin-top:10px"><span class="small">Tap for details</span><button class="acctPill" onclick="event.stopPropagation();editAccount(\'cash\')">Edit</button></div></div>');
  banks.forEach(function(a){var isDef=defaultBank()&&defaultBank().id===a.id;
   bankCards.push('<div class="acctCard bankCard" style="'+bankStyle(a.name,a.id)+'" onclick="openMoneySection(\'bank\')"><div class="between"><div class="bankName">'+esc(a.name)+'</div><div class="cardKind">'+(isDef?("DEFAULT • "+activeBook().name.toUpperCase()):"BANK")+'</div></div>'
-  +'<div class="bal">'+fmt(accountBalance(a))+'</div><div class="sub">Balance \u2022 Used '+fmt(acctMonth(a).out)+' this month</div>'
+  +'<div class="bal">'+fmt(shownBalance(a))+'</div><div class="sub">'+balSub(a)+'</div>'
   +'<div class="cardBottom"><div class="chipGold"></div><div class="cardNum">'+maskedNum(a.last4)+'</div></div>'
   +'<div class="between" style="margin-top:10px"><span class="small">Tap for details</span><span class="acctPills">'+defBtn(a)+'<button class="acctPill" onclick="event.stopPropagation();editAccount(\''+a.id+'\')">Edit</button></span></div></div>')});
  credits.forEach(function(c){var out=cardOutstanding(c);
@@ -3036,7 +3059,7 @@ function accountOptions(sel,includeCash){return state.accounts.filter(function(a
 function editAccount(id){var a=id?state.accounts.find(function(x){return x.id===id}):{id:uid(),type:"bank",name:"",opening:0};
  openModal('<h2>'+(a.type==="cash"?("Cash • "+esc(activeBook().name)+" book"):id?"Edit bank account":"Add bank account")+'</h2>'
  +(a.type==="cash"?"":'<label>Bank name</label><input id="aName" value="'+esc(a.name)+'"><label>Last 4 digits (optional)</label><input id="aLast" maxlength="4" inputmode="numeric" value="'+esc(a.last4||"")+'">')
- +'<label>Opening balance ₹'+(a.type==="cash"?" • "+esc(activeBook().name)+" book":"")+'</label><input id="aOpen" type="number" value="'+(a.type==="cash"?cashOpening():a.opening)+'"><p class="muted">Current balance: '+fmt(accountBalance(a))+(a.type==="cash"?" • "+esc(activeBook().name)+" book cash mathram, mattu book cash cherilla":"")+' (opening + entries tally)</p>'
+ +'<label>Opening balance ₹'+(a.type==="cash"?" • "+esc(activeBook().name)+" book":"")+'</label><input id="aOpen" type="number" value="'+(a.type==="cash"?cashOpening():a.opening)+'"><p class="muted">Balance shown: '+fmt(shownBalance(a))+' (income add cheytha month mathram; illenkil ₹0) • All-time tally: '+fmt(accountBalance(a))+(a.type==="cash"?" • "+esc(activeBook().name)+" book cash mathram, mattu book cash cherilla":"")+' (opening + entries, History-il kanam)</p>'
  +'<button class="btn" onclick="saveAccount(\''+a.id+'\')">Save</button>'
  +(id&&a.type!=="cash"?'<button class="btnDanger" style="margin-top:9px" onclick="deleteAccount(\''+a.id+'\')">Delete account</button>':"")
  +'<button class="btn2" style="margin-top:9px" onclick="closeModal()">Cancel</button>')}
@@ -3513,8 +3536,9 @@ function anSpending(d){
  return html;
 }
 function anAcctBalance(id){
+ var anYm=anYear+"-"+String(anMonth+1).padStart(2,"0");
  if(id==="all"){
-  var bal=state.accounts.reduce(function(a,x){return a+accountBalance(x)},0);
+  var bal=state.accounts.reduce(function(a,x){return a+shownBalance(x,null,anYm)},0);
   var out=state.cards.filter(function(c){return c.kind==="credit"})
    .reduce(function(a,c){return a+Math.max(0,cardOutstanding(c))},0);
   return "Balance "+fmt(bal)+(out?" • Card due "+fmt(out):"");
@@ -3524,7 +3548,7 @@ function anAcctBalance(id){
   return c?"Outstanding "+fmt(Math.max(0,cardOutstanding(c))):"";
  }
  var a=state.accounts.find(function(x){return "acct:"+x.id===id});
- return a?"Balance "+fmt(accountBalance(a)):"";
+ return a?"Balance "+fmt(shownBalance(a,null,anYm)):"";
 }
 function anAccount(d,monName){
  var real=d.sources.filter(function(x){return x.id!=="__none"});
