@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head>
-<!-- APP_VERSION:121 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<!-- APP_VERSION:122 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Expenses Tracker</title><meta name="theme-color" content="#f6f1e3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Expenses Tracker">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -402,7 +402,7 @@ p{margin:6px 0}a{color:var(--forest2);font-weight:600}
 .btnDanger{display:block;width:100%;min-height:40px;background:var(--dangerBg);border:1px solid #f3c2c2;
  color:var(--danger);font-weight:700;border-radius:11px;padding:8px 11px}
 label{display:block;font-size:12px;font-weight:700;margin:10px 0 4px}
-input,select,textarea{width:100%;min-height:42px;padding:9px;border:1px solid var(--line);
+input,select,textarea{width:100%;min-width:0;max-width:100%;min-height:42px;padding:9px;border:1px solid var(--line);
  border-radius:var(--r-sm);background:var(--card);color:var(--ink);font-size:16px}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--forest);outline-offset:1px;border-color:var(--forest)}
 input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--forest);vertical-align:-5px}
@@ -492,7 +492,7 @@ nav>button.plus.open .plusGlyph{transform:rotate(45deg)}
  font-weight:800;font-size:15px;display:grid;place-items:center;padding:0}
 .grab{width:36px;height:4px;border-radius:99px;background:var(--line);margin:2px auto 8px}
 .entryHead{margin-bottom:6px}
-/* v121 Smart Repeat + Amount Hero combo (approved demo): amount hero mukalil,
+/* v122 Date/Note box fix: iOS date input intrinsic width 142px column overflow cheythu note box-inte adiyilekku keriyirunnu; inputs min-width:0 + date appearance none + column minmax(0,...) aakki, randu box-um gap-ode separate. v121 Smart Repeat + Amount Hero combo (approved demo): amount hero mukalil,
    recent repeat cards thazhe, category/subcategory, date/note, paid by, save amount-ode. */
 .entryTypeSeg{display:flex;gap:4px;background:var(--pale);border:1px solid var(--pale2);border-radius:99px;padding:4px;margin:2px 0 9px}
 .entryTypeSeg .btn2{flex:1;min-height:36px;border:0;border-radius:99px;background:transparent;padding:7px 10px}
@@ -521,10 +521,12 @@ nav>button.plus.open .plusGlyph{transform:rotate(45deg)}
 .repeatMeta b{font-size:12.5px;color:var(--forest2);white-space:nowrap}
 .repeatCheck{position:absolute;top:7px;right:7px;width:20px;height:20px;border-radius:50%;background:var(--forest);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center}
 .repeatHint{font-size:11.5px;color:var(--muted);text-align:center;margin:1px 0 2px}
-.entryMetaGrid{display:grid;grid-template-columns:142px minmax(0,1fr);gap:8px}
-.entryMetaGrid>div{min-width:0}
+.entryMetaGrid{display:grid;grid-template-columns:minmax(0,142px) minmax(0,1fr);gap:8px}
+.entryMetaGrid>div{min-width:0;overflow:hidden}
+.entryMetaGrid input{min-width:0;max-width:100%}
+.entryMetaGrid input[type=date]{-webkit-appearance:none;appearance:none;text-align:center;padding-left:4px;padding-right:4px}
 .entrySave{position:sticky;bottom:0;z-index:3;border-radius:99px!important;min-height:48px;font-size:15px!important;box-shadow:0 10px 24px rgba(23,92,49,.30)}
-@media (max-width:360px){.entryMetaGrid{grid-template-columns:128px minmax(0,1fr)}.amtHeroRow input{font-size:32px}}
+@media (max-width:360px){.entryMetaGrid{grid-template-columns:minmax(0,128px) minmax(0,1fr)}.amtHeroRow input{font-size:32px}}
 
 /* sub pages */
 .subTopBar,.catTopBar{position:sticky;top:0;z-index:30;background:var(--bg);
@@ -1044,7 +1046,7 @@ td,th{overflow-wrap:anywhere}
  <div class="txSelBar" id="dashSelBar"></div>
  <div class="txChips"><button class="txChip on" data-txf="all" onclick="setTxFilter('all')">All</button><button class="txChip" data-txf="expense" onclick="setTxFilter('expense')">Expense</button><button class="txChip" data-txf="income" onclick="setTxFilter('income')">Income</button><span class="txMonthLab" id="txMonthLab"></span></div>
  <div id="dashTx"></div>
- <p class="homeVer" id="homeVer">Expenses v121</p>
+ <p class="homeVer" id="homeVer">Expenses v122</p>
  <span id="routIncome" style="display:none"></span><span id="routExpense" style="display:none"></span>
 </section>
 
@@ -4564,7 +4566,7 @@ function aiConfirmRows(){
   navigator.serviceWorker.addEventListener("controllerchange",function(){
    if(_hadCtl&&!window.__etReloaded){window.__etReloaded=1;location.reload()}});
   window.addEventListener("load",function(){
-   navigator.serviceWorker.register("sw.js?v=118",{updateViaCache:"none"})
+   navigator.serviceWorker.register("sw.js?v=122",{updateViaCache:"none"})
     .then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
      reg.update()}).catch(function(){})})}
